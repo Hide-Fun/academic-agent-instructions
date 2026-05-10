@@ -15,6 +15,7 @@
 - 解析途中のメモ、レビュー記録、差分確認、データ点検ログ、日付付きの監査記録は `docs/analysis_memo/` に置く。
 - 研究者向けの stable な参照文書は `docs/manual/` に置く。
 - 原典 PDF は Git 管理外の `docs/reference/` に置き、そこから抽出した判断や要約は `docs/analysis_memo/` または `docs/manual/` に分離する。
+- 図の種類ごとの可視化ガイドラインは `docs/visualization/` に置き、jitter、UpSet plot などの図種ごとに 1 ファイルへ分ける。
 
 ## `docs/instruction/` の階層
 
