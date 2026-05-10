@@ -290,6 +290,8 @@ p +
 
 表は、本文中で解釈する主要な値と、補足資料で監査可能にする詳細値を分けて設計してください。本文表は短く、補足表は再解析やレビューに耐える情報量を持たせます。
 
+出版用または共同研究者への共有用の supplementary table を `.xlsx` として作る場合は、`docs/instruction/reporting/supplementary-table-guidelines.md` に従い、保存済み `.csv` を再度ロードして `openxlsx` で workbook を作成してください。
+
 ## キャプション
 
 キャプションは、図表を本文から独立して読むための最小限の文脈を与えます。

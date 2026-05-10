@@ -84,6 +84,8 @@
 
 レポートが結果を再計算してよいのは、その文書が計算ノートブックとして機能することを明示的に意図している場合に限ります。
 
+出版用または共同研究者への共有用 supplementary table を `.xlsx` として作成する場合は、`docs/instruction/reporting/supplementary-table-guidelines.md` を優先してください。原則として、保存済み `.csv` を再度ロードし、`openxlsx` で共有用 workbook を作成します。
+
 ## パスとファイル参照
 
 レポートで相対パスを使う場合は、プロジェクトの慣習に一貫して従ってください。

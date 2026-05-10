@@ -9,6 +9,7 @@
 - `docs/instruction/reporting/reporting-guidelines.md`
 - `docs/instruction/reporting/qmd-html-report-guidelines.md`
 - `docs/instruction/reporting/scientific-writing.md`
+- `docs/instruction/reporting/supplementary-table-guidelines.md`
 
 ## この役割の責務
 

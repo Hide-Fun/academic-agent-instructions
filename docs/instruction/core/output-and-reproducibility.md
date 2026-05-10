@@ -143,14 +143,16 @@ set.seed(20260101)
 
 ## Excel 出力の体裁
 
-`output/spreadsheet/` に `.xlsx` を書き出す場合は、確認しやすさを優先して最低限の見た目を揃えてください。
+`output/spreadsheet/` に `.xlsx` を書き出す場合は、出版用または共同研究者への共有用の整形済み workbook として扱い、確認しやすさを優先して最低限の見た目を揃えてください。
+
+Supplementary table として `.xlsx` を作る場合は、`docs/instruction/reporting/supplementary-table-guidelines.md` を優先します。`.xlsx` は保存済み `.csv` を再度ロードして作成し、`.xlsx` 作成ステップで分析結果を新規生成しないでください。
 
 - フォントは `LINE Seed Sans` を使う
 - 1 行目を固定する
 - ヘッダー行にフィルタを付ける
 - 列幅は内容に合わせて自動調整する
 
-この体裁は装飾のためではなく、研究メモや候補表を人手で確認しやすくするための既定です。
+この体裁は装飾のためではなく、研究メモ、候補表、supplementary table を人手で確認しやすくするための既定です。
 
 ## ファイル名
 
