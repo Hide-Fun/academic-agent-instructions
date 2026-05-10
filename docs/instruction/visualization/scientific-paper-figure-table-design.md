@@ -124,7 +124,7 @@
 
 円グラフや 3D 効果は、明確な理由がない限り避けます。比率の比較は、棒、点、タイル、表の方が誤読されにくい場合が多いです。
 
-Jittered raw points、bar plot、UpSet plot のように図種別ガイドラインがある場合は、`docs/visualization/` の該当ファイルも確認してください。
+Jittered raw points、bar plot、isotope plot、UpSet plot のように図種別ガイドラインがある場合は、`docs/visualization/` の該当ファイルも確認してください。
 
 ## 統計量と不確実性
 
