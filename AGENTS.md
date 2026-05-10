@@ -22,6 +22,7 @@
 - レポート構成: `docs/instruction/reporting-guidelines.md`
 - 科学的文章: `docs/instruction/scientific-writing.md`
 - 可視化: `docs/instruction/visualization-guidelines.md`
+- 論文図表デザイン: `docs/instruction/scientific-paper-figure-table-design.md`
 
 ## 実務フロー別の近道
 

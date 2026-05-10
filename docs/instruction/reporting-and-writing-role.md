@@ -5,6 +5,7 @@
 ## この役割で最初に見る文書
 
 - `docs/instruction/visualization-guidelines.md`
+- `docs/instruction/scientific-paper-figure-table-design.md`
 - `docs/instruction/reporting-guidelines.md`
 - `docs/instruction/scientific-writing.md`
 
