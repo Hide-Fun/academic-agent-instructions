@@ -111,6 +111,74 @@ set.seed(20260101)
 - サンプル要約表
 - レポートで使う比較表
 
+### 統計結果 CSV の統合
+
+同じ種類の検定やモデル要約を、データセット、サブグループ、応答変数、条件だけを変えて複数回実行する場合は、結果を別々の CSV に分けず、原則として 1 枚の tidy な表へまとめて保存してください。
+
+- データセット名、サブグループ、応答変数、比較条件、検定名、モデル仕様など、反復単位を表す列を持たせる
+- statistic、estimate、df、p-value、confidence interval、sample size などの結果列を揃える
+- 同じ検定の繰り返しは、入力一覧を作って `purrr::map()` / `purrr::pmap()` などで実行し、data frame 出力は `purrr::list_rbind()` で 1 つの結果表にする
+- 複数ファイルに分けるのは、表構造や解釈単位が本当に異なる場合に限る
+- `map_dfr()`、`pmap_dfr()`、`map_dfc()`、`pmap_dfc()` など、purrr で superseded とされている関数は新規コードで使わない
+
+matrix 型入力、距離行列、対応表、特殊な S3/S4 オブジェクトなど、`map()` で回すと可読性や安全性が下がる処理では、明示的な個別処理を使ってよいです。その場合も、最終的に比較可能な統計結果は、できるだけ同じ列設計の 1 つの CSV へ統合してください。
+
+例:
+
+```r
+run_test <- function(data, dataset_id, response, comparison) {
+  stats::wilcox.test(value ~ group, data = data) |>
+    broom::tidy() |>
+    dplyr::mutate(
+      dataset_id = dataset_id,
+      response = response,
+      comparison = comparison,
+      .before = 1
+    )
+}
+
+test_results <- test_inputs |>
+  dplyr::select(data, dataset_id, response, comparison) |>
+  purrr::pmap(run_test) |>
+  purrr::list_rbind()
+
+readr::write_excel_csv(
+  test_results,
+  "results/tables/wilcox_results_by_dataset.csv"
+)
+```
+
+`pmap()` は multiple-input map であり、計算を並列実行する関数ではありません。計算時間が長く、各反復が互いに独立している場合だけ、purrr の `in_parallel()` による並列化を検討してください。`in_parallel()` は experimental な機能で、並列化には `mirai` の daemon を使うため、並列 map の前に `mirai::daemons()` を設定します。worker はクリーンな R セッションなので、並列化する関数内ではパッケージ関数を `pkg::fun()` で明示し、ローカル helper やパラメータに暗黙依存しないようにしてください。
+
+```r
+run_tests_parallel <- function(test_inputs, n_daemons = 4) {
+  mirai::daemons(n_daemons)
+  on.exit(mirai::daemons(0), add = TRUE)
+
+  test_inputs |>
+    dplyr::select(data, dataset_id, response, comparison) |>
+    purrr::pmap(
+      purrr::in_parallel(
+        \(data, dataset_id, response, comparison) {
+          stats::wilcox.test(value ~ group, data = data) |>
+            broom::tidy() |>
+            dplyr::mutate(
+              dataset_id = dataset_id,
+              response = response,
+              comparison = comparison,
+              .before = 1
+            )
+        }
+      )
+    ) |>
+    purrr::list_rbind()
+}
+
+test_results <- run_tests_parallel(test_inputs)
+```
+
+短い検定を大量に回すだけの処理や、大きなデータを worker へ何度も送る処理では、並列化の overhead が結果を遅くすることがあります。並列化は既定ではなく、計算時間、データサイズ、再現性、実行環境を確認してから使ってください。
+
 ### 次の条件では `.rds` と `.csv` の両方を保存する
 
 - ネイティブなオブジェクトに保持すべき構造がある
@@ -267,6 +335,7 @@ QMD から生成した HTML を Git 管理する場合は、納品、公開、�
 - シードと主要オプションが見えるか。
 - 重要な中間状態は、必要なときに保持されているか。
 - 出力は用途に適した形式で保存されているか。
+- 同じ種類の検定やモデル要約を繰り返した統計結果は、反復単位を表す列を持つ 1 枚の CSV に統合されているか。
 - 別の研究者が、どのファイルが正本となる出力か分かるか。
 - 隠れた状態なしに、クリーンなセッションからワークフローを実行できるか。
 - レポートがこれらの出力に依存するなら、分析と報告の受け渡しが明確か。
