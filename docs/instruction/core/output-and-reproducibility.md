@@ -149,7 +149,7 @@ Supplementary table として `.xlsx` を作る場合は、`docs/instruction/rep
 
 - フォントは `LINE Seed Sans` を使う
 - 1 行目を固定する
-- ヘッダー行にフィルタを付ける
+- ヘッダー行に Excel AutoFilter を付ける
 - 列幅は内容に合わせて自動調整する
 
 この体裁は装飾のためではなく、研究メモ、候補表、supplementary table を人手で確認しやすくするための既定です。

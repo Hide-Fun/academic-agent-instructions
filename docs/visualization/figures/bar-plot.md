@@ -99,6 +99,11 @@ plot_data <- plot_data |>
 
 fill_levels <- levels(plot_data$fill_label)
 
+legend_text_style <- marquee::classic_style(
+  body_font = "Arial",
+  header_font = "Arial"
+)
+
 p +
   ggplot2::scale_fill_manual(
     name = NULL,
@@ -111,10 +116,18 @@ p +
       key = legendry::key_group_split(sep = "_"),
       ncol = 2
     )
+  ) +
+  ggplot2::theme(
+    legend.text = marquee::element_marquee(
+      style = legend_text_style,
+      family = "Arial"
+    )
   )
 ```
 
 表示ラベルとグループ定義を完全に分けたい場合は、`legendry::key_group_lut()` を使います。ラベルに separator を埋める方法は簡潔ですが、カテゴリ名そのものに同じ separator が入らないことを確認してください。
+
+凡例ラベルに学名や強調の markdown を含める場合は、`legendry::guide_legend_group()` だけでなく、`marquee::element_marquee()` またはプロジェクトの `marquee_legend_theme()` を併用して凡例文字を描画してください。`guide_legend_group()` は凡例の階層を作るための指定であり、markdown の描画までは保証しません。
 
 横向き積み上げ棒で x 軸を数値にする場合は、通常の凡例と同様に、グループ化した凡例でも棒内部の表示順と凡例順が逆転していないか確認してください。`guide_legend_group()` には通常の `guide_legend(reverse = TRUE)` と同じ調整がそのまま使えないため、必要に応じて `scale_fill_manual(breaks = ...)`、因子水準、または `key_group_split(reverse = TRUE)` を使って順序を明示します。
 
@@ -247,6 +260,12 @@ p <- ggplot2::ggplot(
   ggplot2::labs(
     x = "Proportion of sequences",
     y = NULL
+  ) +
+  ggplot2::theme(
+    legend.text = marquee::element_marquee(
+      style = axis_text_style,
+      family = "Arial"
+    )
   )
 ```
 

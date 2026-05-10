@@ -378,7 +378,7 @@ signal overlay では、host tree と symbiont tree で色 scale と size scale 
 
 ## 出力確認
 
-確認用 PNG では、panel alignment と label の見切れを確認します。
+PDF/SVG 出力では、panel alignment と label の見切れを確認します。
 
 ## チェックリスト
 
@@ -393,4 +393,4 @@ signal overlay では、host tree と symbiont tree で色 scale と size scale 
 - `get_yrange()` で全 panel の y 範囲を集め、同じ `scale_y_continuous()` を追加しているか。
 - patchwork の `widths` を明示しているか。
 - signal overlay では `ggtree::geom_nodepoint()` を使い、host / symbiont で色 scale と size scale を共有しているか。
-- PDF/SVG と確認用 PNG で、tree tip と network node の y 位置、link の接続、label の見切れ、凡例、panel 幅を確認したか。
+- PDF/SVG で、tree tip と network node の y 位置、link の接続、label の見切れ、凡例、panel 幅を確認したか。

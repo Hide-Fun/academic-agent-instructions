@@ -271,7 +271,7 @@ docs/agent-guide.html      # 人間向け HTML
 `AGENTS.md` には命令だけを書きます。
 
 ```markdown
-- MUST run `pytest` before finalizing backend changes.
+- MUST run `<project-test-command>` before finalizing backend changes.
 ```
 
 QMD/HTML の説明資料には、そのルールが必要な理由、失敗例、例外条件、代替案を書いてください。

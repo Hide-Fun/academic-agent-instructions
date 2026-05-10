@@ -355,7 +355,7 @@ tree_plot <- ggtree::ggtree(tree_rooted) +
 
 ## 出力確認
 
-確認時は、学名 italic、bold 強調、node support、tree scale、tip label の右端、枝と label の重なりを見ます。PDF や SVG を最終成果物にする場合でも、PNG レンダリングでフォントと marquee markup の反映を確認してください。
+確認時は、PDF/SVG 出力で、学名 italic、bold 強調、node support、tree scale、tip label の右端、枝と label の重なりを見ます。
 
 ## チェックリスト
 
@@ -370,4 +370,4 @@ tree_plot <- ggtree::ggtree(tree_rooted) +
 - tree scale の位置、幅、フォントサイズが明示されているか。
 - `scale_x_continuous()` または `scale_x_reverse()` の `expand` により、tip label、node support、tree scale が切れていないか。
 - 反転図では `scale_x_reverse()` と tip label の `hjust` をセットで調整しているか。
-- PDF/SVG と確認用 PNG で、label の重なり、欠け、italic/bold の反映を確認したか。
+- PDF/SVG で、label の重なり、欠け、italic/bold の反映を確認したか。

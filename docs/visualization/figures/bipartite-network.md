@@ -178,7 +178,7 @@ p_abundance <- p_abundance +
 
 ## 出力確認
 
-確認用 PNG では、線幅、透明度、凡例、ラベル欠けを確認します。
+PDF/SVG 出力では、線幅、透明度、凡例、ラベル欠けを確認します。
 
 ## チェックリスト
 
@@ -190,4 +190,4 @@ p_abundance <- p_abundance +
 - metadata mapping は `metadata_row` / `metadata_column` と `after_stat()` で管理しているか。
 - fill と colour の凡例が重複していないか。
 - `theme_void(base_family = ...)` を使い、不要な軸や grid を出していないか。
-- PDF/SVG と確認用 PNG で、interaction の重なり、線幅、透明度、凡例、ラベル欠けを確認したか。
+- PDF/SVG で、interaction の重なり、線幅、透明度、凡例、ラベル欠けを確認したか。
