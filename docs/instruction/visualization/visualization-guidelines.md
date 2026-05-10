@@ -217,6 +217,8 @@ p +
 
 - `docs/visualization/jitter.md`
 - `docs/visualization/bar-plot.md`
+- `docs/visualization/bipartite-network.md`
+- `docs/visualization/bipartite-network-phylogeny.md`
 - `docs/visualization/isotope-plot.md`
 - `docs/visualization/phylogenetic-tree.md`
 - `docs/visualization/upset.md`
