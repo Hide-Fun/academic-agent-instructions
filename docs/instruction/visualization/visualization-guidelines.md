@@ -157,11 +157,66 @@ p +
 
 既定の推定だけでは階層範囲が意図どおりにならない場合は、`guide_axis_nested()` に明示的な `key` を渡し、範囲と通常目盛りをコード上で確認できる形にしてください。参考: <https://teunbrand.github.io/legendry/reference/guide_axis_nested.html>
 
+`marquee` と併用する場合は、通常の `theme(axis.text.* = ...)` だけに頼らず、`guide_axis_nested()` の `levels_text` に階層ごとの `marquee::element_marquee()` を渡してください。これにより、下位ラベルと上位ラベルでフォント、太字、イタリック、角度、余白を分けて制御できます。
+
+例:
+
+```r
+axis_text_style <- marquee::classic_style(
+  body_font = "Arial",
+  weight = "bold"
+)
+
+base_axis_text <- marquee::element_marquee(
+  style = axis_text_style,
+  size = 9.9
+)
+
+p +
+  ggplot2::guides(
+    y = legendry::guide_axis_nested(
+      key = "_",
+      levels_text = list(
+        marquee::element_marquee(
+          style = axis_text_style,
+          hjust = 0.5,
+          vjust = 0.5,
+          size = 9.9,
+          margin = ggplot2::margin(r = 2.2, l = 4.2)
+        ),
+        marquee::element_marquee(
+          style = axis_text_style,
+          hjust = 0.5,
+          vjust = 0.5,
+          angle = 90,
+          size = 8.9,
+          margin = ggplot2::margin(r = 4.2)
+        )
+      )
+    )
+  ) +
+  ggplot2::theme(
+    axis.text.y = base_axis_text,
+    axis.title.y = base_axis_text
+  )
+```
+
+この例では、`key = "_"` で階層を分け、`levels_text` の 1 つ目を通常のカテゴリラベル、2 つ目を上位階層ラベルに対応させています。学名や強調表現を含むラベルでは、`*Genus*` のような markup が実際の書き出し結果に反映されているかを PNG などで確認してください。
+
+## 階層的凡例
+
+凡例内のカテゴリに階層関係がある場合は、`legendry::guide_legend_group()` を使用してください。
+
+対象例には、機能群の中に OTU が入る場合、分類群の中に種や系統が入る場合、処置カテゴリの中にサブグループが入る場合を含みます。凡例ラベルを長くして階層情報を埋め込むのではなく、上位カテゴリをグループ見出しとして表示してください。
+
+表示ラベルとグループ定義は、可能な限り lookup table で分けて管理します。これにより、色対応、凡例順、学名表記、上位カテゴリの順序を独立に確認できます。
+
 ## 図種別ガイドライン
 
 図の種類ごとの具体的な実装・確認ルールは、`docs/visualization/` に図種ごとに 1 ファイルへ分けて置きます。
 
 - `docs/visualization/jitter.md`
+- `docs/visualization/bar-plot.md`
 - `docs/visualization/upset.md`
 
 該当する図種別ガイドがある場合は、この文書の共通ルールに加えて、そのガイドを優先的に確認してください。

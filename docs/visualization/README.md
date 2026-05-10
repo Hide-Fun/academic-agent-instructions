@@ -10,5 +10,6 @@
 
 ## 既存ガイド
 
+- `bar-plot.md`: 棒グラフ、積み上げ棒グラフ、100% 積み上げ棒グラフ
 - `jitter.md`: jitter を使う点図
 - `upset.md`: UpSet plot
