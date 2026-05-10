@@ -217,13 +217,13 @@ p +
 
 図の種類ごとの具体的な実装・確認ルールは、`docs/visualization/` に図種ごとに 1 ファイルへ分けて置きます。
 
-- `docs/visualization/jitter.md`
-- `docs/visualization/bar-plot.md`
-- `docs/visualization/bipartite-network.md`
-- `docs/visualization/bipartite-network-phylogeny.md`
-- `docs/visualization/isotope-plot.md`
-- `docs/visualization/phylogenetic-tree.md`
-- `docs/visualization/upset.md`
+- `docs/visualization/figures/jitter.md`
+- `docs/visualization/figures/bar-plot.md`
+- `docs/visualization/figures/bipartite-network.md`
+- `docs/visualization/figures/bipartite-network-phylogeny.md`
+- `docs/visualization/figures/isotope-plot.md`
+- `docs/visualization/figures/phylogenetic-tree.md`
+- `docs/visualization/figures/upset.md`
 
 該当する図種別ガイドがある場合は、この文書の共通ルールに加えて、そのガイドを優先的に確認してください。
 

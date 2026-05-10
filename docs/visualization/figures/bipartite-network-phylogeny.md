@@ -2,7 +2,7 @@
 
 この文書は、`ggbipartite` と `ggtree` を組み合わせた二者ネットワーク＋系統樹図の作成ルールです。左右の tree panel、network panel、link panel、y 軸範囲の統一、node support、phylosignal overlay、出力確認を扱います。
 
-`ggbipartite` の publishable figure 例は、<https://hide-fun.github.io/viz_cophylo/ggbipartite-publishable-ja.html> を基本形として参照します。network 単体の作成ルールは `docs/visualization/bipartite-network.md`、系統樹 label の詳細は `docs/visualization/phylogenetic-tree.md` を確認してください。
+`ggbipartite` の publishable figure 例は、<https://hide-fun.github.io/viz_cophylo/ggbipartite-publishable-ja.html> を基本形として参照します。network 単体の作成ルールは `docs/visualization/figures/bipartite-network.md`、系統樹 label の詳細は `docs/visualization/figures/phylogenetic-tree.md` を確認してください。
 
 ## 基本構成
 
@@ -166,7 +166,7 @@ p_link_host <- ggplot2::ggplot(link_host) +
   ggplot2::theme_void()
 ```
 
-network panel は `docs/visualization/bipartite-network.md` の abundance 版と同じ構成にし、`gap_abundance` を共有します。
+network panel は `docs/visualization/figures/bipartite-network.md` の abundance 版と同じ構成にし、`gap_abundance` を共有します。
 
 ## Binary With Trees
 

@@ -2,7 +2,7 @@
 
 この文書は、`ggbipartite` を使った二者ネットワーク図の作成ルールです。abundance 版、binary 版、box、interaction、node point、metadata mapping、凡例、出力確認を扱います。
 
-`ggbipartite` の publishable figure 例は、<https://hide-fun.github.io/viz_cophylo/ggbipartite-publishable-ja.html> を基本形として参照します。系統樹を併用する構成は `docs/visualization/bipartite-network-phylogeny.md` も確認してください。
+`ggbipartite` の publishable figure 例は、<https://hide-fun.github.io/viz_cophylo/ggbipartite-publishable-ja.html> を基本形として参照します。系統樹を併用する構成は `docs/visualization/figures/bipartite-network-phylogeny.md` も確認してください。
 
 ## 基本構成
 
