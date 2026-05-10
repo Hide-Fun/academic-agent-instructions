@@ -101,6 +101,8 @@ p +
 
 対象には、軸タイトル、軸ラベル、凡例、facet ラベル、図タイトル、注釈、学名ラベルを含みます。`scripts/theme.R` に `marquee_axis_theme()`、`marquee_legend_theme()`、`element_marquee()`、および phylogeny 図で使う `geom_tipmarquee()` / `geom_nodemarquee()` のような marquee 系ヘルパーがある場合は、それらを優先してください。
 
+OTU を含むラベルでは、OTU token を `**OTU...**` の bold、対応する学名や reference taxon を `***Genus species***` の bold italic で表します。
+
 `element_text()` のような非 marquee ベースの文字要素は、対象 geom やテーマ要素が marquee に対応していない場合など、明確な理由がある場合に限って使ってください。その場合も、フォント、サイズ、face、色が marquee ベースの既定と不整合にならないようにしてください。
 
 ## 共有色対応

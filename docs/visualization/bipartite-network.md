@@ -1,6 +1,6 @@
 # 二者ネットワーク
 
-この文書は、`ggbipartite` を使った二者ネットワーク図の作成ルールです。abundance 版、binary 版、box、interaction、node point、metadata mapping、凡例、保存時の確認を扱います。
+この文書は、`ggbipartite` を使った二者ネットワーク図の作成ルールです。abundance 版、binary 版、box、interaction、node point、metadata mapping、凡例、出力確認を扱います。
 
 `ggbipartite` の publishable figure 例は、<https://hide-fun.github.io/viz_cophylo/ggbipartite-publishable-ja.html> を基本形として参照します。系統樹を併用する構成は `docs/visualization/bipartite-network-phylogeny.md` も確認してください。
 
@@ -176,33 +176,9 @@ p_abundance <- p_abundance +
 
 `theme_void(base_family = ...)` を基本にし、軸や grid を追加しません。ネットワークの読解に必要な情報は、node label、凡例、caption、または周辺 panel で示します。
 
-## 保存
+## 出力確認
 
-PDF と SVG を保存し、確認用 PNG にレンダリングして線幅、透明度、凡例、ラベル欠けを確認します。
-
-```r
-ggplot2::ggsave(
-  filename = "plots/bipartite_network.pdf",
-  plot = p_abundance,
-  device = grDevices::cairo_pdf,
-  width = 9.6,
-  height = 7.2,
-  units = "in",
-  limitsize = FALSE,
-  bg = "transparent"
-)
-
-ggplot2::ggsave(
-  filename = "plots/bipartite_network.svg",
-  plot = p_abundance,
-  device = svglite::svglite,
-  width = 9.6,
-  height = 7.2,
-  units = "in",
-  limitsize = FALSE,
-  bg = "transparent"
-)
-```
+確認用 PNG では、線幅、透明度、凡例、ラベル欠けを確認します。
 
 ## チェックリスト
 

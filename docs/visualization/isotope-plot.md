@@ -235,31 +235,7 @@ combined_plot <- delta_top / delta_bottom +
   )
 ```
 
-## 保存
-
-同位体図は、軸ラベル、上付き、`permil`、直接ラベル、エラーバー端が崩れていないかを確認できる形式で保存します。
-
-```r
-ggplot2::ggsave(
-  "plot/delta.pdf",
-  plot = combined_plot,
-  device = grDevices::cairo_pdf,
-  width = 8.5,
-  height = 13,
-  units = "in",
-  scale = 1
-)
-
-ggplot2::ggsave(
-  "plot/delta.svg",
-  plot = combined_plot,
-  device = svglite::svglite,
-  width = 8.5,
-  height = 13,
-  units = "in",
-  scale = 1
-)
-```
+## 出力確認
 
 PDF や SVG を最終出力にする場合でも、確認用に PNG 化し、axis label、直接ラベル、パネルタグ、エラーバーが重なっていないかを目視確認してください。
 

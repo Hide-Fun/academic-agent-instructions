@@ -28,12 +28,22 @@ tip label は、元の FASTA label や accession label をそのまま出さず�
 - `mycobiont_of_...` 形式や、hyphen / underscore を含む tree label は `style_tree_label()` を使う
 - 単純な学名文字列は `style_sciname()` を使う
 - focal OTU や focal isolate は、helper 適用後に `**...**` で強調する
+- OTU を含む reference label は、OTU token を `**OTU...**`、学名部分を `***Genus species***` のように bold italic にする
 - accession は必要に応じて学名またはサンプル名の後ろに残す
 - 表示 label の変換規則は `case_when()` や named replacement としてコードに残す
 
 系統推定時に `(ORM)` のような括弧付き表記が `_ORM_` に置換される場合は、`style_tree_label()` の前に戻します。末尾の `.1` などの accession version を表示しない図では、削除処理をコードに明示します。
 
 ```r
+format_otu_tree_label <- function(x, last_taxon_rank = "genus") {
+  label <- ggbipartite::style_tree_label(
+    x,
+    last_taxon_rank = last_taxon_rank
+  )
+  label <- gsub("[*]([^*]+)[*]", "***\\\\1***", label)
+  gsub("([Oo][Tt][Uu][[:alnum:]_-]*)", "**\\\\1**", label, perl = TRUE)
+}
+
 tree_for_plot <- tree |>
   tibble::as_tibble() |>
   dplyr::mutate(
@@ -44,15 +54,12 @@ tree_for_plot <- tree |>
         .data$label,
         "^\\d+(?:\\.\\d+)?/\\d+(?:\\.\\d+)?$"
       ) ~ .data$label,
+      stringr::str_detect(.data$label, "OTU|otu") ~
+        format_otu_tree_label(.data$label),
       stringr::str_detect(.data$label, "mycobiont") ~
         ggbipartite::style_tree_label(
           .data$label,
           last_taxon_rank = "genus"
-        ),
-      stringr::str_detect(.data$label, "focal_otu") ~
-        stringr::str_replace_all(
-          ggbipartite::style_tree_label(.data$label),
-          c("focal OTU" = "**focal OTU**")
         ),
       .default = ggbipartite::style_sciname(.data$label)
     )
@@ -249,6 +256,15 @@ library(ggbipartite)
 
 tree <- treeio::read.iqtree("phylo/treefile.treefile")
 
+format_otu_tree_label <- function(x, last_taxon_rank = "genus") {
+  label <- ggbipartite::style_tree_label(
+    x,
+    last_taxon_rank = last_taxon_rank
+  )
+  label <- gsub("[*]([^*]+)[*]", "***\\\\1***", label)
+  gsub("([Oo][Tt][Uu][[:alnum:]_-]*)", "**\\\\1**", label, perl = TRUE)
+}
+
 tree_for_plot <- tree |>
   tibble::as_tibble() |>
   dplyr::mutate(
@@ -259,6 +275,8 @@ tree_for_plot <- tree |>
         .data$label,
         "^\\d+(?:\\.\\d+)?/\\d+(?:\\.\\d+)?$"
       ) ~ .data$label,
+      stringr::str_detect(.data$label, "OTU|otu") ~
+        format_otu_tree_label(.data$label),
       stringr::str_detect(.data$label, "mycobiont") ~
         ggbipartite::style_tree_label(
           .data$label,
@@ -335,31 +353,7 @@ tree_plot <- ggtree::ggtree(tree_rooted) +
   )
 ```
 
-## 保存
-
-PDF と SVG を保存し、確認用 PNG にレンダリングして label の欠けや重なりを確認します。
-
-```r
-ggplot2::ggsave(
-  "plots/tree.pdf",
-  plot = tree_plot,
-  device = grDevices::cairo_pdf,
-  height = 6.5,
-  width = 9.6,
-  units = "in",
-  scale = 1
-)
-
-ggplot2::ggsave(
-  "plots/tree.svg",
-  plot = tree_plot,
-  device = svglite::svglite,
-  height = 6.5,
-  width = 9.6,
-  units = "in",
-  scale = 1
-)
-```
+## 出力確認
 
 確認時は、学名 italic、bold 強調、node support、tree scale、tip label の右端、枝と label の重なりを見ます。PDF や SVG を最終成果物にする場合でも、PNG レンダリングでフォントと marquee markup の反映を確認してください。
 
@@ -371,7 +365,7 @@ ggplot2::ggsave(
 - 学名 label は `ggbipartite::style_tree_label()` または `ggbipartite::style_sciname()` で整形しているか。
 - node support は `ggbipartite::format_node_support()` で threshold、欠損記号、1 値形式の解釈を明示しているか。
 - `_ORM_` など、系統推定時に変換された表記を label 整形前に正規化しているか。
-- focal OTU の bold、accession の表記が marquee markup で再現されているか。
+- OTU token の bold、OTU を含む reference label の bold italic、accession の表記が marquee markup で再現されているか。
 - root node と root position がコード上で明示されているか。
 - tree scale の位置、幅、フォントサイズが明示されているか。
 - `scale_x_continuous()` または `scale_x_reverse()` の `expand` により、tip label、node support、tree scale が切れていないか。

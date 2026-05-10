@@ -1,6 +1,6 @@
 # 二者ネットワーク＋系統樹
 
-この文書は、`ggbipartite` と `ggtree` を組み合わせた二者ネットワーク＋系統樹図の作成ルールです。左右の tree panel、network panel、link panel、y 軸範囲の統一、node support、phylosignal overlay、保存時の確認を扱います。
+この文書は、`ggbipartite` と `ggtree` を組み合わせた二者ネットワーク＋系統樹図の作成ルールです。左右の tree panel、network panel、link panel、y 軸範囲の統一、node support、phylosignal overlay、出力確認を扱います。
 
 `ggbipartite` の publishable figure 例は、<https://hide-fun.github.io/viz_cophylo/ggbipartite-publishable-ja.html> を基本形として参照します。network 単体の作成ルールは `docs/visualization/bipartite-network.md`、系統樹 label の詳細は `docs/visualization/phylogenetic-tree.md` を確認してください。
 
@@ -376,33 +376,9 @@ t_host_signal <- t_host_binary %<+%
 
 signal overlay では、host tree と symbiont tree で色 scale と size scale を共有します。片方の tree だけに凡例を残し、もう片方は `theme(legend.position = "none")` にします。
 
-## 保存
+## 出力確認
 
-合成後の plot object を保存します。PDF と SVG を保存し、PNG レンダリングで panel alignment と label の見切れを確認します。
-
-```r
-ggplot2::ggsave(
-  filename = "plots/bipartite_network_phylogeny.pdf",
-  plot = combined_plot,
-  device = grDevices::cairo_pdf,
-  width = 12,
-  height = 7.2,
-  units = "in",
-  limitsize = FALSE,
-  bg = "transparent"
-)
-
-ggplot2::ggsave(
-  filename = "plots/bipartite_network_phylogeny.svg",
-  plot = combined_plot,
-  device = svglite::svglite,
-  width = 12,
-  height = 7.2,
-  units = "in",
-  limitsize = FALSE,
-  bg = "transparent"
-)
-```
+確認用 PNG では、panel alignment と label の見切れを確認します。
 
 ## チェックリスト
 

@@ -40,6 +40,11 @@ x 軸を数値にする横向き積み上げ棒グラフでは、ggplot2 の既�
 横向き棒グラフでは、カテゴリ軸は通常 y 軸なので、`guides(y = "axis_nested")` または `guides(y = legendry::guide_axis_nested(...))` を使います。添付スクリプトのように区切り文字から階層を推定させる場合は、軸ラベルを安定した separator で作り、`key` に同じ separator を指定します。
 
 ```r
+axis_text_style <- marquee::classic_style(
+  body_font = "Arial",
+  header_font = "Arial"
+)
+
 plot_data <- plot_data |>
   dplyr::arrange(
     factor(higher_group, higher_group_order),
@@ -60,8 +65,15 @@ p <- ggplot2::ggplot(
     y = legendry::guide_axis_nested(
       key = "_",
       levels_text = list(
-        ggplot2::element_text(),
-        ggplot2::element_text(angle = 90)
+        marquee::element_marquee(
+          style = axis_text_style,
+          family = "Arial"
+        ),
+        marquee::element_marquee(
+          style = axis_text_style,
+          family = "Arial",
+          angle = 90
+        )
       )
     )
   )
@@ -153,6 +165,11 @@ p +
 階層的な y 軸と凡例を持つ 100% 積み上げ横棒グラフの基本形:
 
 ```r
+axis_text_style <- marquee::classic_style(
+  body_font = "Arial",
+  header_font = "Arial"
+)
+
 group_order <- c("Higher group 1", "Higher group 2")
 category_group_order <- c("Group A", "Group B", "Group C", "Unknown")
 
@@ -212,7 +229,20 @@ p <- ggplot2::ggplot(
       key = legendry::key_group_split(sep = "_"),
       ncol = 2
     ),
-    y = legendry::guide_axis_nested(key = "_")
+    y = legendry::guide_axis_nested(
+      key = "_",
+      levels_text = list(
+        marquee::element_marquee(
+          style = axis_text_style,
+          family = "Arial"
+        ),
+        marquee::element_marquee(
+          style = axis_text_style,
+          family = "Arial",
+          angle = 90
+        )
+      )
+    )
   ) +
   ggplot2::labs(
     x = "Proportion of sequences",
