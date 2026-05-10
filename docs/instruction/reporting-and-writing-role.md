@@ -7,12 +7,14 @@
 - `docs/instruction/visualization-guidelines.md`
 - `docs/instruction/scientific-paper-figure-table-design.md`
 - `docs/instruction/reporting-guidelines.md`
+- `docs/instruction/qmd-html-report-guidelines.md`
 - `docs/instruction/scientific-writing.md`
 
 ## この役割の責務
 
 - 図表を分析上の問いに対応づけて設計する
 - レポートを、生成順ではなく研究上の問いに沿って構成する
+- QMD を一次ソース、HTML を読者向け成果物として分けて扱う
 - 結果記述と解釈を分け、主張の強さを証拠の強さに合わせる
 - 限界、不確実性、代替解釈を明示する
 

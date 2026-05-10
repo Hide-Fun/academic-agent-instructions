@@ -44,4 +44,4 @@
 - レポートや科学的文章では、問い、証拠の根拠、解釈、限界を明示する。
 - 主張の強さは、研究デザインと証拠の強さに見合うものにする。
 
-文章構成と表現の詳細は、`docs/instruction/reporting-guidelines.md` と `docs/instruction/scientific-writing.md` を参照する。
+文章構成と表現の詳細は、`docs/instruction/reporting-guidelines.md` と `docs/instruction/scientific-writing.md` を参照する。HTML を主出力にする QMD レポートでは、`docs/instruction/qmd-html-report-guidelines.md` も参照する。

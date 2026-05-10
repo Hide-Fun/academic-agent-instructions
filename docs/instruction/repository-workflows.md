@@ -18,6 +18,7 @@
 - 出力形式、保存先、再生成可能性、provenance: `docs/instruction/output-and-reproducibility.md`
 - 図表作成: `docs/instruction/visualization-guidelines.md`
 - レポートや `.qmd`: `docs/instruction/reporting-guidelines.md`
+- QMD から HTML レポートを作る表現規約: `docs/instruction/qmd-html-report-guidelines.md`
 - 科学的文章の主張制御: `docs/instruction/scientific-writing.md`
 
 ## 通常の作業順

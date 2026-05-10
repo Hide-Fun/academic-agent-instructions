@@ -28,6 +28,7 @@
 
 分析結果を提示する `.qmd` レポートについては、主として以下を参照してください。
 - `docs/instruction/reporting-guidelines.md`
+- `docs/instruction/qmd-html-report-guidelines.md`
 - `docs/instruction/scientific-writing.md`
 - `docs/instruction/visualization-guidelines.md`
 

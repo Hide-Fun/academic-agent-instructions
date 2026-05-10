@@ -20,6 +20,7 @@
 
 - アンチパターンレビュー: `docs/instruction/coding-agent-antipattern-guide.md`
 - レポート構成: `docs/instruction/reporting-guidelines.md`
+- QMD ベース HTML レポート: `docs/instruction/qmd-html-report-guidelines.md`
 - 科学的文章: `docs/instruction/scientific-writing.md`
 - 可視化: `docs/instruction/visualization-guidelines.md`
 - 論文図表デザイン: `docs/instruction/scientific-paper-figure-table-design.md`
