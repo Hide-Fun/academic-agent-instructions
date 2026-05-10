@@ -18,8 +18,9 @@
 2. `git diff` と必要に応じて `git diff --stat` を確認し、意図した変更だけか見る。
 3. 新規ファイルがある場合、`.DS_Store`、一時ファイル、cache、ローカル reference、機密情報、巨大な binary が混ざっていないか確認する。
 4. 100MB 以上のファイルがないか確認する。特に新規または更新された大きなファイルは commit 前に扱いを決める。
-5. R コードを変更した場合は、`docs/instruction/research-code/research-code-guidelines.md` に従って format / check を行う。
-6. 出力や派生表を変更した場合は、`docs/instruction/core/output-and-reproducibility.md` に従って入力・再生成方法が追跡できるか確認する。
+5. `docs/reference/` が `.gitignore` で Git 管理外になっていることを確認し、この配下のプロジェクト固有参考文献を stage しない。
+6. R コードを変更した場合は、`docs/instruction/research-code/research-code-guidelines.md` に従って format / check を行う。
+7. 出力や派生表を変更した場合は、`docs/instruction/core/output-and-reproducibility.md` に従って入力・再生成方法が追跡できるか確認する。
 
 100MB 以上のファイル確認例:
 
@@ -42,6 +43,7 @@ find . -path ./.git -prune -o -type f -size +100M -print
 - 削除を含む場合は、削除理由が今回の作業目的と一致するか確認する。
 - unrelated な差分がある場合は、今回の commit に混ぜない。
 - 100MB 以上のファイルは、上の扱いを決めるまで staging しない。
+- `docs/reference/` 配下のプロジェクト固有参考文献は、サイズに関係なく staging しない。
 
 ## Commit メッセージ
 

@@ -12,7 +12,7 @@
 
 ## Source of Truth
 
-- 原典 PDF、補足資料、取得元 URL などは `docs/reference/` または明示された raw data 置き場に置く。
+- 原典 PDF、補足資料、取得元 URL などは `docs/reference/` または明示された raw data 置き場に置く。プロジェクト固有の参考文献を置く `docs/reference/` は、著作権上のリスクを避けるため常に `.gitignore` で Git 管理外にする。
 - 人手で読んだ判断、抽出条件、除外理由、差分確認は `docs/analysis_memo/` に日付付きで残す。
 - 研究者向けに安定して参照する列辞書、ファイル構造、解釈入口は `docs/manual/` に置く。
 - 派生表を作る場合は、手作業の最終表だけに依存せず、入力と再生成手順を記録する。

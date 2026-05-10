@@ -35,12 +35,13 @@ quarto render <file>
 
 ## commit 前
 
-commit 前には、作業ツリー、差分、大容量ファイルを確認してください。
+commit 前には、作業ツリー、差分、大容量ファイル、`docs/reference/` の ignore 状態を確認してください。
 
 ```bash
 git status --short --branch
 git diff
 find . -path ./.git -prune -o -type f -size +100M -print
+git check-ignore docs/reference/
 ```
 
 staging と commit の詳細は `docs/instruction/workflows/git-workflow.md` を優先します。

@@ -6,7 +6,7 @@
 
 - `AGENTS.md` には `docs/instruction/` への導線だけを残し、規約本文は置かない。
 - 解析メモ、差分確認、データ確認ログ、PDF 点検ログ、分類更新ログは `docs/analysis_memo/` に置く。
-- 参照論文 PDF や分類文献 PDF は `docs/reference/` に置く。
+- 参照論文 PDF や分類文献 PDF は `docs/reference/` に置く。ただし、著作権上のリスクを避けるため、`docs/reference/` は常に `.gitignore` で Git 管理外にする。
 - フォルダごとにローカルな指示が異なる場合は、サブディレクトリに追加の `AGENTS.md` を置く。
 
 ## 使い分け
@@ -14,7 +14,7 @@
 - コーディング規約、再現性、可視化、レポート、科学的文章、リポジトリ固有 workflow のような恒常的な指示は `docs/instruction/` に置く。
 - 解析途中のメモ、レビュー記録、差分確認、データ点検ログ、日付付きの監査記録は `docs/analysis_memo/` に置く。
 - 研究者向けの stable な参照文書は `docs/manual/` に置く。
-- 原典 PDF は `docs/reference/` に置き、そこから抽出した判断や要約は `docs/analysis_memo/` または `docs/manual/` に分離する。
+- 原典 PDF は Git 管理外の `docs/reference/` に置き、そこから抽出した判断や要約は `docs/analysis_memo/` または `docs/manual/` に分離する。
 
 ## `docs/instruction/` の階層
 
