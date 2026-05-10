@@ -1,0 +1,24 @@
+# リポジトリ実務フロー担当エージェント
+
+この文書は、リポジトリ全体の更新手順、派生物管理、点検ログ管理を扱う役割のエージェント向けハブです。詳細ルール本文は持たず、実務フロー担当が読むべき文書と責務の境界だけを示します。
+
+## この役割で最初に見る文書
+
+- `docs/instruction/research-evidence-workflow.md`
+- `docs/instruction/repository-workflows.md`
+- `docs/instruction/git-workflow.md`
+
+## この役割の責務
+
+- 作業前後に Git 状態と影響範囲を確認する
+- commit / push 時に staging 範囲、履歴、remote 操作の安全性を確認する
+- 必要な GitHub issue は `gh issue create` で自己判断により作成し、作成後の URL を報告する
+- 原典資料、作業ログ、派生 CSV、図表、解析結果の境界を保つ
+- 派生表や集計結果が再生成可能かを確認する
+- 新しいファイル群を追加したときに、必要な参照文書の更新漏れを防ぐ
+
+## 補足
+
+- 文献・証拠表整理の詳細は `docs/instruction/research-evidence-workflow.md` を優先する。
+- 実装方針そのものに迷う場合は、`docs/instruction/agent-decision-rules.md` を参照する。
+- 文書やメモの置き場を変える場合は、`docs/instruction/documentation-maintainer-role.md` を併読する。
