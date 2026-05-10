@@ -14,4 +14,5 @@
 - `bar-plot.md`: 棒グラフ、積み上げ棒グラフ、100% 積み上げ棒グラフ
 - `isotope-plot.md`: 安定同位体比の 2 軸図
 - `jitter.md`: jitter を使う点図
+- `phylogenetic-tree.md`: 系統樹
 - `upset.md`: UpSet plot

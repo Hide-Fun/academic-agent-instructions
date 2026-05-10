@@ -218,6 +218,7 @@ p +
 - `docs/visualization/jitter.md`
 - `docs/visualization/bar-plot.md`
 - `docs/visualization/isotope-plot.md`
+- `docs/visualization/phylogenetic-tree.md`
 - `docs/visualization/upset.md`
 
 該当する図種別ガイドがある場合は、この文書の共通ルールに加えて、そのガイドを優先的に確認してください。
