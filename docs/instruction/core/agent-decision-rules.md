@@ -21,7 +21,7 @@
 - 分類名、ID、accession、略号を更新・対応付ける場合は、元の値、正規化後の値、根拠、未解決事項を残す。
 - 短い配列断片、粗い分類単位、低い support、混合サンプル、metadata だけの記録は、強い結論の根拠として過大評価しない。
 
-詳細は `docs/instruction/research-evidence-workflow.md` を参照する。
+詳細は `docs/instruction/workflows/research-evidence-workflow.md` を参照する。
 
 ## コード構造の判断
 
@@ -29,7 +29,7 @@
 - 重要な分析上の判断が見えなくなるなら、関数に切り出さない。
 - 単発の分析ロジックを共有ファイルへ移さない。
 
-これらの原則の背景と詳細な実装方針は、`docs/instruction/research-code-guidelines.md` を参照する。
+これらの原則の背景と詳細な実装方針は、`docs/instruction/research-code/research-code-guidelines.md` を参照する。
 
 ## 系統推定スクリプトの分離
 
@@ -44,4 +44,4 @@
 - レポートや科学的文章では、問い、証拠の根拠、解釈、限界を明示する。
 - 主張の強さは、研究デザインと証拠の強さに見合うものにする。
 
-文章構成と表現の詳細は、`docs/instruction/reporting-guidelines.md` と `docs/instruction/scientific-writing.md` を参照する。HTML を主出力にする QMD レポートでは、`docs/instruction/qmd-html-report-guidelines.md` も参照する。
+文章構成と表現の詳細は、`docs/instruction/reporting/reporting-guidelines.md` と `docs/instruction/reporting/scientific-writing.md` を参照する。HTML を主出力にする QMD レポートでは、`docs/instruction/reporting/qmd-html-report-guidelines.md` も参照する。

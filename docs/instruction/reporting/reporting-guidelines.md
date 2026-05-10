@@ -2,7 +2,7 @@
 
 このリポジトリで研究レポートや `.qmd` 文書を書くための詳細ガイドです。
 
-この文書の主な責務は、レポート全体の構成、図表・表の選択、既存出力の使い方、Quarto 文書としての組み立て方を定めることです。QMD を一次ソースとし、HTML を読者向け成果物として最適化する表現上の詳細は、`docs/instruction/qmd-html-report-guidelines.md` を優先してください。文や段落レベルで主張の強さ、因果表現、不確実性の書き方を調整する場合は、`docs/instruction/scientific-writing.md` を優先してください。
+この文書の主な責務は、レポート全体の構成、図表・表の選択、既存出力の使い方、Quarto 文書としての組み立て方を定めることです。QMD を一次ソースとし、HTML を読者向け成果物として最適化する表現上の詳細は、`docs/instruction/reporting/qmd-html-report-guidelines.md` を優先してください。文や段落レベルで主張の強さ、因果表現、不確実性の書き方を調整する場合は、`docs/instruction/reporting/scientific-writing.md` を優先してください。
 
 ## 目的
 
@@ -174,7 +174,7 @@
 
 ## Quarto 向けの指針
 
-HTML を主出力にする QMD レポートでは、`.qmd` をレビュー可能な一次ソース、HTML を読む・比較する・操作するための生成物として扱ってください。冒頭の要約、比較表、callout、Mermaid、インタラクティブ要素、コード表示の使い分けは `docs/instruction/qmd-html-report-guidelines.md` を参照します。
+HTML を主出力にする QMD レポートでは、`.qmd` をレビュー可能な一次ソース、HTML を読む・比較する・操作するための生成物として扱ってください。冒頭の要約、比較表、callout、Mermaid、インタラクティブ要素、コード表示の使い分けは `docs/instruction/reporting/qmd-html-report-guidelines.md` を参照します。
 
 新規 `.qmd` の YAML ヘッダーは、特別な理由がない限り次を初期値にしてください。`title` は固定値として扱わず、レポートの問い、対象データ、提出先に合わせて必ず具体化します。不要な出力形式が明らかな場合だけ `format` を狭めます。
 

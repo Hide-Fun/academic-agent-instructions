@@ -107,7 +107,7 @@ p +
 
 カテゴリと色の対応が繰り返し使われる場合は、`config/category_colors.csv` のような見つけやすい設定ファイルに保存してください。
 
-論文図表向けのデザイン、palette 型、色覚多様性、グレースケール確認、表とキャプションの扱いは、`docs/instruction/scientific-paper-figure-table-design.md` も参照してください。
+論文図表向けのデザイン、palette 型、色覚多様性、グレースケール確認、表とキャプションの扱いは、`docs/instruction/visualization/scientific-paper-figure-table-design.md` も参照してください。
 
 推奨ワークフロー:
 

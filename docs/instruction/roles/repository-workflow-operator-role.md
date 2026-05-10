@@ -4,9 +4,9 @@
 
 ## この役割で最初に見る文書
 
-- `docs/instruction/research-evidence-workflow.md`
-- `docs/instruction/repository-workflows.md`
-- `docs/instruction/git-workflow.md`
+- `docs/instruction/workflows/research-evidence-workflow.md`
+- `docs/instruction/workflows/repository-workflows.md`
+- `docs/instruction/workflows/git-workflow.md`
 
 ## この役割の責務
 
@@ -19,6 +19,6 @@
 
 ## 補足
 
-- 文献・証拠表整理の詳細は `docs/instruction/research-evidence-workflow.md` を優先する。
-- 実装方針そのものに迷う場合は、`docs/instruction/agent-decision-rules.md` を参照する。
-- 文書やメモの置き場を変える場合は、`docs/instruction/documentation-maintainer-role.md` を併読する。
+- 文献・証拠表整理の詳細は `docs/instruction/workflows/research-evidence-workflow.md` を優先する。
+- 実装方針そのものに迷う場合は、`docs/instruction/core/agent-decision-rules.md` を参照する。
+- 文書やメモの置き場を変える場合は、`docs/instruction/roles/documentation-maintainer-role.md` を併読する。

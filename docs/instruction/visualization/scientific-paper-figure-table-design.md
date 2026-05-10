@@ -1,6 +1,6 @@
 # 論文図表デザインワークフロー
 
-この文書は、scientific paper 用の図表を設計するための判断手順をまとめたものです。`docs/instruction/visualization-guidelines.md` がリポジトリ内の可視化実装全般を扱うのに対し、この文書は論文本文、補足資料、投稿規定、査読時の可読性を意識した図表デザインに焦点を当てます。
+この文書は、scientific paper 用の図表を設計するための判断手順をまとめたものです。`docs/instruction/visualization/visualization-guidelines.md` がリポジトリ内の可視化実装全般を扱うのに対し、この文書は論文本文、補足資料、投稿規定、査読時の可読性を意識した図表デザインに焦点を当てます。
 
 ## 目的
 

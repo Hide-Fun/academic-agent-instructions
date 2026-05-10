@@ -4,7 +4,7 @@
 
 ## この役割で最初に見る文書
 
-- `docs/instruction/documentation-organization.md`
+- `docs/instruction/core/documentation-organization.md`
 
 ## この役割の責務
 

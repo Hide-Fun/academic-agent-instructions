@@ -11,15 +11,16 @@
 
 ## 参照先の切り分け
 
-- 文献、PDF、accession、分類情報、証拠表の整理: `docs/instruction/research-evidence-workflow.md`
-- `AGENTS.md`、`docs/instruction/`、`docs/manual/`、`docs/analysis_memo/` の置き場判断: `docs/instruction/documentation-organization.md`
-- Git commit / push: `docs/instruction/git-workflow.md`
-- R スクリプト、補助関数、コード構造: `docs/instruction/research-code-guidelines.md`
-- 出力形式、保存先、再生成可能性、provenance: `docs/instruction/output-and-reproducibility.md`
-- 図表作成: `docs/instruction/visualization-guidelines.md`
-- レポートや `.qmd`: `docs/instruction/reporting-guidelines.md`
-- QMD から HTML レポートを作る表現規約: `docs/instruction/qmd-html-report-guidelines.md`
-- 科学的文章の主張制御: `docs/instruction/scientific-writing.md`
+- 文献、PDF、accession、分類情報、証拠表の整理: `docs/instruction/workflows/research-evidence-workflow.md`
+- `AGENTS.md`、`docs/instruction/`、`docs/manual/`、`docs/analysis_memo/` の置き場判断: `docs/instruction/core/documentation-organization.md`
+- Git commit / push: `docs/instruction/workflows/git-workflow.md`
+- R スクリプト、補助関数、コード構造: `docs/instruction/research-code/research-code-guidelines.md`
+- 出力形式、保存先、再生成可能性、provenance: `docs/instruction/core/output-and-reproducibility.md`
+- 図表作成: `docs/instruction/visualization/visualization-guidelines.md`
+- レポートや `.qmd`: `docs/instruction/reporting/reporting-guidelines.md`
+- QMD から HTML レポートを作る表現規約: `docs/instruction/reporting/qmd-html-report-guidelines.md`
+- 科学的文章の主張制御: `docs/instruction/reporting/scientific-writing.md`
+- 品質チェックと実行コマンド: `docs/instruction/core/quality-checks.md`
 
 ## 通常の作業順
 
@@ -29,14 +30,15 @@
 4. 作業の種類に応じて、上の「参照先の切り分け」から専用文書を読む。
 5. 新しい `data/`、`scripts/`、`results/`、`docs/manual/` を追加する場合は、配置理由と再生成方法が説明できる名前にする。
 6. 解析、抽出、変換、レンダリングを実行した場合は、使った入力、主要オプション、出力先を作業メモまたは会話で追跡できるようにする。
-7. 作業後に `git status --short` を確認し、意図しない生成物やローカル artifact が混ざっていないか見る。
-8. commit または push が必要な場合は、`docs/instruction/git-workflow.md` に従う。
+7. 作業内容に応じて `docs/instruction/core/quality-checks.md` の確認コマンドを実行する。
+8. 作業後に `git status --short` を確認し、意図しない生成物やローカル artifact が混ざっていないか見る。
+9. commit または push が必要な場合は、`docs/instruction/workflows/git-workflow.md` に従う。
 
 ## 共有ファイルを追加する場合
 
 - 複数スクリプトで本当に再利用する補助関数だけ、`scripts/function.R` のような明確な場所に置く。
 - 複数図で使うテーマや色対応だけ、`scripts/theme.R` や `config/*.csv` のような共有ファイルにする。
-- 単発作業のために共有ファイルを増やさない。共有化の判断は `docs/instruction/research-code-guidelines.md` と `docs/instruction/visualization-guidelines.md` を優先する。
+- 単発作業のために共有ファイルを増やさない。共有化の判断は `docs/instruction/research-code/research-code-guidelines.md` と `docs/instruction/visualization/visualization-guidelines.md` を優先する。
 
 ## GitHub 実務
 
@@ -48,11 +50,11 @@
 - issue 本文は日本語で作成し、背景、再現手順または根拠、期待される対応、関連ファイルを必要十分な短さで含める。
 - 操作時は対象 repository、issue / PR 番号、作成・更新後の URL を会話または作業ログに残す。
 - PR 作成、issue の close、label / milestone / assignee の大きな変更は、ユーザーの依頼または明確な文脈がある場合に限る。
-- commit / push 自体の手順と禁止事項は `docs/instruction/git-workflow.md` を優先する。
+- commit / push 自体の手順と禁止事項は `docs/instruction/workflows/git-workflow.md` を優先する。
 
 ## 完了前チェック
 
 - 専用ガイドへ委譲すべき詳細ルールを、この文書に追加していないか。
-- 新規ファイルの置き場は `docs/instruction/documentation-organization.md` と整合するか。
-- 出力や派生表を作った場合、`docs/instruction/output-and-reproducibility.md` の観点で入力・出力・再生成方法が追跡できるか。
+- 新規ファイルの置き場は `docs/instruction/core/documentation-organization.md` と整合するか。
+- 出力や派生表を作った場合、`docs/instruction/core/output-and-reproducibility.md` の観点で入力・出力・再生成方法が追跡できるか。
 - 作業ツリーに、`.DS_Store`、一時ファイル、ローカル cache などが混ざっていないか。

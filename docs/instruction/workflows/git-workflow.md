@@ -18,8 +18,8 @@
 2. `git diff` と必要に応じて `git diff --stat` を確認し、意図した変更だけか見る。
 3. 新規ファイルがある場合、`.DS_Store`、一時ファイル、cache、ローカル reference、機密情報、巨大な binary が混ざっていないか確認する。
 4. 100MB 以上のファイルがないか確認する。特に新規または更新された大きなファイルは commit 前に扱いを決める。
-5. R コードを変更した場合は、`docs/instruction/research-code-guidelines.md` に従って format / check を行う。
-6. 出力や派生表を変更した場合は、`docs/instruction/output-and-reproducibility.md` に従って入力・再生成方法が追跡できるか確認する。
+5. R コードを変更した場合は、`docs/instruction/research-code/research-code-guidelines.md` に従って format / check を行う。
+6. 出力や派生表を変更した場合は、`docs/instruction/core/output-and-reproducibility.md` に従って入力・再生成方法が追跡できるか確認する。
 
 100MB 以上のファイル確認例:
 

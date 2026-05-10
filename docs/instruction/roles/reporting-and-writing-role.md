@@ -4,11 +4,11 @@
 
 ## この役割で最初に見る文書
 
-- `docs/instruction/visualization-guidelines.md`
-- `docs/instruction/scientific-paper-figure-table-design.md`
-- `docs/instruction/reporting-guidelines.md`
-- `docs/instruction/qmd-html-report-guidelines.md`
-- `docs/instruction/scientific-writing.md`
+- `docs/instruction/visualization/visualization-guidelines.md`
+- `docs/instruction/visualization/scientific-paper-figure-table-design.md`
+- `docs/instruction/reporting/reporting-guidelines.md`
+- `docs/instruction/reporting/qmd-html-report-guidelines.md`
+- `docs/instruction/reporting/scientific-writing.md`
 
 ## この役割の責務
 
@@ -20,5 +20,5 @@
 
 ## 補足
 
-- 図表生成コード自体の実装判断は、`docs/instruction/research-code-agent-role.md` も参照する。
-- 出力先や再生成可能性の扱いは、`docs/instruction/output-and-reproducibility.md` を確認する。
+- 図表生成コード自体の実装判断は、`docs/instruction/roles/research-code-agent-role.md` も参照する。
+- 出力先や再生成可能性の扱いは、`docs/instruction/core/output-and-reproducibility.md` を確認する。

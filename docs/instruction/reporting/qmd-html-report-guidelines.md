@@ -2,7 +2,7 @@
 
 この文書は、Quarto の `.qmd` を一次ソースとして保守し、HTML を読者が読む、比較する、操作するための最終成果物として最適化するための詳細ガイドです。
 
-レポート全体の問い、構成、図表選択は `docs/instruction/reporting-guidelines.md` を優先してください。文や段落レベルでの主張の強さ、因果表現、不確実性の書き方は `docs/instruction/scientific-writing.md` を優先してください。
+レポート全体の問い、構成、図表選択は `docs/instruction/reporting/reporting-guidelines.md` を優先してください。文や段落レベルでの主張の強さ、因果表現、不確実性の書き方は `docs/instruction/reporting/scientific-writing.md` を優先してください。
 
 ## 基本方針
 

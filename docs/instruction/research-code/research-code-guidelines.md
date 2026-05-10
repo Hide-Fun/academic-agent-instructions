@@ -2,7 +2,7 @@
 
 この文書は、このリポジトリで研究指向の R スクリプトや補助コードを書くコード生成エージェント向けの詳細規約です。
 
-この文書の主な責務は、R コードの構造、パッケージ利用、可読性、抽象化、レビュー観点を定めることです。出力形式、保存先、再実行可能性、provenance の詳細判断は、`docs/instruction/output-and-reproducibility.md` を優先してください。
+この文書の主な責務は、R コードの構造、パッケージ利用、可読性、抽象化、レビュー観点を定めることです。出力形式、保存先、再実行可能性、provenance の詳細判断は、`docs/instruction/core/output-and-reproducibility.md` を優先してください。
 
 ## 目的
 
@@ -27,10 +27,10 @@
 - 研究スクリプトで使う補助関数
 
 分析結果を提示する `.qmd` レポートについては、主として以下を参照してください。
-- `docs/instruction/reporting-guidelines.md`
-- `docs/instruction/qmd-html-report-guidelines.md`
-- `docs/instruction/scientific-writing.md`
-- `docs/instruction/visualization-guidelines.md`
+- `docs/instruction/reporting/reporting-guidelines.md`
+- `docs/instruction/reporting/qmd-html-report-guidelines.md`
+- `docs/instruction/reporting/scientific-writing.md`
+- `docs/instruction/visualization/visualization-guidelines.md`
 
 ## 最優先ルール
 
@@ -50,13 +50,13 @@
 - シード、パス、除外基準、主要なオプションは明示する。
 - 迷ったら、6 か月後の研究者が読みやすい版を選ぶ。
 
-出力と再現性の詳細は `docs/instruction/output-and-reproducibility.md` を参照してください。
+出力と再現性の詳細は `docs/instruction/core/output-and-reproducibility.md` を参照してください。
 
 ## アンチパターンレビュー
 
 - R スクリプトや表データをレビューする際は、再現性、可読性、分析可能性、安全性、教育的妥当性を優先する。
 - アンチパターンを検出したら、問題箇所、なぜ問題か、深刻度、修正方針、自動修正の可否を明示する。
-- 詳細な出力形式、深刻度定義、自動修正ポリシー、代表的なアンチパターンは `docs/instruction/coding-agent-antipattern-guide.md` を参照する。
+- 詳細な出力形式、深刻度定義、自動修正ポリシー、代表的なアンチパターンは `docs/instruction/research-code/coding-agent-antipattern-guide.md` を参照する。
 
 ## コード構造
 
