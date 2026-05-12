@@ -48,7 +48,8 @@ find . -path ./.git -prune -o -type f -size +100M -print
 ## Commit メッセージ
 
 - 1 行目は命令形または簡潔な名詞句で、変更の目的を表す。
-- commit に関連する GitHub issue がある場合は、commit message で issue 番号に言及する。
+- issue に切り分けられる作業は、commit 前に issue 化を提案する。
+- commit に関連する GitHub issue がある場合は、commit message で issue 番号に必ず言及する。
 - issue を閉じる意図がない場合は `Refs #<issue-number>` や `Related to #<issue-number>` を使い、`Fixes #<issue-number>` / `Closes #<issue-number>` は本当に close する変更に限る。
 - 例:
   - `Clarify instruction document responsibilities`

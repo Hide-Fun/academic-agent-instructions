@@ -1,5 +1,9 @@
 # Project-specific reference materials may include copyrighted PDFs.
 docs/reference/
 
+# Rendered Quarto report outputs. Keep .qmd sources under Git.
+*.html
+*.pdf
+
 # macOS Finder metadata.
 .DS_Store

@@ -42,13 +42,16 @@
 
 ## GitHub 実務
 
-- GitHub に関わる issue、pull request、Actions、remote repository の確認・作成・更新は、原則として `gh` コマンドを使う。
-- `gh issue create` による issue 作成は、作業上必要だと判断できる場合、エージェントの自己判断で行ってよい。
+- GitHub に関わる issue、pull request、Actions、remote repository の確認は、原則として `gh` コマンドを使う。
+- issue に切り分けられる内容がある場合は、積極的に issue 化を提案する。
+- 外部に見える作成・更新操作は、ユーザーが明示的に依頼した場合を除き、まず本文案や操作案を提示して確認を取る。
+- `gh issue create` は、ユーザーが issue 作成を明示した場合、または作成前に本文案を提示して承認を得た場合にだけ実行する。
 - issue 作成前には、可能な範囲で既存 issue との重複を確認する。
 - 既存 issue と関連する新規 issue を作る場合は、新規 issue 本文に `Related: #<issue-number>` のように関連 issue を明記する。
 - 新規 issue 作成後、関連先 issue 側にも必要に応じてコメントし、issue 同士が相互に辿れるようにする。
 - issue 本文は日本語で作成し、背景、再現手順または根拠、期待される対応、関連ファイルを必要十分な短さで含める。
 - 操作時は対象 repository、issue / PR 番号、作成・更新後の URL を会話または作業ログに残す。
+- issue に切り分けた作業の commit は、commit message で該当 issue 番号を必ず参照する。
 - PR 作成、issue の close、label / milestone / assignee の大きな変更は、ユーザーの依頼または明確な文脈がある場合に限る。
 - commit / push 自体の手順と禁止事項は `docs/instruction/workflows/git-workflow.md` を優先する。
 

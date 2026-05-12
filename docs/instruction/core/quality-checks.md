@@ -33,6 +33,8 @@ quarto render <file>
 
 `quarto` が未導入、または入力データ不足で実行できない場合は、未実行理由、対象ファイル、確認できなかった範囲を報告してください。
 
+このリポジトリでは、QMD から生成した HTML/PDF は Git 管理対象にしません。render 後は、生成された HTML/PDF が `.gitignore` で除外されているか確認してください。
+
 ## commit 前
 
 commit 前には、作業ツリー、差分、大容量ファイル、`docs/reference/` の ignore 状態を確認してください。
@@ -42,6 +44,7 @@ git status --short --branch
 git diff
 find . -path ./.git -prune -o -type f -size +100M -print
 git check-ignore docs/reference/
+git check-ignore report.html report.pdf
 ```
 
 staging と commit の詳細は `docs/instruction/workflows/git-workflow.md` を優先します。
