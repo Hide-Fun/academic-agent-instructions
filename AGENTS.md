@@ -21,6 +21,7 @@
 ## 共通ルールの入口
 
 - アンチパターンレビュー: `docs/instruction/research-code/coding-agent-antipattern-guide.md`
+- Tidyverse データ解析: `docs/instruction/research-code/tidyverse-data-analysis-guidelines.md`
 - レポート構成: `docs/instruction/reporting/reporting-guidelines.md`
 - QMD ベース HTML レポート: `docs/instruction/reporting/qmd-html-report-guidelines.md`
 - 科学的文章: `docs/instruction/reporting/scientific-writing.md`

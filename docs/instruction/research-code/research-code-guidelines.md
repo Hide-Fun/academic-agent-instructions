@@ -51,6 +51,7 @@
 - 迷ったら、6 か月後の研究者が読みやすい版を選ぶ。
 
 出力と再現性の詳細は `docs/instruction/core/output-and-reproducibility.md` を参照してください。
+tidy data、join、欠測、日付時刻、Arrow、`across()`、`rowwise()` の詳細は `docs/instruction/research-code/tidyverse-data-analysis-guidelines.md` を参照してください。
 
 ## アンチパターンレビュー
 

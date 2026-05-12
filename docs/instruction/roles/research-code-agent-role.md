@@ -6,6 +6,7 @@
 
 - `docs/instruction/workflows/research-evidence-workflow.md`
 - `docs/instruction/research-code/research-code-guidelines.md`
+- `docs/instruction/research-code/tidyverse-data-analysis-guidelines.md`
 - `docs/instruction/core/output-and-reproducibility.md`
 - `docs/instruction/research-code/coding-agent-antipattern-guide.md`
 - `docs/instruction/core/agent-decision-rules.md`
