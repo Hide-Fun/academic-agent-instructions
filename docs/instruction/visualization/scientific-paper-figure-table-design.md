@@ -179,6 +179,8 @@ Jittered raw points、bar plot、bipartite network、bipartite network with phyl
 
 色は装飾ではなく、データの関係を伝える符号です。
 
+科学論文向けの色選択の哲学、データ型ごとの palette 判断、色覚多様性、グレースケール確認、色を使わない設計は、`docs/instruction/visualization/color-selection-guidelines.md` を優先してください。この節では、論文図表デザイン内での最小限の実装ルールだけをまとめます。
+
 色を使う前に、次を確認してください。
 
 - 色で示す変数は名義、順序、連続、発散、ハイライトのどれか

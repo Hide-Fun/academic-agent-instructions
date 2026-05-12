@@ -27,6 +27,7 @@
 - Supplementary table: `docs/instruction/reporting/supplementary-table-guidelines.md`
 - 可視化: `docs/instruction/visualization/visualization-guidelines.md`
 - 論文図表デザイン: `docs/instruction/visualization/scientific-paper-figure-table-design.md`
+- 科学論文向け色選択: `docs/instruction/visualization/color-selection-guidelines.md`
 
 ## 実務フロー別の近道
 

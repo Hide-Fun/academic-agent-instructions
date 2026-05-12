@@ -6,6 +6,7 @@
 
 - `docs/instruction/visualization/visualization-guidelines.md`
 - `docs/instruction/visualization/scientific-paper-figure-table-design.md`
+- `docs/instruction/visualization/color-selection-guidelines.md`
 - `docs/instruction/reporting/reporting-guidelines.md`
 - `docs/instruction/reporting/qmd-html-report-guidelines.md`
 - `docs/instruction/reporting/scientific-writing.md`

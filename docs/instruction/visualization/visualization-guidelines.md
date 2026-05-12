@@ -109,7 +109,7 @@ OTU を含むラベルでは、OTU token を `**OTU...**` の bold、対応す�
 
 カテゴリと色の対応が繰り返し使われる場合は、`config/category_colors.csv` のような見つけやすい設定ファイルに保存してください。
 
-論文図表向けのデザイン、palette 型、色覚多様性、グレースケール確認、表とキャプションの扱いは、`docs/instruction/visualization/scientific-paper-figure-table-design.md` も参照してください。
+論文図表向けのデザイン、palette 型、色覚多様性、グレースケール確認、表とキャプションの扱いは、`docs/instruction/visualization/scientific-paper-figure-table-design.md` も参照してください。科学論文向けの色選択の哲学と詳細な判断基準は、`docs/instruction/visualization/color-selection-guidelines.md` を優先してください。
 
 推奨ワークフロー:
 
