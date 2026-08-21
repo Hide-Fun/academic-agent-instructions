@@ -12,10 +12,22 @@
 
 ## Source of Truth
 
-- 原典 PDF、補足資料、取得元 URL などは `docs/reference/` または明示された raw data 置き場に置く。プロジェクト固有の参考文献を置く `docs/reference/` は、著作権上のリスクを避けるため常に `.gitignore` で Git 管理外にする。
+- 原典 PDF、補足資料、取得元 URL などは `docs/reference/` または明示された raw data 置き場に置く。
+  `docs/reference/` では共有 bibliography として必要な `references.bib` だけを Git 管理し、PDF、Word、補足資料などの原典ファイル本体は著作権上のリスクを避けるため Git 管理外にする。
+- 検索結果、まとめサイト、二次要約は探索補助として扱い、最終的な evidence は原典、公式資料、一次データへ結び付ける。
+  database の identifier 対応は正規化を補助できるが、対象、sample context、解釈について原典を置き換えない。
 - 人手で読んだ判断、抽出条件、除外理由、差分確認は `docs/analysis_memo/` に日付付きで残す。
 - 研究者向けに安定して参照する列辞書、ファイル構造、解釈入口は `docs/manual/` に置く。
 - 派生表を作る場合は、手作業の最終表だけに依存せず、入力と再生成手順を記録する。
+
+## 構造化データ抽出の監査境界
+
+- PDF の page、line、text を抽出しただけの状態を、復元済みの tidy table とみなさない。
+- 表として利用する前に、header、列対応、行境界、脚注、複数ページ間の継続、主要件数を検証する。
+  検証前の抽出物は中間データとして分離し、manual review の状態を明示する。
+- Excel や表形式ファイルから抽出する場合は、入力 path、sheet、header row、読み込んだ列、除外した前置き行、空行、小計行、主要件数、出力 path を記録する。
+- 表題や前置き metadata と実データ header の位置を保持し、重複見出しや自動修復された列名が元の列対応を変えていないか監査する。
+- evidence table が citation key や source key を使う場合は、全 key が共有 bibliography または source register のレコードへ解決することを検証し、未解決 key を明示する。
 
 ## 証拠表に残すべき情報
 
@@ -50,6 +62,7 @@
 5. 一回限りの判断は `docs/analysis_memo/` に日付付きで記録する。
 6. 繰り返し使う列設計や規約は `docs/manual/` または `docs/instruction/` に反映する。
 7. 派生 CSV や図表を作る場合は、入力、出力、再生成コマンドを記録する。
+8. citation key や source key を使う場合は、bibliography または source register への参照整合性を確認する。
 
 ## 完了条件
 
@@ -59,3 +72,5 @@
 - 原典表記と正規化後表記が区別されている。
 - 直接証拠と比較・類推が混ざっていない。
 - 派生表や図表を作った場合、入力、出力、再生成方法が明示されている。
+- 構造化データを抽出した場合、表構造と主要件数が検証されている。
+- citation key や source key を使った場合、未解決参照がないか、未解決理由が明示されている。

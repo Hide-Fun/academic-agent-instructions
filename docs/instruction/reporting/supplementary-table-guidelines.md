@@ -75,7 +75,7 @@ for (sheet_name in names(csv_paths)) {
 
 openxlsx::saveWorkbook(
   wb,
-  file = "output/spreadsheet/supplementary_table_s1.xlsx",
+  file = "results/tables/supplementary_table_s1.xlsx",
   overwrite = TRUE
 )
 ```

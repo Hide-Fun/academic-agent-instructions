@@ -6,7 +6,8 @@
 
 - `AGENTS.md` には `docs/instruction/` への導線だけを残し、規約本文は置かない。
 - 解析メモ、差分確認、データ確認ログ、PDF 点検ログ、分類更新ログは `docs/analysis_memo/` に置く。
-- 参照論文 PDF や分類文献 PDF は `docs/reference/` に置く。ただし、著作権上のリスクを避けるため、`docs/reference/` は常に `.gitignore` で Git 管理外にする。
+- 参照論文 PDF や分類文献 PDF は `docs/reference/` に置く。
+  共有 bibliography が必要なら `docs/reference/references.bib` だけを Git 管理し、PDF、Word、補足資料などの原典ファイル本体は `.gitignore` で Git 管理外にする。
 - フォルダごとにローカルな指示が異なる場合は、サブディレクトリに追加の `AGENTS.md` を置く。
 
 ## 使い分け
@@ -15,16 +16,17 @@
 - 解析途中のメモ、レビュー記録、差分確認、データ点検ログ、日付付きの監査記録は `docs/analysis_memo/` に置く。
 - 研究者向けの stable な参照文書は `docs/manual/` に置く。
 - 原典 PDF は Git 管理外の `docs/reference/` に置き、そこから抽出した判断や要約は `docs/analysis_memo/` または `docs/manual/` に分離する。
+  共同管理する文献情報は、必要に応じて `docs/reference/references.bib` に集約する。
 - 図の種類ごとの可視化ガイドラインは `docs/visualization/` に置き、jitter、UpSet plot などの図種ごとに 1 ファイルへ分ける。
 
 ## `docs/instruction/` の階層
 
-- `core/`: 判断ルール、再現性、文書配置、品質チェック
-- `roles/`: 役割別の入口
-- `workflows/`: リポジトリ運用、Git、文献・証拠表整理
-- `research-code/`: R コード規約、アンチパターン
-- `reporting/`: レポート、QMD/HTML、科学的文章
-- `visualization/`: 可視化、論文図表デザイン
+- **`core/`**：学術的な対話姿勢、判断ルール、再現性、文書配置、品質チェック。
+- **`roles/`**：役割別の入口。
+- **`workflows/`**：リポジトリ運用、解析の入口と出口、Git、文献と証拠表整理。
+- **`research-code/`**：R コード規約、アンチパターン。
+- **`reporting/`**：レポート、QMD/HTML、科学的文章。
+- **`visualization/`**：可視化、論文図表デザイン。
 
 ## 更新時の判断
 
@@ -32,3 +34,11 @@
 - ある内容が一回限りの確認結果や作業ログなら `docs/analysis_memo/` に置く。
 - 特定ディレクトリだけに適用される指示は、そのディレクトリ配下の `AGENTS.md` に限定して書く。
 - 旧プロジェクト由来の文書を残す場合は、現行の汎用規約と誤読されないよう、冒頭で legacy であることを明示する。
+
+## 入口文書と role 文書の保守
+
+- ルート `AGENTS.md` と role 文書は導線として短く保ち、長い手順、例外一覧、コマンド例は対応する guideline または workflow に置く。
+- 新しい role は、既存 role では説明できない独立した判断責務があり、「責務」「最初に見る文書」「併読先」を個別に定義できる場合にだけ追加する。
+- 成果物の種類や置き場が違うだけで判断責務が同じなら、新しい role を増やさず、既存 role または workflow を更新する。
+- 複数 role に共通する規則は role 文書へ重複記載せず、共通 instruction 文書へ集約する。
+- 新しい文書を追加した場合は、`AGENTS.md`、`docs/instruction/README.md`、role 文書、workflow 文書のうち、実際に入口となる最小限の導線だけを更新する。

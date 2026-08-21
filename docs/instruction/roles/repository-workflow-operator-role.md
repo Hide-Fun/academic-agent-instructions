@@ -5,6 +5,7 @@
 ## この役割で最初に見る文書
 
 - `docs/instruction/workflows/research-evidence-workflow.md`
+- `docs/instruction/workflows/analysis-entry-exit-workflow.md`
 - `docs/instruction/workflows/repository-workflows.md`
 - `docs/instruction/workflows/git-workflow.md`
 
@@ -15,7 +16,9 @@
 - issue に切り分けられる内容は積極的に提案し、本文案を作成してユーザー確認後に `gh issue create` で作成する
 - issue に切り分けた作業の commit が、該当 issue 番号を参照しているか確認する
 - 原典資料、作業ログ、派生 CSV、図表、解析結果の境界を保つ
+- 手動キュレーション済みの正本と、再生成可能な `results/` を分離する
 - 派生表や集計結果が再生成可能かを確認する
+- 解析単位の README から、入力、実行順、主要出力、下流への受け渡しを追跡できるようにする
 - 新しいファイル群を追加したときに、必要な参照文書の更新漏れを防ぐ
 
 ## 補足

@@ -12,6 +12,7 @@
 ## 参照先の切り分け
 
 - 文献、PDF、accession、分類情報、証拠表の整理: `docs/instruction/workflows/research-evidence-workflow.md`
+- 解析ワークフロー、スクリプトの入口と出口、README に書く入出力: `docs/instruction/workflows/analysis-entry-exit-workflow.md`
 - `AGENTS.md`、`docs/instruction/`、`docs/manual/`、`docs/analysis_memo/` の置き場判断: `docs/instruction/core/documentation-organization.md`
 - Git commit / push: `docs/instruction/workflows/git-workflow.md`
 - R スクリプト、補助関数、コード構造: `docs/instruction/research-code/research-code-guidelines.md`
@@ -30,9 +31,11 @@
 4. 作業の種類に応じて、上の「参照先の切り分け」から専用文書を読む。
 5. 新しい `data/`、`scripts/`、`results/`、`docs/manual/` を追加する場合は、配置理由と再生成方法が説明できる名前にする。
 6. 解析、抽出、変換、レンダリングを実行した場合は、使った入力、主要オプション、出力先を作業メモまたは会話で追跡できるようにする。
-7. 作業内容に応じて `docs/instruction/core/quality-checks.md` の確認コマンドを実行する。
-8. 作業後に `git status --short` を確認し、意図しない生成物やローカル artifact が混ざっていないか見る。
-9. commit または push が必要な場合は、`docs/instruction/workflows/git-workflow.md` に従う。
+   複数段階の解析や領域間の受け渡しを編集する場合は `docs/instruction/workflows/analysis-entry-exit-workflow.md` を優先する。
+7. 挙動、設定、schema、ファイルの役割、公開 interface を変更した場合は、対応する README、spec、architecture、列辞書、manual が実在するか確認し、必要な契約文書を同じ論理変更で更新する。
+8. 作業内容に応じて `docs/instruction/core/quality-checks.md` の確認コマンドを実行する。
+9. 作業後に `git status --short` を確認し、意図しない生成物やローカル artifact が混ざっていないか見る。
+10. commit または push が必要な場合は、`docs/instruction/workflows/git-workflow.md` に従う。
 
 ## 共有ファイルを追加する場合
 
@@ -50,6 +53,10 @@
 - 既存 issue と関連する新規 issue を作る場合は、新規 issue 本文に `Related: #<issue-number>` のように関連 issue を明記する。
 - 新規 issue 作成後、関連先 issue 側にも必要に応じてコメントし、issue 同士が相互に辿れるようにする。
 - issue 本文は日本語で作成し、背景、再現手順または根拠、期待される対応、関連ファイルを必要十分な短さで含める。
+- issue / PR / comment 本文に Markdown の code span、code block、`$`、backslash、引用符を含める場合は、shell の inline 文字列で渡さず、本文を Markdown ファイルにして `--body-file <path>` で渡す。
+  特に backtick を double quote 内へ入れると command substitution として解釈されるため避ける。
+- `gh issue create`、`gh issue edit`、`gh issue comment`、`gh pr create`、`gh pr edit`、`gh pr comment` では、長い本文や Markdown 本文に原則として `--body-file` を使う。
+  短い plain text を `--body` で渡す場合も、shell 展開される文字がないか確認する。
 - 操作時は対象 repository、issue / PR 番号、作成・更新後の URL を会話または作業ログに残す。
 - issue に切り分けた作業の commit は、commit message で該当 issue 番号を必ず参照する。
 - PR 作成、issue の close、label / milestone / assignee の大きな変更は、ユーザーの依頼または明確な文脈がある場合に限る。

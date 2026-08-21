@@ -18,7 +18,7 @@
 2. `git diff` と必要に応じて `git diff --stat` を確認し、意図した変更だけか見る。
 3. 新規ファイルがある場合、`.DS_Store`、一時ファイル、cache、ローカル reference、機密情報、巨大な binary が混ざっていないか確認する。
 4. 100MB 以上のファイルがないか確認する。特に新規または更新された大きなファイルは commit 前に扱いを決める。
-5. `docs/reference/` が `.gitignore` で Git 管理外になっていることを確認し、この配下のプロジェクト固有参考文献を stage しない。
+5. `docs/reference/` では `references.bib` 以外が `.gitignore` で Git 管理外になっていることを確認し、PDF、Word、補足資料などの原典ファイルを stage しない。
 6. R コードを変更した場合は、`docs/instruction/research-code/research-code-guidelines.md` に従って format / check を行う。
 7. 出力や派生表を変更した場合は、`docs/instruction/core/output-and-reproducibility.md` に従って入力・再生成方法が追跡できるか確認する。
 
@@ -43,7 +43,7 @@ find . -path ./.git -prune -o -type f -size +100M -print
 - 削除を含む場合は、削除理由が今回の作業目的と一致するか確認する。
 - unrelated な差分がある場合は、今回の commit に混ぜない。
 - 100MB 以上のファイルは、上の扱いを決めるまで staging しない。
-- `docs/reference/` 配下のプロジェクト固有参考文献は、サイズに関係なく staging しない。
+- `docs/reference/` 配下では、共有 bibliography として意図した `references.bib` だけを例外とし、PDF、Word、補足資料などの原典ファイルはサイズに関係なく staging しない。
 
 ## Commit メッセージ
 
@@ -82,5 +82,7 @@ find . -path ./.git -prune -o -type f -size +100M -print
 - unrelated な変更を同じ commit に混ぜる。
 - ignored されているローカル artifact を force add する。
 - 作業ツリーに未確認差分があるまま commit / push する。
+- 既存の pre-commit / pre-push hook を `--no-verify` で回避する。
+  hook が失敗した場合は出力を確認して原因を修正し、実行不能なら commit せず未実行理由を報告する。
 - ユーザーの明示なしに amend、rebase、reset、force push を行う。
 - remote や branch 名を推測で作成・変更する。
