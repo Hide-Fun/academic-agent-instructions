@@ -13,6 +13,23 @@ rg --pcre2 -n "docs/instruction/(?!README\\.md)[A-Za-z0-9_-]+\\.md" AGENTS.md do
 このコマンドは、ルートに置く `docs/instruction/README.md` を例外として除外します。
 一致が出た場合は、`docs/instruction/<category>/<file>.md` 形式へ更新してください。
 
+## AGENTS.md の配線変更
+
+`AGENTS.md`、`AGENTS.override.md`、fallback filename、またはそれらから必須文書へ向かう導線を変更した場合は、新しい Codex run で instruction source と優先順を確認してください。
+
+```bash
+codex --ask-for-approval never "List the instruction sources you loaded, in precedence order."
+```
+
+下位 instruction を変更した場合は、対象ディレクトリを指定して確認します。
+
+```bash
+codex --cd <subdir> --ask-for-approval never "List the instruction sources you loaded, in precedence order."
+```
+
+`codex` を実行できない場合は、未確認の作業ディレクトリと instruction file を報告してください。
+探索規則と 32 KiB の既定上限は `docs/instruction/core/codex-instruction-wiring.md` を参照してください。
+
 ## R コード変更
 
 R コードを追加・編集した場合は、commit 前に format し、確定前に check を通してください。

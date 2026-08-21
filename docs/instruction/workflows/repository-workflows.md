@@ -11,6 +11,7 @@
 
 ## 参照先の切り分け
 
+- Codex による `AGENTS.md` の探索、下位 instruction、override の配線: `docs/instruction/core/codex-instruction-wiring.md`
 - 文献、PDF、accession、分類情報、証拠表の整理: `docs/instruction/workflows/research-evidence-workflow.md`
 - 解析ワークフロー、スクリプトの入口と出口、README に書く入出力: `docs/instruction/workflows/analysis-entry-exit-workflow.md`
 - `AGENTS.md`、`docs/instruction/`、`docs/manual/`、`docs/analysis_memo/` の置き場判断: `docs/instruction/core/documentation-organization.md`

@@ -5,6 +5,7 @@
 ## この役割で最初に見る文書
 
 - `docs/instruction/core/documentation-organization.md`
+- `AGENTS.md` 系の配置、探索、override を変更する場合は `docs/instruction/core/codex-instruction-wiring.md`
 
 ## この役割の責務
 
@@ -12,6 +13,7 @@
 - 恒常的な指示は `docs/instruction/` に分離する
 - 一回限りの確認結果や監査ログは `docs/analysis_memo/` に置く
 - 研究者向けの stable な参照文書は `docs/manual/` に置く
+- instruction discovery に依存する導線は、新しい Codex run で読み込み順を確認する
 
 ## 補足
 

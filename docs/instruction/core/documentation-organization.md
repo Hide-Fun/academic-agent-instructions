@@ -9,6 +9,7 @@
 - 参照論文 PDF や分類文献 PDF は `docs/reference/` に置く。
   共有 bibliography が必要なら `docs/reference/references.bib` だけを Git 管理し、PDF、Word、補足資料などの原典ファイル本体は `.gitignore` で Git 管理外にする。
 - フォルダごとにローカルな指示が異なる場合は、サブディレクトリに追加の `AGENTS.md` を置く。
+  Codex の起動位置による適用範囲と override の扱いは `docs/instruction/core/codex-instruction-wiring.md` に従う。
 
 ## 使い分け
 
@@ -33,6 +34,7 @@
 - ある指示が長期的に再利用されるなら `docs/instruction/` の該当カテゴリ配下に移す。
 - ある内容が一回限りの確認結果や作業ログなら `docs/analysis_memo/` に置く。
 - 特定ディレクトリだけに適用される指示は、そのディレクトリ配下の `AGENTS.md` に限定して書く。
+  ルートから開始する作業でも必ず必要なら、ルート `AGENTS.md` または task index から明示的に開く導線も置く。
 - 旧プロジェクト由来の文書を残す場合は、現行の汎用規約と誤読されないよう、冒頭で legacy であることを明示する。
 
 ## 入口文書と role 文書の保守
@@ -42,3 +44,4 @@
 - 成果物の種類や置き場が違うだけで判断責務が同じなら、新しい role を増やさず、既存 role または workflow を更新する。
 - 複数 role に共通する規則は role 文書へ重複記載せず、共通 instruction 文書へ集約する。
 - 新しい文書を追加した場合は、`AGENTS.md`、`docs/instruction/README.md`、role 文書、workflow 文書のうち、実際に入口となる最小限の導線だけを更新する。
+- `AGENTS.override.md` は同じディレクトリの `AGENTS.md` を置き換えるため、通常の指示への追記目的では使わない。
