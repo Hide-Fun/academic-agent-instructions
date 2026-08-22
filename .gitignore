@@ -1,11 +1,6 @@
-# Project-specific reference materials may include copyrighted source files.
-# Keep only the shared bibliography under version control.
-docs/reference/*
-!docs/reference/references.bib
-
-# Rendered Quarto report outputs. Keep .qmd sources under Git.
-*.html
-*.pdf
-
 # macOS Finder metadata.
 .DS_Store
+
+# Local installation and test artifacts.
+.install-stage/
+*.tmp
