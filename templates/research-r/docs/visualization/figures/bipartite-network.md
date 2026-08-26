@@ -11,14 +11,18 @@ interaction matrixは名前付きmatrixとして保持し、rownames、colnames�
 long tableは`ggbipartite::to_longer()`で作ります。
 
 ```r
+library(dplyr)
+library(ggbipartite)
+library(ggplot2)
+
 interaction_matrix <- interaction_matrix_raw[row_order, column_order, drop = FALSE]
 
-interaction_df <- ggbipartite::to_longer(
+interaction_df <- to_longer(
   interaction_matrix,
   .rowname = "row"
 ) |>
-  dplyr::rename(count = interaction) |>
-  dplyr::mutate(
+  rename(count = interaction) |>
+  mutate(
     row = factor(row, levels = rownames(interaction_matrix)),
     column = factor(column, levels = colnames(interaction_matrix))
   )
@@ -35,18 +39,18 @@ rowとcolumnのboxを描き、その上へinteraction polygonを重ねます。
 ```r
 gap_network <- sum(interaction_matrix) / 12
 
-p_abundance <- ggplot2::ggplot(
+p_abundance <- ggplot(
   interaction_df,
-  ggplot2::aes(row = row, column = column, count = count)
+  aes(row = row, column = column, count = count)
 ) +
-  ggbipartite::geom_bipnet_box(
-    ggplot2::aes(fill = ggplot2::after_stat(host_lineage)),
+  geom_bipnet_box(
+    aes(fill = after_stat(host_lineage)),
     type = "row", row_nm = "host", metadata_row = metadata_row,
     gap = gap_network
   ) +
-  ggbipartite::geom_bipnet_box(type = "column", gap = gap_network) +
-  ggbipartite::geom_bipnet_interaction(
-    ggplot2::aes(fill = ggplot2::after_stat(host_lineage)),
+  geom_bipnet_box(type = "column", gap = gap_network) +
+  geom_bipnet_interaction(
+    aes(fill = after_stat(host_lineage)),
     row_nm = "host", metadata_row = metadata_row,
     gap = gap_network, alpha = 0.45, show.legend = FALSE
   )
@@ -62,21 +66,21 @@ interactionには`interaction_type = "binary"`、nodeには`geom_bipnet_point()`
 ```r
 binary_matrix <- (interaction_matrix > 0) * 1L
 
-p_binary <- ggplot2::ggplot(
+p_binary <- ggplot(
   binary_df,
-  ggplot2::aes(row = row, column = column, count = count)
+  aes(row = row, column = column, count = count)
 ) +
-  ggbipartite::geom_bipnet_interaction(
-    ggplot2::aes(colour = ggplot2::after_stat(host_lineage)),
+  geom_bipnet_interaction(
+    aes(colour = after_stat(host_lineage)),
     interaction_type = "binary",
     row_nm = "host", metadata_row = metadata_row,
     show.legend = FALSE
   ) +
-  ggbipartite::geom_bipnet_point(
-    ggplot2::aes(fill = ggplot2::after_stat(host_lineage)),
+  geom_bipnet_point(
+    aes(fill = after_stat(host_lineage)),
     type = "row", row_nm = "host", metadata_row = metadata_row
   ) +
-  ggbipartite::geom_bipnet_point(type = "column")
+  geom_bipnet_point(type = "column")
 ```
 
 線とnodeが同じ分類を表す場合は色対応を共有し、colourとfillの凡例を重複させません。

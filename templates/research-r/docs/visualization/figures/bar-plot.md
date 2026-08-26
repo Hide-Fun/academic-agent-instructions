@@ -10,9 +10,14 @@
 割合軸の切り詰めと軸破断は使いません。
 
 ```r
+library(dplyr)
+library(ggplot2)
+library(legendry)
+library(scales)
+
 proportion_data |>
-  dplyr::summarise(total = sum(proportion), .by = bar_id) |>
-  dplyr::mutate(ok = dplyr::near(total, 1))
+  summarise(total = sum(proportion), .by = bar_id) |>
+  mutate(ok = near(total, 1))
 ```
 
 長いカテゴリ名では横棒を検討し、割合軸の目盛りを0%、25%、50%、75%、100%などへ固定します。
@@ -37,10 +42,10 @@ proportion_data |>
 
 ```r
 p +
-  ggplot2::guides(
-    y = legendry::guide_axis_nested(key = "_"),
-    fill = legendry::guide_legend_group(
-      key = legendry::key_group_split(sep = "_"),
+  guides(
+    y = guide_axis_nested(key = "_"),
+    fill = guide_legend_group(
+      key = key_group_split(sep = "_"),
       ncol = 2
     )
   )
@@ -65,22 +70,22 @@ p +
 ## 最小実装
 
 ```r
-p <- ggplot2::ggplot(
+p <- ggplot(
   plot_data,
-  ggplot2::aes(x = value, y = bar_label, fill = fill_label)
+  aes(x = value, y = bar_label, fill = fill_label)
 ) +
-  ggplot2::geom_col(
+  geom_col(
     position = "fill",
     width = 0.82,
     colour = "black",
     linewidth = 0.2
   ) +
-  ggplot2::scale_x_continuous(
-    labels = scales::percent_format(accuracy = 1),
+  scale_x_continuous(
+    labels = percent_format(accuracy = 1),
     breaks = seq(0, 1, by = 0.25),
     limits = c(0, 1)
   ) +
-  ggplot2::scale_fill_manual(
+  scale_fill_manual(
     values = fill_colors,
     breaks = fill_order,
     drop = FALSE

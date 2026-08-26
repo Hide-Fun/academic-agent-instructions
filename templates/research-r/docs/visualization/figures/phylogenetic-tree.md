@@ -27,8 +27,17 @@ FASTA labelやaccessionをそのまま表示せず、変換規則を`case_when()
 - accession versionを除く場合は、削除をコードへ明示する。
 
 ```r
+library(ape)
+library(dplyr)
+library(ggbipartite)
+library(ggplot2)
+library(ggtree)
+library(phytools)
+library(stringr)
+library(tibble)
+
 format_otu_tree_label <- function(x, last_taxon_rank = "genus") {
-  label <- ggbipartite::style_tree_label(
+  label <- style_tree_label(
     x,
     last_taxon_rank = last_taxon_rank
   )
@@ -37,18 +46,18 @@ format_otu_tree_label <- function(x, last_taxon_rank = "genus") {
 }
 
 tree_for_plot <- tree |>
-  tibble::as_tibble() |>
-  dplyr::mutate(
-    label = stringr::str_replace_all(label, "_ORM_", "_(ORM)_"),
-    label = dplyr::case_when(
-      stringr::str_detect(label, "OTU|otu") ~
+  as_tibble() |>
+  mutate(
+    label = str_replace_all(label, "_ORM_", "_(ORM)_"),
+    label = case_when(
+      str_detect(label, "OTU|otu") ~
         format_otu_tree_label(label),
-      stringr::str_detect(label, "mycobiont") ~
-        ggbipartite::style_tree_label(label, last_taxon_rank = "genus"),
-      .default = ggbipartite::style_sciname(label)
+      str_detect(label, "mycobiont") ~
+        style_tree_label(label, last_taxon_rank = "genus"),
+      .default = style_sciname(label)
     )
   ) |>
-  ape::as.phylo()
+  as.phylo()
 ```
 
 数値だけのnode labelを学名helperへ渡さないよう、tip labelとsupport valueを分岐します。
@@ -59,8 +68,8 @@ rerootではnode numberとroot positionをコードへ残します。
 nodeを選ぶ前に診断図で番号を確認し、保存する場合は`diagnostic`または`node_check`をファイル名へ含めます。
 
 ```r
-tree_rooted <- phytools::reroot(
-  ape::as.phylo(tree_for_plot),
+tree_rooted <- reroot(
+  as.phylo(tree_for_plot),
   node.number = root_node,
   position = root_position
 )
@@ -71,7 +80,7 @@ tree_rooted <- phytools::reroot(
 IQ-TREEの`SH-aLRT/UFBoot`では両方のcutoffを、単一値では`single_value = "ufboot"`または`"sh_alrt"`を明示します。
 
 ```r
-tree_for_plot$node.label <- ggbipartite::format_node_support(
+tree_for_plot$node.label <- format_node_support(
   tree_for_plot$node.label,
   sh_alrt_cutoff = 80,
   boot_cutoff = 95,
@@ -88,23 +97,23 @@ cutoffと表示記号の意味を図中またはキャプションで説明し�
 ## Marquee labelと余白
 
 ```r
-p <- ggtree::ggtree(tree_rooted) +
-  ggbipartite::geom_tipmarquee(
-    ggplot2::aes(label = label),
+p <- ggtree(tree_rooted) +
+  geom_tipmarquee(
+    aes(label = label),
     align = TRUE,
     hjust = 0,
     linetype = "dotted",
     linesize = 0.35
   ) +
-  ggbipartite::geom_nodemarquee(
-    ggplot2::aes(label = label),
+  geom_nodemarquee(
+    aes(label = label),
     node = "internal",
     hjust = 1
   ) +
-  ggtree::geom_treescale(width = 0.1) +
-  ggplot2::coord_cartesian(clip = "off") +
-  ggplot2::scale_x_continuous(
-    expand = ggplot2::expansion(mult = c(0.02, 0.55))
+  geom_treescale(width = 0.1) +
+  coord_cartesian(clip = "off") +
+  scale_x_continuous(
+    expand = expansion(mult = c(0.02, 0.55))
   )
 ```
 
@@ -116,8 +125,8 @@ labelの見切れは、`plot.margin`だけでなく`scale_x_continuous()`の`exp
 
 ```r
 p_reversed <- p +
-  ggplot2::scale_x_reverse(
-    expand = ggplot2::expansion(mult = c(0.70, 0.02))
+  scale_x_reverse(
+    expand = expansion(mult = c(0.70, 0.02))
   )
 ```
 

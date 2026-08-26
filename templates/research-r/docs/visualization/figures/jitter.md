@@ -16,6 +16,8 @@
 横軸がカテゴリ、縦軸が連続値の場合:
 
 ```r
+library(ggplot2)
+
 geom_point(
   position = position_jitter(
     width = 0.12,

@@ -1,3 +1,19 @@
+required_packages <- c("ggplot2", "svglite")
+missing_packages <- required_packages[
+  !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
+]
+
+if (length(missing_packages) > 0L) {
+  stop(
+    "Required package(s) not installed: ",
+    paste(missing_packages, collapse = ", "),
+    call. = FALSE
+  )
+}
+
+library(ggplot2)
+library(svglite)
+
 assert_scalar_string <- function(x, name) {
   if (!is.character(x) || length(x) != 1L || is.na(x) || !nzchar(x)) {
     stop(name, " must be one non-empty string.", call. = FALSE)
@@ -25,10 +41,6 @@ check_output_arguments <- function(plot, stem, width_mm, height_mm) {
     stop("stem must not include a file extension.", call. = FALSE)
   }
 
-  if (!requireNamespace("ggplot2", quietly = TRUE)) {
-    stop("Package 'ggplot2' is required to save figures.", call. = FALSE)
-  }
-
   dir.create(dirname(stem), recursive = TRUE, showWarnings = FALSE)
 }
 
@@ -36,28 +48,24 @@ check_output_arguments <- function(plot, stem, width_mm, height_mm) {
 save_paper_figure <- function(plot, stem, width_mm, height_mm) {
   check_output_arguments(plot, stem, width_mm, height_mm)
 
-  if (!requireNamespace("svglite", quietly = TRUE)) {
-    stop("Package 'svglite' is required to save SVG figures.", call. = FALSE)
-  }
-
   output_paths <- c(pdf = paste0(stem, ".pdf"), svg = paste0(stem, ".svg"))
 
-  ggplot2::ggsave(
+  ggsave(
     filename = output_paths[["pdf"]],
     plot = plot,
     width = width_mm,
     height = height_mm,
     units = "mm",
-    device = grDevices::cairo_pdf,
+    device = cairo_pdf,
     bg = "white"
   )
-  ggplot2::ggsave(
+  ggsave(
     filename = output_paths[["svg"]],
     plot = plot,
     width = width_mm,
     height = height_mm,
     units = "mm",
-    device = svglite::svglite,
+    device = svglite,
     bg = "white"
   )
 

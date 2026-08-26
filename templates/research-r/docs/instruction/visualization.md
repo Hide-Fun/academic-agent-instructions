@@ -14,6 +14,7 @@
 ## ggplot2の実装
 
 - 既存の作図基盤と競合しなければ`ggplot2`を既定候補とする。
+- 実際に使うパッケージはスクリプト冒頭で`library()`により読み込み、読み込み済みのパッケージへ`pkg::fun()`を繰り返さない。
 - 表示順、scale、limits、breaks、labels、`na.value`をコードで明示する。
 - jitterを使う場合はseedと移動方向を固定する。
 - 同じカテゴリの色、形、順序、表示名を図間で揃える。
@@ -37,12 +38,15 @@
 全パネルへ共通テーマを適用する場合は、patchworkの`&`演算子を使います。
 
 ```r
+library(ggplot2)
+library(patchwork)
+
 combined_plot <- (
   (p_left | p_right) +
-    patchwork::plot_layout(widths = c(1.2, 1), guides = "collect") +
-    patchwork::plot_annotation(tag_levels = "A")
+    plot_layout(widths = c(1.2, 1), guides = "collect") +
+    plot_annotation(tag_levels = "A")
 ) &
-  ggplot2::theme(legend.position = "bottom")
+  theme(legend.position = "bottom")
 ```
 
 `guides = "collect"`はscaleと凡例の意味が一致する場合だけ使い、集約後の重複、欠落、順序を確認します。

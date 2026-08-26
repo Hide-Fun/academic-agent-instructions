@@ -8,8 +8,14 @@ network layerは`bipartite-network.md`、tree labelとsupportは`phylogenetic-tr
 tree tip orderをmatrixへ反映し、描画前に集合の一致を検査します。
 
 ```r
-host_order <- rev(ggbipartite::get_tip_order(host_phylo))
-symbiont_order <- rev(ggbipartite::get_tip_order(symbiont_phylo))
+library(dplyr)
+library(ggbipartite)
+library(ggplot2)
+library(ggtree)
+library(patchwork)
+
+host_order <- rev(get_tip_order(host_phylo))
+symbiont_order <- rev(get_tip_order(symbiont_phylo))
 
 interaction_matrix <- interaction_matrix_raw[
   host_order, symbiont_order, drop = FALSE
@@ -30,7 +36,7 @@ box座標を先に作り、treeと接続線をその座標へ合わせます。
 ```r
 gap_abundance <- sum(interaction_matrix) / 12
 
-bn_coords <- ggbipartite::construct_bn_coordination(
+bn_coords <- construct_bn_coordination(
   .mat = interaction_matrix,
   .row = "host",
   .column = "symbiont",
@@ -39,13 +45,13 @@ bn_coords <- ggbipartite::construct_bn_coordination(
   .gap = gap_abundance
 )
 
-t_host <- ggbipartite::adjust_tree(
+t_host <- adjust_tree(
   .phylo = host_phylo,
   .box = bn_coords$row_box,
   .tree_position = "left"
 )
 
-t_symbiont <- ggbipartite::adjust_tree(
+t_symbiont <- adjust_tree(
   .phylo = symbiont_phylo,
   .box = bn_coords$column_box,
   .tree_position = "right"
@@ -56,7 +62,7 @@ treeとboxの接続線は`ggbipartite::create_link()`で作り、細い補助線
 network、box、linkには同じ`gap_abundance`を使ってください。
 
 ```r
-link_host <- ggbipartite::create_link(
+link_host <- create_link(
   box = bn_coords$row_box,
   ggtree = t_host,
   side = "row",
@@ -70,22 +76,22 @@ link_host <- ggbipartite::create_link(
 binary版では、各treeのtip y座標をinteractionと両側のnode pointへ直接渡します。
 
 ```r
-host_tip_positions <- ggtree::ggtree(host_phylo)$data |>
-  dplyr::filter(.data$isTip) |>
-  dplyr::transmute(label = as.character(label), y = as.numeric(y))
+host_tip_positions <- ggtree(host_phylo)$data |>
+  filter(.data$isTip) |>
+  transmute(label = as.character(label), y = as.numeric(y))
 
-p_binary <- ggplot2::ggplot(binary_df) +
-  ggbipartite::geom_bipnet_interaction(
+p_binary <- ggplot(binary_df) +
+  geom_bipnet_interaction(
     interaction_type = "binary",
     tip_positions_row = host_tip_positions,
     tip_positions_column = symbiont_tip_positions
   ) +
-  ggbipartite::geom_bipnet_point(
+  geom_bipnet_point(
     type = "row",
     tip_positions_row = host_tip_positions,
     tip_positions_column = symbiont_tip_positions
   ) +
-  ggbipartite::geom_bipnet_point(
+  geom_bipnet_point(
     type = "column",
     tip_positions_row = host_tip_positions,
     tip_positions_column = symbiont_tip_positions
@@ -101,20 +107,20 @@ p_binary <- ggplot2::ggplot(binary_df) +
 ```r
 ylim_all <- range(
   c(
-    ggbipartite::get_yrange(t_host),
-    ggbipartite::get_yrange(p_network),
-    ggbipartite::get_yrange(t_symbiont)
+    get_yrange(t_host),
+    get_yrange(p_network),
+    get_yrange(t_symbiont)
   ),
   na.rm = TRUE
 )
 
-scale_y_all <- ggplot2::scale_y_continuous(
+scale_y_all <- scale_y_continuous(
   limits = ylim_all,
-  expand = ggplot2::expansion(mult = 0)
+  expand = expansion(mult = 0)
 )
 ```
 
-tree、link、network、link、treeを`patchwork::plot_layout()`で横一列に置き、`widths`を明示します。
+tree、link、network、link、treeを`plot_layout()`で横一列に置き、`widths`を明示します。
 binary版はtree、network、treeの3panel構成にします。
 
 ## Node signal

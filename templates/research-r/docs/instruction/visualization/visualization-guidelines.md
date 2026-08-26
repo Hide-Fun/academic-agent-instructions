@@ -41,11 +41,19 @@ OTUを含む参照ラベルでは、OTU tokenを`**OTU...**`、学名を`***Genu
 複数図で使う色、表示名、因子順は、設定表またはnamed vectorで一元管理します。
 
 ```r
-category_colors <- readr::read_csv(
-  here::here("config", "category_colors.csv")
+library(dplyr)
+library(ggplot2)
+library(here)
+library(legendry)
+library(marquee)
+library(readr)
+library(tibble)
+
+category_colors <- read_csv(
+  here("config", "category_colors.csv")
 ) |>
-  dplyr::select(category, hex) |>
-  tibble::deframe()
+  select(category, hex) |>
+  deframe()
 ```
 
 分析上の順序があるカテゴリをアルファベット順へ任せないでください。
@@ -59,12 +67,12 @@ category_colors <- readr::read_csv(
 階層ごとの文字は`levels_text`へ`marquee::element_marquee()`を渡して制御します。
 
 ```r
-ggplot2::guides(
-  y = legendry::guide_axis_nested(
+guides(
+  y = guide_axis_nested(
     key = "_",
     levels_text = list(
-      marquee::element_marquee(size = 9),
-      marquee::element_marquee(size = 8, angle = 90)
+      element_marquee(size = 9),
+      element_marquee(size = 8, angle = 90)
     )
   )
 )

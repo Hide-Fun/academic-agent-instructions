@@ -11,7 +11,13 @@ enrichment factorはreference平均を手作業で引かず、`ggbothbar::calc_e
 reference群、NA処理、入力と出力の列名を明示してください。
 
 ```r
-plot_data <- ggbothbar::calc_enrichment(
+library(dplyr)
+library(ggbothbar)
+library(ggplot2)
+library(marquee)
+library(patchwork)
+
+plot_data <- calc_enrichment(
   data = plot_data,
   var = "type",
   delta = c("d13c", "d15n"),
@@ -29,9 +35,9 @@ delta値とenrichment factorを同じ軸名やキャプション表現で混同�
 `marquee`を使う図では、`ggbothbar::label_isotope(..., is_markdown = TRUE)`を使います。
 
 ```r
-ggplot2::labs(
-  x = ggbothbar::label_isotope(13, "C", "delta", is_markdown = TRUE),
-  y = ggbothbar::label_isotope(15, "N", "delta", is_markdown = TRUE)
+labs(
+  x = label_isotope(13, "C", "delta", is_markdown = TRUE),
+  y = label_isotope(15, "N", "delta", is_markdown = TRUE)
 )
 ```
 
@@ -46,16 +52,16 @@ SD以外を使う場合は、`fun.errorbar`、統計量、計算方法を明示�
 事前計算済みエラーバー列は、指定された場合だけ使います。
 
 ```r
-p <- ggplot2::ggplot(
+p <- ggplot(
   plot_data,
-  ggplot2::aes(x = d13c, y = d15n, group = label)
+  aes(x = d13c, y = d15n, group = label)
 ) +
-  ggbothbar::geom_errorbarb(
+  geom_errorbarb(
     fun.errorbar = "sd",
     errorbar_tip_size = 2,
     linewidth = 0.6
   ) +
-  ggbothbar::stat_mean_point(size = 3.7)
+  stat_mean_point(size = 3.7)
 ```
 
 x方向とy方向のエラーバーは同じ種類の不確実性を示し、点をエラーバーより前面に置きます。
@@ -67,15 +73,15 @@ x方向とy方向のエラーバーは同じ種類の不確実性を示し、点
 
 ```r
 label_data <- plot_data |>
-  dplyr::summarise(
+  summarise(
     d13c = mean(d13c, na.rm = TRUE),
     d15n = mean(d15n, na.rm = TRUE),
     .by = label
   )
 
-p + marquee::geom_marquee(
+p + geom_marquee(
   data = label_data,
-  ggplot2::aes(x = d13c + 0.5, y = d15n + 0.5, label = label)
+  aes(x = d13c + 0.5, y = d15n + 0.5, label = label)
 )
 ```
 
@@ -85,7 +91,7 @@ p + marquee::geom_marquee(
 
 共通の軸範囲、breaks、アスペクト比を使います。
 縦に並べる場合は上段の重複するx軸を省き、下段へ残します。
-`patchwork::plot_annotation()`でパネルタグを付け、本文の説明順と一致させてください。
+`plot_annotation()`でパネルタグを付け、本文の説明順と一致させてください。
 
 ## 確認項目
 
