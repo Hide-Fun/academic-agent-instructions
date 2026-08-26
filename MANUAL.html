@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Academic Agent Instructions 使用マニュアル</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eaf2ee;
+      --text: #17251f;
+      --muted: #53645c;
+      --line: #ccd9d2;
+      --accent: #096b50;
+      --accent-strong: #064b39;
+      --code-bg: #12221c;
+      --code-text: #eef8f3;
+      --warning-bg: #fff6dc;
+      --warning-line: #d29b19;
+      --shadow: 0 10px 30px rgba(21, 55, 42, 0.09);
+      --radius: 16px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #101714;
+      --surface: #18221e;
+      --surface-soft: #203029;
+      --text: #ecf4ef;
+      --muted: #b5c4bc;
+      --line: #35483f;
+      --accent: #69d3ac;
+      --accent-strong: #9fe7ca;
+      --code-bg: #09110e;
+      --code-text: #e8f7f0;
+      --warning-bg: #3a2d0c;
+      --warning-line: #d9a83a;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 90% 0%, rgba(45, 155, 116, 0.13), transparent 28rem),
+        var(--bg);
+      line-height: 1.75;
+    }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:hover { color: var(--accent-strong); }
+    code, kbd { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      left: 1rem;
+      top: -5rem;
+      padding: 0.7rem 1rem;
+      color: #fff;
+      background: var(--accent-strong);
+      border-radius: 0.5rem;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 58px;
+      padding: 0.55rem clamp(1rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .brand { font-weight: 750; letter-spacing: 0.01em; }
+    .actions { display: flex; gap: 0.5rem; }
+    button, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.35rem;
+      padding: 0.45rem 0.8rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button:hover, .button:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+    .hero {
+      padding: clamp(3.5rem, 9vw, 7.5rem) clamp(1rem, 5vw, 4rem) 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 0.85rem;
+      color: var(--accent-strong);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(2.15rem, 6vw, 4.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    .lead { max-width: 780px; margin: 1.4rem 0 0; color: var(--muted); font-size: 1.12rem; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.7rem; }
+    .button.primary { color: #fff; background: var(--accent-strong); border-color: var(--accent-strong); }
+    .button.primary:hover { color: #fff; filter: brightness(1.08); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(210px, 255px) minmax(0, 820px);
+      gap: clamp(2rem, 5vw, 5rem);
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.4rem clamp(1rem, 4vw, 3rem) 6rem;
+    }
+    .toc {
+      position: sticky;
+      top: 82px;
+      align-self: start;
+      max-height: calc(100vh - 100px);
+      overflow: auto;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .toc strong { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .toc ol { margin: 0; padding-left: 1.25rem; }
+    .toc li { margin: 0.32rem 0; font-size: 0.86rem; line-height: 1.4; }
+    .toc a { color: var(--muted); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+
+    main { min-width: 0; }
+    section { scroll-margin-top: 85px; margin-bottom: 4.8rem; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.65rem, 4vw, 2.35rem); line-height: 1.25; }
+    h3 { margin: 2rem 0 0.65rem; font-size: 1.2rem; line-height: 1.35; }
+    p { margin: 0.7rem 0; }
+    .section-intro { max-width: 730px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.4rem 0; }
+    .card {
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin-top: 0; }
+    .card p:last-child { margin-bottom: 0; }
+    .path { overflow-wrap: anywhere; color: var(--muted); font-size: 0.88rem; }
+    .tag {
+      display: inline-block;
+      margin-bottom: 0.55rem;
+      padding: 0.16rem 0.55rem;
+      color: var(--accent-strong);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+    .notice {
+      margin: 1.2rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-soft);
+      border-radius: 0 0.75rem 0.75rem 0;
+    }
+    .notice.warning { background: var(--warning-bg); border-left-color: var(--warning-line); }
+    .notice strong { display: block; margin-bottom: 0.2rem; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin: 1.5rem 0;
+    }
+    .flow div {
+      position: relative;
+      padding: 0.9rem;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .flow div:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -0.57rem;
+      z-index: 2;
+      color: var(--accent);
+    }
+
+    .code-block { position: relative; margin: 1rem 0 1.35rem; }
+    pre {
+      overflow: auto;
+      margin: 0;
+      padding: 1.15rem;
+      color: var(--code-text);
+      background: var(--code-bg);
+      border-radius: 0.85rem;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+    pre code { font-size: 0.86rem; }
+    .copy {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      min-height: 1.8rem;
+      padding: 0.2rem 0.55rem;
+      color: var(--code-text);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+      font-size: 0.75rem;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.9rem; }
+    th, td { padding: 0.78rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--surface-soft); font-weight: 750; }
+    tr:last-child td { border-bottom: 0; }
+    ul, ol { padding-left: 1.35rem; }
+    li + li { margin-top: 0.35rem; }
+    details { margin: 0.75rem 0; background: var(--surface); border: 1px solid var(--line); border-radius: 0.8rem; }
+    summary { padding: 0.85rem 1rem; cursor: pointer; font-weight: 750; }
+    details > div { padding: 0 1rem 1rem; }
+    footer { padding: 2.2rem 1rem; color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
+      .cards { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .flow div:nth-child(2)::after { display: none; }
+    }
+    @media (max-width: 520px) {
+      .brand { font-size: 0.83rem; }
+      .topbar { padding-inline: 0.75rem; }
+      .actions button { padding-inline: 0.55rem; font-size: 0.78rem; }
+      .flow { grid-template-columns: 1fr; }
+      .flow div::after { display: none; }
+    }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --line: #bbb; }
+      body { background: #fff; font-size: 10.5pt; }
+      .topbar, .toc, .copy, .hero-links { display: none !important; }
+      .hero { padding: 1cm 0 0.6cm; }
+      .layout { display: block; max-width: none; padding: 0; }
+      section { margin-bottom: 1.4cm; break-inside: auto; }
+      .card, details, .table-wrap { box-shadow: none; break-inside: avoid; }
+      a { color: #000; text-decoration: none; }
+      pre { white-space: pre-wrap; word-break: break-word; }
+      footer { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="topbar">
+    <div class="brand">Academic Agent Instructions</div>
+    <div class="actions">
+      <button type="button" id="theme-toggle" aria-label="表示テーマを切り替える">テーマ切替</button>
+      <button type="button" id="print-page">印刷</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Repository manual</span>
+      <h1>研究用Codex指示セットの導入と使い方</h1>
+      <p class="lead">
+        このHTMLは、リポジトリ全体の役割、AGENTS.mdによる指示、skillの選び方、
+        研究用Rテンプレート、Git hook、検証とロールバックを一冊にまとめた使用マニュアルです。
+        CSSとJavaScriptを内包しているため、単体ファイルとしてオフラインでも閲覧できます。
+      </p>
+      <div class="hero-links">
+        <a class="button primary" href="#quickstart">導入を始める</a>
+        <a class="button" href="README.md">READMEを見る</a>
+        <a class="button" href="INSTALL.md">導入詳細を見る</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="目次">
+      <strong>目次</strong>
+      <ol>
+        <li><a href="#overview">全体像</a></li>
+        <li><a href="#quickstart">クイックスタート</a></li>
+        <li><a href="#agents">AGENTS.md</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#research-r">研究用Rテンプレート</a></li>
+        <li><a href="#hooks">hookと作図補助</a></li>
+        <li><a href="#safety">導入、検証、復元</a></li>
+        <li><a href="#maintenance">保守時の確認</a></li>
+        <li><a href="#troubleshooting">トラブル対応</a></li>
+      </ol>
+    </nav>
+
+    <main id="main">
+      <section id="overview">
+        <span class="eyebrow">01 Overview</span>
+        <h2>全体像</h2>
+        <p class="section-intro">
+          このリポジトリは、全プロジェクトに共通する学術的判断基準と、必要な場面だけで使う専門的な指示を分離して配布します。
+          グローバル指示を小さく保ち、R固有の規則や個別作業の手順を適切な場所へ限定する設計です。
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <span class="tag">常時適用</span>
+            <h3>グローバルAGENTS</h3>
+            <p>日本語出力、批判的検討、安全な変更、基本的な研究作法を定めます。</p>
+            <p class="path"><a href="global/AGENTS.md.in">global/AGENTS.md.in</a></p>
+          </article>
+          <article class="card">
+            <span class="tag">条件付き参照</span>
+            <h3>詳細文書</h3>
+            <p>文献、解析、執筆、図表、Gitなどの詳細を、該当タスクでだけ参照します。</p>
+            <p class="path"><a href="global/docs/README.md">global/docs/README.md</a></p>
+          </article>
+          <article class="card">
+            <span class="tag">作業別</span>
+            <h3>skills</h3>
+            <p>導入管理、Excel編集、Word差分、投稿前監査など、完結した作業手順を提供します。</p>
+            <p class="path"><a href=".agents/skills/">.agents/skills/</a></p>
+          </article>
+          <article class="card">
+            <span class="tag">Rプロジェクト限定</span>
+            <h3>research-r</h3>
+            <p>R、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめます。</p>
+            <p class="path"><a href="templates/research-r/README.md">templates/research-r/</a></p>
+          </article>
+        </div>
+
+        <div class="flow" aria-label="指示が適用される流れ">
+          <div>Codex run開始</div>
+          <div>AGENTSを読む</div>
+          <div>skillと詳細文書を選ぶ</div>
+          <div>実行して検証する</div>
+        </div>
+
+        <h3>主要ディレクトリ</h3>
+        <div class="code-block"><pre><code>academic-agent-instructions/
+├── global/                 # グローバル指示の正本と詳細文書
+├── templates/research-r/   # Rプロジェクト用テンプレートとhook
+├── .agents/skills/         # リポジトリローカルskills
+├── scripts/                # 導入、検証、ロールバック
+├── AGENTS.md               # この配布リポジトリを保守する指示
+├── INSTALL.md              # 導入仕様
+├── README.md               # 概要
+└── MANUAL.html             # このマニュアル</code></pre></div>
+      </section>
+
+      <section id="quickstart">
+        <span class="eyebrow">02 Quick start</span>
+        <h2>グローバル指示を導入する</h2>
+        <p class="section-intro">
+          最初に導入先を検査し、dry runで変更予定を確認してから導入します。
+          導入元のcommitを記録するため、dry runとinstallの前にはこのリポジトリをcleanにしてください。
+        </p>
+        <div class="notice warning">
+          <strong>先に確認</strong>
+          未commitの編集がある場合は、commitするか別の安全な場所へ退避します。既存ファイルを無断で上書きする導入経路はありません。
+        </div>
+
+        <h3>macOS、Linux、WSL</h3>
+        <div class="code-block"><button class="copy" type="button">コピー</button><pre><code>bash scripts/manage-global.sh inspect
+bash scripts/manage-global.sh dry-run
+bash scripts/manage-global.sh install</code></pre></div>
+
+        <h3>Native Windows</h3>
+        <div class="code-block"><button class="copy" type="button">コピー</button><pre><code>&amp; .\scripts\manage-global.ps1 -Mode Inspect
+&amp; .\scripts\manage-global.ps1 -Mode DryRun
+&amp; .\scripts\manage-global.ps1 -Mode Install</code></pre></div>
+
+        <p>
+          既定の導入先は <code>$CODEX_HOME</code>、未設定時は <code>~/.codex</code> です。
+          WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。導入後は新しいCodex runを開始してください。
+        </p>
+      </section>
+
+      <section id="agents">
+        <span class="eyebrow">03 Instructions</span>
+        <h2>AGENTS.mdは何をするか</h2>
+        <p class="section-intro">
+          AGENTS.mdは、Codexが作業前に読む持続的な指示です。グローバル指示は共通方針を、プロジェクト側のAGENTS.mdはその場所に固有の規則を追加します。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>層</th><th>役割</th><th>このリポジトリでの例</th></tr></thead>
+            <tbody>
+              <tr><td>グローバル</td><td>全作業に共通する判断、安全、出力方針</td><td><a href="global/AGENTS.md.in">global/AGENTS.md.in</a></td></tr>
+              <tr><td>プロジェクト</td><td>特定リポジトリや技術環境の規則</td><td><a href="AGENTS.md">AGENTS.md</a>、<a href="templates/research-r/AGENTS.md">research-r/AGENTS.md</a></td></tr>
+              <tr><td>タスク</td><td>特定作業の手順、検証、成果物</td><td><a href=".agents/skills/">.agents/skills/</a></td></tr>
+              <tr><td>今回の依頼</td><td>ユーザーが明示した目的と制約</td><td>会話中の依頼</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>グローバル指示の方針</h3>
+        <ul>
+          <li>主張を論理、方法、再現性、代替説明から検討する。</li>
+          <li>読み取り、診断、変更を区別し、依頼範囲を不必要に広げない。</li>
+          <li>学術的な根拠、解析、執筆、図表の詳細は必要時にだけ読む。</li>
+          <li>生成後のグローバルAGENTSを8 KiB以下に保つ。</li>
+        </ul>
+
+        <h3>詳細文書の入口</h3>
+        <p>
+          <a href="global/docs/README.md">global/docs/README.md</a> がルーターです。
+          学術的姿勢、意思決定、安全、再現性、解析ワークフロー、研究根拠、Git、科学執筆、色、図表、instruction wiringを分類しています。
+          すべてを毎回読むのではなく、作業に直接関係する文書だけを選びます。
+        </p>
+      </section>
+
+      <section id="skills">
+        <span class="eyebrow">04 Skills</span>
+        <h2>skillsの選び方と使い方</h2>
+        <p class="section-intro">
+          skillは、特定作業の入口、禁止事項、実行手順、検証方法をまとめた再利用可能な指示です。
+          ユーザーがskill名を指定した場合、Codexはその <code>SKILL.md</code> を読み、記載された手順に従います。
+        </p>
+        <div class="notice warning">
+          <strong>グローバル導入とは別です</strong>
+          <code>manage-global</code> が導入するのはグローバルAGENTSと詳細文書です。skillsを他のリポジトリでも使う場合は、必要なskillを <code>$CODEX_HOME/skills</code> へコピーするかsymlinkで配置します。
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3><a href=".agents/skills/manage-academic-agent-instructions/SKILL.md">manage-academic-agent-instructions</a></h3>
+            <p>OSと導入先を判定し、inspect、dry-run、install、validate、rollbackを安全に案内します。</p>
+          </article>
+          <article class="card">
+            <h3><a href=".agents/skills/edit-xlsx-preserving-format/SKILL.md">edit-xlsx-preserving-format</a></h3>
+            <p>既存XLSXの書式と構造を保ちながら、指定セルや範囲を局所編集し、変更を監査します。</p>
+          </article>
+          <article class="card">
+            <h3><a href=".agents/skills/create-docx-redline-diff/SKILL.md">create-docx-redline-diff</a></h3>
+            <p>2つのWord原稿を比較し、細粒度の変更履歴を含むDOCXを作成します。</p>
+          </article>
+          <article class="card">
+            <h3>投稿前監査skills</h3>
+            <p>
+              <a href=".agents/skills/new-phytologist-submission-check/SKILL.md">New Phytologist</a>、
+              <a href=".agents/skills/mycorrhiza-submission-check/SKILL.md">Mycorrhiza</a>、
+              <a href=".agents/skills/annals-of-botany-submission-check/SKILL.md">Annals of Botany</a>、
+              <a href=".agents/skills/bmc-plant-biology-submission-check/SKILL.md">BMC Plant Biology</a>の原稿と投稿パッケージを誌別に監査します。
+            </p>
+          </article>
+          <article class="card">
+            <h3><a href=".agents/skills/journal-submission-shared/SKILL.md">journal-submission-shared</a></h3>
+            <p>4誌の投稿前監査が共有する契約、決定論的CLI、レポートテンプレートです。通常は誌別skillから呼び出します。</p>
+          </article>
+        </div>
+
+        <h3>依頼例</h3>
+        <div class="code-block"><pre><code>$edit-xlsx-preserving-format を使って、book.xlsx の Sheet1!D12 を更新して。
+
+$create-docx-redline-diff で original.docx と revised.docx を比較して。
+
+$new-phytologist-submission-check で投稿パッケージを監査して。</code></pre></div>
+        <p>
+          skillを使うときも、対象ファイル、期待する変更、出力先を明示すると誤解が減ります。
+          XLSX編集では計算式、結合セル、条件付き書式、マクロの有無も伝えると安全です。
+        </p>
+      </section>
+
+      <section id="research-r">
+        <span class="eyebrow">05 Research R</span>
+        <h2>研究用Rテンプレート</h2>
+        <p class="section-intro">
+          R固有の規則はグローバル指示へ混ぜず、必要なRプロジェクトにだけ配置します。
+          既存のAGENTS.md、設定、hookを上書きしないよう、導入先を先に確認してください。
+        </p>
+
+        <div class="cards">
+          <article class="card"><h3>コード</h3><p>tidyverseの書き方、Airによる整形、再現可能な入出力、解析スクリプトの構造を定めます。</p></article>
+          <article class="card"><h3>レポート</h3><p>Quarto、表、文献、実行環境、結果の記述をプロジェクトローカル文書へ分離します。</p></article>
+          <article class="card"><h3>作図</h3><p>PDFとSVGを併記し、同一寸法と明示的なgraphics deviceで保存する補助関数を提供します。</p></article>
+          <article class="card"><h3>Git</h3><p>同名SVGに差分がないPDFだけをcommit対象から外す、任意のpre-commit hookを提供します。</p></article>
+        </div>
+
+        <h3>導入後の代表的な確認</h3>
+        <div class="code-block"><button class="copy" type="button">コピー</button><pre><code>air format . --check
+Rscript scripts/check-figure-output.R --all
+Rscript scripts/check-figure-output.R --staged
+git status --short</code></pre></div>
+        <p>完全な配置手順とチェック項目は <a href="templates/research-r/README.md">research-r README</a> を正本としてください。</p>
+      </section>
+
+      <section id="hooks">
+        <span class="eyebrow">06 Hooks</span>
+        <h2>hookと作図補助の役割</h2>
+        <p class="section-intro">
+          hookはGit commit直前の選別を担当し、作図補助関数は出力形式とdeviceを固定します。
+          役割を分けることで、作図時の一貫性とGit差分の整理を両立します。
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <h3><a href="templates/research-r/hooks/pre-commit">pre-commit</a></h3>
+            <p>staged PDFと同名SVGの状態を調べ、SVG差分のないPDFをunstageします。作業ファイルは削除しません。</p>
+          </article>
+          <article class="card">
+            <h3><a href="templates/research-r/scripts/figure-output.R">figure-output.R</a></h3>
+            <p>同じplotを <code>cairo_pdf</code> と <code>svglite</code> で同寸法出力します。対象はPDFとSVGだけです。</p>
+          </article>
+          <article class="card">
+            <h3><a href="templates/research-r/scripts/check-figure-output.R">check-figure-output.R</a></h3>
+            <p><code>ggsave()</code> や直接device呼び出しなど、統一経路を回避するコードを構文的に検出します。</p>
+          </article>
+          <article class="card">
+            <h3><a href="templates/research-r/scripts/install-pdf-svg-hook.sh">hook installer</a></h3>
+            <p>既存pre-commitや <code>core.hooksPath</code> を検出した場合に停止し、無断上書きを防ぎます。</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>staged状態</th><th>hookの動作</th></tr></thead>
+            <tbody>
+              <tr><td>PDFと同名SVGの両方に差分がある</td><td>PDFをstagedのまま維持する</td></tr>
+              <tr><td>PDFだけに差分があり、同名SVGは追跡済みで差分がない</td><td>PDFだけをunstageする</td></tr>
+              <tr><td>PDFに同名SVGがない</td><td>PDFを変更しない</td></tr>
+              <tr><td>SVGが未追跡である</td><td>自動判断せず、PDFを変更しない</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice warning">
+          <strong>視覚的一致の検査ではありません</strong>
+          hookはGit差分の有無を見ます。PDFとSVGが視覚的に同じ内容か、フォントが正しいか、図として妥当かは別途確認してください。
+        </div>
+
+        <h3>hookを有効化する</h3>
+        <div class="code-block"><button class="copy" type="button">コピー</button><pre><code>bash scripts/install-pdf-svg-hook.sh
+git config --get core.hooksPath
+git status --short</code></pre></div>
+        <p>詳しい仕様は <a href="templates/research-r/docs/instruction/git-pdf-svg-hook.md">git-pdf-svg-hook.md</a> を参照してください。</p>
+      </section>
+
+      <section id="safety">
+        <span class="eyebrow">07 Safety</span>
+        <h2>導入、検証、ロールバック</h2>
+        <p class="section-intro">
+          管理スクリプトは、検査、変更予定の表示、導入、検証、復元を分離します。
+          symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では安全側に停止します。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>操作</th><th>ファイル変更</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td><code>inspect</code></td><td>なし</td><td>環境、導入先、既存ファイルの確認</td></tr>
+              <tr><td><code>dry-run</code></td><td>なし</td><td>実際の導入で何が起きるか確認</td></tr>
+              <tr><td><code>install</code></td><td>あり</td><td>退避を作り、グローバル指示と文書を導入</td></tr>
+              <tr><td><code>validate</code></td><td>なし</td><td>導入物、サイズ、参照、manifestを確認</td></tr>
+              <tr><td><code>rollback</code></td><td>あり</td><td>対応するbackupから導入前の状態へ復元</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block"><button class="copy" type="button">コピー</button><pre><code>bash scripts/manage-global.sh validate
+bash scripts/manage-global.sh rollback</code></pre></div>
+        <p>
+          installとrollbackは利用者の状態を変更します。Codexに実行させる場合は、対象パスと操作内容を確認してから明示的に許可してください。
+          backupの場所、カスタム <code>CODEX_HOME</code>、OS別の完全な手順は <a href="INSTALL.md">INSTALL.md</a> にあります。
+        </p>
+      </section>
+
+      <section id="maintenance">
+        <span class="eyebrow">08 Maintenance</span>
+        <h2>リポジトリを変更するときの確認</h2>
+        <p class="section-intro">
+          変更した境界に応じて検査を選びます。既存の利用者差分は混ぜず、意味的に原子的な単位でcommitします。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>変更対象</th><th>最低限の確認</th></tr></thead>
+            <tbody>
+              <tr><td>グローバルAGENTS、global/docs</td><td><code>scripts/check-global-distribution.sh</code></td></tr>
+              <tr><td>研究用Rテンプレート</td><td><code>templates/research-r/README.md</code> の検査一式</td></tr>
+              <tr><td>導入スクリプト</td><td>Bash版とPowerShell版のインターフェース、仮のCODEX_HOMEで導入と復元</td></tr>
+              <tr><td>skill</td><td>SKILL.mdの整合性、付属スクリプトのテスト、代表的な入力と異常系</td></tr>
+              <tr><td>HTMLマニュアル</td><td>HTML構文、相対リンク、外部依存がないこと、印刷表示</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block"><button class="copy" type="button">コピー</button><pre><code>bash scripts/check-global-distribution.sh
+git diff --check
+git status --short</code></pre></div>
+        <p>
+          完了報告には、変更内容、実行した検証、残る制約、新しいCodex runで確認すべき項目を含めます。
+          commitメッセージは作業手順ではなく、変更が必要だった理由を短く表します。
+        </p>
+      </section>
+
+      <section id="troubleshooting">
+        <span class="eyebrow">09 Troubleshooting</span>
+        <h2>よくある停止理由</h2>
+
+        <details>
+          <summary>dry-runやinstallがdirty worktreeで停止する</summary>
+          <div>配布元commitを正確に記録するための停止です。対象差分を確認し、必要なものだけcommitしてから再実行します。未追跡ファイルも確認してください。</div>
+        </details>
+        <details>
+          <summary>別プロジェクトでskillが見つからない</summary>
+          <div>リポジトリローカルskillは、このリポジトリを開いたときだけ自動検出されます。他の場所でも使うskillは <code>$CODEX_HOME/skills</code> へコピーするかsymlinkで導入し、新しいCodex runを開始します。</div>
+        </details>
+        <details>
+          <summary>hook installerが既存pre-commitを理由に停止する</summary>
+          <div>上書き事故を防ぐ正常な挙動です。既存hookの責務を確認し、必要なら内容を手動で統合します。自動的に置き換えないでください。</div>
+        </details>
+        <details>
+          <summary>check-figure-output.Rが直接保存を検出する</summary>
+          <div>PDFとSVGの統一出力を回避する呼び出しが存在します。通常は <code>figure-output.R</code> の補助関数へ寄せます。構文的な検査なので、動的呼び出しや視覚品質までは保証しません。</div>
+        </details>
+        <details>
+          <summary>Excel編集skillの監査がstatus 1になる</summary>
+          <div>書式、数式、結合セル、定義名など、許可していない差分が検出された可能性があります。成果物を採用せず、監査結果から差分範囲を特定してください。</div>
+        </details>
+        <details>
+          <summary>導入した指示が現在の会話に反映されない</summary>
+          <div>instruction chainはrun開始時に読み込まれます。validateを通した後、新しいCodex runを開始して確認してください。</div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    このマニュアルは利用者向けの案内です。挙動の正本は各AGENTS.md、SKILL.md、README、導入スクリプトにあります。
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let stored = null;
+      try { stored = localStorage.getItem("manual-theme"); } catch (_) {}
+      const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = stored || (preferredDark ? "dark" : "light");
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("manual-theme", next); } catch (_) {}
+      });
+
+      document.getElementById("print-page").addEventListener("click", () => window.print());
+
+      document.querySelectorAll(".copy").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const code = button.parentElement.querySelector("code").innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            const original = button.textContent;
+            button.textContent = "コピー済み";
+            window.setTimeout(() => { button.textContent = original; }, 1400);
+          } catch (_) {
+            button.textContent = "選択してコピー";
+          }
+        });
+      });
+
+      window.addEventListener("beforeprint", () => {
+        document.querySelectorAll("details").forEach((item) => { item.open = true; });
+      });
+    })();
+  </script>
+</body>
+</html>

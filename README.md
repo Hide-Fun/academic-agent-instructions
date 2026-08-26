@@ -4,6 +4,8 @@
 
 すべてのプロジェクトに共通する学術的な判断基準を、軽量なグローバル指示として提供します。R、tidyverse、Quarto、Air、ggplot2 に固有の規則は研究用 R プロジェクトテンプレートへ分離しているため、必要な環境でだけ有効化できます。
 
+リポジトリ全体の構成、AGENTS、skill、hook、導入とロールバックは、standalone HTML の [`MANUAL.html`](MANUAL.html) で確認できます。
+
 ## 特徴
 
 - 主張や論文を、論理、方法、再現性、代替説明の観点から批判的に検討する。
@@ -21,6 +23,7 @@
 | [`templates/research-r/`](templates/research-r/) | 研究用 R プロジェクト向けのローカル指示、Air 設定、Git hook |
 | [`.agents/skills/manage-academic-agent-instructions/`](.agents/skills/manage-academic-agent-instructions/) | 実行環境と導入先を確認し、適切な管理操作を選ぶリポジトリローカル skill |
 | [`.agents/skills/create-docx-redline-diff/`](.agents/skills/create-docx-redline-diff/) | 2つの Word 原稿を比較し、細粒度の変更履歴付き DOCX を作成する skill |
+| [`.agents/skills/edit-xlsx-preserving-format/`](.agents/skills/edit-xlsx-preserving-format/) | 既存 XLSX の書式と構造を保ちながら局所編集する skill |
 | [`.agents/skills/new-phytologist-submission-check/`](.agents/skills/new-phytologist-submission-check/) | New Phytologist の原稿・Supporting Information・投稿パッケージを監査する skill |
 | [`.agents/skills/mycorrhiza-submission-check/`](.agents/skills/mycorrhiza-submission-check/) | Mycorrhiza の原稿・ESM・Online Resource を監査する skill |
 | [`.agents/skills/annals-of-botany-submission-check/`](.agents/skills/annals-of-botany-submission-check/) | Annals of Botany の原稿・補足資料・段階別投稿パッケージを監査する skill |
