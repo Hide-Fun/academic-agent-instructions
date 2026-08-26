@@ -3,18 +3,23 @@
 この文書は、`ggplot2`を中心とする最終図の実装規則を扱います。
 図の選択と共通原則は `docs/instruction/visualization.md`、論文内での役割は `scientific-paper-figure-table-design.md`、配色判断は `color-selection-guidelines.md` を優先してください。
 
-## 比較可能性
+## パネル図の合成
 
 直接比較する図とパネルでは、軸範囲と変換、因子順、カテゴリラベル、色、凡例、facet、注釈を揃えます。
 異なるスケールや順序が必要な場合は、違いと理由をコード上で確認できるようにしてください。
 
 似た単独図を複数残すより、比較を支えるパネル図を優先します。
-複数の`ggplot`を結合するときは原則として`patchwork`を使い、列数、相対幅、相対高さ、guide集約を`plot_layout()`で明示します。
+複数の`ggplot`を結合するときは原則として`patchwork`を使います。
 
-```r
-combined_plot <- (p_left | p_right) +
-  patchwork::plot_layout(widths = c(1.2, 1), guides = "collect")
-```
+- 合成式を名前付きオブジェクトへ代入し、そのオブジェクトを保存する。
+- 複雑な`|`と`/`の合成は括弧でグループ化する。
+- 列数、相対幅、相対高さ、guide集約を`plot_layout()`で明示する。
+- パネルタグは`plot_annotation()`で付け、本文の説明順と一致させる。
+- 全パネルへ同じthemeを適用する場合は、`+ theme()`ではなくpatchworkの`&`を使う。
+- `guides = "collect"`はscaleと凡例の意味が一致する場合だけ使う。
+- guide集約後に凡例の重複、欠落、順序、位置を確認する。
+
+実装例は`docs/instruction/visualization.md`の「パネル結合」を使います。
 
 画像編集ソフトによる結合は、コードで再現できない出版上の制約がある場合に限ります。
 
@@ -85,28 +90,18 @@ ggplot2::guides(
 ## 保存と出力確認
 
 幅、高さ、単位、deviceを明示し、ラスターではdpiも指定します。
-最終図は投稿規定の掲載実寸で保存し、下流制約がなければ同じplot objectから同名のPDFとSVGを作ります。
+最終図は投稿規定の掲載実寸で保存し、下流制約がなければ同じ完成plot objectから同名のPDFとSVGを作ります。
 安定した説明的なファイル名と予測可能な出力先を使い、下流用途のない類似版を増やしません。
-
-```r
-save_figure <- function(plot, stem, width, height) {
-  ggplot2::ggsave(
-    paste0(stem, ".pdf"), plot,
-    width = width, height = height, units = "mm",
-    device = grDevices::cairo_pdf
-  )
-  ggplot2::ggsave(
-    paste0(stem, ".svg"), plot,
-    width = width, height = height, units = "mm",
-    device = svglite::svglite
-  )
-}
-```
+`ggsave()`の既定のlast plotへ依存せず、`plot =`へ単独図または完成patchworkを必ず渡します。
+結合図の幅と高さは各panelではなく構成全体の寸法として指定し、PDFとSVGで同じ値を使います。
+保存には`docs/instruction/visualization.md`の`save_figure()`を使います。
 
 投稿先が未定の場合の幅の目安は、1カラム80–90 mm、1.5カラム120–140 mm、2カラム160–180 mmです。
 ラスター画像は投稿規定を優先し、写真と顕微鏡画像は300 dpi、線画と混在画像は600 dpiを起点にします。
+ラスター出力では`dpi`とdeviceを明示し、`limitsize = FALSE`は大判図が必要な理由を確認した場合だけ使います。
 
 PDFとSVGを開き、フォント、italic、bold、透過、凡例、軸、ラベル欠け、パネル間隔、線幅を確認します。
+完成patchworkでは、全体寸法、相対幅、相対高さ、パネルタグ、集約凡例も確認します。
 必要ならSVGを一時PNGへレンダリングし、確認用PNGは下流用途がない限りGitへ追加しません。
 Word、Illustrator、PowerPointでの事後修正を前提にしないでください。
 

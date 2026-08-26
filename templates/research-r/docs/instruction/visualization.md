@@ -30,26 +30,47 @@
 - グレースケールと色覚多様性の条件で主要な結論が残るか確認する。
 - 背景情報は低彩度またはグレーにし、主結果との視覚階層を作る。
 
-## PDFとSVG
+## パネル結合
 
-下流制約がなければ、同じplot objectをPDFとSVGへ保存します。
+複数の`ggplot`は原則として`patchwork`で結合し、完成した構成を名前付きオブジェクトへ保存します。
+`plot_layout()`で幅、高さ、凡例集約を、`plot_annotation()`でパネルタグを明示してください。
+全パネルへ共通テーマを適用する場合は、patchworkの`&`演算子を使います。
 
 ```r
-save_figure <- function(plot, stem, width, height) {
+combined_plot <- (
+  (p_left | p_right) +
+    patchwork::plot_layout(widths = c(1.2, 1), guides = "collect") +
+    patchwork::plot_annotation(tag_levels = "A")
+) &
+  ggplot2::theme(legend.position = "bottom")
+```
+
+`guides = "collect"`はscaleと凡例の意味が一致する場合だけ使い、集約後の重複、欠落、順序を確認します。
+
+## PDFとSVG
+
+下流制約がなければ、同じ完成plot objectを同じ全体寸法のPDFとSVGへ保存します。
+`ggsave()`では`plot`、幅、高さ、単位、deviceを省略しません。
+論文図の寸法は`mm`を既定とします。
+
+```r
+save_figure <- function(plot, stem, width_mm, height_mm) {
+  dir.create(dirname(stem), recursive = TRUE, showWarnings = FALSE)
+
   ggplot2::ggsave(
     filename = paste0(stem, ".pdf"),
     plot = plot,
-    width = width,
-    height = height,
-    units = "in",
+    width = width_mm,
+    height = height_mm,
+    units = "mm",
     device = grDevices::cairo_pdf
   )
   ggplot2::ggsave(
     filename = paste0(stem, ".svg"),
     plot = plot,
-    width = width,
-    height = height,
-    units = "in",
+    width = width_mm,
+    height = height_mm,
+    units = "mm",
     device = svglite::svglite
   )
 }
@@ -64,6 +85,7 @@ save_figure <- function(plot, stem, width, height) {
 - PDFとSVGの両方でフォント、italic、bold、透明度、凡例、軸、ラベル欠けを確認する。
 - 必要なら一時PNGへrenderして視覚確認し、下流用途がなければGitへ追加しない。
 - 複数panelでは軸範囲、パネル順、タグ、余白、本文の説明順を揃える。
+- 結合図では、構成全体の寸法、凡例位置、パネル比がPDFとSVGで一致するか確認する。
 - captionだけで対象、条件、統計量、不確実性、符号の意味が最低限分かるようにする。
 
 ## 表
