@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.1",
+  "journal": "New Phytologist",
+  "default_article_type_candidate": "Full Paper",
+  "article_type_candidates": [
+    "Full Paper",
+    "Rapid Report",
+    "Review",
+    "Viewpoint",
+    "Letter"
+  ],
+  "official_sources": [
+    {
+      "url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "page_title": "Author Guidelines - New Phytologist"
+    },
+    {
+      "url": "https://www.newphytologist.com/authors",
+      "page_title": "Author Guidelines - New Phytologist Foundation"
+    }
+  ],
+  "checks": [
+    {
+      "id": "nph.article-type",
+      "type": "manifest_fields",
+      "category": "submission",
+      "rule_strength": "MUST",
+      "requirement": "The article type must be explicitly identified before article-type-specific checks are finalized.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "fields": [
+        "article_type"
+      ]
+    },
+    {
+      "id": "nph.title-page-core",
+      "type": "manifest_fields",
+      "category": "title-page",
+      "rule_strength": "MUST",
+      "requirement": "Record the title, authors, affiliations, corresponding author, and corresponding-author email.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "fields": [
+        "manuscript.title",
+        "authors",
+        "affiliations",
+        "manuscript.title_page_fields.corresponding_author",
+        "manuscript.title_page_fields.corresponding_author_email"
+      ]
+    },
+    {
+      "id": "nph.section-order",
+      "type": "section_order",
+      "category": "structure",
+      "rule_strength": "MUST",
+      "requirement": "Use the required Full Paper section order.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "sections": [
+        "Summary",
+        "Introduction",
+        "Materials and Methods",
+        "Results",
+        "Discussion",
+        "Acknowledgements",
+        "Competing interests",
+        "Author contributions",
+        "Data availability",
+        "References"
+      ]
+    },
+    {
+      "id": "nph.summary-word-limit",
+      "type": "section_word_count",
+      "category": "summary",
+      "rule_strength": "MUST",
+      "requirement": "The Summary must not exceed 200 words.",
+      "source_url": "https://www.newphytologist.com/authors",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "section": "Summary",
+      "max": 200
+    },
+    {
+      "id": "nph.summary-four-bullets",
+      "type": "section_bullet_count",
+      "category": "summary",
+      "rule_strength": "MUST",
+      "requirement": "The Summary must contain exactly four bullet points.",
+      "source_url": "https://www.newphytologist.com/authors",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "section": "Summary",
+      "count": 4
+    },
+    {
+      "id": "nph.summary-no-citations",
+      "type": "section_no_citations",
+      "category": "summary",
+      "rule_strength": "MUST",
+      "requirement": "The Summary must not contain citations.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "section": "Summary"
+    },
+    {
+      "id": "nph.summary-functions",
+      "type": "manual_confirmation",
+      "category": "summary",
+      "rule_strength": "MUST",
+      "requirement": "The four Summary bullets collectively cover rationale, methods, principal results, and main conclusion.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "confirmation_field": "author_confirmations.new_phytologist_summary_functions",
+      "expected": true,
+      "observed": "The semantic roles of the four Summary bullets require author review.",
+      "required_action": "Confirm that the Summary covers rationale, methods, principal results, and conclusion."
+    },
+    {
+      "id": "nph.title-target",
+      "type": "title_chars",
+      "category": "title-page",
+      "rule_strength": "SHOULD",
+      "requirement": "The title should be concise and approximately 130 characters including spaces.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "target": 130
+    },
+    {
+      "id": "nph.keywords-count",
+      "type": "keywords_count",
+      "category": "title-page",
+      "rule_strength": "MUST",
+      "requirement": "Provide five to eight keywords.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "min": 5,
+      "max": 8
+    },
+    {
+      "id": "nph.keywords-alphabetical",
+      "type": "keywords_alphabetical",
+      "category": "title-page",
+      "rule_strength": "MUST",
+      "requirement": "List keywords alphabetically.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true
+    },
+    {
+      "id": "nph.main-text-budget",
+      "type": "main_text_words",
+      "category": "budget",
+      "rule_strength": "SHOULD",
+      "requirement": "A Full Paper is usually in the region of 6,500–7,500 words.",
+      "source_url": "https://www.newphytologist.com/authors",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "sections": [
+        "Introduction",
+        "Materials and Methods",
+        "Results",
+        "Discussion"
+      ],
+      "min": 6500,
+      "max": 7500
+    },
+    {
+      "id": "nph.display-item-budget",
+      "type": "display_items",
+      "category": "budget",
+      "rule_strength": "SHOULD",
+      "requirement": "A Full Paper usually contains six to eight display items.",
+      "source_url": "https://www.newphytologist.com/authors",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "min": 6,
+      "max": 8
+    },
+    {
+      "id": "nph.discussion-ratio",
+      "type": "section_ratio",
+      "category": "budget",
+      "rule_strength": "SHOULD",
+      "requirement": "The Discussion should not exceed 30% of the counted main-text word total.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "denominator_sections": [
+        "Introduction",
+        "Materials and Methods",
+        "Results",
+        "Discussion"
+      ],
+      "max": 0.3,
+      "numerator_section": "Discussion"
+    },
+    {
+      "id": "nph.title-page-counts",
+      "type": "manifest_fields",
+      "category": "title-page",
+      "rule_strength": "MUST",
+      "requirement": "The title page must record section word counts and counts of figures, colour figures, tables, and Supporting Information items.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "article_types": [
+        "Full Paper"
+      ],
+      "fields": [
+        "manuscript.title_page_fields.introduction_word_count",
+        "manuscript.title_page_fields.materials_and_methods_word_count",
+        "manuscript.title_page_fields.results_word_count",
+        "manuscript.title_page_fields.discussion_word_count",
+        "manuscript.title_page_fields.figure_count",
+        "manuscript.title_page_fields.colour_figure_count",
+        "manuscript.title_page_fields.table_count",
+        "manuscript.title_page_fields.supporting_information_count"
+      ]
+    },
+    {
+      "id": "nph.data-availability",
+      "type": "data_availability",
+      "category": "data-availability",
+      "rule_strength": "MUST",
+      "requirement": "Include a Data availability section and identify repositories or access conditions where applicable.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "section": "Data availability",
+      "repository_expected_field": "study_features.community_repository_expected"
+    },
+    {
+      "id": "nph.supporting-metadata",
+      "type": "collection_fields",
+      "category": "supporting-information",
+      "rule_strength": "MUST",
+      "requirement": "Every Supporting Information submission unit must have a filename, format, journal label, and caption or description.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "collection": "supplementary_files",
+      "allow_empty": true,
+      "fields": [
+        "filename",
+        "format",
+        "journal_label",
+        "caption"
+      ]
+    },
+    {
+      "id": "nph.supporting-contained-items",
+      "type": "manual_confirmation",
+      "category": "supporting-information",
+      "rule_strength": "MUST",
+      "requirement": "Every submitted Supporting Information file and every contained Table/Figure/Methods/Notes S item must be listed and mapped.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true,
+      "condition_field": "author_confirmations.has_supplementary_information",
+      "confirmation_field": "author_confirmations.new_phytologist_supporting_manifest_complete",
+      "expected": true,
+      "observed": "Completeness of the Supporting Information manifest requires cross-file review.",
+      "required_action": "Confirm that every submitted unit and every contained S item is represented in the manifest."
+    },
+    {
+      "id": "nph.central-claim-placement",
+      "type": "central_claim_supplement",
+      "category": "editorial-risk",
+      "rule_strength": "EDITORIAL_RISK",
+      "requirement": "Supporting Information must not contain the only evidence for a central claim.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true
+    },
+    {
+      "id": "nph.transcriptome-functional-support",
+      "type": "transcriptome_risk",
+      "category": "editorial-risk",
+      "rule_strength": "EDITORIAL_RISK",
+      "requirement": "Transcriptome or microarray data used as a primary evidentiary basis should be supported by detailed functional analysis and biological interpretation.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "snapshot_required": true
+    },
+    {
+      "id": "nph.scope-generality-novelty",
+      "type": "manual_confirmation",
+      "category": "editorial-risk",
+      "rule_strength": "EDITORIAL_RISK",
+      "requirement": "Assess journal scope, generality, novelty, and likely interest separately from formal compliance.",
+      "source_url": "https://www.newphytologist.com/authors",
+      "snapshot_required": true,
+      "confirmation_field": "author_confirmations.new_phytologist_editorial_risk_reviewed",
+      "expected": true,
+      "observed": "Scope, generality, novelty, and interest are editorial judgments.",
+      "required_action": "Record a concise editorial-risk note without treating it as formal noncompliance."
+    }
+  ],
+  "budget": [
+    {
+      "item": "Main-text words",
+      "rule_strength": "SHOULD",
+      "target": "6,500–7,500",
+      "notes": "Ordinary Full Paper range; do not treat an exceedance as automatic rejection.",
+      "source_url": "https://www.newphytologist.com/authors"
+    },
+    {
+      "item": "Display items",
+      "rule_strength": "SHOULD",
+      "target": "6–8",
+      "notes": "Figures plus main tables.",
+      "source_url": "https://www.newphytologist.com/authors"
+    },
+    {
+      "item": "Summary",
+      "rule_strength": "MUST",
+      "target": "≤200 words; 4 bullets; no citations",
+      "notes": "Verify all four semantic functions manually.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines"
+    },
+    {
+      "item": "Discussion",
+      "rule_strength": "SHOULD",
+      "target": "≤30% of counted main text",
+      "notes": "Report as a budget risk rather than an automatic rejection.",
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines"
+    }
+  ],
+  "inventory_profiles": [
+    {
+      "name": "initial",
+      "description": "Files marked for initial submission. Verify the live submission portal before upload.",
+      "include_roles": [
+        "SUBMIT"
+      ]
+    },
+    {
+      "name": "revision",
+      "description": "Files marked for a revision or resubmission.",
+      "include_roles": [
+        "SUBMIT"
+      ]
+    },
+    {
+      "name": "final",
+      "description": "Editable and production-ready files marked for final submission.",
+      "include_roles": [
+        "SUBMIT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+interface:
+  display_name: "New Phytologist Submission Check"
+  short_description: "Audit New Phytologist files"
+  default_prompt: "Audit this manuscript and supporting files for New Phytologist using current official rules; do not invent missing information."
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true

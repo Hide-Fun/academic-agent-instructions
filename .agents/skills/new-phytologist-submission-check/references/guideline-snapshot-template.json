@@ -1,0 +1,245 @@
+{
+  "journal": "New Phytologist",
+  "article_type": "unknown",
+  "retrieved_at": null,
+  "sources": [
+    {
+      "url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "page_title": "Author Guidelines - New Phytologist",
+      "retrieved_at": null,
+      "status": "FAILED",
+      "content_hash": null,
+      "notes": "Replace with a runtime inspection record from the official guideline."
+    },
+    {
+      "url": "https://www.newphytologist.com/authors",
+      "page_title": "Author Guidelines - New Phytologist Foundation",
+      "retrieved_at": null,
+      "status": "FAILED",
+      "content_hash": null,
+      "notes": "Replace with a runtime inspection record from the official guideline."
+    }
+  ],
+  "rules": [
+    {
+      "id": "nph.article-type",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "The article type must be explicitly identified before article-type-specific checks are finalized.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.title-page-core",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "Record the title, authors, affiliations, corresponding author, and corresponding-author email.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.section-order",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "Use the required Full Paper section order.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.summary-word-limit",
+      "verified": false,
+      "source_url": "https://www.newphytologist.com/authors",
+      "section": null,
+      "paraphrase": "The Summary must not exceed 200 words.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.summary-four-bullets",
+      "verified": false,
+      "source_url": "https://www.newphytologist.com/authors",
+      "section": null,
+      "paraphrase": "The Summary must contain exactly four bullet points.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.summary-no-citations",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "The Summary must not contain citations.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.summary-functions",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "The four Summary bullets collectively cover rationale, methods, principal results, and main conclusion.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.title-target",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "The title should be concise and approximately 130 characters including spaces.",
+      "rule_strength": "SHOULD",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.keywords-count",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "Provide five to eight keywords.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.keywords-alphabetical",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "List keywords alphabetically.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.main-text-budget",
+      "verified": false,
+      "source_url": "https://www.newphytologist.com/authors",
+      "section": null,
+      "paraphrase": "A Full Paper is usually in the region of 6,500–7,500 words.",
+      "rule_strength": "SHOULD",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.display-item-budget",
+      "verified": false,
+      "source_url": "https://www.newphytologist.com/authors",
+      "section": null,
+      "paraphrase": "A Full Paper usually contains six to eight display items.",
+      "rule_strength": "SHOULD",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.discussion-ratio",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "The Discussion should not exceed 30% of the counted main-text word total.",
+      "rule_strength": "SHOULD",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.title-page-counts",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "The title page must record section word counts and counts of figures, colour figures, tables, and Supporting Information items.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.data-availability",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "Include a Data availability section and identify repositories or access conditions where applicable.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.supporting-metadata",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "Every Supporting Information submission unit must have a filename, format, journal label, and caption or description.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.supporting-contained-items",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "Every submitted Supporting Information file and every contained Table/Figure/Methods/Notes S item must be listed and mapped.",
+      "rule_strength": "MUST",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.central-claim-placement",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "Supporting Information must not contain the only evidence for a central claim.",
+      "rule_strength": "EDITORIAL_RISK",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.transcriptome-functional-support",
+      "verified": false,
+      "source_url": "https://nph.onlinelibrary.wiley.com/hub/journal/14698137/about/author-guidelines",
+      "section": null,
+      "paraphrase": "Transcriptome or microarray data used as a primary evidentiary basis should be supported by detailed functional analysis and biological interpretation.",
+      "rule_strength": "EDITORIAL_RISK",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    },
+    {
+      "id": "nph.scope-generality-novelty",
+      "verified": false,
+      "source_url": "https://www.newphytologist.com/authors",
+      "section": null,
+      "paraphrase": "Assess journal scope, generality, novelty, and likely interest separately from formal compliance.",
+      "rule_strength": "EDITORIAL_RISK",
+      "override": null,
+      "conflict": false,
+      "notes": "Verify against the current official guideline before audit completion."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+interface:
+  display_name: "BMC Plant Biology Submission Check"
+  short_description: "Audit BMC Plant Biology files"
+  default_prompt: "Audit this Research Article and Additional files for BMC Plant Biology using current official rules."
+policy:
+  products:
+    - CHAT
+    - CODEX
+  allow_implicit_invocation: true

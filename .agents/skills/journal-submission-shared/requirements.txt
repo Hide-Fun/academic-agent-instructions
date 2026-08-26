@@ -1,0 +1,4 @@
+# Manuscript auditing uses the Python standard library only.
+# Supplementary workbook build/verification accepts artifact_tool or the
+# artifact_tool_v2 module bundled with current Codex spreadsheet runtimes.
+artifact_tool

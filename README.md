@@ -21,6 +21,11 @@
 | [`templates/research-r/`](templates/research-r/) | 研究用 R プロジェクト向けのローカル指示、Air 設定、Git hook |
 | [`.agents/skills/manage-academic-agent-instructions/`](.agents/skills/manage-academic-agent-instructions/) | 実行環境と導入先を確認し、適切な管理操作を選ぶリポジトリローカル skill |
 | [`.agents/skills/create-docx-redline-diff/`](.agents/skills/create-docx-redline-diff/) | 2つの Word 原稿を比較し、細粒度の変更履歴付き DOCX を作成する skill |
+| [`.agents/skills/new-phytologist-submission-check/`](.agents/skills/new-phytologist-submission-check/) | New Phytologist の原稿・Supporting Information・投稿パッケージを監査する skill |
+| [`.agents/skills/mycorrhiza-submission-check/`](.agents/skills/mycorrhiza-submission-check/) | Mycorrhiza の原稿・ESM・Online Resource を監査する skill |
+| [`.agents/skills/annals-of-botany-submission-check/`](.agents/skills/annals-of-botany-submission-check/) | Annals of Botany の原稿・補足資料・段階別投稿パッケージを監査する skill |
+| [`.agents/skills/bmc-plant-biology-submission-check/`](.agents/skills/bmc-plant-biology-submission-check/) | BMC Plant Biology の原稿・Additional file・投稿パッケージを監査する skill |
+| [`.agents/skills/journal-submission-shared/`](.agents/skills/journal-submission-shared/) | 4誌別投稿監査 skill が共有する決定論的 CLI、契約、テンプレート |
 | [`scripts/`](scripts/) | 配布物の検査、導入、検証、退避、ロールバックを行う OS 別スクリプト |
 | [`INSTALL.md`](INSTALL.md) | 導入条件、OS 別手順、ロールバックの詳細 |
 

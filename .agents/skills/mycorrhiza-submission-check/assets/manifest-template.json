@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.1",
+  "journal": "Mycorrhiza",
+  "article_type": "unknown",
+  "article_type_candidates": [
+    "Original Paper",
+    "Review",
+    "Short Note",
+    "Comment",
+    "Newscorner"
+  ],
+  "submission_stage": "initial",
+  "project_root": ".",
+  "manuscript": {
+    "source": null,
+    "delivery_role": "SUBMIT",
+    "stages": [
+      "initial",
+      "revision",
+      "final"
+    ],
+    "rendered_pdf": null,
+    "rendered_pdf_delivery_role": "PROVENANCE_ONLY",
+    "rendered_pdf_stages": [
+      "initial"
+    ],
+    "rendered_page_count": null,
+    "title": null,
+    "running_title": null,
+    "keywords": [],
+    "title_page_fields": {
+      "article_type": null,
+      "title": null,
+      "authors": null,
+      "affiliations": null,
+      "corresponding_author": null,
+      "corresponding_author_email": null,
+      "introduction_word_count": null,
+      "materials_and_methods_word_count": null,
+      "results_word_count": null,
+      "discussion_word_count": null,
+      "figure_count": null,
+      "colour_figure_count": null,
+      "table_count": null,
+      "supporting_information_count": null
+    },
+    "portal_fields": {}
+  },
+  "authors": [],
+  "affiliations": [],
+  "scientific_names": [],
+  "focal_plant_names": [],
+  "cover_letter": {
+    "filename": null,
+    "present": "unknown",
+    "delivery_role": "SUBMIT",
+    "stages": [
+      "initial",
+      "revision"
+    ]
+  },
+  "reviewers": [],
+  "figures": [],
+  "main_tables": [],
+  "supplementary_files": [],
+  "bibliography": {
+    "path": null,
+    "format": null,
+    "delivery_role": "PROVENANCE_ONLY"
+  },
+  "repositories": [],
+  "study_features": {
+    "transcriptome_primary": "unknown",
+    "functional_analysis": "unknown",
+    "biological_validation": "unknown",
+    "central_claim_only_in_supplement": "unknown",
+    "community_repository_expected": "unknown",
+    "uses_si_units": "unknown",
+    "ai_scientific_tool": "unknown"
+  },
+  "ai_use": {
+    "declared_by_author": "unknown",
+    "purposes": [],
+    "disclosure_locations": []
+  },
+  "author_confirmations": {
+    "article_type_confirmed": "unknown",
+    "has_supplementary_information": "unknown",
+    "new_phytologist_summary_functions": "unknown",
+    "new_phytologist_supporting_manifest_complete": "unknown",
+    "new_phytologist_editorial_risk_reviewed": "unknown",
+    "mycorrhiza_orcids_checked": "unknown",
+    "mycorrhiza_acknowledgements_on_title_page": "unknown",
+    "mycorrhiza_supplement_proofed": "unknown",
+    "aob_grouped_supplement_used": "unknown",
+    "aob_grouped_supplement_contents_complete": "unknown",
+    "aob_supplement_first_use_checked": "unknown",
+    "aob_dataset_citations_complete": "unknown",
+    "aob_cover_letter_complete": "unknown",
+    "aob_reviewer_independence_checked": "unknown",
+    "aob_ai_scientific_methods_disclosure": "unknown",
+    "bmc_study_design_title_checked": "unknown",
+    "bmc_table_placement_checked": "unknown",
+    "bmc_dataset_citations_complete": "unknown",
+    "bmc_llm_not_listed_as_author": "unknown",
+    "bmc_cover_letter_complete": "unknown",
+    "aob_related_sections_checked": "unknown",
+    "aob_initial_package_complete": "unknown",
+    "mycorrhiza_competing_interests_na": "unknown",
+    "mycorrhiza_author_contributions_na": "unknown",
+    "mycorrhiza_data_availability_na": "unknown",
+    "bmc_ethics_na": "unknown",
+    "bmc_consent_na": "unknown",
+    "bmc_data_availability_na": "unknown",
+    "bmc_competing_interests_na": "unknown",
+    "bmc_funding_na": "unknown",
+    "bmc_authors_contributions_na": "unknown",
+    "bmc_acknowledgements_na": "unknown"
+  }
+}

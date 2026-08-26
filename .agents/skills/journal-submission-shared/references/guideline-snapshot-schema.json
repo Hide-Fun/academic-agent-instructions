@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Journal guideline snapshot",
+  "type": "object",
+  "required": ["journal", "article_type", "retrieved_at", "sources", "rules"],
+  "properties": {
+    "journal": {"type": "string"},
+    "article_type": {"type": "string"},
+    "retrieved_at": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "page_title", "retrieved_at", "status"],
+        "properties": {
+          "url": {"type": "string"},
+          "page_title": {"type": "string"},
+          "retrieved_at": {"type": "string"},
+          "status": {"enum": ["VERIFIED", "PARTIAL", "FAILED"]},
+          "content_hash": {"type": ["string", "null"]},
+          "notes": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "verified", "source_url"],
+        "properties": {
+          "id": {"type": "string"},
+          "verified": {"type": "boolean"},
+          "source_url": {"type": "string"},
+          "section": {"type": ["string", "null"]},
+          "paraphrase": {"type": ["string", "null"]},
+          "rule_strength": {"enum": ["MUST", "SHOULD", "ADVISORY", "EDITORIAL_RISK"]},
+          "override": {"type": ["object", "null"]},
+          "conflict": {"type": "boolean"},
+          "notes": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
