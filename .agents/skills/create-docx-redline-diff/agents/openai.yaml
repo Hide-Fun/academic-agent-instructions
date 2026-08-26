@@ -1,0 +1,4 @@
+interface:
+  display_name: "DOCX 差分変更履歴"
+  short_description: "2つのWord原稿からスポット変更履歴付きDOCXを作成"
+  default_prompt: "Use $create-docx-redline-diff to align and compare two Word manuscripts immediately, including added paragraphs and citation changes with the current Word user name."
