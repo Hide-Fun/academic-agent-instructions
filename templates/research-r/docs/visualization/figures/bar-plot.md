@@ -75,7 +75,7 @@ p <- ggplot(
   aes(x = value, y = bar_label, fill = fill_label)
 ) +
   geom_col(
-    position = "fill",
+    position = position_fill(reverse = TRUE),
     width = 0.82,
     colour = "black",
     linewidth = 0.2
@@ -83,7 +83,7 @@ p <- ggplot(
   scale_x_continuous(
     labels = percent_format(accuracy = 1),
     breaks = seq(0, 1, by = 0.25),
-    limits = c(0, 1)
+    expand = expansion(mult = 0)
   ) +
   scale_fill_manual(
     values = fill_colors,
@@ -92,7 +92,7 @@ p <- ggplot(
   )
 ```
 
-`position = "fill"`を使う場合も、元の分母と除外条件をコードから追跡できるようにします。
+`position_fill()`を使う場合も、元の分母と除外条件をコードから追跡できるようにします。
 
 ## 確認項目
 

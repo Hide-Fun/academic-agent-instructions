@@ -113,7 +113,7 @@ p <- ggtree(tree_rooted) +
   geom_treescale(width = 0.1) +
   coord_cartesian(clip = "off") +
   scale_x_continuous(
-    expand = expansion(mult = c(0.02, 0.55))
+    expand = expansion(mult = c(0.02, 0.90))
   )
 ```
 

@@ -38,7 +38,11 @@ delta値とenrichment factorを同じ軸名やキャプション表現で混同�
 labs(
   x = label_isotope(13, "C", "delta", is_markdown = TRUE),
   y = label_isotope(15, "N", "delta", is_markdown = TRUE)
-)
+) +
+  theme(
+    axis.title.x = element_marquee(),
+    axis.title.y = element_marquee(angle = 90)
+  )
 ```
 
 比較するパネルでは、全データから共通のx軸とy軸のlimitsとbreaksを作り、同じアスペクト比を使います。
@@ -77,11 +81,25 @@ label_data <- plot_data |>
     d13c = mean(d13c, na.rm = TRUE),
     d15n = mean(d15n, na.rm = TRUE),
     .by = label
+  ) |>
+  mutate(
+    label_span = diff(range(d13c)),
+    label_hjust = if_else(
+      label_span == 0,
+      0.5,
+      (d13c - min(d13c)) / label_span
+    ),
+    label_x = d13c + 0.5 * (1 - 2 * label_hjust)
   )
 
 p + geom_marquee(
   data = label_data,
-  aes(x = d13c + 0.5, y = d15n + 0.5, label = label)
+  aes(
+    x = label_x,
+    y = d15n + 0.5,
+    label = label,
+    hjust = label_hjust
+  )
 )
 ```
 

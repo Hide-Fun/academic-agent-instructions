@@ -18,6 +18,32 @@ UpSet plot では、次をコード上で明示してください。
 - 空集合や欠測の扱い
 - 色、ラベル、注釈の意味
 
+## 最小実装
+
+使用する集合と表示数をスクリプト上部で定義し、既定の`group`ではなく集合軸の意味を`name`へ指定します。
+
+```r
+library(ComplexUpset)
+library(ggplot2)
+
+set_columns <- c("Root", "Leaf", "Flower", "Seed")
+
+p <- upset(
+  membership_data,
+  intersect = set_columns,
+  name = "Set membership",
+  n_intersections = 10,
+  min_size = 1,
+  sort_sets = FALSE,
+  sort_intersections_by = c("degree", "cardinality"),
+  base_annotations = list(
+    "Intersection size" = intersection_size(counts = TRUE)
+  )
+)
+```
+
+`membership_data`の集合列はlogicalとして用意し、NAをFALSEへ変換するか除外するかを作図前に明示してください。
+
 ## チェックリスト
 
 - `ComplexUpset` で実装しているか。
