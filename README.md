@@ -21,6 +21,7 @@
 | [`global/AGENTS.md.in`](global/AGENTS.md.in) | グローバル `AGENTS.md` の正本 |
 | [`global/docs/`](global/docs/) | タスクに応じて参照する、言語や解析環境に依存しない詳細文書 |
 | [`templates/research-r/`](templates/research-r/) | 研究用 R プロジェクト向けのローカル指示、Air 設定、Git hook |
+| [`prompts/`](prompts/) | Codex に定型作業を依頼する、そのまま参照可能なプロンプト |
 | [`.agents/skills/manage-academic-agent-instructions/`](.agents/skills/manage-academic-agent-instructions/) | 実行環境と導入先を確認し、適切な管理操作を選ぶリポジトリローカル skill |
 | [`.agents/skills/create-docx-redline-diff/`](.agents/skills/create-docx-redline-diff/) | 2つの Word 原稿を比較し、細粒度の変更履歴付き DOCX を作成する skill |
 | [`.agents/skills/edit-xlsx-preserving-format/`](.agents/skills/edit-xlsx-preserving-format/) | 既存 XLSX の書式と構造を保ちながら局所編集する skill |
@@ -74,6 +75,14 @@ PowerShell では次のコマンドを使います。
 ## Codex から管理する
 
 このリポジトリを Codex で開くと、`manage-academic-agent-instructions` skill を利用できます。skill は native Windows、WSL、macOS、Linux を区別し、`inspect`、`dry-run`、`install`、`validate`、`rollback` の適切な操作と対象パスを確認します。
+
+Codex に導入または更新を任せる場合は、[`prompts/install-or-update-global-instructions.md`](prompts/install-or-update-global-instructions.md) を開き、次の一文を送れば、skill の選択から検査までを開始できます。
+
+```text
+prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。
+```
+
+実際にファイルを変更する直前には、解決された `CODEX_HOME` を示して Codex が承認を求めます。
 
 `install` と `rollback` は既存ファイルを変更するため、実行直前に利用者の明示的な許可が必要です。初回導入など、リポジトリローカル skill をまだ利用できない場合は、上記の OS 別スクリプトを直接使用できます。
 

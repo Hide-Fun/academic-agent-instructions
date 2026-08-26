@@ -369,6 +369,7 @@
         <div class="code-block"><pre><code>academic-agent-instructions/
 ├── global/                 # グローバル指示の正本と詳細文書
 ├── templates/research-r/   # Rプロジェクト用テンプレートとhook
+├── prompts/                # Codexへ渡す定型プロンプト
 ├── .agents/skills/         # リポジトリローカルskills
 ├── scripts/                # 導入、検証、ロールバック
 ├── AGENTS.md               # この配布リポジトリを保守する指示
@@ -403,6 +404,15 @@ bash scripts/manage-global.sh install</code></pre></div>
           既定の導入先は <code>$CODEX_HOME</code>、未設定時は <code>~/.codex</code> です。
           WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。導入後は新しいCodex runを開始してください。
         </p>
+
+        <h3>Codexに導入を任せる</h3>
+        <p>
+          このリポジトリをCodexで開き、用意済みの
+          <a href="prompts/install-or-update-global-instructions.md">導入・更新プロンプト</a>を参照させます。
+          skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の
+          <code>CODEX_HOME</code>を示して承認を求めます。
+        </p>
+        <div class="code-block"><button class="copy" type="button">コピー</button><pre><code>prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。</code></pre></div>
       </section>
 
       <section id="agents">
