@@ -32,6 +32,15 @@ PDFとSVGの視覚的同一性を検証するhookではありません。
 `core.hooksPath`が設定されている場合も、誤った場所へ導入しないよう停止します。
 その場合は既存のhook管理方法へ処理を統合してください。
 
+図の保存仕様もpre-commitで検査する場合は、既存hookの処理へ次のコマンドを追加します。
+
+```sh
+Rscript scripts/check-figure-output.R --staged
+```
+
+このcheckerは`ggsave()`やgraphic deviceの直接呼び出しを検出する別の処理です。
+PDFをstageから外す付属hookの動作は変更せず、checkerの導入も自動化しません。
+
 導入後は一時的な同名PDFとSVGをstageし、次の三条件を確認します。
 
 1. PDFとSVGの両方に差分があれば両方が残る。

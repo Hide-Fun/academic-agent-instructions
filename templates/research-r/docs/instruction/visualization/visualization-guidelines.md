@@ -89,16 +89,15 @@ ggplot2::guides(
 
 ## 保存と出力確認
 
-幅、高さ、単位、deviceを明示し、ラスターではdpiも指定します。
+幅、高さ、単位、deviceは`scripts/figure-output.R`のhelperで明示します。
 最終図は投稿規定の掲載実寸で保存し、下流制約がなければ同じ完成plot objectから同名のPDFとSVGを作ります。
 安定した説明的なファイル名と予測可能な出力先を使い、下流用途のない類似版を増やしません。
-`ggsave()`の既定のlast plotへ依存せず、`plot =`へ単独図または完成patchworkを必ず渡します。
+`save_paper_figure()`の`plot =`へ単独図または完成patchworkを必ず渡し、`ggsave()`の既定のlast plotへ依存しません。
 結合図の幅と高さは各panelではなく構成全体の寸法として指定し、PDFとSVGで同じ値を使います。
-保存には`docs/instruction/visualization.md`の`save_figure()`を使います。
+PDFとSVGの保存には`save_paper_figure()`を使います。
+通常の作図コードから`ggsave()`やgraphic deviceを直接呼び出しません。
 
 投稿先が未定の場合の幅の目安は、1カラム80–90 mm、1.5カラム120–140 mm、2カラム160–180 mmです。
-ラスター画像は投稿規定を優先し、写真と顕微鏡画像は300 dpi、線画と混在画像は600 dpiを起点にします。
-ラスター出力では`dpi`とdeviceを明示し、`limitsize = FALSE`は大判図が必要な理由を確認した場合だけ使います。
 
 PDFとSVGを開き、フォント、italic、bold、透過、凡例、軸、ラベル欠け、パネル間隔、線幅を確認します。
 完成patchworkでは、全体寸法、相対幅、相対高さ、パネルタグ、集約凡例も確認します。

@@ -50,34 +50,32 @@ combined_plot <- (
 ## PDFとSVG
 
 下流制約がなければ、同じ完成plot objectを同じ全体寸法のPDFとSVGへ保存します。
-`ggsave()`では`plot`、幅、高さ、単位、deviceを省略しません。
-論文図の寸法は`mm`を既定とします。
+保存処理は`scripts/figure-output.R`へ集約し、論文図の寸法は`mm`を既定とします。
+`save_paper_figure()`はPDFを`cairo_pdf`、SVGを`svglite`で出力し、plot、背景色、寸法、単位を固定します。
 
 ```r
-save_figure <- function(plot, stem, width_mm, height_mm) {
-  dir.create(dirname(stem), recursive = TRUE, showWarnings = FALSE)
+source(file.path("scripts", "figure-output.R"))
 
-  ggplot2::ggsave(
-    filename = paste0(stem, ".pdf"),
-    plot = plot,
-    width = width_mm,
-    height = height_mm,
-    units = "mm",
-    device = grDevices::cairo_pdf
-  )
-  ggplot2::ggsave(
-    filename = paste0(stem, ".svg"),
-    plot = plot,
-    width = width_mm,
-    height = height_mm,
-    units = "mm",
-    device = svglite::svglite
-  )
-}
+save_paper_figure(
+  plot = combined_plot,
+  stem = file.path("results", "figures", "figure_1"),
+  width_mm = 170,
+  height_mm = 110
+)
 ```
 
-投稿先が形式、色空間、フォント、線幅、dpiを指定している場合は、その制約を優先します。
+通常の作図コードから`ggsave()`やgraphic deviceを直接呼び出さず、必要な出力仕様はhelper側で管理してください。
+投稿先が形式、色空間、フォント、線幅、dpiを指定している場合は、その制約を優先し、helperを明示的に拡張します。
 固定寸法や特定フォントをテンプレート全体の既定にはしません。
+
+直接呼び出しの検査は次のコマンドで実行します。
+
+```sh
+Rscript scripts/check-figure-output.R --all
+```
+
+この検査は既知の関数呼び出しを構文上検出します。
+動的に組み立てた呼び出しや出力内容の妥当性までは検証しません。
 
 ## 出力確認
 

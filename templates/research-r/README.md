@@ -10,6 +10,8 @@
 - `docs/instruction/`：R、再現性、Quarto、表、作図、Git hookの短い入口と条件付き詳細資料
 - `docs/visualization/`：図種別の実装と確認ガイド
 - `hooks/pre-commit`：PDFとSVGの任意pre-commit hook
+- `scripts/figure-output.R`：PDFとSVGの保存仕様を集約するhelper
+- `scripts/check-figure-output.R`：作図コードによる直接保存を検出する静的checker
 - `scripts/install-pdf-svg-hook.sh`：既存hookを上書きしない導入スクリプト
 
 ## 導入
@@ -44,10 +46,31 @@ Codexは `AGENTS.md` からリンクされた文書を自動では読みませ�
 
 PDFとSVGを同名で併記しないプロジェクトでは、このhookを導入しません。
 
+## 図の保存仕様を検査する場合
+
+最終図は`scripts/figure-output.R`のhelperで保存します。
+`save_paper_figure()`には`ggplot2`と`svglite`が必要です。
+helperは不足するパッケージを自動導入せず、明示的なエラーで停止します。
+CIでは追跡中のR、R Markdown、Quartoファイルを検査します。
+
+```sh
+Rscript scripts/check-figure-output.R --all
+```
+
+既存のpre-commit管理へ同じ検査を追加する場合は、stage済みファイルだけを対象にします。
+
+```sh
+Rscript scripts/check-figure-output.R --staged
+```
+
+付属のhook導入スクリプトは、このcheckerを自動では組み込みません。
+既存hookまたはhook frameworkの実行順と失敗時の挙動を確認してから統合してください。
+
 ## 導入後の確認
 
 ```sh
 air format . --check
+Rscript scripts/check-figure-output.R --all
 git status --short
 ```
 
