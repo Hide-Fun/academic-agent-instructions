@@ -17,6 +17,9 @@ library(ggplot2)
 library(marquee)
 library(patchwork)
 
+figure_text_size_pt <- 9
+direct_label_size_pt <- 8
+
 plot_data <- calc_enrichment(
   data = plot_data,
   var = "type",
@@ -39,9 +42,13 @@ labs(
   x = label_isotope(13, "C", "delta", is_markdown = TRUE),
   y = label_isotope(15, "N", "delta", is_markdown = TRUE)
 ) +
+  theme_classic(base_size = figure_text_size_pt) +
   theme(
-    axis.title.x = element_marquee(),
-    axis.title.y = element_marquee(angle = 90)
+    axis.title.x = element_marquee(size = figure_text_size_pt),
+    axis.title.y = element_marquee(
+      size = figure_text_size_pt,
+      angle = 90
+    )
   )
 ```
 
@@ -99,10 +106,13 @@ p + geom_marquee(
     y = d15n + 0.5,
     label = label,
     hjust = label_hjust
-  )
+  ),
+  size = direct_label_size_pt,
+  size.unit = "pt"
 )
 ```
 
+直接ラベルの`size`はptで指定し、themeの文字との大小関係をコード上で固定します。
 学名、同位体表記、上付き、permilがPDFとSVGで正しく描画されるか確認します。
 
 ## 複数パネル
@@ -118,6 +128,7 @@ p + geom_marquee(
 - 軸の同位体表記、量、単位が正しいか。
 - パネル間でlimits、breaks、アスペクト比が揃っているか。
 - 両方向のエラーバーが同じ不確実性を表すか。
+- 直接ラベルをptで指定し、theme文字とのサイズ関係が明示されているか。
 - SD以外または事前計算済み列の使用理由と計算方法が明示されているか。
 - ラベル位置とオフセットをコードから再生成できるか。
 - PDFとSVGで点、エラーバー、ラベル、パネルタグを確認したか。

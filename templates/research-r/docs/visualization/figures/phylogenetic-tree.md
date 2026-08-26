@@ -36,6 +36,12 @@ library(phytools)
 library(stringr)
 library(tibble)
 
+figure_text_size_pt <- 9
+tip_label_size_pt <- 8
+node_label_size_pt <- 7
+scale_label_size_pt <- 7
+pt_per_mm <- 72.27 / 25.4
+
 format_otu_tree_label <- function(x, last_taxon_rank = "genus") {
   label <- style_tree_label(
     x,
@@ -103,20 +109,29 @@ p <- ggtree(tree_rooted) +
     align = TRUE,
     hjust = 0,
     linetype = "dotted",
-    linesize = 0.35
+    linesize = 0.35,
+    size = tip_label_size_pt,
+    size.unit = "pt"
   ) +
   geom_nodemarquee(
     aes(label = label),
     node = "internal",
-    hjust = 1
+    hjust = 1,
+    size = node_label_size_pt,
+    size.unit = "pt"
   ) +
-  geom_treescale(width = 0.1) +
+  geom_treescale(
+    width = 0.1,
+    fontsize = scale_label_size_pt / pt_per_mm
+  ) +
   coord_cartesian(clip = "off") +
   scale_x_continuous(
     expand = expansion(mult = c(0.02, 0.90))
   )
 ```
 
+tip、node、scale barの文字サイズはptで定義します。
+`geom_treescale()`の`fontsize`はmmなので、ptから明示的に変換します。
 `align = TRUE`では補助線のlinetypeとlinesizeを指定し、枝より目立たせません。
 `align = FALSE`では各labelを枝先へ置きます。
 labelの見切れは、`plot.margin`だけでなく`scale_x_continuous()`の`expand`で調整します。
@@ -139,5 +154,6 @@ scale barの位置とwidthはbranch lengthに対応させ、図ごとに暗黙�
 - supportの形式、cutoff、欠測記号を明示したか。
 - root nodeとpositionを明示し、診断図と最終図を分けたか。
 - scale barの位置とwidthがbranch lengthに対応するか。
+- tip、node、scale barの文字サイズをpt基準で追跡できるか。
 - 反転図でscale、label位置、余白が対応しているか。
 - PDFとSVGでitalic、bold、support、scale bar、label欠けを確認したか。

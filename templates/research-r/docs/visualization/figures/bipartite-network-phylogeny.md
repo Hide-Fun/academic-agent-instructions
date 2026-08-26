@@ -14,6 +14,10 @@ library(ggplot2)
 library(ggtree)
 library(patchwork)
 
+figure_text_size_pt <- 8
+tree_label_size_pt <- 7
+figure_font_family <- "Arial"
+
 host_order <- rev(get_tip_order(host_phylo))
 symbiont_order <- rev(get_tip_order(symbiont_phylo))
 
@@ -45,18 +49,41 @@ bn_coords <- construct_bn_coordination(
   .gap = gap_abundance
 )
 
+p_network <- p_network +
+  theme_void(
+    base_size = figure_text_size_pt,
+    base_family = figure_font_family
+  )
+
 t_host <- adjust_tree(
   .phylo = host_phylo,
   .box = bn_coords$row_box,
   .tree_position = "left"
-)
+) +
+  geom_tipmarquee(
+    aes(label = label),
+    hjust = 0,
+    family = figure_font_family,
+    size = tree_label_size_pt,
+    size.unit = "pt"
+  )
 
 t_symbiont <- adjust_tree(
   .phylo = symbiont_phylo,
   .box = bn_coords$column_box,
   .tree_position = "right"
-)
+) +
+  geom_tipmarquee(
+    aes(label = label),
+    hjust = 1,
+    family = figure_font_family,
+    size = tree_label_size_pt,
+    size.unit = "pt"
+  )
 ```
+
+`figure_font_family`は共通themeと同じ利用可能なフォントへ置き換えます。
+左右のtree labelは同じfontとpt値、`size.unit = "pt"`を使い、network panelのtheme文字との大小関係を固定します。
 
 treeとboxの接続線は`ggbipartite::create_link()`で作り、細い補助線として描きます。
 network、box、linkには同じ`gap_abundance`を使ってください。
@@ -137,6 +164,7 @@ clade単位の値を重ねる場合は、`node`を持つtableを`%<+%`でtreeへ
 - abundance版のnetwork、box、linkが同じ`gap`を使うか。
 - binary版の全interactionとnode layerへ同じtip positionを渡したか。
 - 右treeの反転、label位置、scale barが対応しているか。
+- 左右のtree labelで同じfont、pt値、`size.unit = "pt"`を使うか。
 - 全panelへ同じy scaleを追加し、patchworkの幅を明示したか。
 - signal overlayのscaleを左右で共有したか。
 - PDFとSVGでtip、node、linkの接続、label欠け、凡例、panel幅を確認したか。

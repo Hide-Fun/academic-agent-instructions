@@ -36,6 +36,33 @@ OTUを含む参照ラベルでは、OTU tokenを`**OTU...**`、学名を`***Genu
 `element_text()`は、対象要素が`marquee`に対応しない場合に限ります。
 その場合もフォント、サイズ、face、色を共通テーマと揃えます。
 
+`theme()`の`base_size`と`element_text()`、`element_marquee()`の`size`はptです。
+一方、`geom_text()`、`geom_marquee()`、`geom_tipmarquee()`、`geom_nodemarquee()`の`size`は、`size.unit`を省略するとmmです。
+同じ数値を渡しても同じ実寸にならないため、図中の文字サイズはptを基準とし、文字geomでは`size.unit = "pt"`を必ず明示します。
+
+```r
+library(ggplot2)
+library(marquee)
+
+figure_text_size_pt <- 9
+direct_label_size_pt <- 8
+
+p <- ggplot(plot_data, aes(x = x, y = y)) +
+  geom_marquee(
+    aes(label = label),
+    size = direct_label_size_pt,
+    size.unit = "pt"
+  ) +
+  theme_classic(base_size = figure_text_size_pt) +
+  theme(
+    axis.title = element_marquee(size = figure_text_size_pt)
+  )
+```
+
+文字geomのサイズをthemeより小さくする場合も、役割ごとのpt値を名前付き変数へ置き、比率をコードから追跡できるようにします。
+`size.unit`を指定できない関数では、その関数が要求する単位を確認し、ptから明示的に変換します。
+既定値がthemeへ追従すると仮定しないでください。
+
 ## 色、順序、表示名
 
 複数図で使う色、表示名、因子順は、設定表またはnamed vectorで一元管理します。
@@ -123,5 +150,6 @@ Word、Illustrator、PowerPointでの事後修正を前提にしないでくだ�
 - 軸、順序、色、表示名が関連図で一致しているか。
 - パネル構成と凡例集約がコードに残っているか。
 - 図種別ガイドの固有条件を満たしているか。
+- theme文字をpt、文字geomを`size.unit = "pt"`で指定し、サイズ階層を追跡できるか。
 - 掲載実寸のPDFとSVGで文字、線、markup、余白を確認したか。
 - 手作業の修正なしで同じ出力を再生成できるか。
