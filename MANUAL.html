@@ -215,6 +215,129 @@
       color: var(--accent);
     }
 
+    .architecture {
+      margin: 1.5rem 0;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .architecture h3 { margin-top: 0; }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1fr);
+      gap: 0.8rem;
+      align-items: stretch;
+    }
+    .arch-scope {
+      display: grid;
+      align-content: start;
+      gap: 0.65rem;
+      padding: 0.9rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+    }
+    .arch-scope > strong {
+      color: var(--accent-strong);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+    .arch-node {
+      padding: 0.72rem 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .arch-node strong { display: block; color: var(--text); }
+    .arch-node code { overflow-wrap: anywhere; font-size: 0.78rem; }
+    .arch-node.managed { border-left: 4px solid var(--accent); }
+    .arch-node.control { border-left: 4px solid var(--warning-line); }
+    .arch-node.optional { border-style: dashed; }
+    .arch-transfer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+    .arch-route { width: 100%; }
+    .arch-route::after {
+      content: "→";
+      display: block;
+      color: var(--accent);
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .arch-route.optional::after { content: "⇢"; }
+    .arch-runtime {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+    }
+    .runtime-node {
+      position: relative;
+      padding: 0.75rem 0.55rem;
+      text-align: center;
+      background: var(--surface-soft);
+      border-radius: 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .runtime-node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -0.55rem;
+      color: var(--accent);
+    }
+    .arch-sideflow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 0.65rem;
+      padding: 0.65rem;
+      border: 1px dashed var(--line);
+      border-radius: 0.7rem;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+    .arch-sideflow span { position: relative; }
+    .arch-sideflow span:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -0.9rem;
+      color: var(--accent);
+    }
+    .arch-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      margin: 0.8rem 0 0;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+    .legend-line::before {
+      content: "";
+      display: inline-block;
+      width: 1.8rem;
+      margin-right: 0.4rem;
+      border-top: 3px solid var(--accent);
+      vertical-align: middle;
+    }
+    .legend-line.optional::before { border-top-style: dashed; }
+
     .code-block { position: relative; margin: 1rem 0 1.35rem; }
     pre {
       overflow: auto;
@@ -257,6 +380,9 @@
       .cards { grid-template-columns: 1fr; }
       .flow { grid-template-columns: 1fr 1fr; }
       .flow div:nth-child(2)::after { display: none; }
+      .arch-grid { grid-template-columns: 1fr; }
+      .arch-transfer { flex-direction: row; padding: 0.25rem 0; }
+      .arch-route::after, .arch-route.optional::after { content: "↓"; }
     }
     @media (max-width: 520px) {
       .brand { font-size: 0.83rem; }
@@ -264,6 +390,10 @@
       .actions button { padding-inline: 0.55rem; font-size: 0.78rem; }
       .flow { grid-template-columns: 1fr; }
       .flow div::after { display: none; }
+      .arch-runtime { grid-template-columns: 1fr; }
+      .runtime-node::after { display: none; }
+      .arch-sideflow { flex-direction: column; gap: 0.25rem; }
+      .arch-sideflow span::after { display: none; }
     }
     @media print {
       :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --line: #bbb; }
@@ -272,7 +402,7 @@
       .hero { padding: 1cm 0 0.6cm; }
       .layout { display: block; max-width: none; padding: 0; }
       section { margin-bottom: 1.4cm; break-inside: auto; }
-      .card, details, .table-wrap { box-shadow: none; break-inside: avoid; }
+      .card, details, .table-wrap, .architecture { box-shadow: none; break-inside: avoid; }
       a { color: #000; text-decoration: none; }
       pre { white-space: pre-wrap; word-break: break-word; }
       footer { padding-bottom: 0; }
@@ -311,6 +441,7 @@
       <strong>目次</strong>
       <ol>
         <li><a href="#overview">全体像</a></li>
+        <li><a href="#components">AGENTS、skills、hookの基礎</a></li>
         <li><a href="#quickstart">クイックスタート</a></li>
         <li><a href="#agents">AGENTS.md</a></li>
         <li><a href="#skills">skills</a></li>
@@ -378,8 +509,135 @@
 └── MANUAL.html             # このマニュアル</code></pre></div>
       </section>
 
+      <section id="components">
+        <span class="eyebrow">02 Foundations</span>
+        <h2>AGENTS、skills、hookの役割</h2>
+        <p class="section-intro">
+          三つの仕組みはCodexの作業を支えますが、働く時点と実行主体が異なります。
+          AGENTSは持続的な判断基準、skillは作業別の手順、hookはGitイベントで動く実行ファイルです。
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <span class="tag">持続的な指示</span>
+            <h3>AGENTS.md</h3>
+            <p>
+              Codexが作業時に読み、回答方針、変更範囲、検証方法などの判断へ反映するMarkdown文書です。
+              グローバル指示にプロジェクト固有の指示が追加され、作業場所に近いAGENTSほど具体的な規則を担います。
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">必要時に読み込む</span>
+            <h3>skill</h3>
+            <p>
+              特定作業の判断基準と手順を <code>SKILL.md</code> にまとめたパッケージです。
+              Codexは依頼との一致または明示的な <code>$skill-name</code> 指定によってskillを選び、必要な参考資料やスクリプトだけを使います。
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">Gitが実行</span>
+            <h3>hook</h3>
+            <p>
+              commitなどのGitイベントに応じてGit自身が実行するプログラムです。
+              Codexへの説明文ではなく、検査の失敗でcommitを止めたり、staging areaを調整したりできます。
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">依頼のひな型</span>
+            <h3>prompt</h3>
+            <p>
+              ユーザーがCodexへ渡す依頼を再利用するための文書です。
+              promptは適切なskillを明示できますが、それ自体が権限を追加したりGitイベントで自動実行されたりすることはありません。
+            </p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>仕組み</th><th>読む、実行する主体</th><th>有効になる時点</th><th>単体では行わないこと</th></tr></thead>
+            <tbody>
+              <tr><td>AGENTS.md</td><td>Codex</td><td>run開始時と作業場所の指示解決時</td><td>コマンド実行、権限付与</td></tr>
+              <tr><td>skill</td><td>Codex</td><td>依頼に適用された時</td><td>ユーザー承認の代替</td></tr>
+              <tr><td>hook</td><td>Git</td><td>pre-commitなどの対応イベント発生時</td><td>Codexの判断規則の変更</td></tr>
+              <tr><td>prompt</td><td>ユーザーがCodexへ渡す</td><td>会話へ送信した時</td><td>未送信の状態での自動開始</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="architecture" role="figure" aria-labelledby="architecture-title" aria-describedby="architecture-caption">
+          <h3 id="architecture-title">導入例のプロジェクトアーキテクチャ</h3>
+          <div class="arch-grid">
+            <div class="arch-scope">
+              <strong>配布元リポジトリ</strong>
+              <div class="arch-node managed">
+                <strong>グローバル配布物</strong>
+                <code>global/AGENTS.md.in</code><br>
+                <code>global/docs/</code>
+              </div>
+              <div class="arch-node control">
+                <strong>導入の制御</strong>
+                <code>prompts/</code><br>
+                <code>manage-academic-agent-instructions</code><br>
+                <code>scripts/manage-global.*</code>
+              </div>
+              <div class="arch-node optional">
+                <strong>任意のプロジェクト資材</strong>
+                <code>.agents/skills/</code><br>
+                <code>templates/research-r/</code>
+              </div>
+            </div>
+
+            <div class="arch-transfer" aria-label="導入方法">
+              <div class="arch-route">管理スクリプトで導入</div>
+              <div class="arch-route optional">必要な資材だけ配置</div>
+            </div>
+
+            <div class="arch-scope">
+              <strong>利用環境</strong>
+              <div class="arch-node managed">
+                <strong>グローバル指示</strong>
+                <code>$CODEX_HOME/AGENTS.md</code><br>
+                <code>$CODEX_HOME/academic-agent-instructions/</code>
+              </div>
+              <div class="arch-node optional">
+                <strong>必要ならグローバル化するskill</strong>
+                <code>$CODEX_HOME/skills/&lt;skill-name&gt;/</code>
+              </div>
+              <div class="arch-node optional">
+                <strong>研究プロジェクト固有</strong>
+                <code>project/AGENTS.md</code><br>
+                <code>project/.agents/skills/</code><br>
+                <code>project/.git/hooks/pre-commit</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-runtime" aria-label="Codex実行時の指示解決">
+            <div class="runtime-node">新しいCodex run</div>
+            <div class="runtime-node">グローバルAGENTS</div>
+            <div class="runtime-node">プロジェクトAGENTS</div>
+            <div class="runtime-node">該当skillを選択</div>
+          </div>
+          <div class="arch-sideflow" aria-label="Git hookの実行経路">
+            <span>Git commit</span>
+            <span>pre-commit hook</span>
+            <span>検査またはstaging areaの調整</span>
+          </div>
+          <p class="arch-legend" id="architecture-caption">
+            <span class="legend-line">管理スクリプトによるグローバル導入</span>
+            <span class="legend-line optional">用途に応じてコピーまたはsymlinkで配置する範囲</span>
+          </p>
+        </div>
+
+        <div class="notice warning">
+          <strong>グローバル導入の境界</strong>
+          <code>manage-global</code> が導入するのはグローバルAGENTSと詳細文書です。
+          skills、研究用Rテンプレート、Git hookは対象プロジェクトや利用目的に応じて別に配置します。
+        </div>
+      </section>
+
       <section id="quickstart">
-        <span class="eyebrow">02 Quick start</span>
+        <span class="eyebrow">03 Quick start</span>
         <h2>グローバル指示を導入する</h2>
         <p class="section-intro">
           最初に導入先を検査し、dry runで変更予定を確認してから導入します。
@@ -416,7 +674,7 @@ bash scripts/manage-global.sh install</code></pre></div>
       </section>
 
       <section id="agents">
-        <span class="eyebrow">03 Instructions</span>
+        <span class="eyebrow">04 Instructions</span>
         <h2>AGENTS.mdは何をするか</h2>
         <p class="section-intro">
           AGENTS.mdは、Codexが作業前に読む持続的な指示です。グローバル指示は共通方針を、プロジェクト側のAGENTS.mdはその場所に固有の規則を追加します。
@@ -451,7 +709,7 @@ bash scripts/manage-global.sh install</code></pre></div>
       </section>
 
       <section id="skills">
-        <span class="eyebrow">04 Skills</span>
+        <span class="eyebrow">05 Skills</span>
         <h2>skillsの選び方と使い方</h2>
         <p class="section-intro">
           skillは、特定作業の入口、禁止事項、実行手順、検証方法をまとめた再利用可能な指示です。
@@ -503,7 +761,7 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
       </section>
 
       <section id="research-r">
-        <span class="eyebrow">05 Research R</span>
+        <span class="eyebrow">06 Research R</span>
         <h2>研究用Rテンプレート</h2>
         <p class="section-intro">
           R固有の規則はグローバル指示へ混ぜず、必要なRプロジェクトにだけ配置します。
@@ -526,7 +784,7 @@ git status --short</code></pre></div>
       </section>
 
       <section id="hooks">
-        <span class="eyebrow">06 Hooks</span>
+        <span class="eyebrow">07 Hooks</span>
         <h2>hookと作図補助の役割</h2>
         <p class="section-intro">
           hookはGit commit直前の選別を担当し、作図補助関数は出力形式とdeviceを固定します。
@@ -577,7 +835,7 @@ git status --short</code></pre></div>
       </section>
 
       <section id="safety">
-        <span class="eyebrow">07 Safety</span>
+        <span class="eyebrow">08 Safety</span>
         <h2>導入、検証、ロールバック</h2>
         <p class="section-intro">
           管理スクリプトは、検査、変更予定の表示、導入、検証、復元を分離します。
@@ -606,7 +864,7 @@ bash scripts/manage-global.sh rollback</code></pre></div>
       </section>
 
       <section id="maintenance">
-        <span class="eyebrow">08 Maintenance</span>
+        <span class="eyebrow">09 Maintenance</span>
         <h2>リポジトリを変更するときの確認</h2>
         <p class="section-intro">
           変更した境界に応じて検査を選びます。既存の利用者差分は混ぜず、意味的に原子的な単位でcommitします。
@@ -635,7 +893,7 @@ git status --short</code></pre></div>
       </section>
 
       <section id="troubleshooting">
-        <span class="eyebrow">09 Troubleshooting</span>
+        <span class="eyebrow">10 Troubleshooting</span>
         <h2>よくある停止理由</h2>
 
         <details>
