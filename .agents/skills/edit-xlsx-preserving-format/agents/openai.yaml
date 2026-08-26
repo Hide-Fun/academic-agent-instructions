@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excel形式保持編集"
+  short_description: "既存XLSXの書式と構造を保ちながら局所的に編集"
+  default_prompt: "Use $edit-xlsx-preserving-format to make a targeted edit to an existing XLSX workbook while preserving its formatting and structure."
