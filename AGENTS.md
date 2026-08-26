@@ -16,8 +16,9 @@
 1. 配布構成と導入方法は `README.md` と `INSTALL.md` で確認する。
 2. グローバル配線を変更した場合は `scripts/check-global-distribution.sh` を実行する。
 3. Rテンプレートを変更した場合は `templates/research-r/README.md` の確認手順に従う。
-4. 導入処理を変更した場合は、一時的な `CODEX_HOME` を使って配置と退避を検証する。
-5. commitはユーザーが明示的に依頼した場合だけ行い、対象差分だけをstageする。
+4. 導入処理を変更した場合は、`.agents/skills/manage-academic-agent-instructions/` の安全境界とOS別スクリプトのインターフェースを一致させる。
+5. 導入処理を変更した場合は、一時的な `CODEX_HOME` を使って配置、退避、復元を検証する。
+6. commitはユーザーが明示的に依頼した場合だけ行い、対象差分だけをstageする。
 
 ## 完了条件
 

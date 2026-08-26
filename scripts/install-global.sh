@@ -102,7 +102,16 @@ case "$codex_home" in
     fail "CODEX_HOME is too broad: $codex_home"
     ;;
 esac
-[[ "$codex_home" != "$REPO_ROOT" ]] || fail 'CODEX_HOME cannot be the source repository'
+case "$codex_home" in
+  "$REPO_ROOT"|"$REPO_ROOT"/*)
+    fail 'CODEX_HOME cannot be the source repository or one of its descendants'
+    ;;
+esac
+case "$REPO_ROOT" in
+  "$codex_home"/*)
+    fail 'CODEX_HOME cannot contain the source repository'
+    ;;
+esac
 if [[ -n "${HOME:-}" && -d "$HOME" ]]; then
   physical_home=$(CDPATH= cd -- "$HOME" && pwd -P)
   [[ "$codex_home" != "$physical_home" ]] || fail 'CODEX_HOME cannot be the user home directory'
@@ -123,6 +132,8 @@ backup_root=$backup_parent/$timestamp
 [[ ! -L "$library_target" ]] || fail "the existing library is a symbolic link: $library_target"
 [[ ! -L "$codex_home/backups" ]] || fail "the backup directory is a symbolic link: $codex_home/backups"
 [[ ! -L "$backup_parent" ]] || fail "the instruction backup directory is a symbolic link: $backup_parent"
+[[ ! -e "$agents_target" || -f "$agents_target" ]] || fail "the existing AGENTS.md path is not a file: $agents_target"
+[[ ! -e "$library_target" || -d "$library_target" ]] || fail "the existing library path is not a directory: $library_target"
 
 previous_agents=false
 previous_library=false
@@ -237,6 +248,10 @@ new_library_placed=true
 
 bash "$VALIDATOR" --bundle-root "$codex_home" --reference-docs-root "$docs_target"
 install_started=false
+if ! rmdir -- "$lock_dir"; then
+  fail "installation succeeded but the install lock could not be removed: $lock_dir"
+fi
+lock_dir=''
 
 printf 'Installed global academic instructions.\n'
 printf '  AGENTS.md: %s\n' "$agents_target"

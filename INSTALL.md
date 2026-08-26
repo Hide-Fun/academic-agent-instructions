@@ -5,10 +5,27 @@
 導入先は `$CODEX_HOME` です。
 `CODEX_HOME` が未設定の場合は `~/.codex` を使います。
 
+このリポジトリには、導入判断を行う `manage-academic-agent-instructions` skillと、変更処理を行うOS別スクリプトがあります。
+skillは実行環境と導入先を確認し、`inspect`、`dry-run`、`install`、`validate`、`rollback` のどれを行うかを選びます。
+ファイルの配置、退避、検証、失敗時の復元は、macOSとLinuxではBash版、native WindowsではPowerShell版のスクリプトが担当します。
+
+skillは `.agents/skills/manage-academic-agent-instructions/` にあるため、このリポジトリをCodexで開いてから利用できます。
+初回導入など、skillをまだ利用できない場合は、この文書のOS別手順からスクリプトを直接実行してください。
+
+WSLはnative Windowsと別の環境として扱います。
+Windows側のCodexへ導入する場合はWindows側の `CODEX_HOME` とPowerShell版を使い、WSL内のCodexへ導入する場合はWSL側の `CODEX_HOME` とBash版を使います。
+OS名だけで導入先を決めず、実際に利用するCodex側のパスを明示してください。
+
 以後の手動確認とロールバックでは、実際の導入先を別名の変数へ設定します。
 
 ```sh
 GLOBAL_CODEX_HOME=${CODEX_HOME:-"$HOME/.codex"}
+```
+
+native Windowsでは、同じ目的でPowerShell変数を設定します。
+
+```powershell
+$GlobalCodexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
 ```
 
 ## 導入されるファイル
@@ -37,10 +54,16 @@ $CODEX_HOME/
 - `global/AGENTS.md.in` と `global/docs/` が存在する。
 - `$CODEX_HOME/AGENTS.override.md` が存在しない。
 - 導入元と導入先にシンボリックリンクがない。
+- native Windowsでは、導入元と導入先にjunctionを含むreparse pointがない。
 - `$CODEX_HOME` が絶対パスであり、ファイルシステムルート、ユーザーhome、OSの上位ディレクトリ、配布元リポジトリではない。
 - `$CODEX_HOME` の親ディレクトリが存在する。
 
 作業ツリーがdirtyな場合に停止するため、導入元commitと導入内容の対応が崩れません。
+skillや実行担当agentに、これらの条件を緩和する裁量はありません。
+未対応の環境では即興でファイルを移動せず、停止して状況を報告します。
+
+Bash版にはBash、Git、Perlが必要です。
+PowerShell版にはGitとWindows PowerShell 5.1以降、またはPowerShell 7以降が必要です。
 
 ## 変更を伴わない検査
 
@@ -52,10 +75,20 @@ bash scripts/check-global-distribution.sh
 
 この検査は仮の絶対パスを埋め込んだ完成形を一時領域へ生成し、導入時と同じ静的検査を実行します。
 
-最初にdry runを実行します。
+最初に導入先の状態を確認し、次にdry runを実行します。
+
+macOS、Linux、WSL内のCodexではBash版を使います。
 
 ```sh
-bash scripts/install-global.sh --dry-run
+bash scripts/manage-global.sh inspect
+bash scripts/manage-global.sh dry-run
+```
+
+native WindowsではPowerShell版を使います。
+
+```powershell
+& .\scripts\manage-global.ps1 -Mode Inspect
+& .\scripts\manage-global.ps1 -Mode DryRun
 ```
 
 dry runは一時ディレクトリへ完成形を生成します。
@@ -65,7 +98,14 @@ dry runは一時ディレクトリへ完成形を生成します。
 
 ```sh
 GLOBAL_CODEX_HOME=/absolute/path/to/.codex
-bash scripts/install-global.sh --dry-run --codex-home /absolute/path/to/.codex
+bash scripts/manage-global.sh inspect --codex-home "$GLOBAL_CODEX_HOME"
+bash scripts/manage-global.sh dry-run --codex-home "$GLOBAL_CODEX_HOME"
+```
+
+```powershell
+$GlobalCodexHome = "C:\absolute\path\to\.codex"
+& .\scripts\manage-global.ps1 -Mode Inspect -CodexHome $GlobalCodexHome
+& .\scripts\manage-global.ps1 -Mode DryRun -CodexHome $GlobalCodexHome
 ```
 
 以後の検査とロールバックでも同じ `GLOBAL_CODEX_HOME` を使います。
@@ -74,16 +114,26 @@ bash scripts/install-global.sh --dry-run --codex-home /absolute/path/to/.codex
 ## 導入
 
 dry runが成功した後、導入を実行します。
+導入は既存のグローバルAGENTSと詳細文書を変更するため、skillまたはagentは実行直前に利用者の明示的な許可を確認します。
 
 ```sh
-bash scripts/install-global.sh
+bash scripts/manage-global.sh install
+```
+
+```powershell
+& .\scripts\manage-global.ps1 -Mode Install
 ```
 
 カスタム導入先へ実際に配置する場合は、確認用変数とCLI引数を同じ絶対パスにします。
 
 ```sh
 GLOBAL_CODEX_HOME=/absolute/path/to/.codex
-bash scripts/install-global.sh --codex-home "$GLOBAL_CODEX_HOME"
+bash scripts/manage-global.sh install --codex-home "$GLOBAL_CODEX_HOME"
+```
+
+```powershell
+$GlobalCodexHome = "C:\absolute\path\to\.codex"
+& .\scripts\manage-global.ps1 -Mode Install -CodexHome $GlobalCodexHome
 ```
 
 スクリプトは同一ファイルシステム上の一時ディレクトリへ全ファイルを準備します。
@@ -106,6 +156,16 @@ $CODEX_HOME/backups/academic-agent-instructions/YYYYMMDDTHHMMSSZ/
 完成済みの導入先だけを再検査する場合は、次のように実行します。
 
 ```sh
+bash scripts/manage-global.sh validate --codex-home "$GLOBAL_CODEX_HOME"
+```
+
+```powershell
+& .\scripts\manage-global.ps1 -Mode Validate -CodexHome $GlobalCodexHome
+```
+
+Bash版の下位検証スクリプトを直接使う場合は、次のように実行します。
+
+```sh
 bash scripts/validate-global-install.sh \
   --bundle-root "$GLOBAL_CODEX_HOME" \
   --reference-docs-root "$GLOBAL_CODEX_HOME/academic-agent-instructions/docs"
@@ -120,41 +180,30 @@ bash scripts/validate-global-install.sh \
 - プロジェクト相対の `docs/instruction/` と配布元相対の `global/docs/` が残っていない。
 - 絶対パスで参照された詳細文書がすべて存在する。
 - グローバル `AGENTS.md` と詳細文書にRプロジェクト固有の道具が残っていない。
-- 配置一式にシンボリックリンクがない。
+- 配置一式にシンボリックリンクがなく、native Windowsではjunctionを含むreparse pointもない。
 
 ## ロールバック
 
 導入時の出力または `install-metadata.txt` で `backup_directory` を確認します。
 以下では、その値を `BACKUP_DIRECTORY` と表記します。
 
-最初に、現在の導入物と退避物を確認してください。
+ロールバックも現在の導入物を変更するため、skillまたはagentは対象となる導入先と退避先を提示し、実行直前に利用者の明示的な許可を確認します。
+OS別スクリプトのrollback機能を使います。
 
 ```sh
-ls -ld "$GLOBAL_CODEX_HOME/AGENTS.md" \
-  "$GLOBAL_CODEX_HOME/academic-agent-instructions" \
-  "$BACKUP_DIRECTORY"
+bash scripts/manage-global.sh rollback \
+  --codex-home "$GLOBAL_CODEX_HOME" \
+  --backup "$BACKUP_DIRECTORY"
 ```
 
-現在の導入物を失わないように、別名へ移します。
-`ROLLBACK_TIMESTAMP` には重複しないUTC時刻を指定してください。
-
-```sh
-mkdir -p "$GLOBAL_CODEX_HOME/backups/academic-agent-instructions/rollback-$ROLLBACK_TIMESTAMP"
-mv "$GLOBAL_CODEX_HOME/AGENTS.md" \
-  "$GLOBAL_CODEX_HOME/backups/academic-agent-instructions/rollback-$ROLLBACK_TIMESTAMP/AGENTS.md"
-mv "$GLOBAL_CODEX_HOME/academic-agent-instructions" \
-  "$GLOBAL_CODEX_HOME/backups/academic-agent-instructions/rollback-$ROLLBACK_TIMESTAMP/academic-agent-instructions"
+```powershell
+& .\scripts\manage-global.ps1 `
+  -Mode Rollback `
+  -CodexHome $GlobalCodexHome `
+  -BackupDirectory $BackupDirectory
 ```
 
-退避先に以前の実体がある場合だけ、それぞれを復元します。
-
-```sh
-mv "$BACKUP_DIRECTORY/AGENTS.md" "$GLOBAL_CODEX_HOME/AGENTS.md"
-mv "$BACKUP_DIRECTORY/academic-agent-instructions" \
-  "$GLOBAL_CODEX_HOME/academic-agent-instructions"
-```
-
-初回導入など、`previous_agents=false` または `previous_library=false` の対象には以前の実体がありません。
-その場合は、対応する復元コマンドを実行しないでください。
+OS別スクリプトを実行できない場合は、手作業でファイルを移動しません。
+導入先、`install-metadata.txt`、退避先、ロックの状態を変更せずに記録し、対応できない環境として停止します。
 
 ロールバック後も、新しいCodex runでinstruction chainを確認します。

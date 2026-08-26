@@ -4,7 +4,6 @@ set -euo pipefail
 
 PROGRAM_NAME=${0##*/}
 MAX_AGENTS_BYTES=8192
-R_SPECIFIC_PATTERN='tidyverse|ggplot2|openxlsx|quarto|air\.toml|air[[:space:]]+format|rscript|rmarkdown|knitr|renv|\.rproj|\.qmd|readr|dplyr|tidyr|purrr|Rコード|RDS'
 
 usage() {
   printf '%s\n' \
@@ -85,21 +84,68 @@ if [[ -z "$placeholder_match" ]]; then
 fi
 [[ -z "$placeholder_match" ]] || fail "unresolved placeholder: $placeholder_match"
 
-relative_instruction_match=$(grep -En -m 1 '(^|[^[:alnum:]_./-])docs/instruction/' "$agents_file" || true)
-if [[ -z "$relative_instruction_match" ]]; then
-  relative_instruction_match=$(grep -REn -m 1 '(^|[^[:alnum:]_./-])docs/instruction/' "$docs_dir" --include='*.md' || true)
+masked_pattern_in_file() {
+  RULE_PATTERN=$1 REFERENCE_DOCS_ROOT=$reference_docs_root perl -0777 -ne '
+    BEGIN {
+      $root = quotemeta($ENV{"REFERENCE_DOCS_ROOT"});
+      $pattern = $ENV{"RULE_PATTERN"};
+      $found = 0;
+    }
+    s/$root//gi;
+    if (/$pattern/m) {
+      print "$ARGV\n";
+      $found = 1;
+    }
+    END { exit($found ? 0 : 1) }
+  ' "$2"
+}
+
+find_masked_pattern() {
+  pattern=$1
+  if masked_pattern_in_file "$pattern" "$agents_file"; then
+    return 0
+  fi
+  while IFS= read -r markdown_file; do
+    if masked_pattern_in_file "$pattern" "$markdown_file"; then
+      return 0
+    fi
+  done < <(find "$docs_dir" -type f -name '*.md' -print)
+  return 1
+}
+
+relative_instruction_match=''
+if relative_instruction_match=$(find_masked_pattern '(^|[^[:alnum:]_./-])docs/instruction/'); then
+  :
 fi
 [[ -z "$relative_instruction_match" ]] || fail "project-relative docs/instruction reference: $relative_instruction_match"
 
-source_relative_match=$(grep -En -m 1 '(^|[^[:alnum:]_./-])global/docs/' "$agents_file" || true)
-if [[ -z "$source_relative_match" ]]; then
-  source_relative_match=$(grep -REn -m 1 '(^|[^[:alnum:]_./-])global/docs/' "$docs_dir" --include='*.md' || true)
+source_relative_match=''
+if source_relative_match=$(find_masked_pattern '(^|[^[:alnum:]_./-])global/docs/'); then
+  :
 fi
 [[ -z "$source_relative_match" ]] || fail "source-relative global/docs reference: $source_relative_match"
 
-r_specific_match=$(grep -Ein -m 1 "$R_SPECIFIC_PATTERN" "$agents_file" || true)
-if [[ -z "$r_specific_match" ]]; then
-  r_specific_match=$(grep -REin -m 1 "$R_SPECIFIC_PATTERN" "$docs_dir" --include='*.md' || true)
+r_specific_in_file() {
+  REFERENCE_DOCS_ROOT=$reference_docs_root perl -0777 -ne '
+    BEGIN { $root = quotemeta($ENV{"REFERENCE_DOCS_ROOT"}); $found = 0 }
+    s/$root//gi;
+    if (/(?<![A-Za-z0-9_])(?:tidyverse|ggplot2|openxlsx|quarto|air\.toml|air\s+format|rscript|rmarkdown|knitr|renv|\.rproj|\.qmd|readr|dplyr|tidyr|purrr|RDS)(?![A-Za-z0-9_])/i || /Rコード/) {
+      print "$ARGV\n";
+      $found = 1;
+    }
+    END { exit($found ? 0 : 1) }
+  ' "$1"
+}
+
+r_specific_match=''
+if r_specific_match=$(r_specific_in_file "$agents_file"); then
+  :
+else
+  while IFS= read -r markdown_file; do
+    if r_specific_match=$(r_specific_in_file "$markdown_file"); then
+      break
+    fi
+  done < <(find "$docs_dir" -type f -name '*.md' -print)
 fi
 [[ -z "$r_specific_match" ]] || fail "R-project-specific rule remains in the global bundle: $r_specific_match"
 
