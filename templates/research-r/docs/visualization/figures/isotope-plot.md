@@ -19,6 +19,7 @@ library(patchwork)
 
 figure_text_size_pt <- 9
 direct_label_size_pt <- 8
+crossbar_width_cm <- 0.18
 
 plot_data <- calc_enrichment(
   data = plot_data,
@@ -69,13 +70,15 @@ p <- ggplot(
 ) +
   geom_errorbarb(
     fun.errorbar = "sd",
-    errorbar_tip_size = 2,
+    errorbar_tip_size = crossbar_width_cm,
     linewidth = 0.6
   ) +
   stat_mean_point(size = 3.7)
 ```
 
-x方向とy方向のエラーバーは同じ種類の不確実性を示し、点をエラーバーより前面に置きます。
+`errorbar_tip_size`はx方向とy方向のcrossbar幅をcmで指定します。
+掲載実寸で調整できるよう、`crossbar_width_cm`を作図コード上部へ置きます。
+x方向とy方向のエラーバーは同じ種類の不確実性とcrossbar幅を使い、点をエラーバーより前面に置きます。
 
 ## 直接ラベル
 
@@ -128,6 +131,7 @@ p + geom_marquee(
 - 軸の同位体表記、量、単位が正しいか。
 - パネル間でlimits、breaks、アスペクト比が揃っているか。
 - 両方向のエラーバーが同じ不確実性を表すか。
+- `crossbar_width_cm`を明示し、掲載実寸でcrossbar幅を確認したか。
 - 直接ラベルをptで指定し、theme文字とのサイズ関係が明示されているか。
 - SD以外または事前計算済み列の使用理由と計算方法が明示されているか。
 - ラベル位置とオフセットをコードから再生成できるか。
