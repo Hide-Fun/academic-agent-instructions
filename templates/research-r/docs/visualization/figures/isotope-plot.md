@@ -80,6 +80,48 @@ p <- ggplot(
 掲載実寸で調整できるよう、`crossbar_width_cm`を作図コード上部へ置きます。
 x方向とy方向のエラーバーは同じ種類の不確実性とcrossbar幅を使い、点をエラーバーより前面に置きます。
 
+## Enrichment factorの場合
+
+enrichment factorを二軸で示す場合は、reference群を平均点として重ねず、原点を中心とするerror boxで表します。
+error boxはreference群の両軸のばらつきを示し、比較群の点とエラーバーより背面に置きます。
+referenceと比較群には同じ不確実性を使ってください。
+
+```r
+reference_data <- plot_data |>
+  filter(type == "reference")
+
+comparison_data <- plot_data |>
+  filter(type != "reference")
+
+p_epsilon <- ggplot(
+  comparison_data,
+  aes(x = e13c, y = e15n, group = label)
+) +
+  geom_errorbox(
+    data = reference_data,
+    mapping = aes(x = e13c, y = e15n),
+    inherit.aes = FALSE,
+    fun.errorbar = "sd",
+    fill = "grey90",
+    colour = "grey35",
+    alpha = 0.5,
+    linewidth = 0.6
+  ) +
+  geom_errorbarb(
+    fun.errorbar = "sd",
+    errorbar_tip_size = crossbar_width_cm,
+    linewidth = 0.6
+  ) +
+  stat_mean_point(size = 3.7) +
+  labs(
+    x = label_isotope(13, "C", "epsilon", is_markdown = TRUE),
+    y = label_isotope(15, "N", "epsilon", is_markdown = TRUE)
+  )
+```
+
+`calc_enrichment()`で変換したreference群の平均は原点になります。
+error boxはその平均を基準とする両軸のばらつきを示すため、reference群へ別の平均点や両方向エラーバーを重ねません。
+
 ## 直接ラベル
 
 ラベル位置は集団ごとの代表値から作り、オフセットをコード上へ残します。
@@ -128,6 +170,7 @@ p + geom_marquee(
 
 - delta、enrichment factor、不確実性が別の量として扱われているか。
 - enrichment factorを`calc_enrichment()`で計算し、reference群を明示したか。
+- enrichment factor図のreference群を原点中心のerror boxで表し、比較群と同じ不確実性を使ったか。
 - 軸の同位体表記、量、単位が正しいか。
 - パネル間でlimits、breaks、アスペクト比が揃っているか。
 - 両方向のエラーバーが同じ不確実性を表すか。
