@@ -1,0 +1,26 @@
+{
+  "variant": "delta",
+  "panel_order_project_id": [4, 5],
+  "panel_tags": ["(a)", "(b)"],
+  "theme": {
+    "call": "ggbothbar::theme_isotope",
+    "base_size": 20,
+    "base_family": "Arial",
+    "base_face": "bold",
+    "text_color": "black"
+  },
+  "layers": [
+    "multiple-group error bars",
+    "multiple-group mean points",
+    "singleton points when nonempty",
+    "all direct labels"
+  ],
+  "group_errorbar": {"errorbar_tip_size": 2, "linewidth": 0.6},
+  "mean_point_size": 3.7,
+  "singleton_point_size": 3.7,
+  "direct_label": {"size_pt": 18, "nudge_x": 0.5, "nudge_y": 0.5},
+  "x": {"breaks": [-37, -34, -31, -28, -25], "limits": [-37, -24]},
+  "y": {"breaks": [-7, -4, -1, 2, 5], "limits": [-7, 6]},
+  "coord_fixed_ratio": 0.6,
+  "clip": "off"
+}
