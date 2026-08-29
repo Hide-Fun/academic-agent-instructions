@@ -1,7 +1,7 @@
 {
   "variant": "delta",
-  "panel_order_project_id": [4, 5],
-  "panel_tags": ["(a)", "(b)"],
+  "project_scope": "single",
+  "panel_tags": null,
   "theme": {
     "call": "ggbothbar::theme_isotope",
     "base_size": 20,

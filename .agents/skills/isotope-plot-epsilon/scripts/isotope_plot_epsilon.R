@@ -1,13 +1,12 @@
 isotope_plot_epsilon_require_packages <- function() {
-  packages <- c("ggplot2", "ggbothbar", "patchwork")
+  packages <- c("ggplot2", "ggbothbar")
   missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
   if (length(missing) > 0L) {
     stop("Missing required R package(s): ", paste(missing, collapse = ", "), call. = FALSE)
   }
 }
 
-isotope_plot_epsilon_validate_frame <- function(data, role, columns, numeric_columns,
-                                                required_projects = integer()) {
+isotope_plot_epsilon_validate_frame <- function(data, role, columns, numeric_columns) {
   if (!is.data.frame(data)) {
     stop("`", role, "` must be a data frame.", call. = FALSE)
   }
@@ -43,10 +42,6 @@ isotope_plot_epsilon_validate_frame <- function(data, role, columns, numeric_col
     )
   }
 
-  if ("project" %in% columns && any(is.na(data$project))) {
-    stop("`", role, "$project` contains missing values.", call. = FALSE)
-  }
-
   if ("label" %in% columns) {
     labels <- as.character(data$label)
     if (any(is.na(labels) | !nzchar(trimws(labels)))) {
@@ -54,19 +49,34 @@ isotope_plot_epsilon_validate_frame <- function(data, role, columns, numeric_col
     }
   }
 
-  available_projects <- unique(as.character(data$project))
-  missing_projects <- required_projects[
-    !as.character(required_projects) %in% available_projects
-  ]
-  if (length(missing_projects) > 0L) {
+  invisible(data)
+}
+
+isotope_plot_epsilon_validate_project_scope <- function(data, roles) {
+  project_ids <- character()
+
+  for (role in roles) {
+    frame <- data[[role]]
+    if (!"project" %in% names(frame) || nrow(frame) == 0L) {
+      next
+    }
+    if (any(is.na(frame$project))) {
+      stop("`", role, "$project` contains missing values.", call. = FALSE)
+    }
+    project_ids <- c(project_ids, unique(as.character(frame$project)))
+  }
+
+  project_ids <- unique(project_ids)
+  if (length(project_ids) > 1L) {
     stop(
-      "`", role, "` has no rows for project(s): ",
-      paste(missing_projects, collapse = ", "),
+      "Input roles contain multiple projects: ",
+      paste(project_ids, collapse = ", "),
+      ". Select one project before plotting.",
       call. = FALSE
     )
   }
 
-  invisible(data)
+  invisible(project_ids)
 }
 
 isotope_plot_epsilon_validate <- function(data) {
@@ -88,47 +98,38 @@ isotope_plot_epsilon_validate <- function(data) {
   isotope_plot_epsilon_validate_frame(
     data$target_multiple_groups,
     "target_multiple_groups",
-    c("project", "e13c", "e15n", "label"),
-    c("e13c", "e15n"),
-    required_projects = c(4L, 5L)
+    c("e13c", "e15n", "label"),
+    c("e13c", "e15n")
   )
   isotope_plot_epsilon_validate_frame(
     data$reference_multiple_groups,
     "reference_multiple_groups",
-    c("project", "e13c", "e15n"),
     c("e13c", "e15n"),
-    required_projects = c(4L, 5L)
+    c("e13c", "e15n")
   )
   isotope_plot_epsilon_validate_frame(
     data$singleton_groups,
     "singleton_groups",
-    c("project", "e13c", "e15n"),
+    c("e13c", "e15n"),
     c("e13c", "e15n")
   )
   isotope_plot_epsilon_validate_frame(
     data$label_positions,
     "label_positions",
-    c("project", "mean_e13c", "mean_e15n", "label"),
-    c("mean_e13c", "mean_e15n"),
-    required_projects = c(4L, 5L)
+    c("mean_e13c", "mean_e15n", "label"),
+    c("mean_e13c", "mean_e15n")
   )
+  isotope_plot_epsilon_validate_project_scope(data, roles)
 
   invisible(data)
 }
 
-isotope_plot_epsilon_panel <- function(data, project_id, isotope_theme) {
-  target <- data$target_multiple_groups[
-    data$target_multiple_groups$project == project_id, , drop = FALSE
-  ]
-  reference <- data$reference_multiple_groups[
-    data$reference_multiple_groups$project == project_id, , drop = FALSE
-  ]
-  singleton <- data$singleton_groups[
-    data$singleton_groups$project == project_id, , drop = FALSE
-  ]
+isotope_plot_epsilon_panel <- function(data, isotope_theme) {
+  target <- data$target_multiple_groups
+  reference <- data$reference_multiple_groups
+  singleton <- data$singleton_groups
   labels <- data$label_positions[
-    data$label_positions$project == project_id &
-      as.character(data$label_positions$label) != "Autotrophic plants",
+    as.character(data$label_positions$label) != "Autotrophic plants",
     ,
     drop = FALSE
   ]
@@ -204,14 +205,5 @@ isotope_plot_epsilon <- function(data) {
   previous_theme <- ggplot2::set_theme(isotope_theme)
   on.exit(ggplot2::set_theme(previous_theme), add = TRUE)
 
-  project4_plot <- isotope_plot_epsilon_panel(data, 4L, isotope_theme)
-  project5_plot <- isotope_plot_epsilon_panel(data, 5L, isotope_theme)
-
-  project4_plot / project5_plot +
-    patchwork::plot_annotation(
-      tag_levels = "a",
-      tag_prefix = "(",
-      tag_suffix = ")"
-    ) &
-    ggplot2::theme(plot.tag.location = "margin")
+  isotope_plot_epsilon_panel(data, isotope_theme)
 }

@@ -1,4 +1,4 @@
 interface:
   display_name: "isotope_plot_epsilon"
-  short_description: "Render fixed two-panel epsilon isotope plots"
-  default_prompt: "Use $isotope-plot-epsilon to render a fixed two-panel epsilon isotope figure from my prepared R data frames."
+  short_description: "Render a fixed single-project epsilon isotope plot"
+  default_prompt: "Use $isotope-plot-epsilon to render a fixed epsilon isotope figure for one project from my prepared R data frames."

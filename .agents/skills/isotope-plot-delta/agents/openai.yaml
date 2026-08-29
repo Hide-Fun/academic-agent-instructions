@@ -1,4 +1,4 @@
 interface:
   display_name: "isotope_plot_delta"
-  short_description: "Render fixed two-panel delta isotope plots"
-  default_prompt: "Use $isotope-plot-delta to render a fixed two-panel delta isotope figure from my prepared R data frames."
+  short_description: "Render a fixed single-project delta isotope plot"
+  default_prompt: "Use $isotope-plot-delta to render a fixed delta isotope figure for one project from my prepared R data frames."
