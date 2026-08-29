@@ -1,10 +1,7 @@
-isotope_plot_epsilon_require_packages <- function() {
-  packages <- c("ggplot2", "ggbothbar")
-  missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
-  if (length(missing) > 0L) {
-    stop("Missing required R package(s): ", paste(missing, collapse = ", "), call. = FALSE)
-  }
-}
+suppressPackageStartupMessages({
+  library(ggplot2)
+  library(ggbothbar)
+})
 
 isotope_plot_epsilon_validate_frame <- function(data, role, columns, numeric_columns) {
   if (!is.data.frame(data)) {
@@ -134,56 +131,56 @@ isotope_plot_epsilon_panel <- function(data, isotope_theme) {
     drop = FALSE
   ]
 
-  panel <- ggplot2::ggplot() +
-    ggbothbar::geom_errorbox(
+  panel <- ggplot() +
+    geom_errorbox(
       data = reference,
-      mapping = ggplot2::aes(x = .data$e13c, y = .data$e15n),
+      mapping = aes(x = .data$e13c, y = .data$e15n),
       colour = "#028760",
       fill = NA
     ) +
-    ggbothbar::geom_errorbarb(
+    geom_errorbarb(
       data = target,
-      mapping = ggplot2::aes(x = .data$e13c, y = .data$e15n, group = .data$label),
+      mapping = aes(x = .data$e13c, y = .data$e15n, group = .data$label),
       errorbar_tip_size = 2,
       linewidth = 0.6
     ) +
-    ggbothbar::stat_mean_point(
+    stat_mean_point(
       data = target,
-      mapping = ggplot2::aes(x = .data$e13c, y = .data$e15n, group = .data$label),
+      mapping = aes(x = .data$e13c, y = .data$e15n, group = .data$label),
       fill = "white",
       size = 3.7,
       stroke = 1
     ) +
-    ggplot2::geom_text(
+    geom_text(
       data = labels,
-      mapping = ggplot2::aes(
+      mapping = aes(
         x = .data$mean_e13c,
         y = .data$mean_e15n,
         label = .data$label
       ),
-      size = 18 / ggplot2::.pt,
+      size = 18 / .pt,
       nudge_x = 0.5,
       nudge_y = 0.5
     )
 
   if (nrow(singleton) > 0L) {
-    panel <- panel + ggplot2::geom_point(
+    panel <- panel + geom_point(
       data = singleton,
-      mapping = ggplot2::aes(x = .data$e13c, y = .data$e15n),
+      mapping = aes(x = .data$e13c, y = .data$e15n),
       size = 3.7
     )
   }
 
   panel +
-    ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey") +
-    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey") +
-    ggplot2::labs(
-      x = ggbothbar::label_isotope(13, "C", "epsilon"),
-      y = ggbothbar::label_isotope(15, "N", "epsilon")
+    geom_hline(yintercept = 0, linetype = "dashed", colour = "grey") +
+    geom_vline(xintercept = 0, linetype = "dashed", colour = "grey") +
+    labs(
+      x = label_isotope(13, "C", "epsilon"),
+      y = label_isotope(15, "N", "epsilon")
     ) +
-    ggplot2::scale_x_continuous(breaks = c(-1, 2, 5, 8, 11)) +
-    ggplot2::scale_y_continuous(breaks = c(-1, 1, 3, 5, 7, 9, 11)) +
-    ggplot2::coord_fixed(
+    scale_x_continuous(breaks = c(-1, 2, 5, 8, 11)) +
+    scale_y_continuous(breaks = c(-1, 1, 3, 5, 7, 9, 11)) +
+    coord_fixed(
       ratio = 0.6,
       xlim = c(-1, 11),
       ylim = c(-1, 11),
@@ -193,17 +190,16 @@ isotope_plot_epsilon_panel <- function(data, isotope_theme) {
 }
 
 isotope_plot_epsilon <- function(data) {
-  isotope_plot_epsilon_require_packages()
   isotope_plot_epsilon_validate(data)
 
-  isotope_theme <- ggbothbar::theme_isotope(
+  isotope_theme <- theme_isotope(
     base_size = 20,
     base_family = "Arial",
     base_face = "bold",
     text_color = "black"
   )
-  previous_theme <- ggplot2::set_theme(isotope_theme)
-  on.exit(ggplot2::set_theme(previous_theme), add = TRUE)
+  previous_theme <- set_theme(isotope_theme)
+  on.exit(set_theme(previous_theme), add = TRUE)
 
   isotope_plot_epsilon_panel(data, isotope_theme)
 }

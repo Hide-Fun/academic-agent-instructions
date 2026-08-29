@@ -1,13 +1,11 @@
-isotope_statistical_processing_require_packages <- function(branches) {
-  packages <- c("DHARMa", "emmeans", "multcomp", "multcompView")
-  if ("mixed_random_plot" %in% branches) {
-    packages <- c(packages, "glmmTMB")
-  }
-  missing <- unique(packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)])
-  if (length(missing) > 0L) {
-    stop("Missing required R package(s): ", paste(missing, collapse = ", "), call. = FALSE)
-  }
-}
+suppressPackageStartupMessages({
+  library(stats)
+  library(glmmTMB)
+  library(DHARMa)
+  library(emmeans)
+  library(multcomp)
+  library(multcompView)
+})
 
 isotope_statistical_processing_scalar_text <- function(value, name) {
   if (!is.character(value) || length(value) != 1L || is.na(value) ||
@@ -23,7 +21,7 @@ isotope_statistical_processing_branches <- function(selected, responses) {
     stop("`design$selected_branch` must be character.", call. = FALSE)
   }
   if (length(selected) == 1L) {
-    selected <- stats::setNames(rep(selected, length(responses)), responses)
+    selected <- setNames(rep(selected, length(responses)), responses)
   } else {
     if (is.null(names(selected)) || !setequal(names(selected), responses)) {
       stop(
@@ -133,9 +131,9 @@ isotope_statistical_processing_capture_warnings <- function(expression) {
 isotope_statistical_processing_formula <- function(response, branch) {
   switch(
     branch,
-    mixed_random_plot = stats::as.formula(paste(response, "~ label + (1 | plot)")),
-    fixed_plot_block = stats::as.formula(paste(response, "~ plot + label")),
-    independent_lm = stats::as.formula(paste(response, "~ label"))
+    mixed_random_plot = as.formula(paste(response, "~ label + (1 | plot)")),
+    fixed_plot_block = as.formula(paste(response, "~ plot + label")),
+    independent_lm = as.formula(paste(response, "~ label"))
   )
 }
 
@@ -143,18 +141,18 @@ isotope_statistical_processing_fit <- function(data, response, branch) {
   formula <- isotope_statistical_processing_formula(response, branch)
   if (identical(branch, "mixed_random_plot")) {
     isotope_statistical_processing_capture_warnings(
-      glmmTMB::glmmTMB(
+      glmmTMB(
         formula,
         data = data,
-        family = stats::gaussian(link = "identity"),
+        family = gaussian(link = "identity"),
         dispformula = ~ 1,
         REML = FALSE,
-        na.action = stats::na.fail
+        na.action = na.fail
       )
     )
   } else {
     isotope_statistical_processing_capture_warnings(
-      stats::lm(formula, data = data, na.action = stats::na.fail)
+      lm(formula, data = data, na.action = na.fail)
     )
   }
 }
@@ -162,7 +160,7 @@ isotope_statistical_processing_fit <- function(data, response, branch) {
 isotope_statistical_processing_fit_checks <- function(model, branch, warnings, messages) {
   if (identical(branch, "mixed_random_plot")) {
     variance <- tryCatch({
-      standard_deviation <- attr(glmmTMB::VarCorr(model)$cond$plot, "stddev")
+      standard_deviation <- attr(VarCorr(model)$cond$plot, "stddev")
       as.numeric(standard_deviation[[1L]])^2
     }, error = function(error) NA_real_)
     checks <- list(
@@ -180,8 +178,8 @@ isotope_statistical_processing_fit_checks <- function(model, branch, warnings, m
       isTRUE(checks$random_variance_boundary) ||
       !is.finite(variance)
   } else {
-    matrix <- stats::model.matrix(model)
-    aliased <- names(stats::coef(model))[is.na(stats::coef(model))]
+    matrix <- model.matrix(model)
+    aliased <- names(coef(model))[is.na(coef(model))]
     checks <- list(
       model_matrix_rank = model$rank,
       model_matrix_columns = ncol(matrix),
@@ -211,7 +209,7 @@ isotope_statistical_processing_dharma_test <- function(expression) {
 isotope_statistical_processing_diagnostics <- function(model, analysis_index) {
   seed <- 123L + analysis_index
   simulation_capture <- isotope_statistical_processing_capture_warnings(
-    DHARMa::simulateResiduals(
+    simulateResiduals(
       fittedModel = model,
       n = 1000,
       refit = FALSE,
@@ -222,16 +220,16 @@ isotope_statistical_processing_diagnostics <- function(model, analysis_index) {
   simulation <- simulation_capture$value
   tests <- list(
     uniformity = isotope_statistical_processing_dharma_test(
-      DHARMa::testUniformity(simulation, plot = FALSE)
+      testUniformity(simulation, plot = FALSE)
     ),
     dispersion = isotope_statistical_processing_dharma_test(
-      DHARMa::testDispersion(simulation, plot = FALSE)
+      testDispersion(simulation, plot = FALSE)
     ),
     outliers = isotope_statistical_processing_dharma_test(
-      DHARMa::testOutliers(simulation, plot = FALSE)
+      testOutliers(simulation, plot = FALSE)
     ),
     quantiles = isotope_statistical_processing_dharma_test(
-      DHARMa::testQuantiles(simulation, plot = FALSE)
+      testQuantiles(simulation, plot = FALSE)
     )
   )
   p_values <- vapply(tests, function(test) test$p_value[[1L]], numeric(1))
@@ -279,7 +277,7 @@ isotope_statistical_processing_normalize_emm <- function(table) {
 }
 
 isotope_statistical_processing_emmeans <- function(model, analysis_id, response) {
-  emm <- emmeans::emmeans(
+  emm <- emmeans(
     model,
     specs = ~ label,
     type = "response",
@@ -288,11 +286,11 @@ isotope_statistical_processing_emmeans <- function(model, analysis_id, response)
   emm_raw <- as.data.frame(summary(emm, infer = c(TRUE, TRUE), level = 0.95))
   emm_table <- isotope_statistical_processing_normalize_emm(emm_raw)
   pairwise_table <- as.data.frame(summary(
-    emmeans::contrast(emm, method = "pairwise", adjust = "tukey"),
+    contrast(emm, method = "pairwise", adjust = "tukey"),
     infer = c(TRUE, TRUE),
     level = 0.95
   ))
-  cld_raw <- suppressMessages(as.data.frame(multcomp::cld(
+  cld_raw <- suppressMessages(as.data.frame(cld(
       emm,
       adjust = "tukey",
       alpha = 0.05,
@@ -387,8 +385,6 @@ isotope_statistical_processing <- function(
   }
 
   design_check <- isotope_statistical_processing_validate_design(design, responses)
-  isotope_statistical_processing_require_packages(design_check$branches)
-
   analysis_data <- data
   analysis_data$label <- factor(as.character(analysis_data$label), levels = label_levels)
   analysis_data$plot <- factor(analysis_data$plot)
@@ -423,11 +419,11 @@ isotope_statistical_processing <- function(
 
     fixed_formula <- switch(
       branch,
-      mixed_random_plot = stats::as.formula("~ label"),
-      fixed_plot_block = stats::as.formula("~ plot + label"),
-      independent_lm = stats::as.formula("~ label")
+      mixed_random_plot = as.formula("~ label"),
+      fixed_plot_block = as.formula("~ plot + label"),
+      independent_lm = as.formula("~ label")
     )
-    matrix <- stats::model.matrix(fixed_formula, data = analysis_data)
+    matrix <- model.matrix(fixed_formula, data = analysis_data)
     if (qr(matrix)$rank != ncol(matrix)) {
       stop("Model matrix is rank deficient for response `", response, "`.", call. = FALSE)
     }

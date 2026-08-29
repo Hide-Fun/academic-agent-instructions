@@ -1,3 +1,8 @@
+suppressPackageStartupMessages({
+  library(stats)
+  library(utils)
+})
+
 command <- commandArgs(trailingOnly = FALSE)
 script_argument <- grep("^--file=", command, value = TRUE)
 if (length(script_argument) != 1L) {
@@ -31,7 +36,7 @@ source(file.path(
 ))
 
 fixture_path <- file.path(test_dir, "mock_isotope_project4.csv")
-mock <- utils::read.csv(fixture_path, stringsAsFactors = FALSE)
+mock <- read.csv(fixture_path, stringsAsFactors = FALSE)
 stopifnot(
   identical(unique(mock$project), 4L),
   nrow(mock) == 27L,
@@ -51,7 +56,7 @@ processed <- isotope_data_processing(
   create_summary = TRUE
 )
 reference_rows <- processed$enriched$type == "reference"
-epsilon_check <- stats::aggregate(
+epsilon_check <- aggregate(
   cbind(e13c, e15n) ~ project + plot,
   data = processed$enriched[reference_rows, , drop = FALSE],
   FUN = mean
@@ -224,25 +229,25 @@ diagnostic_results <- do.call(
   })
 )
 
-utils::write.csv(
+write.csv(
   processed$enriched,
   file.path(output_dir, "mock_project4_enriched.csv"),
   row.names = FALSE,
   na = ""
 )
-utils::write.csv(
+write.csv(
   processed$summary,
   file.path(output_dir, "mock_project4_group_summary.csv"),
   row.names = FALSE,
   na = ""
 )
-utils::write.csv(
+write.csv(
   normalized_results,
   file.path(output_dir, "mock_project4_statistical_results.csv"),
   row.names = FALSE,
   na = ""
 )
-utils::write.csv(
+write.csv(
   diagnostic_results,
   file.path(output_dir, "mock_project4_diagnostics.csv"),
   row.names = FALSE,

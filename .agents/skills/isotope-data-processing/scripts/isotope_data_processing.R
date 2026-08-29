@@ -1,10 +1,9 @@
-isotope_data_processing_require_packages <- function() {
-  packages <- c("dplyr", "janitor", "stringi", "stringr")
-  missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
-  if (length(missing) > 0L) {
-    stop("Missing required R package(s): ", paste(missing, collapse = ", "), call. = FALSE)
-  }
-}
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(janitor)
+  library(stringi)
+  library(stringr)
+})
 
 isotope_data_processing_require_columns <- function(data, columns, context) {
   missing <- setdiff(columns, names(data))
@@ -25,7 +24,6 @@ isotope_data_processing <- function(
     input_data,
     reference_profile = c("autotrophic_reference", "peloton_reference"),
     create_summary = TRUE) {
-  isotope_data_processing_require_packages()
   reference_profile <- match.arg(reference_profile)
 
   if (!is.data.frame(input_data)) {
@@ -36,10 +34,10 @@ isotope_data_processing <- function(
   }
 
   normalized <- input_data |>
-    janitor::clean_names() |>
-    dplyr::mutate(
-      dplyr::across(tidyselect::where(is.character), stringi::stri_trans_nfkc),
-      dplyr::across(tidyselect::where(is.character), stringr::str_squish)
+    clean_names() |>
+    mutate(
+      across(where(is.character), stri_trans_nfkc),
+      across(where(is.character), str_squish)
     )
 
   required <- c("project", "plot", "label", "d13c", "d15n")
@@ -84,8 +82,8 @@ isotope_data_processing <- function(
 
   typed <- if (identical(reference_profile, "autotrophic_reference")) {
     normalized |>
-      dplyr::mutate(
-        type = dplyr::if_else(
+      mutate(
+        type = if_else(
           .data$label == "Autotrophic plants",
           "reference",
           "target"
@@ -93,10 +91,10 @@ isotope_data_processing <- function(
       )
   } else {
     normalized |>
-      dplyr::filter(as.character(.data$project) %in% c("1", "2")) |>
-      dplyr::mutate(
-        type = dplyr::if_else(
-          stringr::str_detect(.data$label, "peloton"),
+      filter(as.character(.data$project) %in% c("1", "2")) |>
+      mutate(
+        type = if_else(
+          str_detect(.data$label, "peloton"),
           "reference",
           "target"
         )
@@ -108,8 +106,8 @@ isotope_data_processing <- function(
   }
 
   reference_check <- typed |>
-    dplyr::group_by(.data$project, .data$plot) |>
-    dplyr::summarise(
+    group_by(.data$project, .data$plot) |>
+    summarise(
       reference_n = sum(.data$type == "reference"),
       reference_d13c_finite = all(is.finite(.data$d13c[.data$type == "reference"])),
       reference_d15n_finite = all(is.finite(.data$d15n[.data$type == "reference"])),
@@ -139,15 +137,15 @@ isotope_data_processing <- function(
 
   selected_rows <- typed[[reserved]]
   enriched <- typed |>
-    dplyr::group_by(.data$project, .data$plot) |>
-    dplyr::mutate(
+    group_by(.data$project, .data$plot) |>
+    mutate(
       reference_d13c = mean(.data$d13c[.data$type == "reference"], na.rm = FALSE),
       reference_d15n = mean(.data$d15n[.data$type == "reference"], na.rm = FALSE),
       e13c = .data$d13c - .data$reference_d13c,
       e15n = .data$d15n - .data$reference_d15n
     ) |>
-    dplyr::ungroup() |>
-    dplyr::select(-dplyr::all_of(c("reference_d13c", "reference_d15n")))
+    ungroup() |>
+    dplyr::select(-all_of(c("reference_d13c", "reference_d15n")))
 
   if (nrow(enriched) != length(selected_rows) ||
       anyDuplicated(enriched[[reserved]]) ||
@@ -160,8 +158,8 @@ isotope_data_processing <- function(
 
   tolerance <- 1e-10
   epsilon_check <- enriched |>
-    dplyr::filter(.data$type == "reference") |>
-    dplyr::summarise(
+    filter(.data$type == "reference") |>
+    summarise(
       mean_e13c = mean(.data$e13c, na.rm = FALSE),
       mean_e15n = mean(.data$e15n, na.rm = FALSE),
       .by = c("project", "plot")
@@ -183,7 +181,7 @@ isotope_data_processing <- function(
   }
 
   enriched <- enriched |>
-    dplyr::select(-dplyr::all_of(reserved))
+    dplyr::select(-all_of(reserved))
 
   summary <- NULL
   if (create_summary) {
@@ -193,10 +191,10 @@ isotope_data_processing <- function(
       "d13c", "d15n", "e13c", "e15n"
     )
     summary <- enriched |>
-      dplyr::summarise(
-        dplyr::across(
-          dplyr::all_of(summary_variables),
-          list(mean = mean, sd = stats::sd),
+      summarise(
+        across(
+          all_of(summary_variables),
+          list(mean = mean, sd = sd),
           .names = "{.fn}_{.col}"
         ),
         .by = c("project", "label", "type")
@@ -208,14 +206,14 @@ isotope_data_processing <- function(
     }
 
     group_sizes <- enriched |>
-      dplyr::summarise(n = dplyr::n(), .by = c("project", "label", "type"))
-    singleton_summary <- dplyr::left_join(
+      summarise(n = n(), .by = c("project", "label", "type"))
+    singleton_summary <- left_join(
       summary,
       group_sizes,
       by = c("project", "label", "type"),
       relationship = "one-to-one"
     ) |>
-      dplyr::filter(.data$n == 1L)
+      filter(.data$n == 1L)
     sd_columns <- grep("^sd_", names(singleton_summary), value = TRUE)
     if (nrow(singleton_summary) > 0L &&
         any(!vapply(singleton_summary[sd_columns], function(x) all(is.na(x)), logical(1)))) {

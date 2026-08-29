@@ -1,3 +1,10 @@
+suppressPackageStartupMessages({
+  library(stats)
+  library(utils)
+  library(ggplot2)
+  library(ragg)
+})
+
 command <- commandArgs(trailingOnly = FALSE)
 script_argument <- grep("^--file=", command, value = TRUE)
 if (length(script_argument) != 1L) {
@@ -19,10 +26,6 @@ output_dir <- if (length(arguments) == 1L) {
 }
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
-if (!requireNamespace("ragg", quietly = TRUE)) {
-  stop("The mock rendering test requires the R package `ragg`.", call. = FALSE)
-}
-
 source(file.path(
   repo_root,
   ".agents", "skills", "isotope-plot-delta", "scripts", "isotope_plot_delta.R"
@@ -33,7 +36,7 @@ source(file.path(
 ))
 
 fixture_path <- file.path(test_dir, "mock_isotope_project4.csv")
-mock <- utils::read.csv(fixture_path, stringsAsFactors = FALSE)
+mock <- read.csv(fixture_path, stringsAsFactors = FALSE)
 if (!identical(unique(mock$project), 4L)) {
   stop("The fixture must contain exactly project 4.", call. = FALSE)
 }
@@ -41,7 +44,7 @@ if (!identical(unique(mock$project), 4L)) {
 group_counts <- table(mock$label)
 single_group <- mock$label %in% names(group_counts[group_counts == 1L])
 
-delta_labels <- stats::aggregate(
+delta_labels <- aggregate(
   cbind(d13c, d15n) ~ project + label,
   data = mock,
   FUN = mean
@@ -49,7 +52,7 @@ delta_labels <- stats::aggregate(
 names(delta_labels)[names(delta_labels) == "d13c"] <- "mean_d13c"
 names(delta_labels)[names(delta_labels) == "d15n"] <- "mean_d15n"
 
-epsilon_labels <- stats::aggregate(
+epsilon_labels <- aggregate(
   cbind(e13c, e15n) ~ project + label,
   data = mock,
   FUN = mean
@@ -98,7 +101,7 @@ epsilon_data <- list(
   ]
 )
 
-previous_theme <- ggplot2::theme_get()
+previous_theme <- theme_get()
 delta_plot <- isotope_plot_delta(delta_data)
 epsilon_plot <- isotope_plot_epsilon(epsilon_data)
 
@@ -107,7 +110,7 @@ stopifnot(
   !inherits(delta_plot, "patchwork"),
   inherits(epsilon_plot, "ggplot"),
   !inherits(epsilon_plot, "patchwork"),
-  identical(ggplot2::theme_get(), previous_theme),
+  identical(theme_get(), previous_theme),
   length(delta_plot$layers) == 4L,
   length(epsilon_plot$layers) == 7L,
   !"Autotrophic plants" %in% epsilon_plot$layers[[4L]]$data$label,
@@ -148,20 +151,20 @@ delta_output <- file.path(output_dir, "mock_project4_delta.png")
 epsilon_output <- file.path(output_dir, "mock_project4_epsilon.png")
 results_output <- file.path(output_dir, "test-results.txt")
 
-ggplot2::ggsave(
+ggsave(
   delta_output,
   plot = delta_plot,
-  device = ragg::agg_png,
+  device = agg_png,
   width = 240,
   height = 160,
   units = "mm",
   dpi = 150,
   bg = "white"
 )
-ggplot2::ggsave(
+ggsave(
   epsilon_output,
   plot = epsilon_plot,
-  device = ragg::agg_png,
+  device = agg_png,
   width = 240,
   height = 160,
   units = "mm",

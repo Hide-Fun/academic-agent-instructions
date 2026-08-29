@@ -1,10 +1,7 @@
-isotope_plot_delta_require_packages <- function() {
-  packages <- c("ggplot2", "ggbothbar")
-  missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
-  if (length(missing) > 0L) {
-    stop("Missing required R package(s): ", paste(missing, collapse = ", "), call. = FALSE)
-  }
-}
+suppressPackageStartupMessages({
+  library(ggplot2)
+  library(ggbothbar)
+})
 
 isotope_plot_delta_validate_frame <- function(data, role, columns, numeric_columns) {
   if (!is.data.frame(data)) {
@@ -118,42 +115,42 @@ isotope_plot_delta_panel <- function(data, isotope_theme) {
   singleton <- data$singleton_groups
   labels <- data$label_positions
 
-  panel <- ggplot2::ggplot(
+  panel <- ggplot(
     multiple,
-    ggplot2::aes(x = .data$d13c, y = .data$d15n, group = .data$label)
+    aes(x = .data$d13c, y = .data$d15n, group = .data$label)
   ) +
-    ggbothbar::geom_errorbarb(errorbar_tip_size = 2, linewidth = 0.6) +
-    ggbothbar::stat_mean_point(size = 3.7)
+    geom_errorbarb(errorbar_tip_size = 2, linewidth = 0.6) +
+    stat_mean_point(size = 3.7)
 
   if (nrow(singleton) > 0L) {
-    panel <- panel + ggplot2::geom_point(
+    panel <- panel + geom_point(
       data = singleton,
-      mapping = ggplot2::aes(x = .data$d13c, y = .data$d15n),
+      mapping = aes(x = .data$d13c, y = .data$d15n),
       size = 3.7,
       inherit.aes = FALSE
     )
   }
 
   panel +
-    ggplot2::geom_text(
+    geom_text(
       data = labels,
-      mapping = ggplot2::aes(
+      mapping = aes(
         x = .data$mean_d13c,
         y = .data$mean_d15n,
         label = .data$label
       ),
-      size = 18 / ggplot2::.pt,
+      size = 18 / .pt,
       nudge_x = 0.5,
       nudge_y = 0.5,
       inherit.aes = FALSE
     ) +
-    ggplot2::labs(
-      x = ggbothbar::label_isotope(13, "C", "delta"),
-      y = ggbothbar::label_isotope(15, "N", "delta")
+    labs(
+      x = label_isotope(13, "C", "delta"),
+      y = label_isotope(15, "N", "delta")
     ) +
-    ggplot2::scale_x_continuous(breaks = c(-37, -34, -31, -28, -25)) +
-    ggplot2::scale_y_continuous(breaks = c(-7, -4, -1, 2, 5)) +
-    ggplot2::coord_fixed(
+    scale_x_continuous(breaks = c(-37, -34, -31, -28, -25)) +
+    scale_y_continuous(breaks = c(-7, -4, -1, 2, 5)) +
+    coord_fixed(
       ratio = 0.6,
       xlim = c(-37, -24),
       ylim = c(-7, 6),
@@ -163,17 +160,16 @@ isotope_plot_delta_panel <- function(data, isotope_theme) {
 }
 
 isotope_plot_delta <- function(data) {
-  isotope_plot_delta_require_packages()
   isotope_plot_delta_validate(data)
 
-  isotope_theme <- ggbothbar::theme_isotope(
+  isotope_theme <- theme_isotope(
     base_size = 20,
     base_family = "Arial",
     base_face = "bold",
     text_color = "black"
   )
-  previous_theme <- ggplot2::set_theme(isotope_theme)
-  on.exit(ggplot2::set_theme(previous_theme), add = TRUE)
+  previous_theme <- set_theme(isotope_theme)
+  on.exit(set_theme(previous_theme), add = TRUE)
 
   isotope_plot_delta_panel(data, isotope_theme)
 }
