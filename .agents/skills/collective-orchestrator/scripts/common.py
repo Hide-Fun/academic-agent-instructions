@@ -4,16 +4,62 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import os
+import tempfile
 from pathlib import Path
 from typing import Iterable
 
 
-OPERATION_STATUSES = {"PENDING", "RUNNING", "BLOCKED", "DONE", "STOPPED", "REJECTED"}
+SCHEMA_VERSION = 3
+OPERATION_STATUSES = {
+    "PENDING",
+    "RUNNING",
+    "INTERRUPTED",
+    "BLOCKED",
+    "DONE",
+    "STOPPED",
+    "REJECTED",
+}
 CLAIM_STATUSES = {"UNVERIFIED", "SUPPORTED", "VERIFIED", "REJECTED"}
 CONFIDENCE_LEVELS = {"low", "medium", "high"}
 EXECUTION_CLASSES = {"epistemic", "workspace_write", "elevated"}
 VERIFICATION_MODES = {"none", "fresh_context", "deterministic", "mixed"}
 DIAGNOSIS_DECISIONS = {"continue", "fork", "stop", "ask"}
+
+
+def canonical_json(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def sha256_value(value: object) -> str:
+    return hashlib.sha256(canonical_json(value).encode("utf-8")).hexdigest()
+
+
+def write_json_atomic(path: Path, value: object) -> None:
+    write_text_atomic(
+        path,
+        json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+    )
+
+
+def write_text_atomic(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            delete=False,
+        ) as handle:
+            handle.write(content)
+            temporary_path = Path(handle.name)
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
 
 
 def load_json(path: Path) -> dict:
@@ -26,6 +72,19 @@ def load_json(path: Path) -> dict:
     if not isinstance(value, dict):
         raise ValueError(f"Expected JSON object in {path}")
     return value
+
+
+def load_workflow(root: Path) -> dict:
+    workflow = load_json(root / ".collective" / "workflow.json")
+    if workflow.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError(
+            f"Expected workflow schema_version {SCHEMA_VERSION}, "
+            f"found {workflow.get('schema_version')}"
+        )
+    operations = workflow.get("operations")
+    if not isinstance(operations, list):
+        raise ValueError("workflow.json field operations must be a list")
+    return workflow
 
 
 def load_jsonl(path: Path) -> list[dict]:

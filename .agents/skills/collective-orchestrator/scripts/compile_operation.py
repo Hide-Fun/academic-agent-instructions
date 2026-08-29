@@ -8,7 +8,8 @@ import json
 import sys
 from pathlib import Path
 
-from common import index_by_id, load_jsonl
+from common import index_by_id, load_workflow
+from runtime_store import connect_runtime, operation_statuses, release_expired_leases, sync_operations
 
 
 def choose_profile(operation: dict) -> str:
@@ -26,9 +27,17 @@ def main() -> None:
     parser.add_argument("--id", required=True)
     args = parser.parse_args()
 
-    path = Path(args.root).resolve() / ".collective" / "operations.jsonl"
+    root = Path(args.root).resolve()
     try:
-        operations = load_jsonl(path)
+        workflow = load_workflow(root)
+        operations = workflow["operations"]
+        connection = connect_runtime(root)
+        try:
+            sync_operations(connection, workflow)
+            release_expired_leases(connection)
+            statuses = operation_statuses(connection)
+        finally:
+            connection.close()
     except ValueError as exc:
         print(f"ERROR: {exc}")
         sys.exit(1)
@@ -41,6 +50,7 @@ def main() -> None:
     profile = choose_profile(operation)
     contract = {
         "operation_id": operation.get("id"),
+        "runtime_status": statuses.get(operation.get("id")),
         "objective": operation.get("objective"),
         "capabilities_required": operation.get("capabilities", []),
         "evidence_requirements": operation.get("evidence_requirements", []),

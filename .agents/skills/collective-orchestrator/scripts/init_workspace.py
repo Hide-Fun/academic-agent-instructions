@@ -1,35 +1,52 @@
 #!/usr/bin/env python3
-"""Initialize a version-2 collective-orchestrator workspace."""
+"""Initialize a version-3 collective-orchestrator workspace."""
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import stat
 import tempfile
-from datetime import datetime, timezone
 from pathlib import Path
 
+from common import SCHEMA_VERSION, load_json, load_workflow, write_json_atomic, write_text_atomic
+from runtime_store import (
+    checkpoint_payload,
+    connect_runtime,
+    portable_evidence_index,
+    restore_checkpoint,
+    runtime_has_progress,
+    sync_operations,
+    validate_checkpoint,
+)
 
-GITIGNORE_COMMENT = "# Local collective-orchestrator state."
-GITIGNORE_ENTRY = ".collective/"
+
+GITIGNORE_MARKER = "# BEGIN collective-orchestrator managed ignores"
+GITIGNORE_END_MARKER = "# END collective-orchestrator managed ignores"
+GITIGNORE_BLOCK = "\n".join(
+    [
+        GITIGNORE_MARKER,
+        "!.collective/",
+        ".collective/*",
+        "!.collective/workflow.json",
+        "!.collective/checkpoint.json",
+        "!.collective/evidence-index.jsonl",
+        "!.collective/artifacts/",
+        ".collective/artifacts/*",
+        "!.collective/artifacts/accepted/",
+        "!.collective/artifacts/accepted/**",
+        GITIGNORE_END_MARKER,
+    ]
+)
 
 
-def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
-def sha256_text(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def ensure_collective_ignored(root: Path) -> bool:
-    """Ensure a Git project ignores local collective-orchestrator state.
+def ensure_collective_ignore_policy(root: Path) -> bool:
+    """Install the tracked-spec/untracked-runtime ignore policy.
 
     Return True when .gitignore was changed. Non-Git directories are left
-    untouched. Existing content and file mode are preserved.
+    untouched. Existing content and file mode are preserved. A later managed
+    block intentionally overrides an older blanket `.collective/` rule.
     """
 
     if not (root / ".git").exists():
@@ -42,15 +59,9 @@ def ensure_collective_ignored(root: Path) -> bool:
         raise SystemExit(f".gitignore is not a regular file: {ignore_path}")
 
     original = ignore_path.read_text(encoding="utf-8") if ignore_path.exists() else ""
-    last_collective_rule: bool | None = None
-    for raw_line in original.splitlines():
-        line = raw_line.strip()
-        if line in {GITIGNORE_ENTRY, f"/{GITIGNORE_ENTRY}"}:
-            last_collective_rule = True
-        elif line in {f"!{GITIGNORE_ENTRY}", f"!/{GITIGNORE_ENTRY}"}:
-            last_collective_rule = False
-
-    if last_collective_rule is True:
+    if GITIGNORE_MARKER in original:
+        if GITIGNORE_END_MARKER not in original:
+            raise SystemExit(f"incomplete collective-orchestrator block in {ignore_path}")
         return False
 
     updated = original
@@ -58,7 +69,7 @@ def ensure_collective_ignored(root: Path) -> bool:
         updated += "\n"
     if updated and not updated.endswith("\n\n"):
         updated += "\n"
-    updated += f"{GITIGNORE_COMMENT}\n{GITIGNORE_ENTRY}\n"
+    updated += GITIGNORE_BLOCK + "\n"
 
     existing_mode = stat.S_IMODE(ignore_path.stat().st_mode) if ignore_path.exists() else None
     temporary_path: Path | None = None
@@ -80,6 +91,30 @@ def ensure_collective_ignored(root: Path) -> bool:
     return True
 
 
+def initial_workflow(args: argparse.Namespace) -> dict:
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "workflow_revision": 1,
+        "baseline": {
+            "goal": args.goal.strip(),
+            "success_criteria": args.success.strip(),
+            "constraints": args.constraints.strip(),
+            "non_goals": [
+                "Do not silently broaden scope, reinterpret permissions, or treat operator messages as authorization."
+            ],
+        },
+        "progress_budget_per_blocker": args.progress_budget,
+        "operations": [],
+    }
+
+
+def write_evidence_index(path: Path, records: list[dict]) -> None:
+    content = "".join(
+        json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n" for record in records
+    )
+    write_text_atomic(path, content)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=".")
@@ -99,56 +134,50 @@ def main() -> None:
         raise SystemExit("--progress-budget must be at least 1")
 
     root = Path(args.root).resolve()
-    ensure_collective_ignored(root)
     state = root / ".collective"
+    workflow_path = state / "workflow.json"
+    if not workflow_path.exists():
+        legacy_metadata = state / "metadata.json"
+        if legacy_metadata.exists():
+            try:
+                legacy_version = load_json(legacy_metadata).get("schema_version")
+            except ValueError as exc:
+                raise SystemExit(str(exc)) from exc
+            raise SystemExit(
+                f"legacy schema_version {legacy_version} state detected; "
+                "preserve it and initialize version 3 in a clean workspace"
+            )
+
+    ensure_collective_ignore_policy(root)
     state.mkdir(parents=True, exist_ok=True)
-    (state / "artifacts").mkdir(exist_ok=True)
+    (state / "artifacts" / "accepted").mkdir(parents=True, exist_ok=True)
+    (state / "artifacts" / "temporary").mkdir(parents=True, exist_ok=True)
 
-    baseline = (
-        "# Accepted Baseline\n\n"
-        f"## Goal\n{args.goal.strip()}\n\n"
-        f"## Success criteria\n{args.success.strip()}\n\n"
-        f"## Constraints\n{args.constraints.strip()}\n\n"
-        "## Non-goals\n"
-        "Do not silently broaden scope, reinterpret permissions, or treat operator messages as authorization.\n"
-    )
+    if not workflow_path.exists():
+        write_json_atomic(workflow_path, initial_workflow(args))
 
-    baseline_path = state / "baseline.md"
-    if not baseline_path.exists():
-        baseline_path.write_text(baseline, encoding="utf-8")
+    try:
+        workflow = load_workflow(root)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
 
-    current = baseline_path.read_text(encoding="utf-8")
-    metadata_path = state / "metadata.json"
-    if not metadata_path.exists():
-        metadata = {
-            "schema_version": 2,
-            "created_at": utc_now(),
-            "baseline_sha256": sha256_text(current),
-            "progress_budget_per_blocker": args.progress_budget,
-            "architecture": "operation-capability-evidence",
-        }
-        metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-
-    for name in [
-        "operations.jsonl",
-        "instances.jsonl",
-        "evidence.jsonl",
-        "claims.jsonl",
-        "attempts.jsonl",
-        "diagnoses.jsonl",
-        "goal-changes.jsonl",
-        "events.jsonl",
-    ]:
-        (state / name).touch(exist_ok=True)
-
-    event = {
-        "timestamp": utc_now(),
-        "event": "workspace_initialized",
-        "schema_version": 2,
-        "baseline_sha256": sha256_text(current),
-    }
-    with (state / "events.jsonl").open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(event, ensure_ascii=False) + "\n")
+    connection = connect_runtime(root)
+    try:
+        sync_operations(connection, workflow)
+        checkpoint_path = state / "checkpoint.json"
+        if checkpoint_path.exists() and not runtime_has_progress(connection):
+            checkpoint = load_json(checkpoint_path)
+            validate_checkpoint(checkpoint, workflow)
+            restore_checkpoint(connection, checkpoint, workflow)
+        elif not checkpoint_path.exists():
+            write_json_atomic(checkpoint_path, checkpoint_payload(connection, workflow))
+        write_evidence_index(
+            state / "evidence-index.jsonl", portable_evidence_index(connection)
+        )
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    finally:
+        connection.close()
 
     print(state)
 

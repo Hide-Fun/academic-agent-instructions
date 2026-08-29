@@ -8,7 +8,9 @@ An operation describes **what must happen to information or artifacts**, the min
 
 ## Operation schema
 
-Each line of `.collective/operations.jsonl` is one object.
+Each entry in the `operations` array of `.collective/workflow.json` is one object. Runtime status is deliberately absent from the tracked operation specification. It lives in the local SQLite runtime and is exported to `checkpoint.json` only at an explicit checkpoint.
+
+Increment `workflow_revision` whenever the baseline, operation definitions, or dependency graph changes, then export a new checkpoint before handoff.
 
 Required fields:
 
@@ -16,7 +18,6 @@ Required fields:
 {
   "id": "O001",
   "objective": "Map the code paths that can mutate authentication state.",
-  "status": "PENDING",
   "capabilities": ["workspace.read", "shell.readonly"],
   "evidence_requirements": [
     {
@@ -44,10 +45,13 @@ Required fields:
 
 - `PENDING`
 - `RUNNING`
+- `INTERRUPTED`
 - `BLOCKED`
 - `DONE`
 - `STOPPED`
 - `REJECTED`
+
+`RUNNING` always requires a live lease. Checkpoint export normalizes `RUNNING` to `INTERRUPTED` and never exports leases or heartbeats. Therefore a Root restored elsewhere cannot mistake abandoned work for a live operator.
 
 ## Capability vocabulary
 

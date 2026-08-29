@@ -9,6 +9,7 @@ from pathlib import Path
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "init_workspace.py"
+MARKER = "# BEGIN collective-orchestrator managed ignores"
 
 
 def run_initializer(root: Path, *, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -20,6 +21,14 @@ def run_initializer(root: Path, *, check: bool = True) -> subprocess.CompletedPr
     )
 
 
+def is_ignored(root: Path, path: str) -> bool:
+    result = subprocess.run(
+        ["git", "-C", str(root), "check-ignore", "-q", "--no-index", path],
+        check=False,
+    )
+    return result.returncode == 0
+
+
 class InitWorkspaceGitignoreTests(unittest.TestCase):
     def make_root(self) -> tuple[tempfile.TemporaryDirectory[str], Path]:
         temporary = tempfile.TemporaryDirectory()
@@ -27,7 +36,7 @@ class InitWorkspaceGitignoreTests(unittest.TestCase):
         subprocess.run(["git", "init", "-q", str(root)], check=True)
         return temporary, root
 
-    def test_adds_rule_without_replacing_existing_content(self) -> None:
+    def test_tracks_portable_state_and_ignores_runtime(self) -> None:
         temporary, root = self.make_root()
         with temporary:
             ignore = root / ".gitignore"
@@ -35,26 +44,33 @@ class InitWorkspaceGitignoreTests(unittest.TestCase):
 
             run_initializer(root)
 
-            self.assertEqual(
-                ignore.read_text(encoding="utf-8"),
-                "build/\n\n# Local collective-orchestrator state.\n.collective/\n",
-            )
-            ignored = subprocess.run(
-                ["git", "-C", str(root), "check-ignore", "-q", ".collective/metadata.json"],
-                check=False,
-            )
-            self.assertEqual(ignored.returncode, 0)
+            content = ignore.read_text(encoding="utf-8")
+            self.assertTrue(content.startswith("build/\n"))
+            self.assertIn(MARKER, content)
+            self.assertFalse(is_ignored(root, ".collective/workflow.json"))
+            self.assertFalse(is_ignored(root, ".collective/checkpoint.json"))
+            self.assertFalse(is_ignored(root, ".collective/evidence-index.jsonl"))
+            self.assertTrue(is_ignored(root, ".collective/runtime/state.sqlite3"))
+            self.assertTrue(is_ignored(root, ".collective/artifacts/temporary/log.txt"))
+            self.assertFalse(is_ignored(root, ".collective/artifacts/accepted/report.md"))
 
     def test_initialization_is_idempotent(self) -> None:
         temporary, root = self.make_root()
         with temporary:
             run_initializer(root)
-            first = (root / ".gitignore").read_text(encoding="utf-8")
+            first_ignore = (root / ".gitignore").read_text(encoding="utf-8")
+            first_checkpoint = (root / ".collective" / "checkpoint.json").read_text(
+                encoding="utf-8"
+            )
             run_initializer(root)
-            second = (root / ".gitignore").read_text(encoding="utf-8")
+            second_ignore = (root / ".gitignore").read_text(encoding="utf-8")
+            second_checkpoint = (root / ".collective" / "checkpoint.json").read_text(
+                encoding="utf-8"
+            )
 
-            self.assertEqual(first, second)
-            self.assertEqual(second.splitlines().count(".collective/"), 1)
+            self.assertEqual(first_ignore, second_ignore)
+            self.assertEqual(first_checkpoint, second_checkpoint)
+            self.assertEqual(second_ignore.count(MARKER), 1)
 
     def test_preserves_existing_gitignore_mode(self) -> None:
         temporary, root = self.make_root()
@@ -67,16 +83,16 @@ class InitWorkspaceGitignoreTests(unittest.TestCase):
 
             self.assertEqual(stat.S_IMODE(ignore.stat().st_mode), 0o640)
 
-    def test_later_negation_is_overridden(self) -> None:
+    def test_managed_block_overrides_legacy_blanket_ignore(self) -> None:
         temporary, root = self.make_root()
         with temporary:
             ignore = root / ".gitignore"
-            ignore.write_text(".collective/\n!.collective/\n", encoding="utf-8")
+            ignore.write_text(".collective/\n", encoding="utf-8")
 
             run_initializer(root)
 
-            self.assertEqual(ignore.read_text(encoding="utf-8").splitlines()[-1], ".collective/")
-            self.assertEqual(ignore.read_text(encoding="utf-8").splitlines().count(".collective/"), 2)
+            self.assertFalse(is_ignored(root, ".collective/workflow.json"))
+            self.assertTrue(is_ignored(root, ".collective/runtime/state.sqlite3"))
 
     def test_non_git_directory_does_not_gain_gitignore(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -85,7 +101,9 @@ class InitWorkspaceGitignoreTests(unittest.TestCase):
             run_initializer(root)
 
             self.assertFalse((root / ".gitignore").exists())
-            self.assertTrue((root / ".collective" / "metadata.json").is_file())
+            self.assertTrue((root / ".collective" / "workflow.json").is_file())
+            self.assertTrue((root / ".collective" / "checkpoint.json").is_file())
+            self.assertTrue((root / ".collective" / "runtime" / "state.sqlite3").is_file())
 
     def test_refuses_symbolic_link_gitignore(self) -> None:
         temporary, root = self.make_root()

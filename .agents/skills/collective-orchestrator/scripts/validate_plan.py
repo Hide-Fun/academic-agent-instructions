@@ -9,17 +9,15 @@ from pathlib import Path
 
 from common import (
     EXECUTION_CLASSES,
-    OPERATION_STATUSES,
     VERIFICATION_MODES,
     index_by_id,
-    load_jsonl,
+    load_workflow,
     unique_ids,
 )
 
 REQUIRED_FIELDS = {
     "id",
     "objective",
-    "status",
     "capabilities",
     "evidence_requirements",
     "verification",
@@ -38,9 +36,6 @@ def validate_operation(operation: dict, known_ids: set[str]) -> list[str]:
     if missing:
         errors.append(f"Operation {operation_id} missing fields: {sorted(missing)}")
         return errors
-
-    if operation["status"] not in OPERATION_STATUSES:
-        errors.append(f"Operation {operation_id} has invalid status: {operation['status']}")
 
     if not isinstance(operation["objective"], str) or not operation["objective"].strip():
         errors.append(f"Operation {operation_id} has an empty objective")
@@ -160,15 +155,35 @@ def main() -> None:
     parser.add_argument("--root", default=".")
     args = parser.parse_args()
 
-    path = Path(args.root).resolve() / ".collective" / "operations.jsonl"
+    root = Path(args.root).resolve()
     errors: list[str] = []
 
     try:
-        operations = load_jsonl(path)
+        workflow = load_workflow(root)
+        operations = workflow["operations"]
     except ValueError as exc:
         print("PLAN VALIDATION: FAIL")
         print(f"ERROR: {exc}")
         sys.exit(1)
+
+    revision = workflow.get("workflow_revision")
+    if not isinstance(revision, int) or revision < 1:
+        errors.append("workflow_revision must be a positive integer")
+    budget = workflow.get("progress_budget_per_blocker")
+    if not isinstance(budget, int) or budget < 1:
+        errors.append("progress_budget_per_blocker must be a positive integer")
+    baseline = workflow.get("baseline")
+    if not isinstance(baseline, dict):
+        errors.append("baseline must be an object")
+    else:
+        for field in ("goal", "success_criteria", "constraints"):
+            if not isinstance(baseline.get(field), str) or not baseline[field].strip():
+                errors.append(f"baseline.{field} must be a non-empty string")
+        non_goals = baseline.get("non_goals")
+        if not isinstance(non_goals, list) or not all(
+            isinstance(item, str) and item.strip() for item in non_goals
+        ):
+            errors.append("baseline.non_goals must be a list of non-empty strings")
 
     errors.extend(unique_ids(operations, "operation"))
     operation_index = index_by_id(operations)

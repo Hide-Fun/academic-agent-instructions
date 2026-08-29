@@ -5,7 +5,7 @@ description: Orchestrate complex Codex work by describing dynamic operations, ca
 
 # Collective Orchestrator
 
-Use this skill to coordinate a **persistent state plus dynamically instantiated operators**.
+Use this skill to coordinate a **portable workflow plus dynamically instantiated operators**. Any Root Codex instance must be able to resume from repository state without relying on prior conversational context.
 
 Do not organize the system around permanent identities such as Explorer, Critic, Analyst, or Verifier. Describe the work as operations. Instantiate an operator only when an operation is runnable.
 
@@ -25,7 +25,7 @@ Use this skill when at least one is true:
 
 For small bounded work, remain single-threaded and apply the same evidence and verification rules without spawning subagents.
 
-## 2. Initialize durable state
+## 2. Initialize portable and runtime state
 
 From the project root:
 
@@ -33,7 +33,9 @@ From the project root:
 python3 <skill-dir>/scripts/init_workspace.py --root . --goal "<user goal>"
 ```
 
-`.collective/` is local runtime state, not a distributable project artifact. In a Git project, initialization must ensure that the project-root `.gitignore` contains an effective `.collective/` rule. The initializer adds this rule idempotently without replacing existing ignore content. It must stop rather than write through a symbolic-link or non-file `.gitignore`.
+`.collective/workflow.json`, `.collective/checkpoint.json`, and `.collective/evidence-index.jsonl` are portable repository state. `.collective/runtime/` and temporary artifacts are local runtime state and must remain outside Git history. The initializer installs this partial-ignore policy idempotently without replacing existing ignore content. It must stop rather than write through a symbolic-link or non-file `.gitignore`.
+
+The SQLite database is a local execution cache, not the portable source of truth. A fresh checkout reconstructs it from the tracked workflow and checkpoint.
 
 Read `references/state-schema.md` before manually editing `.collective/`.
 
@@ -43,7 +45,7 @@ The durable unit is not the agent. It is the operation, evidence, claim, and art
 
 Read `references/operation-model.md`.
 
-Create bounded operation records in `.collective/operations.jsonl`. Each operation must define:
+Create bounded operation records in the `operations` array of `.collective/workflow.json`. Each operation must define:
 
 1. `objective` — the transformation or question to resolve;
 2. `capabilities` — the minimum required tool/action surface;
@@ -85,6 +87,15 @@ Prefer parallel execution only for operations that are independent and marked `p
 
 Do not parallelize write-heavy operations that touch overlapping files unless the project explicitly isolates them with worktrees or equivalent mechanisms.
 
+Before starting an operator, claim the operation with a bounded lease:
+
+```bash
+python3 <skill-dir>/scripts/runtime_operation.py --root . claim \
+  --id O001 --instance-id I001 --holder "<root-instance>" --lease-seconds 900
+```
+
+Renew a live lease with `heartbeat`. Finish it with `finish`. A replacement Root may run `release-expired`; expired `RUNNING` work becomes `INTERRUPTED` and is runnable again.
+
 ## 6. Instantiate operators by capability, not identity
 
 Use the narrowest available execution profile.
@@ -108,7 +119,7 @@ For independent verification, instantiate a fresh operator thread that starts fr
 
 ## 7. Record instances separately from operations
 
-When an operator is spawned, append an instance record to `.collective/instances.jsonl`.
+When an operator is spawned, use `runtime_operation.py claim`; this records the disposable instance and lease atomically in `.collective/runtime/state.sqlite3`.
 
 An operation is the durable specification of work. An instance is a disposable execution attempt.
 
@@ -118,7 +129,7 @@ Multiple instances may execute the same operation only when a progress diagnosis
 
 Read `references/evidence-model.md`.
 
-Store evidence in `.collective/evidence.jsonl` and claims in `.collective/claims.jsonl`.
+Store live evidence and claims with `scripts/record_runtime.py`. Do not edit the SQLite database directly. `export_checkpoint.py` writes their portable state to the checkpoint and writes a reduced locator/hash index to `evidence-index.jsonl`.
 
 Allowed claim states:
 
@@ -133,9 +144,9 @@ A `VERIFIED` claim must reference evidence and at least one independent verifica
 
 ## 9. Diagnose stalled progress
 
-Track substantive failed attempts in `.collective/attempts.jsonl`.
+Track substantive failed attempts with `record_runtime.py --kind attempt`.
 
-After the configured number of attempts on the same blocker without new evidence, do not retry automatically. Record a diagnosis in `.collective/diagnoses.jsonl` choosing exactly one:
+After the configured number of attempts on the same blocker without new evidence, do not retry automatically. Record a diagnosis with `record_runtime.py --kind diagnosis`, choosing exactly one:
 
 - `continue` — new evidence or a genuinely new method justifies another attempt;
 - `fork` — create a materially different operation or hypothesis;
@@ -173,9 +184,20 @@ This skill specifies workflow. It is not a security boundary.
 
 ## 12. Synthesize from state, not conversational momentum
 
-Before final output:
+On a replacement Root, first validate state and release expired leases:
 
 ```bash
+python3 <skill-dir>/scripts/validate_workspace.py --root .
+python3 <skill-dir>/scripts/runtime_operation.py --root . release-expired
+python3 <skill-dir>/scripts/select_runnable.py --root .
+```
+
+If `.collective/runtime/state.sqlite3` is absent, initialize normally; the initializer restores the tracked checkpoint. `import_checkpoint.py` provides the same explicit restoration path and refuses to overwrite runtime progress.
+
+Before final output or a Git handoff, export and validate a checkpoint:
+
+```bash
+python3 <skill-dir>/scripts/export_checkpoint.py --root .
 python3 <skill-dir>/scripts/validate_workspace.py --root .
 ```
 

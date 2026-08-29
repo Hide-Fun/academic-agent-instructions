@@ -8,7 +8,13 @@ import json
 import sys
 from pathlib import Path
 
-from common import index_by_id, load_jsonl
+from common import load_workflow
+from runtime_store import (
+    connect_runtime,
+    operation_statuses,
+    release_expired_leases,
+    sync_operations,
+)
 
 
 def main() -> None:
@@ -17,23 +23,30 @@ def main() -> None:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
-    path = Path(args.root).resolve() / ".collective" / "operations.jsonl"
+    root = Path(args.root).resolve()
     try:
-        operations = load_jsonl(path)
+        workflow = load_workflow(root)
+        operations = workflow["operations"]
+        connection = connect_runtime(root)
+        try:
+            sync_operations(connection, workflow)
+            release_expired_leases(connection)
+            statuses = operation_statuses(connection)
+        finally:
+            connection.close()
     except ValueError as exc:
         print(f"ERROR: {exc}")
         sys.exit(1)
 
-    index = index_by_id(operations)
     runnable: list[dict] = []
 
     for operation in operations:
-        if operation.get("status") != "PENDING":
+        if statuses.get(operation.get("id")) not in {"PENDING", "INTERRUPTED"}:
             continue
         dependencies = operation.get("dependencies", [])
         if not isinstance(dependencies, list):
             continue
-        if all(index.get(dependency, {}).get("status") == "DONE" for dependency in dependencies):
+        if all(statuses.get(dependency) == "DONE" for dependency in dependencies):
             runnable.append(
                 {
                     "id": operation.get("id"),
@@ -41,6 +54,7 @@ def main() -> None:
                     "execution_class": operation.get("execution_class"),
                     "parallel_safe": operation.get("parallel_safe"),
                     "capabilities": operation.get("capabilities", []),
+                    "runtime_status": statuses.get(operation.get("id")),
                 }
             )
 

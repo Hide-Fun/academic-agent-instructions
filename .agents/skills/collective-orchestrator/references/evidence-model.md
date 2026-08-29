@@ -2,7 +2,7 @@
 
 ## Evidence records
 
-Each line of `.collective/evidence.jsonl` is one evidence object.
+Each live evidence record is stored in the runtime database through `record_runtime.py --kind evidence`. Checkpoint export stores portable records in `checkpoint.json` and emits a reduced locator/hash record in `.collective/evidence-index.jsonl`.
 
 Recommended fields:
 
@@ -23,7 +23,7 @@ Evidence should point to inspectable material when practical: files and symbols,
 
 ## Claim records
 
-Each line of `.collective/claims.jsonl` is one claim object.
+Each live claim is stored through `record_runtime.py --kind claim` and exported to `checkpoint.json` at an explicit handoff or synthesis boundary.
 
 Required fields:
 

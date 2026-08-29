@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Validate version-2 collective-orchestrator state and cross-record invariants."""
+"""Validate version-3 tracked state, checkpoint, and local runtime invariants."""
 
 from __future__ import annotations
 
 import argparse
-import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -12,16 +12,33 @@ from common import (
     CLAIM_STATUSES,
     CONFIDENCE_LEVELS,
     DIAGNOSIS_DECISIONS,
+    OPERATION_STATUSES,
     VERIFICATION_MODES,
     index_by_id,
     load_json,
-    load_jsonl,
-    unique_ids,
+    load_workflow,
 )
+from runtime_store import (
+    checkpoint_payload,
+    connect_runtime,
+    operation_statuses,
+    sync_operations,
+    validate_checkpoint,
+)
+from validate_plan import find_cycle, validate_operation
 
 
-def sha256_text(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+def decoded_rows(connection, table: str) -> list[dict]:
+    return [json.loads(row["record_json"]) for row in connection.execute(f"SELECT record_json FROM {table}")]
+
+
+def decoded_journal(connection, kind: str) -> list[dict]:
+    return [
+        json.loads(row["record_json"])
+        for row in connection.execute(
+            "SELECT record_json FROM journal WHERE kind = ? ORDER BY seq", (kind,)
+        )
+    ]
 
 
 def main() -> None:
@@ -29,166 +46,198 @@ def main() -> None:
     parser.add_argument("--root", default=".")
     args = parser.parse_args()
 
-    state = Path(args.root).resolve() / ".collective"
+    root = Path(args.root).resolve()
     errors: list[str] = []
     warnings: list[str] = []
 
-    baseline_path = state / "baseline.md"
-    if not baseline_path.exists():
-        errors.append("Missing .collective/baseline.md")
-
     try:
-        metadata = load_json(state / "metadata.json")
+        workflow = load_workflow(root)
     except ValueError as exc:
-        errors.append(str(exc))
-        metadata = {}
+        print("WORKSPACE VALIDATION: FAIL")
+        print(f"ERROR: {exc}")
+        sys.exit(1)
 
-    if metadata and metadata.get("schema_version") != 2:
-        errors.append(f"Expected schema_version 2, found {metadata.get('schema_version')}")
+    operations_list = workflow["operations"]
+    operations = index_by_id(operations_list)
+    known_ids = set(operations)
+    for operation in operations_list:
+        errors.extend(validate_operation(operation, known_ids))
+    if not errors:
+        cycle = find_cycle(operations)
+        if cycle:
+            errors.append(f"Dependency cycle detected: {' -> '.join(cycle)}")
 
-    if baseline_path.exists() and metadata.get("baseline_sha256"):
-        current_hash = sha256_text(baseline_path.read_text(encoding="utf-8"))
-        if current_hash != metadata["baseline_sha256"]:
-            warnings.append(
-                "Baseline hash differs from initialization metadata. Confirm that the change is recorded in goal-changes.jsonl."
-            )
-
-    collections: dict[str, list[dict]] = {}
-    for name in [
-        "operations",
-        "instances",
-        "evidence",
-        "claims",
-        "attempts",
-        "diagnoses",
-        "goal-changes",
-        "events",
-    ]:
-        filename = f"{name}.jsonl"
+    connection = connect_runtime(root)
+    try:
         try:
-            collections[name] = load_jsonl(state / filename)
+            sync_operations(connection, workflow)
         except ValueError as exc:
             errors.append(str(exc))
-            collections[name] = []
 
-    for label in ["operations", "instances", "evidence", "claims"]:
-        errors.extend(unique_ids(collections[label], label.rstrip("s")))
+        integrity = connection.execute("PRAGMA integrity_check").fetchone()[0]
+        if integrity != "ok":
+            errors.append(f"SQLite integrity_check failed: {integrity}")
 
-    operations = index_by_id(collections["operations"])
-    instances = index_by_id(collections["instances"])
-    evidence = index_by_id(collections["evidence"])
+        statuses = operation_statuses(connection)
+        for operation_id, status in statuses.items():
+            if status not in OPERATION_STATUSES:
+                errors.append(f"Operation {operation_id} has invalid runtime status: {status}")
 
-    for instance in collections["instances"]:
-        instance_id = instance.get("id", "<unknown>")
-        operation_id = instance.get("operation_id")
-        if operation_id not in operations:
-            errors.append(f"Instance {instance_id} references unknown operation {operation_id}")
-
-    for record in collections["evidence"]:
-        evidence_id = record.get("id", "<unknown>")
-        operation_id = record.get("producer_operation_id")
-        instance_id = record.get("producer_instance_id")
-        if operation_id not in operations:
-            errors.append(f"Evidence {evidence_id} references unknown producer operation {operation_id}")
-        if instance_id and instance_id not in instances:
-            errors.append(f"Evidence {evidence_id} references unknown producer instance {instance_id}")
-        if not record.get("kind"):
-            errors.append(f"Evidence {evidence_id} is missing kind")
-        if not record.get("locator") and not record.get("artifact_ref"):
-            errors.append(f"Evidence {evidence_id} has neither locator nor artifact_ref")
-
-    required_claim_fields = {
-        "id",
-        "statement",
-        "status",
-        "producer_operation_id",
-        "producer_instance_id",
-        "evidence_ids",
-        "confidence",
-        "verification_operation_ids",
-        "verification_mode",
-    }
-
-    for claim in collections["claims"]:
-        claim_id = claim.get("id", "<unknown>")
-        missing = required_claim_fields - set(claim)
-        if missing:
-            errors.append(f"Claim {claim_id} missing fields: {sorted(missing)}")
-            continue
-
-        if claim["status"] not in CLAIM_STATUSES:
-            errors.append(f"Claim {claim_id} has invalid status: {claim['status']}")
-        if claim["confidence"] not in CONFIDENCE_LEVELS:
-            errors.append(f"Claim {claim_id} has invalid confidence: {claim['confidence']}")
-        if claim["verification_mode"] not in VERIFICATION_MODES:
-            errors.append(f"Claim {claim_id} has invalid verification_mode: {claim['verification_mode']}")
-
-        producer_operation_id = claim["producer_operation_id"]
-        producer_instance_id = claim["producer_instance_id"]
-        if producer_operation_id not in operations:
-            errors.append(f"Claim {claim_id} references unknown producer operation {producer_operation_id}")
-        if producer_instance_id and producer_instance_id not in instances:
-            errors.append(f"Claim {claim_id} references unknown producer instance {producer_instance_id}")
-
-        evidence_ids = claim["evidence_ids"]
-        if not isinstance(evidence_ids, list):
-            errors.append(f"Claim {claim_id} evidence_ids must be a list")
-            evidence_ids = []
-        for evidence_id in evidence_ids:
-            if evidence_id not in evidence:
-                errors.append(f"Claim {claim_id} references unknown evidence {evidence_id}")
-
-        verification_ids = claim["verification_operation_ids"]
-        if not isinstance(verification_ids, list):
-            errors.append(f"Claim {claim_id} verification_operation_ids must be a list")
-            verification_ids = []
-        for operation_id in verification_ids:
-            if operation_id not in operations:
-                errors.append(f"Claim {claim_id} references unknown verification operation {operation_id}")
-
-        if claim["status"] == "VERIFIED":
-            if not evidence_ids:
-                errors.append(f"Claim {claim_id} is VERIFIED without evidence")
-            mode = claim["verification_mode"]
-            if mode in {"fresh_context", "mixed"}:
-                if not verification_ids:
-                    errors.append(
-                        f"Claim {claim_id} is VERIFIED with {mode} verification but has no verification operation"
-                    )
-                if producer_operation_id in verification_ids:
-                    errors.append(
-                        f"Claim {claim_id} uses its producer operation as independent verification"
-                    )
-                for operation_id in verification_ids:
-                    if operations.get(operation_id, {}).get("status") != "DONE":
-                        errors.append(
-                            f"Claim {claim_id} references verification operation {operation_id} that is not DONE"
-                        )
-            if mode == "none":
-                warnings.append(f"Claim {claim_id} is VERIFIED with verification_mode none; confirm this is intentional")
-
-    for diagnosis in collections["diagnoses"]:
-        decision = diagnosis.get("decision")
-        if decision not in DIAGNOSIS_DECISIONS:
-            errors.append(f"Diagnosis has invalid decision: {decision}")
-
-    budget = int(metadata.get("progress_budget_per_blocker", 3)) if metadata else 3
-    no_progress_counts: dict[str, int] = {}
-    diagnosed: set[str] = {
-        str(record.get("blocker_id"))
-        for record in collections["diagnoses"]
-        if record.get("blocker_id") and record.get("decision") in DIAGNOSIS_DECISIONS
-    }
-    for attempt in collections["attempts"]:
-        blocker_id = str(attempt.get("blocker_id", ""))
-        if blocker_id and not attempt.get("new_evidence", False):
-            no_progress_counts[blocker_id] = no_progress_counts.get(blocker_id, 0) + 1
-
-    for blocker_id, count in no_progress_counts.items():
-        if count >= budget and blocker_id not in diagnosed:
-            errors.append(
-                f"Blocker {blocker_id} has {count} no-progress attempts and no continue/fork/stop/ask diagnosis"
+        leases = {
+            row["operation_id"]: row
+            for row in connection.execute(
+                "SELECT operation_id, instance_id, holder, expires_at FROM leases"
             )
+        }
+        instances = {
+            row["id"]: dict(row)
+            for row in connection.execute(
+                "SELECT id, operation_id, status, agent_profile, result_ref FROM instances"
+            )
+        }
+        for operation_id, status in statuses.items():
+            if status == "RUNNING" and operation_id not in leases:
+                errors.append(f"RUNNING operation {operation_id} has no lease")
+            if status != "RUNNING" and operation_id in leases:
+                errors.append(f"Non-RUNNING operation {operation_id} has an active lease")
+        for operation_id, lease in leases.items():
+            instance = instances.get(lease["instance_id"])
+            if instance is None:
+                errors.append(
+                    f"Lease for {operation_id} references unknown instance {lease['instance_id']}"
+                )
+            elif instance["operation_id"] != operation_id or instance["status"] != "RUNNING":
+                errors.append(f"Lease for {operation_id} does not match a RUNNING instance")
+
+        evidence_list = decoded_rows(connection, "evidence")
+        claims_list = decoded_rows(connection, "claims")
+        evidence = index_by_id(evidence_list)
+
+        for record in evidence_list:
+            evidence_id = record.get("id", "<unknown>")
+            operation_id = record.get("producer_operation_id")
+            instance_id = record.get("producer_instance_id")
+            if operation_id not in operations:
+                errors.append(f"Evidence {evidence_id} references unknown producer operation {operation_id}")
+            if instance_id and instance_id not in instances:
+                errors.append(f"Evidence {evidence_id} references unknown producer instance {instance_id}")
+            if not record.get("kind"):
+                errors.append(f"Evidence {evidence_id} is missing kind")
+            if not any(record.get(key) for key in ("locator", "artifact_ref", "sha256")):
+                errors.append(
+                    f"Evidence {evidence_id} has no locator, artifact_ref, or sha256"
+                )
+
+        required_claim_fields = {
+            "id",
+            "statement",
+            "status",
+            "producer_operation_id",
+            "producer_instance_id",
+            "evidence_ids",
+            "confidence",
+            "verification_operation_ids",
+            "verification_mode",
+        }
+        for claim in claims_list:
+            claim_id = claim.get("id", "<unknown>")
+            missing = required_claim_fields - set(claim)
+            if missing:
+                errors.append(f"Claim {claim_id} missing fields: {sorted(missing)}")
+                continue
+            if claim["status"] not in CLAIM_STATUSES:
+                errors.append(f"Claim {claim_id} has invalid status: {claim['status']}")
+            if claim["confidence"] not in CONFIDENCE_LEVELS:
+                errors.append(f"Claim {claim_id} has invalid confidence: {claim['confidence']}")
+            if claim["verification_mode"] not in VERIFICATION_MODES:
+                errors.append(
+                    f"Claim {claim_id} has invalid verification_mode: {claim['verification_mode']}"
+                )
+            producer_operation_id = claim["producer_operation_id"]
+            producer_instance_id = claim["producer_instance_id"]
+            if producer_operation_id not in operations:
+                errors.append(
+                    f"Claim {claim_id} references unknown producer operation {producer_operation_id}"
+                )
+            if producer_instance_id and producer_instance_id not in instances:
+                errors.append(
+                    f"Claim {claim_id} references unknown producer instance {producer_instance_id}"
+                )
+            evidence_ids = claim["evidence_ids"]
+            if not isinstance(evidence_ids, list):
+                errors.append(f"Claim {claim_id} evidence_ids must be a list")
+                evidence_ids = []
+            for evidence_id in evidence_ids:
+                if evidence_id not in evidence:
+                    errors.append(f"Claim {claim_id} references unknown evidence {evidence_id}")
+            verification_ids = claim["verification_operation_ids"]
+            if not isinstance(verification_ids, list):
+                errors.append(f"Claim {claim_id} verification_operation_ids must be a list")
+                verification_ids = []
+            for operation_id in verification_ids:
+                if operation_id not in operations:
+                    errors.append(
+                        f"Claim {claim_id} references unknown verification operation {operation_id}"
+                    )
+            if claim["status"] == "VERIFIED":
+                if not evidence_ids:
+                    errors.append(f"Claim {claim_id} is VERIFIED without evidence")
+                mode = claim["verification_mode"]
+                if mode in {"fresh_context", "mixed"}:
+                    if not verification_ids:
+                        errors.append(
+                            f"Claim {claim_id} is VERIFIED with {mode} verification but has no verification operation"
+                        )
+                    if producer_operation_id in verification_ids:
+                        errors.append(
+                            f"Claim {claim_id} uses its producer operation as independent verification"
+                        )
+                    for operation_id in verification_ids:
+                        if statuses.get(operation_id) != "DONE":
+                            errors.append(
+                                f"Claim {claim_id} references verification operation {operation_id} that is not DONE"
+                            )
+                if mode == "none":
+                    warnings.append(
+                        f"Claim {claim_id} is VERIFIED with verification_mode none; confirm this is intentional"
+                    )
+
+        diagnoses = decoded_journal(connection, "diagnosis")
+        for diagnosis in diagnoses:
+            if diagnosis.get("decision") not in DIAGNOSIS_DECISIONS:
+                errors.append(f"Diagnosis has invalid decision: {diagnosis.get('decision')}")
+
+        budget = workflow.get("progress_budget_per_blocker", 3)
+        if not isinstance(budget, int) or budget < 1:
+            errors.append("progress_budget_per_blocker must be a positive integer")
+            budget = 3
+        diagnosed = {
+            str(record.get("blocker_id"))
+            for record in diagnoses
+            if record.get("blocker_id") and record.get("decision") in DIAGNOSIS_DECISIONS
+        }
+        no_progress_counts: dict[str, int] = {}
+        for attempt in decoded_journal(connection, "attempt"):
+            blocker_id = str(attempt.get("blocker_id", ""))
+            if blocker_id and not attempt.get("new_evidence", False):
+                no_progress_counts[blocker_id] = no_progress_counts.get(blocker_id, 0) + 1
+        for blocker_id, count in no_progress_counts.items():
+            if count >= budget and blocker_id not in diagnosed:
+                errors.append(
+                    f"Blocker {blocker_id} has {count} no-progress attempts and no diagnosis"
+                )
+
+        checkpoint_path = root / ".collective" / "checkpoint.json"
+        try:
+            checkpoint = load_json(checkpoint_path)
+            validate_checkpoint(checkpoint, workflow)
+            current = checkpoint_payload(connection, workflow)
+            if checkpoint.get("checkpoint_sha256") != current.get("checkpoint_sha256"):
+                warnings.append("Tracked checkpoint is stale; run export_checkpoint.py")
+        except ValueError as exc:
+            errors.append(str(exc))
+    finally:
+        connection.close()
 
     if errors:
         print("WORKSPACE VALIDATION: FAIL")
