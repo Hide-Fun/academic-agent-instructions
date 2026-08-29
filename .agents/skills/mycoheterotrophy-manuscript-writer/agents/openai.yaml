@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mycoheterotrophy Manuscript Writer"
+  short_description: "Draft and polish mycoheterotrophy manuscripts"
+  default_prompt: "Use $mycoheterotrophy-manuscript-writer to revise this orchid mycoheterotrophy manuscript section."

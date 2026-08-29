@@ -46,6 +46,56 @@ $CODEX_HOME/
 研究用Rプロジェクトの規則と `air.toml` はグローバル導入に含まれません。
 必要なプロジェクトへ `templates/research-r/` を別途コピーしてください。
 
+## 個人作成Skillのグローバル利用
+
+個人作成Skillの正本は、このリポジトリの `.agents/skills/<skill-name>/` に置きます。
+グローバル環境にはコピーを作らず、次の対応となるディレクトリリンクを作成します。
+
+```text
+$CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
+```
+
+OpenAI公式Skill、第三者配布Skill、plugin cacheはこの管理対象に含めません。
+リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。
+checkoutを移動または削除した場合、リンクは無効になるため、新しい場所から再導入してください。
+
+macOS、Linux、WSLでは次を実行します。
+
+```sh
+bash scripts/manage-personal-skills.sh inspect
+bash scripts/manage-personal-skills.sh dry-run
+bash scripts/manage-personal-skills.sh install
+bash scripts/manage-personal-skills.sh validate
+```
+
+native Windowsでは同じモードをPowerShell版へ渡します。
+ディレクトリのシンボリックリンクを作成できる権限またはDeveloper Modeが必要です。
+
+```powershell
+& .\scripts\manage-personal-skills.ps1 -Mode Inspect
+& .\scripts\manage-personal-skills.ps1 -Mode DryRun
+& .\scripts\manage-personal-skills.ps1 -Mode Install
+& .\scripts\manage-personal-skills.ps1 -Mode Validate
+```
+
+`install` は、同名の既存ファイル、ディレクトリ、別のリンクを直接上書きしません。
+それらを `$CODEX_HOME/backups/personal-skills/<timestamp>/existing/` へ退避し、管理対象名をmanifestへ記録してからリンクを作成します。
+配置に失敗した場合は、それまでに移動した既存パスを同じ処理内で復元します。
+
+明示した退避先へ戻す場合だけ `rollback` を使います。
+現在の対象が期待するリポジトリSkillへのリンクから変更されている場合、ロールバックは停止します。
+
+```sh
+bash scripts/manage-personal-skills.sh rollback --backup /absolute/path/to/backup
+```
+
+```powershell
+& .\scripts\manage-personal-skills.ps1 -Mode Rollback -Backup "C:\absolute\path\to\backup"
+```
+
+このリンク配線は、実体ファイルだけを配置するグローバルAGENTSの導入とは独立しています。
+グローバルAGENTSと詳細文書ライブラリには、引き続きシンボリックリンクを許可しません。
+
 ## 導入前の条件
 
 導入は、次の条件をすべて満たす場合だけ進みます。

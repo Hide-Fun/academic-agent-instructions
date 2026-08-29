@@ -33,3 +33,13 @@ For an installed bundle, also validate that installation metadata has one non-em
 - `install` and `rollback` require the user's explicit request or immediate approval after the exact target is shown.
 - Permission for one target or action does not authorize another.
 - Never bypass hooks, execution policy, sandbox policy, permissions, validation, or rollback safeguards.
+
+## Personal Skill links
+
+- Treat `.agents/skills/*/SKILL.md` as the managed personal Skill set. Do not infer personal ownership from arbitrary entries already present in `CODEX_HOME/skills`.
+- Require each managed Skill directory and its contents to be real repository objects, not symbolic links, junctions, or other reparse points.
+- The global representation is intentionally a directory link from `CODEX_HOME/skills/<name>` to the matching repository directory. This exception does not apply to the installed instruction bundle.
+- Before replacing any existing global Skill path, move that exact path into a unique timestamped backup under `CODEX_HOME/backups/personal-skills/`.
+- Record the managed, replaced, newly created, and successfully linked names. If placement fails, restore the displaced paths and preserve the backup for inspection.
+- Rollback may remove only links that still resolve to the expected repository Skill. Stop if a target has changed since installation.
+- Do not modify or delete an older source tree merely because a global link previously targeted it. Moving ownership from another repository is a separate change to that repository.

@@ -1,6 +1,6 @@
 # Academic Agent Instructions
 
-研究者向けの Codex 指示セットを、安全に導入・保守するための配布リポジトリです。
+研究者向けの Codex 指示セットと個人作成 Skill を、安全に導入・保守するための配布リポジトリです。
 
 すべてのプロジェクトに共通する学術的な判断基準を、軽量なグローバル指示として提供します。R、tidyverse、Quarto、Air、ggplot2 に固有の規則は研究用 R プロジェクトテンプレートへ分離しているため、必要な環境でだけ有効化できます。
 
@@ -13,6 +13,7 @@
 - グローバル規則と R 固有規則を分離し、無関係なプロジェクトへの混入を防ぐ。
 - 導入前の検査、dry run、既存ファイルの退避、導入後の検証、ロールバックを OS 別スクリプトで行う。
 - 既存の override、symlink、junction、dirty な配布元などを検出した場合は、安全側に停止する。
+- 個人作成 Skill の実体を `.agents/skills/` に集約し、グローバル環境ではこの正本へのリンクとして利用する。
 
 ## 配布構成
 
@@ -22,14 +23,7 @@
 | [`global/docs/`](global/docs/) | タスクに応じて参照する、言語や解析環境に依存しない詳細文書 |
 | [`templates/research-r/`](templates/research-r/) | 研究用 R プロジェクト向けのローカル指示、Air 設定、Git hook |
 | [`prompts/`](prompts/) | Codex に定型作業を依頼する、そのまま参照可能なプロンプト |
-| [`.agents/skills/manage-academic-agent-instructions/`](.agents/skills/manage-academic-agent-instructions/) | 実行環境と導入先を確認し、適切な管理操作を選ぶリポジトリローカル skill |
-| [`.agents/skills/create-docx-redline-diff/`](.agents/skills/create-docx-redline-diff/) | 2つの Word 原稿を比較し、細粒度の変更履歴付き DOCX を作成する skill |
-| [`.agents/skills/edit-xlsx-preserving-format/`](.agents/skills/edit-xlsx-preserving-format/) | 既存 XLSX の書式と構造を保ちながら局所編集する skill |
-| [`.agents/skills/new-phytologist-submission-check/`](.agents/skills/new-phytologist-submission-check/) | New Phytologist の原稿・Supporting Information・投稿パッケージを監査する skill |
-| [`.agents/skills/mycorrhiza-submission-check/`](.agents/skills/mycorrhiza-submission-check/) | Mycorrhiza の原稿・ESM・Online Resource を監査する skill |
-| [`.agents/skills/annals-of-botany-submission-check/`](.agents/skills/annals-of-botany-submission-check/) | Annals of Botany の原稿・補足資料・段階別投稿パッケージを監査する skill |
-| [`.agents/skills/bmc-plant-biology-submission-check/`](.agents/skills/bmc-plant-biology-submission-check/) | BMC Plant Biology の原稿・Additional file・投稿パッケージを監査する skill |
-| [`.agents/skills/journal-submission-shared/`](.agents/skills/journal-submission-shared/) | 4誌別投稿監査 skill が共有する決定論的 CLI、契約、テンプレート |
+| [`.agents/skills/`](.agents/skills/) | 個人作成 Skill の正本。リポジトリ内利用とグローバルリンクの共通ソース |
 | [`scripts/`](scripts/) | 配布物の検査、導入、検証、退避、ロールバックを行う OS 別スクリプト |
 | [`INSTALL.md`](INSTALL.md) | 導入条件、OS 別手順、ロールバックの詳細 |
 
@@ -72,9 +66,22 @@ PowerShell では次のコマンドを使います。
 
 導入後の instruction chain は、新しい Codex run から有効になります。
 
+### 個人作成 Skill のグローバル利用
+
+`.agents/skills/` の全 Skill を別のプロジェクトでも使う場合は、状態確認と dry run の後にリンクを作成します。
+
+```sh
+bash scripts/manage-personal-skills.sh inspect
+bash scripts/manage-personal-skills.sh dry-run
+bash scripts/manage-personal-skills.sh install
+bash scripts/manage-personal-skills.sh validate
+```
+
+native Windows では `scripts/manage-personal-skills.ps1` の同名モードを使います。既存の同名パスは上書きせず、`$CODEX_HOME/backups/personal-skills/` へ退避します。リンク先はこのcheckoutなので、リポジトリを移動した場合は再導入が必要です。
+
 ## Codex から管理する
 
-このリポジトリを Codex で開くと、`manage-academic-agent-instructions` skill を利用できます。skill は native Windows、WSL、macOS、Linux を区別し、`inspect`、`dry-run`、`install`、`validate`、`rollback` の適切な操作と対象パスを確認します。
+このリポジトリを Codex で開くと、`manage-academic-agent-instructions` skill を利用できます。skill は native Windows、WSL、macOS、Linux を区別し、グローバル指示または個人作成 Skill リンクに対する `inspect`、`dry-run`、`install`、`validate`、`rollback` の適切な操作と対象パスを確認します。
 
 Codex に導入または更新を任せる場合は、[`prompts/install-or-update-global-instructions.md`](prompts/install-or-update-global-instructions.md) を開き、次の一文を送れば、skill の選択から検査までを開始できます。
 
@@ -109,7 +116,7 @@ bash scripts/check-global-distribution.sh
 
 この検査では、生成後のグローバル `AGENTS.md` が 8 KiB 以下であること、未解決のプレースホルダーや不正な相対参照がないこと、R 固有規則がグローバル配布物へ混入していないことなどを確認します。
 
-導入処理を変更した場合は、Bash 版と PowerShell 版のインターフェース、および `.agents/skills/manage-academic-agent-instructions/` の安全境界を一致させてください。R テンプレートを変更した場合の確認項目は [`templates/research-r/README.md`](templates/research-r/README.md) にあります。
+導入処理を変更した場合は、Bash 版と PowerShell 版のインターフェース、および `.agents/skills/manage-academic-agent-instructions/` の安全境界を一致させてください。個人作成 Skill は `scripts/check-personal-skills.sh` で構造を検査し、一時的な `CODEX_HOME` でリンク管理を回帰確認します。R テンプレートを変更した場合の確認項目は [`templates/research-r/README.md`](templates/research-r/README.md) にあります。
 
 ## Codex の instruction chain
 

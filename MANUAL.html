@@ -478,7 +478,7 @@
           <article class="card">
             <span class="tag">作業別</span>
             <h3>skills</h3>
-            <p>導入管理、Excel編集、Word差分、投稿前監査など、完結した作業手順を提供します。</p>
+            <p>個人作成skillの正本です。導入管理、文書編集、学術執筆、系統解析、投稿前監査などの手順を提供します。</p>
             <p class="path"><a href=".agents/skills/">.agents/skills/</a></p>
           </article>
           <article class="card">
@@ -501,7 +501,7 @@
 ├── global/                 # グローバル指示の正本と詳細文書
 ├── templates/research-r/   # Rプロジェクト用テンプレートとhook
 ├── prompts/                # Codexへ渡す定型プロンプト
-├── .agents/skills/         # リポジトリローカルskills
+├── .agents/skills/         # 個人作成skillの正本
 ├── scripts/                # 導入、検証、ロールバック
 ├── AGENTS.md               # この配布リポジトリを保守する指示
 ├── INSTALL.md              # 導入仕様
@@ -578,10 +578,11 @@
                 <strong>導入の制御</strong>
                 <code>prompts/</code><br>
                 <code>manage-academic-agent-instructions</code><br>
-                <code>scripts/manage-global.*</code>
+                <code>scripts/manage-global.*</code><br>
+                <code>scripts/manage-personal-skills.*</code>
               </div>
               <div class="arch-node optional">
-                <strong>任意のプロジェクト資材</strong>
+                <strong>個人作成skillと任意資材</strong>
                 <code>.agents/skills/</code><br>
                 <code>templates/research-r/</code>
               </div>
@@ -589,7 +590,7 @@
 
             <div class="arch-transfer" aria-label="導入方法">
               <div class="arch-route">管理スクリプトで導入</div>
-              <div class="arch-route optional">必要な資材だけ配置</div>
+              <div class="arch-route optional">skillは正本へのリンク</div>
             </div>
 
             <div class="arch-scope">
@@ -600,8 +601,9 @@
                 <code>$CODEX_HOME/academic-agent-instructions/</code>
               </div>
               <div class="arch-node optional">
-                <strong>必要ならグローバル化するskill</strong>
-                <code>$CODEX_HOME/skills/&lt;skill-name&gt;/</code>
+                <strong>個人作成skillのグローバルリンク</strong>
+                <code>$CODEX_HOME/skills/&lt;skill-name&gt;</code><br>
+                <code>→ repository/.agents/skills/&lt;skill-name&gt;</code>
               </div>
               <div class="arch-node optional">
                 <strong>研究プロジェクト固有</strong>
@@ -625,14 +627,14 @@
           </div>
           <p class="arch-legend" id="architecture-caption">
             <span class="legend-line">管理スクリプトによるグローバル導入</span>
-            <span class="legend-line optional">用途に応じてコピーまたはsymlinkで配置する範囲</span>
+            <span class="legend-line optional">個人作成skillは正本へのリンク、プロジェクト資材は用途別に配置</span>
           </p>
         </div>
 
         <div class="notice warning">
           <strong>グローバル導入の境界</strong>
           <code>manage-global</code> が導入するのはグローバルAGENTSと詳細文書です。
-          skills、研究用Rテンプレート、Git hookは対象プロジェクトや利用目的に応じて別に配置します。
+          個人作成skillは <code>manage-personal-skills</code> でリンクし、研究用RテンプレートとGit hookは対象プロジェクトへ別に配置します。
         </div>
       </section>
 
@@ -717,8 +719,13 @@ bash scripts/manage-global.sh install</code></pre></div>
         </p>
         <div class="notice warning">
           <strong>グローバル導入とは別です</strong>
-          <code>manage-global</code> が導入するのはグローバルAGENTSと詳細文書です。skillsを他のリポジトリでも使う場合は、必要なskillを <code>$CODEX_HOME/skills</code> へコピーするかsymlinkで配置します。
+          <code>manage-global</code> が導入するのはグローバルAGENTSと詳細文書です。個人作成skillは <code>.agents/skills/</code> を正本とし、<code>manage-personal-skills</code> が <code>$CODEX_HOME/skills</code> から正本へのリンクを管理します。公式skillと第三者配布skillは対象外です。
         </div>
+
+        <div class="code-block"><button class="copy" type="button">コピー</button><pre><code>bash scripts/manage-personal-skills.sh inspect
+bash scripts/manage-personal-skills.sh dry-run
+bash scripts/manage-personal-skills.sh install
+bash scripts/manage-personal-skills.sh validate</code></pre></div>
 
         <div class="cards">
           <article class="card">
@@ -745,6 +752,10 @@ bash scripts/manage-global.sh install</code></pre></div>
           <article class="card">
             <h3><a href=".agents/skills/journal-submission-shared/SKILL.md">journal-submission-shared</a></h3>
             <p>4誌の投稿前監査が共有する契約、決定論的CLI、レポートテンプレートです。通常は誌別skillから呼び出します。</p>
+          </article>
+          <article class="card">
+            <h3><a href=".agents/skills/">個人作成skills</a></h3>
+            <p>文章編集、論文設計、データ整理、系統解析などのskillも同じ正本ディレクトリで管理し、グローバル側へはコピーせずリンクします。</p>
           </article>
         </div>
 
@@ -902,7 +913,7 @@ git status --short</code></pre></div>
         </details>
         <details>
           <summary>別プロジェクトでskillが見つからない</summary>
-          <div>リポジトリローカルskillは、このリポジトリを開いたときだけ自動検出されます。他の場所でも使うskillは <code>$CODEX_HOME/skills</code> へコピーするかsymlinkで導入し、新しいCodex runを開始します。</div>
+          <div><code>scripts/manage-personal-skills.*</code> の <code>inspect</code> と <code>validate</code> でリンクを確認します。checkoutを移動した場合は新しい場所から再導入し、新しいCodex runを開始します。</div>
         </details>
         <details>
           <summary>hook installerが既存pre-commitを理由に停止する</summary>

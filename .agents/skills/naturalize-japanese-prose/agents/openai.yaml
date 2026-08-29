@@ -1,0 +1,4 @@
+interface:
+  display_name: "Naturalize Japanese Prose"
+  short_description: "AI調の日本語を自然で意図の通る文体へ整える校正スキル"
+  default_prompt: "Use $naturalize-japanese-prose to revise this AI-generated Japanese draft into more natural prose while preserving the author intent."
