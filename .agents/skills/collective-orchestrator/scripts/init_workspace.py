@@ -6,8 +6,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import stat
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+
+
+GITIGNORE_COMMENT = "# Local collective-orchestrator state."
+GITIGNORE_ENTRY = ".collective/"
 
 
 def utc_now() -> str:
@@ -16,6 +23,61 @@ def utc_now() -> str:
 
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def ensure_collective_ignored(root: Path) -> bool:
+    """Ensure a Git project ignores local collective-orchestrator state.
+
+    Return True when .gitignore was changed. Non-Git directories are left
+    untouched. Existing content and file mode are preserved.
+    """
+
+    if not (root / ".git").exists():
+        return False
+
+    ignore_path = root / ".gitignore"
+    if ignore_path.is_symlink():
+        raise SystemExit(f"refusing to update symbolic-link .gitignore: {ignore_path}")
+    if ignore_path.exists() and not ignore_path.is_file():
+        raise SystemExit(f".gitignore is not a regular file: {ignore_path}")
+
+    original = ignore_path.read_text(encoding="utf-8") if ignore_path.exists() else ""
+    last_collective_rule: bool | None = None
+    for raw_line in original.splitlines():
+        line = raw_line.strip()
+        if line in {GITIGNORE_ENTRY, f"/{GITIGNORE_ENTRY}"}:
+            last_collective_rule = True
+        elif line in {f"!{GITIGNORE_ENTRY}", f"!/{GITIGNORE_ENTRY}"}:
+            last_collective_rule = False
+
+    if last_collective_rule is True:
+        return False
+
+    updated = original
+    if updated and not updated.endswith("\n"):
+        updated += "\n"
+    if updated and not updated.endswith("\n\n"):
+        updated += "\n"
+    updated += f"{GITIGNORE_COMMENT}\n{GITIGNORE_ENTRY}\n"
+
+    existing_mode = stat.S_IMODE(ignore_path.stat().st_mode) if ignore_path.exists() else None
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=root,
+            prefix=".gitignore.collective.",
+            delete=False,
+        ) as handle:
+            handle.write(updated)
+            temporary_path = Path(handle.name)
+        os.chmod(temporary_path, existing_mode if existing_mode is not None else 0o644)
+        os.replace(temporary_path, ignore_path)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
+    return True
 
 
 def main() -> None:
@@ -37,6 +99,7 @@ def main() -> None:
         raise SystemExit("--progress-budget must be at least 1")
 
     root = Path(args.root).resolve()
+    ensure_collective_ignored(root)
     state = root / ".collective"
     state.mkdir(parents=True, exist_ok=True)
     (state / "artifacts").mkdir(exist_ok=True)

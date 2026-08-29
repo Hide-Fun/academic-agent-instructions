@@ -1,6 +1,6 @@
 # Shared State Schema
 
-The `.collective/` directory is an evidence-bearing blackboard, not a transcript dump.
+The `.collective/` directory is an evidence-bearing blackboard, not a transcript dump. It is local runtime state and must remain outside Git history; `init_workspace.py` ensures an effective project-root `.gitignore` rule when initialized in a Git project.
 
 ## Files
 

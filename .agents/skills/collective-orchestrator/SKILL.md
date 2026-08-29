@@ -33,6 +33,8 @@ From the project root:
 python3 <skill-dir>/scripts/init_workspace.py --root . --goal "<user goal>"
 ```
 
+`.collective/` is local runtime state, not a distributable project artifact. In a Git project, initialization must ensure that the project-root `.gitignore` contains an effective `.collective/` rule. The initializer adds this rule idempotently without replacing existing ignore content. It must stop rather than write through a symbolic-link or non-file `.gitignore`.
+
 Read `references/state-schema.md` before manually editing `.collective/`.
 
 The durable unit is not the agent. It is the operation, evidence, claim, and artifact recorded in shared state.
