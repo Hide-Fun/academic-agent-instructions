@@ -12,6 +12,8 @@ from typing import Iterable
 
 
 SCHEMA_VERSION = 3
+DEFAULT_OPERATOR_MODEL = "gpt-5.6-sol"
+DEFAULT_OPERATOR_REASONING_EFFORT = "medium"
 OPERATION_STATUSES = {
     "PENDING",
     "RUNNING",
@@ -26,6 +28,17 @@ CONFIDENCE_LEVELS = {"low", "medium", "high"}
 EXECUTION_CLASSES = {"epistemic", "workspace_write", "elevated"}
 VERIFICATION_MODES = {"none", "fresh_context", "deterministic", "mixed"}
 DIAGNOSIS_DECISIONS = {"continue", "fork", "stop", "ask"}
+
+
+def operator_defaults(workflow: dict) -> dict[str, str]:
+    configured = workflow.get("operator_defaults", {})
+    if not isinstance(configured, dict):
+        configured = {}
+    model = configured.get("model", DEFAULT_OPERATOR_MODEL)
+    reasoning_effort = configured.get(
+        "reasoning_effort", DEFAULT_OPERATOR_REASONING_EFFORT
+    )
+    return {"model": model, "reasoning_effort": reasoning_effort}
 
 
 def canonical_json(value: object) -> str:

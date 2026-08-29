@@ -172,6 +172,19 @@ def main() -> None:
     budget = workflow.get("progress_budget_per_blocker")
     if not isinstance(budget, int) or budget < 1:
         errors.append("progress_budget_per_blocker must be a positive integer")
+    defaults = workflow.get("operator_defaults")
+    if defaults is not None:
+        if not isinstance(defaults, dict):
+            errors.append("operator_defaults must be an object")
+        else:
+            model = defaults.get("model")
+            effort = defaults.get("reasoning_effort")
+            if not isinstance(model, str) or not model.strip():
+                errors.append("operator_defaults.model must be a non-empty string")
+            if not isinstance(effort, str) or not effort.strip():
+                errors.append(
+                    "operator_defaults.reasoning_effort must be a non-empty string"
+                )
     baseline = workflow.get("baseline")
     if not isinstance(baseline, dict):
         errors.append("baseline must be an object")

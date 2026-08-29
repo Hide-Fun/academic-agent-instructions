@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-from common import load_workflow
+from common import load_workflow, operator_defaults
 from runtime_store import (
     connect_runtime,
     operation_statuses,
@@ -27,6 +27,7 @@ def main() -> None:
     try:
         workflow = load_workflow(root)
         operations = workflow["operations"]
+        defaults = operator_defaults(workflow)
         connection = connect_runtime(root)
         try:
             sync_operations(connection, workflow)
@@ -55,6 +56,8 @@ def main() -> None:
                     "parallel_safe": operation.get("parallel_safe"),
                     "capabilities": operation.get("capabilities", []),
                     "runtime_status": statuses.get(operation.get("id")),
+                    "model": defaults["model"],
+                    "reasoning_effort": defaults["reasoning_effort"],
                 }
             )
 

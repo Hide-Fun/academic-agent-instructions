@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import stat
 import subprocess
 import sys
@@ -45,6 +46,9 @@ class InitWorkspaceGitignoreTests(unittest.TestCase):
             run_initializer(root)
 
             content = ignore.read_text(encoding="utf-8")
+            workflow = json.loads(
+                (root / ".collective" / "workflow.json").read_text(encoding="utf-8")
+            )
             self.assertTrue(content.startswith("build/\n"))
             self.assertIn(MARKER, content)
             self.assertFalse(is_ignored(root, ".collective/workflow.json"))
@@ -53,6 +57,10 @@ class InitWorkspaceGitignoreTests(unittest.TestCase):
             self.assertTrue(is_ignored(root, ".collective/runtime/state.sqlite3"))
             self.assertTrue(is_ignored(root, ".collective/artifacts/temporary/log.txt"))
             self.assertFalse(is_ignored(root, ".collective/artifacts/accepted/report.md"))
+            self.assertEqual(
+                workflow["operator_defaults"],
+                {"model": "gpt-5.6-sol", "reasoning_effort": "medium"},
+            )
 
     def test_initialization_is_idempotent(self) -> None:
         temporary, root = self.make_root()

@@ -10,7 +10,15 @@ import stat
 import tempfile
 from pathlib import Path
 
-from common import SCHEMA_VERSION, load_json, load_workflow, write_json_atomic, write_text_atomic
+from common import (
+    DEFAULT_OPERATOR_MODEL,
+    DEFAULT_OPERATOR_REASONING_EFFORT,
+    SCHEMA_VERSION,
+    load_json,
+    load_workflow,
+    write_json_atomic,
+    write_text_atomic,
+)
 from runtime_store import (
     checkpoint_payload,
     connect_runtime,
@@ -104,6 +112,10 @@ def initial_workflow(args: argparse.Namespace) -> dict:
             ],
         },
         "progress_budget_per_blocker": args.progress_budget,
+        "operator_defaults": {
+            "model": DEFAULT_OPERATOR_MODEL,
+            "reasoning_effort": DEFAULT_OPERATOR_REASONING_EFFORT,
+        },
         "operations": [],
     }
 

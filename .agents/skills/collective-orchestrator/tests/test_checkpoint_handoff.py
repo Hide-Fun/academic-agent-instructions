@@ -127,6 +127,39 @@ class CheckpointHandoffTests(unittest.TestCase):
             self.assertEqual(exported, reexported)
             run_script("validate_workspace.py", second)
 
+    def test_compiled_operation_uses_initialized_operator_defaults(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.initialize(root)
+
+            result = run_script("compile_operation.py", root, "--id", "O001")
+            runnable = json.loads(run_script("select_runnable.py", root, "--json").stdout)
+
+            self.assertIn("SUGGESTED_MODEL: gpt-5.6-sol", result.stdout)
+            self.assertIn("SUGGESTED_REASONING_EFFORT: medium", result.stdout)
+            contract_text = result.stdout.split("OPERATION_CONTRACT:\n", 1)[1].split(
+                "\nRETURN_REQUIREMENT:", 1
+            )[0]
+            contract = json.loads(contract_text)
+            self.assertEqual(contract["operator_model"], "gpt-5.6-sol")
+            self.assertEqual(contract["operator_reasoning_effort"], "medium")
+            self.assertEqual(runnable[0]["model"], "gpt-5.6-sol")
+            self.assertEqual(runnable[0]["reasoning_effort"], "medium")
+
+    def test_legacy_v3_workflow_without_defaults_uses_new_defaults(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.initialize(root)
+            workflow_path = root / ".collective" / "workflow.json"
+            workflow = json.loads(workflow_path.read_text(encoding="utf-8"))
+            workflow.pop("operator_defaults")
+            workflow_path.write_text(json.dumps(workflow), encoding="utf-8")
+
+            result = run_script("compile_operation.py", root, "--id", "O001")
+
+            self.assertIn("SUGGESTED_MODEL: gpt-5.6-sol", result.stdout)
+            self.assertIn("SUGGESTED_REASONING_EFFORT: medium", result.stdout)
+
     def test_checkpoint_excludes_absolute_evidence_locator(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

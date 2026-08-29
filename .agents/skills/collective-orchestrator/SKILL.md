@@ -37,6 +37,8 @@ python3 <skill-dir>/scripts/init_workspace.py --root . --goal "<user goal>"
 
 The SQLite database is a local execution cache, not the portable source of truth. A fresh checkout reconstructs it from the tracked workflow and checkpoint.
 
+Initialization records `gpt-5.6-sol` with reasoning effort `medium` as the default for dynamically instantiated operators. This does not change the model of the already-running Root Codex. Preserve an explicit user or higher-priority model choice instead of replacing it.
+
 Read `references/state-schema.md` before manually editing `.collective/`.
 
 The durable unit is not the agent. It is the operation, evidence, claim, and artifact recorded in shared state.
@@ -106,6 +108,8 @@ Recommended project-scoped custom agents:
 - `collective_workspace` — workspace-write operator for bounded implementation or artifact creation.
 
 These are **capability profiles**, not epistemic roles.
+
+Unless the user or a higher-priority instruction selects another supported setting, instantiate fresh operators with model `gpt-5.6-sol` and reasoning effort `medium`. When the delegation interface accepts explicit `model` and `reasoning_effort` fields, pass these values with a fresh-context fork. The project-scoped custom-agent TOMLs use the same defaults.
 
 Compile a concrete operation contract before delegation:
 

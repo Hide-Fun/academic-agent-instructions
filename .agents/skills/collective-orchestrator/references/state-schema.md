@@ -26,7 +26,19 @@ The declarative source of truth for:
 - `workflow_revision`;
 - accepted baseline and constraints;
 - progress budget;
+- default operator model and reasoning effort;
 - operation specifications and dependencies.
+
+`operator_defaults` is initialized as:
+
+```json
+{
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "medium"
+}
+```
+
+Older version-3 workflows without this field use the same defaults at runtime without rewriting the tracked workflow or invalidating its checkpoint hash.
 
 Do not store operation status, leases, timestamps, credentials, raw tool output, or machine-specific absolute paths here.
 
