@@ -1,0 +1,16 @@
+status=passed
+fixture=mock_isotope_project4.csv
+project=4
+rows=27
+unicode_and_whitespace_normalization=true
+autotrophic_reference_profile=true
+peloton_reference_profile=true
+missing_reference_rejected=true
+reference_mean_epsilon_within_tolerance=true
+statistical_status=review_required
+fixed_plot_block_all_responses=true
+independent_lm_branch_exercised=true
+mixed_random_plot_branch_exercised=true
+unresolved_design_rejected=true
+multiple_projects_rejected=true
+deterministic_dharma_seeds=124,125,126,127

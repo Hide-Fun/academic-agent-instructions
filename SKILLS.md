@@ -6,7 +6,7 @@
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 25 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 27 |
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 

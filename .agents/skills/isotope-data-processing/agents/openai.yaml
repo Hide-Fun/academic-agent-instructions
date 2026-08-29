@@ -1,0 +1,4 @@
+interface:
+  display_name: "isotope_data_processing"
+  short_description: "Calculate isotope epsilon values and group summaries"
+  default_prompt: "Use $isotope-data-processing to calculate epsilon values and group summaries from my isotope data."
