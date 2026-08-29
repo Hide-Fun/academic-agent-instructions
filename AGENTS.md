@@ -12,6 +12,7 @@
 - 導入先の絶対パスは配布物へ固定せず、導入スクリプトがプレースホルダーから生成する。
 - 個人作成skillの正本は `.agents/skills/<skill-name>/` に置く。グローバル利用時は `scripts/manage-personal-skills.*` で `$CODEX_HOME/skills/<skill-name>` から正本へのリンクを作り、コピーを別管理しない。
 - OpenAI公式skill、第三者配布skill、plugin cacheは、個人作成skillとして `.agents/skills/` へ取り込まない。
+- OpenAI公式・第三者standalone skillの導入構成は `skills.lock.json` に完全なcommit SHAと内容hashを記録し、`scripts/setup-skills.*` で検証済み実体を配置する。Plugin由来skillとCodex system skillはコピーしない。
 
 ## 変更時の確認
 
@@ -23,6 +24,7 @@
 6. 変更を完了したら、ユーザーが禁止しない限り、リスクに見合う検証を実施した対象差分だけを意味的に原子的な単位でローカルcommitする。既存差分から安全に分離できない場合はcommitせず報告する。
 7. 個人作成skillまたはその導入処理を変更した場合は、全skillの構造検査と、一時的な `CODEX_HOME` を使ったリンク作成、既存パスの退避、検証、ロールバックを確認する。
 8. skill導入処理を変更した場合は、Bash版とPowerShell版のモード、引数、安全境界を一致させる。
+9. 公式・第三者skillのlockまたは導入処理を変更した場合は、`scripts/check-skills.sh` と一時的な `CODEX_HOME` を使い、取得済みarchiveの検証、既存パスの退避、配置、rollbackを確認する。
 
 ## 完了条件
 
@@ -32,3 +34,4 @@
 - 既存の利用者ファイルを退避せず上書きする経路がない。
 - 新しいCodex runで確認すべき項目を完了報告に示す。
 - 個人作成skillの実体が `.agents/skills/` にあり、グローバル側に同期コピーや他リポジトリを指す管理対象リンクが残っていない。
+- 公式・第三者standalone skillがmutable branchではなく完全なcommit SHAとtree hashで固定され、既存パスを退避せず置換する経路がない。

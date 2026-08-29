@@ -46,7 +46,54 @@ $CODEX_HOME/
 研究用Rプロジェクトの規則と `air.toml` はグローバル導入に含まれません。
 必要なプロジェクトへ `templates/research-r/` を別途コピーしてください。
 
-## 個人作成Skillのグローバル利用
+## 全standalone Skillのセットアップ
+
+個人作成Skillのリンクと、`skills.lock.json` で固定したOpenAI公式・第三者Skillの実体配置は、統合スクリプトからまとめて確認できます。
+
+macOS、Linux、WSLでは次を使います。
+
+```sh
+bash scripts/setup-skills.sh inspect
+bash scripts/setup-skills.sh dry-run
+bash scripts/setup-skills.sh install
+bash scripts/setup-skills.sh validate
+```
+
+native WindowsではPowerShell版を使います。
+
+```powershell
+& .\scripts\setup-skills.ps1 -Mode Inspect
+& .\scripts\setup-skills.ps1 -Mode DryRun
+& .\scripts\setup-skills.ps1 -Mode Install
+& .\scripts\setup-skills.ps1 -Mode Validate
+```
+
+公式・第三者Skillは、固定したGitHub commitから一時領域へ取得します。全対象について安全なarchive path、link不在、frontmatter名、内容ハッシュを確認した後だけ配置します。既存の同名パスは `$CODEX_HOME/backups/locked-skills/<timestamp>/existing/` へ退避し、配置途中の失敗時は同じ実行内で復元します。
+
+取得したSkill内のスクリプト、外部CLIインストーラー、package managerは自動実行しません。Plugin由来Skillもこのスクリプトではコピーせず、CodexのPlugin管理機構を使います。対象一覧と固定した配布元は [`SKILLS.md`](SKILLS.md) を確認してください。
+
+繰り返し導入用のarchive cacheと、networkを使わない導入も選択できます。
+
+```sh
+bash scripts/setup-skills.sh install --source-cache /absolute/cache/path
+bash scripts/setup-skills.sh install --source-cache /absolute/cache/path --offline
+```
+
+```powershell
+& .\scripts\setup-skills.ps1 -Mode Install -SourceCache "C:\absolute\cache\path"
+& .\scripts\setup-skills.ps1 -Mode Install -SourceCache "C:\absolute\cache\path" -Offline
+```
+
+公式・第三者Skillだけを明示した退避先へ戻す場合は、下位管理スクリプトを直接使います。現在のSkill内容が導入時のhashから変わっていれば、安全のため停止します。
+
+```sh
+python3 scripts/manage-locked-skills.py rollback \
+  --backup /absolute/path/to/backup
+```
+
+個人Skillと固定Skillは別々の退避namespaceとtransactionを持つため、統合スクリプトに一括rollbackはありません。
+
+## 個人作成Skillのリンク管理
 
 個人作成Skillの正本は、このリポジトリの `.agents/skills/<skill-name>/` に置きます。
 グローバル環境にはコピーを作らず、次の対応となるディレクトリリンクを作成します。
@@ -55,7 +102,7 @@ $CODEX_HOME/
 $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 ```
 
-OpenAI公式Skill、第三者配布Skill、plugin cacheはこの管理対象に含めません。
+OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。
 リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。
 checkoutを移動または削除した場合、リンクは無効になるため、新しい場所から再導入してください。
 
@@ -114,6 +161,7 @@ skillや実行担当agentに、これらの条件を緩和する裁量はあり�
 
 Bash版にはBash、Git、Perlが必要です。
 PowerShell版にはGitとWindows PowerShell 5.1以降、またはPowerShell 7以降が必要です。
+統合Skillセットアップでは、どちらのOSでもPython 3が必要です。
 
 ## 変更を伴わない検査
 

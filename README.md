@@ -4,7 +4,7 @@
 
 すべてのプロジェクトに共通する学術的な判断基準を、軽量なグローバル指示として提供します。R、tidyverse、Quarto、Air、ggplot2 に固有の規則は研究用 R プロジェクトテンプレートへ分離しているため、必要な環境でだけ有効化できます。
 
-リポジトリ全体の構成、AGENTS、skill、hook、導入とロールバックは、standalone HTML の [`MANUAL.html`](MANUAL.html) で確認できます。
+グローバルAGENTS、Rテンプレート、hookの詳細はstandalone HTMLの [`MANUAL.html`](MANUAL.html)、現在のSkill配布構成は [`SKILLS.md`](SKILLS.md) で確認できます。
 
 ## 特徴
 
@@ -14,6 +14,7 @@
 - 導入前の検査、dry run、既存ファイルの退避、導入後の検証、ロールバックを OS 別スクリプトで行う。
 - 既存の override、symlink、junction、dirty な配布元などを検出した場合は、安全側に停止する。
 - 個人作成 Skill の実体を `.agents/skills/` に集約し、グローバル環境ではこの正本へのリンクとして利用する。
+- 公式・第三者 standalone Skill はURL、commit、path、内容ハッシュを固定し、検証後に配置する。
 
 ## 配布構成
 
@@ -24,6 +25,8 @@
 | [`templates/research-r/`](templates/research-r/) | 研究用 R プロジェクト向けのローカル指示、Air 設定、Git hook |
 | [`prompts/`](prompts/) | Codex に定型作業を依頼する、そのまま参照可能なプロンプト |
 | [`.agents/skills/`](.agents/skills/) | 個人作成 Skill の正本。リポジトリ内利用とグローバルリンクの共通ソース |
+| [`skills.lock.json`](skills.lock.json) | 公式・第三者 standalone Skill の配布元、commit、内容ハッシュ |
+| [`SKILLS.md`](SKILLS.md) | Skillの分類、配布元、セットアップ、安全境界 |
 | [`scripts/`](scripts/) | 配布物の検査、導入、検証、退避、ロールバックを行う OS 別スクリプト |
 | [`INSTALL.md`](INSTALL.md) | 導入条件、OS 別手順、ロールバックの詳細 |
 
@@ -66,18 +69,18 @@ PowerShell では次のコマンドを使います。
 
 導入後の instruction chain は、新しい Codex run から有効になります。
 
-### 個人作成 Skill のグローバル利用
+### 全 standalone Skill のセットアップ
 
-`.agents/skills/` の全 Skill を別のプロジェクトでも使う場合は、状態確認と dry run の後にリンクを作成します。
+個人作成Skillのリンクと、commit固定した公式・第三者Skillの配置をまとめて行えます。状態確認とdry runの後に導入してください。
 
 ```sh
-bash scripts/manage-personal-skills.sh inspect
-bash scripts/manage-personal-skills.sh dry-run
-bash scripts/manage-personal-skills.sh install
-bash scripts/manage-personal-skills.sh validate
+bash scripts/setup-skills.sh inspect
+bash scripts/setup-skills.sh dry-run
+bash scripts/setup-skills.sh install
+bash scripts/setup-skills.sh validate
 ```
 
-native Windows では `scripts/manage-personal-skills.ps1` の同名モードを使います。既存の同名パスは上書きせず、`$CODEX_HOME/backups/personal-skills/` へ退避します。リンク先はこのcheckoutなので、リポジトリを移動した場合は再導入が必要です。
+native Windowsでは `scripts/setup-skills.ps1` の同名モードを使います。既存の同名パスは上書きせず、個人Skillは `$CODEX_HOME/backups/personal-skills/`、公式・外部Skillは `$CODEX_HOME/backups/locked-skills/` へ退避します。リンク先はこのcheckoutなので、リポジトリを移動した場合は再導入が必要です。配布元と安全条件の詳細は [`SKILLS.md`](SKILLS.md) を参照してください。
 
 ## Codex から管理する
 
@@ -116,7 +119,7 @@ bash scripts/check-global-distribution.sh
 
 この検査では、生成後のグローバル `AGENTS.md` が 8 KiB 以下であること、未解決のプレースホルダーや不正な相対参照がないこと、R 固有規則がグローバル配布物へ混入していないことなどを確認します。
 
-導入処理を変更した場合は、Bash 版と PowerShell 版のインターフェース、および `.agents/skills/manage-academic-agent-instructions/` の安全境界を一致させてください。個人作成 Skill は `scripts/check-personal-skills.sh` で構造を検査し、一時的な `CODEX_HOME` でリンク管理を回帰確認します。R テンプレートを変更した場合の確認項目は [`templates/research-r/README.md`](templates/research-r/README.md) にあります。
+導入処理を変更した場合は、Bash 版と PowerShell 版のインターフェース、および `.agents/skills/manage-academic-agent-instructions/` の安全境界を一致させてください。Skill配布は `scripts/check-skills.sh` で個人Skill構造、lock、管理スクリプトを検査し、一時的な `CODEX_HOME` でリンクと固定Skillの退避、配置、検証、rollbackを回帰確認します。R テンプレートを変更した場合の確認項目は [`templates/research-r/README.md`](templates/research-r/README.md) にあります。
 
 ## Codex の instruction chain
 

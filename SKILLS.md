@@ -1,0 +1,84 @@
+# Skill 配布設計
+
+このリポジトリは、個人作成 Skill の正本に加え、OpenAI 公式カタログと第三者リポジトリから導入する standalone Skill の再現可能な構成を管理します。
+
+「セットアップ済み」とは、次の3種類をそれぞれの正しい方法で利用可能にした状態を指します。
+
+| 分類 | 管理方法 | 対象数 |
+| --- | --- | ---: |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 23 |
+| 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
+| Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
+
+Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。
+
+## 固定した配布元
+
+`skills.lock.json` はbranch名ではなく完全な40桁commit SHAを保持します。各Skillには `sha256-tree-v1` の内容ハッシュも記録し、取得元が同じcommitを名乗っていても内容が一致しなければ配置を停止します。リポジトリ直下にだけライセンスがある外部配布元では、各配置先へ `UPSTREAM-LICENSE.txt` として同梱し、そのファイルもhash対象にします。
+
+| 分類 | 配布元 | 固定ref | Skill |
+| --- | --- | --- | --- |
+| 公式 | [openai/skills](https://github.com/openai/skills) | `49f948faa9258a0c61caceaf225e179651397431` | `gh-fix-ci`、`hatch-pet`、`openai-docs`、`pdf`、`playwright`、`screenshot`、`security-best-practices`、`yeet` |
+| 外部 | [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) | `a6e6f3456f2065eb555afe8ed2c28637f3cd4e1b` | Nature系20件 |
+| 外部 | [yusukebe/ax](https://github.com/yusukebe/ax) | `8abbca2fc400c2ff4866248ba1ec9309b948812f` | `ax` |
+| 外部 | [upstash/context7](https://github.com/upstash/context7) | `4e980f6b494d6f970cc5ec1df417ba684b2f6e0b` | `find-docs` |
+| 外部 | [mattpocock/skills](https://github.com/mattpocock/skills) | `v1.2.2` → `8b36d4fb2635b3c21998dcd8144439c9e5ba7302` | `grilling` |
+| 外部 | [microshuhao/Nature-Paper-Skills](https://github.com/microshuhao/Nature-Paper-Skills) | `44cff42ac22a5ac4dcfb7ba01b2e81c21d689ea6` | `scientific-writing` |
+
+`grilling` と `scientific-writing` の既存ローカル版には上流との差分があります。lockは第三者配布物として検証できる上流内容を正本にしています。`install` で置換する場合、既存版は削除せず `$CODEX_HOME/backups/locked-skills/` へ退避されます。
+
+## セットアップ
+
+macOS、Linux、WSLでは次を使います。
+
+```sh
+bash scripts/setup-skills.sh inspect
+bash scripts/setup-skills.sh dry-run
+bash scripts/setup-skills.sh install
+bash scripts/setup-skills.sh validate
+```
+
+native WindowsではPowerShell版を使います。
+
+```powershell
+& .\scripts\setup-skills.ps1 -Mode Inspect
+& .\scripts\setup-skills.ps1 -Mode DryRun
+& .\scripts\setup-skills.ps1 -Mode Install
+& .\scripts\setup-skills.ps1 -Mode Validate
+```
+
+`install` はまず全配布元を一時領域へ取得し、lockで指定したSkill subtreeだけを抽出します。archive全体のパストラバーサルと、選択範囲内のlink、特殊ファイル、frontmatter名、tree hashを検査します。全Skillのstagingが成功した後だけ既存パスを退避し、同一ファイルシステム内で配置します。ダウンロードしたSkill内のスクリプトや外部ツール用インストーラーは実行しません。
+
+繰り返し導入またはオフライン導入では、明示したcacheを利用できます。
+
+```sh
+bash scripts/setup-skills.sh install --source-cache /absolute/cache/path
+bash scripts/setup-skills.sh install --source-cache /absolute/cache/path --offline
+```
+
+## 実行時依存とPlugin
+
+Skillファイルの配置は、Skillが呼び出すCLIやAPI認証の導入とは分離します。現在lockで確認する任意依存は次のとおりです。
+
+- `ax`: `ax` executable
+- `find-docs`: `npx`（実行時に `ctx7` を呼び出す）
+
+任意依存がなければ検査結果に `runtime-missing-optional` と表示しますが、Skillファイル自体の導入は失敗させません。外部の `curl | sh`、package managerによるglobal install、API key設定は自動実行しません。
+
+Plugin由来Skillを再現する場合は、CodexのPlugin画面または対応する公式管理機構でPluginを導入します。`openai-bundled`、`openai-primary-runtime`、`openai-curated`、personal pluginのcacheパスをlockへ固定したり、そこからSkillだけをコピーしたりしません。
+
+## 更新手順
+
+外部更新は自動追従させません。更新時は次を1単位としてレビューします。
+
+1. 配布元URL、ライセンス、完全なcommit SHAを確認する。
+2. 対象Skillを一時領域へ取得し、命令文と同梱スクリプトの差分を確認する。
+3. tree hashを計算する。
+4. `skills.lock.json` のcommit、path、hashを同時に更新する。
+5. 一時的な `CODEX_HOME` とsource cacheで、staging、退避、配置、検証、rollbackを確認する。
+
+tree hashは管理スクリプトと同じ実装で計算できます。
+
+```sh
+python3 scripts/manage-locked-skills.py hash-tree --tree /absolute/path/to/skill
+```

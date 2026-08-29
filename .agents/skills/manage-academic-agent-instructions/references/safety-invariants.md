@@ -43,3 +43,14 @@ For an installed bundle, also validate that installation metadata has one non-em
 - Record the managed, replaced, newly created, and successfully linked names. If placement fails, restore the displaced paths and preserve the backup for inspection.
 - Rollback may remove only links that still resolve to the expected repository Skill. Stop if a target has changed since installation.
 - Do not modify or delete an older source tree merely because a global link previously targeted it. Moving ownership from another repository is a separate change to that repository.
+
+## Commit-locked standalone Skills
+
+- Treat `skills.lock.json` as the complete allowlist for copied official and third-party standalone Skills. A branch name, mutable tag alone, or URL without a full commit SHA is insufficient.
+- Fetch only the GitHub repository and commit declared in the lock. Stage every source on the target filesystem and do not execute any downloaded file during setup.
+- Extract only subtrees explicitly named by the lock. Reject archive path traversal globally and reject symbolic links, hard links, device files, other special files, invalid Skill paths, unexpected frontmatter names, and tree-hash mismatches within selected subtrees.
+- Complete staging and validation for every locked Skill before moving an existing target. Back up each conflicting target under `CODEX_HOME/backups/locked-skills/` and record its prior-existence state.
+- If placement or post-placement validation fails, restore every displaced target in the same operation. Report and preserve the backup if recovery is incomplete.
+- Rollback may remove a current locked Skill only while its tree hash still equals the recorded installed hash. Stop if the user or another process changed it.
+- Installing a Skill file does not authorize installing its CLI, dependencies, credentials, or Plugin. Do not run `curl | sh`, a package-manager global install, or a downloaded helper unless separately requested and reviewed.
+- Plugin-provided and Codex system Skills remain app-managed. Validate their availability when relevant; never copy them from a cache into the standalone Skill directory.
