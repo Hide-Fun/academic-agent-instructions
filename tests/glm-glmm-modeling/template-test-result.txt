@@ -1,0 +1,7 @@
+SYNTHETIC TEST ONLY; not actual user consent.
+PASS: untouched templates refuse all stages without creating results.
+PASS: separate R processes fit/review/update/compare and export 13 files.
+PASS: copied helpers work independently of the Skill source path.
+PASS: changed input is not reread by Step 2; prepared observations are retained.
+PASS: stale revisions and output collisions are rejected without overwrites.
+PASS: repeated Step 2 requires fresh final approval.

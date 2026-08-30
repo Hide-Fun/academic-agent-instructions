@@ -1,5 +1,7 @@
 # R実行インターフェース
 
+projectへ配置する編集可能なスクリプトが必要なら、[実データ用雛形](project-template.md)を初期化する。以下は関数を直接呼び出す場合のインターフェース。
+
 必要なpackageはglmmTMB、DHARMa、emmeans、broom.mixed、digest、jsonlite。導入は自動で行わない。関数ファイルを対象projectへコピーする場合は、既存の異なるファイルを上書きせず、コピーした版を解析スクリプトとともに管理する。
 
 ```r

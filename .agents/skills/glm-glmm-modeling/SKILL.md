@@ -31,6 +31,7 @@ Wait for answers. Do not treat recommendations, silence, a constructor default, 
 
 ## Execution resources
 
+- [Project script template](references/project-template.md): initialize a standalone analysis directory with editable settings and separate Step 1/2/3 scripts. Use this for a real project; keep every consent field unconfirmed until the actual answer arrives.
 - `scripts/glm_glmm_modeling.R`: staged GLM/GLMM fitting through `glmmTMB`, DHARMa, revision checks and final export. A fixed-only formula is a GLM even though the engine is named glmmTMB.
 - `scripts/glm_glmm_preparation.R`: optional explicit success/trial conversion and binary-trial aggregation. Never invent a denominator or round proportions into counts.
 - [Synthetic example](references/example.md): runnable demonstration with fictional data, not permission to approve real models.
