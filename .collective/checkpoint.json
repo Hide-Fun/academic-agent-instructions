@@ -28,7 +28,7 @@
       "outcome": "A separately named .conda-env tree still dominated the inventory with Python standard-library and dependency files."
     }
   ],
-  "checkpoint_sha256": "4f9316912bc8952f350b5a5fcf5fb30e7ee4329db75e28630f177ff0c2b844c7",
+  "checkpoint_sha256": "2a1f12807a4e92a00a98e70223472b3c2b7fbf04fbae36fafa974747268ef798",
   "claims": [
     {
       "confidence": "high",
@@ -1625,6 +1625,26 @@
       "producer_instance_id": "I084R",
       "producer_operation_id": "O084",
       "statement": "The collective portable state now uses valid claim enums while retaining the full earlier refutations and all portable progress; reconstruction and official import/export validation passed without modifying existing Skill code or scientific artifacts.",
+      "status": "VERIFIED",
+      "verification_mode": "deterministic",
+      "verification_operation_ids": []
+    },
+    {
+      "confidence": "high",
+      "dependencies": [
+        "C081",
+        "C082"
+      ],
+      "evidence_ids": [
+        "E233",
+        "E231",
+        "E232"
+      ],
+      "id": "C083",
+      "notes": "Verified commit/path-set digest and post-commit status; package checks rerun. Historical/source-derived formatting findings are explicitly retained, not labeled clean. Final checkpoint/report are a separate metadata-only commit. Scientific runtime,358 unresolved blocks and production global links remain outside the completed creation claim.",
+      "producer_instance_id": "I085",
+      "producer_operation_id": "O085",
+      "statement": "The66 reviewed new Skill packages and their related tooling, documentation and portable evidence were committed locally with an exact1005-file task scope while preserving unrelated user tmp and excluding runtime/temporary/bytecode files; no push or production global installation is claimed.",
       "status": "VERIFIED",
       "verification_mode": "deterministic",
       "verification_operation_ids": []
@@ -3955,6 +3975,16 @@
       "producer_operation_id": "O084",
       "sha256": "4f34586e19a71bd7f58c62b31f69671102d9f95befed157eeb048bdef9eeba51",
       "summary": "Official-API replay/roundtrip/publication preserved83ops/87instances/230evidence/80claims/3attempts;onlyC068/C071enum+diagnosis+checksumchanged. Originalruntimebackedup unchanged; actualworkspacevalidationPASS."
+    },
+    {
+      "artifact_ref": ".collective/artifacts/accepted/atomic-analysis-final-handoff.md",
+      "id": "E233",
+      "kind": "command_output",
+      "locator": ".collective/artifacts/accepted/atomic-analysis-final-handoff.md",
+      "producer_instance_id": "I085",
+      "producer_operation_id": "O085",
+      "sha256": "69ca918b6de1f48a7cd2e334be1195a0132d8022356b84d81534c6c7e621eb5d",
+      "summary": "Creation commit dc59e17 contains exactly1005 task-scoped files; path-set SHA256 and unchanged user tmp verified. Atomic checker rerun passed66 validators/132 package tests. Records the22 ignored-cache count correction, acknowledged whitespace findings, deferred global links and scientific limits without claiming full staged whitespace cleanliness."
     }
   ],
   "goal_changes": [],
@@ -4579,8 +4609,8 @@
       "agent_profile": "collective_workspace",
       "id": "I085",
       "operation_id": "O085",
-      "result_ref": null,
-      "status": "INTERRUPTED"
+      "result_ref": ".collective/artifacts/accepted/atomic-analysis-final-handoff.md",
+      "status": "DONE"
     }
   ],
   "operation_state": [
@@ -5079,8 +5109,8 @@
     {
       "last_instance_id": "I085",
       "operation_id": "O085",
-      "result_ref": null,
-      "status": "INTERRUPTED"
+      "result_ref": ".collective/artifacts/accepted/atomic-analysis-final-handoff.md",
+      "status": "DONE"
     }
   ],
   "schema_version": 3,
