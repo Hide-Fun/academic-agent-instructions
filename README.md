@@ -6,7 +6,7 @@
 
 グローバルAGENTS、Rテンプレート、hookの詳細はstandalone HTMLの [`MANUAL.html`](MANUAL.html)、現在のSkill配布構成は [`SKILLS.md`](SKILLS.md) で確認できます。
 
-解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行63 Skill一覧を参照してください。初回66件のうち同位体統計3件は、実行例付きの [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) に統合しました。
+解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行61 Skill一覧を参照してください。初回66件のうち同位体統計3件は、実行例付きの [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) に統合し、季節別同位体作図2件は配布対象から削除しました。
 
 ## 特徴
 

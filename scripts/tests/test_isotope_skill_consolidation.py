@@ -13,6 +13,10 @@ RETIRED = {
     "multiresponse-isotope-mixed-model-analysis",
     "multiresponse-isotope-tukey-contrast-analysis",
 }
+REMOVED = {
+    "seasonal-isotope-delta-visualization",
+    "seasonal-isotope-epsilon-visualization",
+}
 
 
 class IsotopeConsolidationTests(unittest.TestCase):
@@ -22,9 +26,13 @@ class IsotopeConsolidationTests(unittest.TestCase):
         self.assertEqual(current["bindings"], historical["bindings"])
         old = {row["family_id"]: row for row in historical["families"]}
         active = {row["family_id"]: row for row in current["families"]}
-        self.assertEqual(set(old) - set(active), RETIRED)
-        self.assertEqual(active, {name: row for name, row in old.items() if name not in RETIRED})
+        self.assertEqual(set(old) - set(active), RETIRED | REMOVED)
+        self.assertEqual(active, {name: row for name, row in old.items() if name not in RETIRED | REMOVED})
         self.assertEqual(current["create_new_count"], len(active))
+
+    def test_removed_seasonal_packages_are_not_discoverable(self) -> None:
+        for name in REMOVED:
+            self.assertFalse((ROOT / ".agents/skills" / name).exists())
 
     def test_retired_provenance_is_retained_in_the_replacement(self) -> None:
         replacement = ROOT / ".agents/skills/isotope-statistical-processing"

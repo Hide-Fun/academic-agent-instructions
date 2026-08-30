@@ -1,4 +1,0 @@
-interface:
-  display_name: "Draw a selected-season isotope epsilon view"
-  short_description: "Draw a selected-season isotope epsilon view"
-  default_prompt: "Use $seasonal-isotope-epsilon-visualization to specify the prepared-input drawing steps after resolving the applicable role and branch decisions."

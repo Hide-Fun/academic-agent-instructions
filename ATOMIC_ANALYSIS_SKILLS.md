@@ -2,16 +2,16 @@
 
 手元の解析スクリプトを静的に調査し、再利用する処理の入力・順序・パラメータ・停止条件をSkillへまとめました。スクリプト1本につき1件ではなく、用途と処理契約が同じ範囲を一つのfamilyとして整理しています。
 
-現行の原子的解析仕様は63件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` に統合し、個人作成Skillの配布対象は計90件になりました。この一覧の63件は手順仕様であり、統合先の同位体統計SkillにはR実装と使用例があります。
+現行の原子的解析仕様は61件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` に統合し、季節別同位体作図2件を削除したため、個人作成Skillの配布対象は計88件です。この一覧の61件は手順仕様であり、統合先の同位体統計SkillにはR実装と使用例があります。
 
 | 構成 | Skill数 |
 | --- | ---: |
 | 前処理のみ | 31 |
-| 可視化のみ | 13 |
+| 可視化のみ | 11 |
 | 統計のみ | 17 |
 | 前処理と統計 | 2 |
 
-現行63件の原子的処理は前処理163、可視化119、統計82。未確定事項は計737件（前処理309・可視化239・統計189）です。同じ種類の判断が複数Skillに必要な場合もあるため、独立した科学的疑問がこの数だけあるという意味ではありません。
+現行61件の原子的処理は前処理163、可視化102、統計82。未確定事項は計682件（前処理309・可視化184・統計189）です。同じ種類の判断が複数Skillに必要な場合もあるため、独立した科学的疑問がこの数だけあるという意味ではありません。
 
 ## 使う前に
 
@@ -25,7 +25,7 @@
 $two-group-welch-audit を使い、この2群データに必要な列対応と研究デザイン上の確認事項を整理してください。未確定事項を埋めるまで検定は実行しないでください。
 ```
 
-`isotope-data-processing`、`isotope-plot-delta`、`isotope-plot-epsilon` は変更していません。`isotope-statistical-processing` はLMを初期候補とするユーザー確認方式へ更新し、モデル適合・診断・emmeans比較を統合しました。新しい動的軸・季節別同位体Skillは、軸の決め方、入力role、描画helper、layer順などが異なる範囲です。既存Skillの単なる改名や置換ではありません。
+`isotope-data-processing`、`isotope-plot-delta`、`isotope-plot-epsilon` は変更していません。`isotope-statistical-processing` はLMを初期候補とするユーザー確認方式へ更新し、モデル適合・診断・emmeans比較を統合しました。動的軸の同位体Skillは、軸の決め方、入力role、描画helper、layer順などが異なる範囲です。既存Skillの単なる改名や置換ではありません。季節別同位体作図Skillは配布対象から削除しました。
 
 ## 統合した同位体統計Skill
 
@@ -112,8 +112,6 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 | [prepared-umap-coordinate-visualization](.agents/skills/prepared-umap-coordinate-visualization/SKILL.md) | Draw one prepared UMAP view | 0 / 4 / 0 | 9 |
 | [random-intercept-binomial-count-model-analysis](.agents/skills/random-intercept-binomial-count-model-analysis/SKILL.md) | Fit binomial mixed counts with gated diagnostics | 0 / 0 / 10 | 17 |
 | [rnaseq-pca-score-visualization](.agents/skills/rnaseq-pca-score-visualization/SKILL.md) | Draw supplied PCA scores and variance labels | 0 / 4 / 0 | 8 |
-| [seasonal-isotope-delta-visualization](.agents/skills/seasonal-isotope-delta-visualization/SKILL.md) | Draw a selected-season isotope delta view | 0 / 9 / 0 | 28 |
-| [seasonal-isotope-epsilon-visualization](.agents/skills/seasonal-isotope-epsilon-visualization/SKILL.md) | Draw a selected-season isotope epsilon view | 0 / 8 / 0 | 27 |
 | [transition-scenario-sensitivity-heatmap](.agents/skills/transition-scenario-sensitivity-heatmap/SKILL.md) | Draw a prepared scenario probability heatmap | 0 / 7 / 0 | 13 |
 | [two-group-welch-audit](.agents/skills/two-group-welch-audit/SKILL.md) | Audit a declared two-group Welch mean difference | 4 / 0 / 3 | 7 |
 | [two-row-tagged-plot-composition](.agents/skills/two-row-tagged-plot-composition/SKILL.md) | Compose two prepared plots with semantic tags | 0 / 23 / 0 | 12 |
@@ -139,7 +137,7 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 
 通常の個人Skillセットアップで、各正本からグローバル環境へリンクを作成します。既存の同名パスは退避する方式です。導入・復元は対象を確認してから行い、追加後は新しいCodex runで検出を確認してください。手順は [INSTALL.md](INSTALL.md#個人作成skillのリンク管理) を参照してください。
 
-現行配布台帳 `scripts/atomic-analysis-active-index.json` に載る63パッケージをオフラインで検証できます。初回66件の受入台帳・manifestsは履歴として保持し、通常の検査やセットアップは現行台帳・正本を使用します。
+現行配布台帳 `scripts/atomic-analysis-active-index.json` に載る61パッケージをオフラインで検証できます。初回66件の受入台帳・manifestsは履歴として保持し、通常の検査やセットアップは現行台帳・正本を使用します。
 
 ```sh
 python3 -B scripts/check-atomic-analysis-skills.py --root .

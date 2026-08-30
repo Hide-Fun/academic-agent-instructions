@@ -6,7 +6,7 @@
     "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
     "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
   },
-  "create_new_count": 63,
+  "create_new_count": 61,
   "families": [
     {
       "family_id": "amplicon-type-feature-abundance-summary",
@@ -235,14 +235,6 @@
     {
       "family_id": "rnaseq-pca-score-visualization",
       "tree_sha256": "81478f298ba85504cbb65a83d1e834c9feb3bf06813720394dda548c3ed7d5fc"
-    },
-    {
-      "family_id": "seasonal-isotope-delta-visualization",
-      "tree_sha256": "1c8ef67f5f77796e223dd01e1dbf68584fbb824818f3694011da112f4a753358"
-    },
-    {
-      "family_id": "seasonal-isotope-epsilon-visualization",
-      "tree_sha256": "8be0d7438d8ab052879ebc70daeece32c38d64657dff14abf756511c2ef718e3"
     },
     {
       "family_id": "transition-scenario-sensitivity-heatmap",
