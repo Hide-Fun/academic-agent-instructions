@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit two-intercept binomial counts and contrasts"
-  short_description: "Fit two-intercept binomial counts and contrasts"
-  default_prompt: "Use $nested-random-intercept-binomial-count-model-analysis when validated counts need the source two-random-intercept binomial model and its group contrast."

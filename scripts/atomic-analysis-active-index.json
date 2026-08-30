@@ -6,7 +6,7 @@
     "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
     "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
   },
-  "create_new_count": 61,
+  "create_new_count": 46,
   "families": [
     {
       "family_id": "amplicon-type-feature-abundance-summary",
@@ -15,22 +15,6 @@
     {
       "family_id": "annotated-fungal-otu-assembly",
       "tree_sha256": "9122a5bbdd91304090b1501622ad485027e760f9e34013c2719d1174cc00ecc8"
-    },
-    {
-      "family_id": "beta-binomial-mixed-count-model-analysis",
-      "tree_sha256": "59cbd7897cb7f6979b1cded8526b5b3f7193936957a9e79aa540a95511494af3"
-    },
-    {
-      "family_id": "binomial-count-role-preparation",
-      "tree_sha256": "8b9856ee5d29de10f01eba10f36fe52d0061ab9eff78b2019978193e6ae8beeb"
-    },
-    {
-      "family_id": "binomial-denominator-count-preparation",
-      "tree_sha256": "8227ff9e10151e61b446ff3bf952076c33b2862dbbea39d34cf7fed9275c88db"
-    },
-    {
-      "family_id": "binomial-zero-inflation-diagnostic-audit",
-      "tree_sha256": "e232c4b8520e5d8ba717644ef5c0cc2643820023e144b9d2596c861dc65ce339"
     },
     {
       "family_id": "bray-group-permutation-analysis",
@@ -133,28 +117,8 @@
       "tree_sha256": "85548915d9257367d80eeff50193b1bd90447709214300e5a5112c64946c9402"
     },
     {
-      "family_id": "factorial-cell-tukey-contrast-analysis",
-      "tree_sha256": "b388cb7899c115c5dc036bdca69ae02f76f5dd6cbff10180e5d669a41849faa5"
-    },
-    {
-      "family_id": "fixed-effect-binomial-count-model-analysis",
-      "tree_sha256": "5d0c0cd9cccb03037635709622ef30666421e21fcdec4e916745b439d9d64de2"
-    },
-    {
       "family_id": "fungal-eligibility-filtering",
       "tree_sha256": "f9335594ae296f4df3aef76de39701849f8d4025d5093a77e614a7061af4956a"
-    },
-    {
-      "family_id": "gamma-log-fixed-effect-model-analysis",
-      "tree_sha256": "a651692922bc1f11f010f028f55f33362183bed9901a7fc83032f3ff5db46827"
-    },
-    {
-      "family_id": "gamma-log-random-intercept-model-analysis",
-      "tree_sha256": "ea325d7b2ae101b363b9cf2c39b061c42be5a31fe337b16cd025ee0d52ca6d42"
-    },
-    {
-      "family_id": "grouped-binomial-trial-aggregation",
-      "tree_sha256": "5aa5d0f308af0dcb3484cef6416fd7c8abb0d45b88b54a945cbf3e687f904d33"
     },
     {
       "family_id": "grouped-rate-mean-sd-visualization",
@@ -181,20 +145,12 @@
       "tree_sha256": "baf6479cd0b051bb49711466a764b0d4d01ab981225a2e1de492aab90f7357be"
     },
     {
-      "family_id": "nested-random-intercept-binomial-count-model-analysis",
-      "tree_sha256": "2856f0aa51fa84a38bf32d6c359790e78d2ee513794e4bfccf35b98c92193614"
-    },
-    {
       "family_id": "nmds-group-hull-visualization",
       "tree_sha256": "6f616441ac8d8b526f6b646fd104c0a545d7d182d1456b1d44cf1f79d5208546"
     },
     {
       "family_id": "occurrence-coordinate-point-preparation",
       "tree_sha256": "a8ace8512244a3c4be2ffe5d4cc9f2544cf0df7dad888bd5a57570f6e5f9d929"
-    },
-    {
-      "family_id": "penalized-binomial-mixed-model-sensitivity-analysis",
-      "tree_sha256": "dc5189ace5d130f0f0408ecd0bbd522974411a2f1269b74c3a03ba01a55be6c1"
     },
     {
       "family_id": "phylogeny-reference-record-preparation",
@@ -209,14 +165,6 @@
       "tree_sha256": "1596e7c575623c195b72df55594ec44aaf9564394e9c93d261d61531915749a8"
     },
     {
-      "family_id": "poisson-log-fixed-effect-model-analysis",
-      "tree_sha256": "f8efa365bbd3e4ba524746a2594efdfb59ee2a6c62a1f457050a0bd65d8bbd1e"
-    },
-    {
-      "family_id": "poisson-mixed-count-model-analysis",
-      "tree_sha256": "bbb21295ca79b5489299266d6234aa8aae0a9c2b61e4cb8826a20263cf82bdb7"
-    },
-    {
       "family_id": "pre-experimental-isotope-subset-preparation",
       "tree_sha256": "418d771d581790f67be8dabe7dec9949ae7e655c3f2af67e19c656b383c91dbe"
     },
@@ -227,10 +175,6 @@
     {
       "family_id": "prepared-umap-coordinate-visualization",
       "tree_sha256": "2fe81e631dfce863f9c0484d16edc2a7f11ec688168b64ebd357b7e588fd84a1"
-    },
-    {
-      "family_id": "random-intercept-binomial-count-model-analysis",
-      "tree_sha256": "bdbf2139177fd15883a6f72488030949ca12b122b8ecee6b17c1be811fa3e168"
     },
     {
       "family_id": "rnaseq-pca-score-visualization",
@@ -247,10 +191,6 @@
     {
       "family_id": "two-row-tagged-plot-composition",
       "tree_sha256": "46c7693f0a7be90f00467483e44bfff91a3356e3f0e093c09d898dd68ee2505d"
-    },
-    {
-      "family_id": "zero-inflated-binomial-mixed-model-analysis",
-      "tree_sha256": "3a8921af2c8010238274ac292d5f0a278d23a8026eb47a6a02c8d0b1e0424daf"
     }
   ]
 }

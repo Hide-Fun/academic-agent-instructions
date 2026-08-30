@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit Gamma random intercepts and group contrasts"
-  short_description: "Fit Gamma random intercepts and group contrasts"
-  default_prompt: "Use $gamma-log-random-intercept-model-analysis when a positive continuous response needs a Gamma log random-intercept model and its bound comparisons."

@@ -6,13 +6,15 @@
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 88 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 74 |
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
 Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。
 
-個人作成88件の内訳は、従来の27件（同位体統計Skillを更新）と、現行の原子的解析仕様61件です。初回66件のうち同位体統計3件を `isotope-statistical-processing` に統合し、季節別同位体作図2件は配布対象から削除しました。統合先にはモデル適合からemmeans比較までのR実装・合成データの使用例を含み、LMを初期候補としてユーザー確認を必須にします。現行一覧は [`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md)、統合内容は [移行記録](.agents/skills/isotope-statistical-processing/references/migration.md) を参照してください。元の研究データは同梱していません。
+個人作成74件の内訳は、従来の27件（同位体統計Skillを更新）、現行の原子的解析仕様46件、新しい [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) 1件です。初回66件のうち同位体統計3件を `isotope-statistical-processing` へ、GLM・GLMM関連15件を `glm-glmm-modeling` へ統合し、季節別同位体作図2件は配布対象から削除しました。現行一覧は [`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md)、統合内容は [同位体統計の移行記録](.agents/skills/isotope-statistical-processing/references/migration.md) と [GLM・GLMMの移行記録](.agents/skills/glm-glmm-modeling/references/migration.md) を参照してください。元の研究データは同梱していません。
+
+同位体統計SkillはLMを初期候補として確認を求めるLM/LMMの統合プロセスです。GLM・GLMM Skillは `formula`・`family`・`link` の推奨案をユーザーと確定して基礎モデルを適合し、`summary(mod)` とDHARMa診断を示します。その後、過分散、`dispformula`、`ziformula`、priorを再確認して改訂し、モデルの明示的な承認後だけemmeans比較（Tukeyを既定候補）とモデルRDS・tidy CSV・emmeans CSV保存へ進みます。旧仕様の構造検査は、新しい統合実装の数値的な互換性を保証しません。
 
 原子的解析Skillは、準備済みの入力に対する手順MDとパラメータJSONを案内します。全自動で元の解析を再実行するランナーではありません。未確定の列対応・入力条件・研究デザインは `null` と `author_input_needed` に保持し、統計処理は必須条件が解決するまで `blocked` とします。設定値の妥当性や数値結果を、構造検査の成功だけで保証しません。
 

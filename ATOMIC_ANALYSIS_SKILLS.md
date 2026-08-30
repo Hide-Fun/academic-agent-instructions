@@ -2,22 +2,22 @@
 
 手元の解析スクリプトを静的に調査し、再利用する処理の入力・順序・パラメータ・停止条件をSkillへまとめました。スクリプト1本につき1件ではなく、用途と処理契約が同じ範囲を一つのfamilyとして整理しています。
 
-現行の原子的解析仕様は61件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` に統合し、季節別同位体作図2件を削除したため、個人作成Skillの配布対象は計88件です。この一覧の61件は手順仕様であり、統合先の同位体統計SkillにはR実装と使用例があります。
+現行の原子的解析仕様は46件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` へ、GLM・GLMM関連15件を新しい `glm-glmm-modeling` へ統合し、季節別同位体作図2件を削除したため、個人作成Skillの配布対象は計74件です。この一覧の46件は手順仕様です。統合先の2件はモデル適合から比較までを扱う実装付きSkillであり、原子的な固定仕様の件数には含めません。
 
 | 構成 | Skill数 |
 | --- | ---: |
-| 前処理のみ | 31 |
+| 前処理のみ | 28 |
 | 可視化のみ | 11 |
-| 統計のみ | 17 |
-| 前処理と統計 | 2 |
+| 統計のみ | 6 |
+| 前処理と統計 | 1 |
 
-現行61件の原子的処理は前処理163、可視化102、統計82。未確定事項は計682件（前処理309・可視化184・統計189）です。同じ種類の判断が複数Skillに必要な場合もあるため、独立した科学的疑問がこの数だけあるという意味ではありません。
+現行46件の原子的処理は前処理152、可視化102、統計25。未確定事項は計519件（前処理278・可視化184・統計57）です。同じ種類の判断が複数Skillに必要な場合もあるため、独立した科学的疑問がこの数だけあるという意味ではありません。統合後の対話で確認する項目はこの集計に含めません。
 
 ## 使う前に
 
 入力は一つの解析対象に限定します。必要なモジュールの手順MDとパラメータJSONを読み、列の役割、キー、採用する分岐、欠測方針などを実データに合わせて確定してください。未確認値は `null` と `author_input_needed` に残してあり、便宜的な既定値ではありません。
 
-統計モジュールを持つ19件は、実験単位・反復構造・block・比較familyなどの判断が終わるまで `execution_readiness.status = blocked` です。構造検査に通っても、独立性やモデルの妥当性が確認されたことにはなりません。
+統計モジュールを持つ7件は、実験単位・反復構造・block・比較familyなどの判断が終わるまで `execution_readiness.status = blocked` です。構造検査に通っても、独立性やモデルの妥当性が確認されたことにはなりません。
 
 例えば次のように、先に適用条件を確認できます。
 
@@ -37,9 +37,19 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 
 [移行記録](.agents/skills/isotope-statistical-processing/references/migration.md) と [実行例](.agents/skills/isotope-statistical-processing/references/example.md) を参照してください。過去の出典照合結果は当時の仕様の記録であり、この統合後の実装検証とは区別します。
 
+## 統合したGLM・GLMM Skill
+
+固定効果GLM3件、GLMM7件、二項前処理・診断4件、多重比較1件の旧15入口は、[glm-glmm-modeling](.agents/skills/glm-glmm-modeling/SKILL.md) に統合しました。旧名と出典は [移行記録](.agents/skills/glm-glmm-modeling/references/migration.md) と [出典保存JSON](.agents/skills/glm-glmm-modeling/references/migration-provenance.json) を参照してください。
+
+1. Step 1: `formula`、`family`、`link` の推奨案を理由付きで示し、ユーザー確認後に基礎モデルを実行して `summary(mod)` と `DHARMa::simulateResiduals()` の結果を示す。
+2. Step 2: 過分散への対応、`dispformula`、`ziformula`、priorの有無と内容を再確認し、承認された改訂モデルと診断を再表示する。ユーザーがモデルに明示的なOKを出すまで次へ進まない。
+3. Step 3: 採用モデルからemmeans多重比較を行い、モデルRDS、broom／broom.mixedのtidy CSV、emmeans結果CSVを保存する。適用可能なpairwise比較ではTukeyを既定候補とし、比較family・尺度も確認する。
+
+標準エンジンは `glmmTMB` です。旧glht・blmeの呼出契約や数値結果の互換性は保証しません。この統合は対話と実行を含むため、下記の46件用の固定仕様構造・受入hash検査とは区別します。`isotope-statistical-processing` は統合対象に含めず維持します。
+
 ## 同梱内容
 
-各Skillの `SKILL.md` は必要な参照資料への入口です。次のMD／JSONの3組を同梱し、該当しないモジュールは `out_of_scope` と明記しています。
+以下の原子的仕様46件では、各Skillの `SKILL.md` が必要な参照資料への入口です。次のMD／JSONの3組を同梱し、該当しないモジュールは `out_of_scope` と明記しています。
 
 | モジュール | 手順 | パラメータ |
 | --- | --- | --- |
@@ -57,10 +67,6 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 | --- | --- | ---: | ---: |
 | [amplicon-type-feature-abundance-summary](.agents/skills/amplicon-type-feature-abundance-summary/SKILL.md) | Summarize abundance by type and feature | 2 / 0 / 0 | 6 |
 | [annotated-fungal-otu-assembly](.agents/skills/annotated-fungal-otu-assembly/SKILL.md) | Assemble counts with fungal annotations | 9 / 0 / 0 | 24 |
-| [beta-binomial-mixed-count-model-analysis](.agents/skills/beta-binomial-mixed-count-model-analysis/SKILL.md) | Fit beta-binomial mixed counts and contrasts | 0 / 0 / 8 | 14 |
-| [binomial-count-role-preparation](.agents/skills/binomial-count-role-preparation/SKILL.md) | Prepare binomial success and failure counts | 2 / 0 / 0 | 10 |
-| [binomial-denominator-count-preparation](.agents/skills/binomial-denominator-count-preparation/SKILL.md) | Audit counts derived from a denominator | 4 / 0 / 0 | 10 |
-| [binomial-zero-inflation-diagnostic-audit](.agents/skills/binomial-zero-inflation-diagnostic-audit/SKILL.md) | Audit zero inflation in a supplied model | 3 / 0 / 2 | 10 |
 | [bray-group-permutation-analysis](.agents/skills/bray-group-permutation-analysis/SKILL.md) | Run declared Bray permutation-test branches | 0 / 0 / 6 | 9 |
 | [camera-event-interval-outlier-filtering](.agents/skills/camera-event-interval-outlier-filtering/SKILL.md) | Remove interval-tail event candidates | 6 / 0 / 0 | 11 |
 | [categorical-evidence-priority-aggregation](.agents/skills/categorical-evidence-priority-aggregation/SKILL.md) | Reduce evidence codes by explicit priority | 1 / 0 / 0 | 5 |
@@ -86,36 +92,25 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 | [dynamic-limit-isotope-epsilon-visualization](.agents/skills/dynamic-limit-isotope-epsilon-visualization/SKILL.md) | Draw dynamic-limit isotope epsilon values | 0 / 10 / 0 | 29 |
 | [embedding-coordinate-metadata-join](.agents/skills/embedding-coordinate-metadata-join/SKILL.md) | Join normalized embedding IDs to metadata | 5 / 0 / 0 | 9 |
 | [event-interval-timeline-visualization](.agents/skills/event-interval-timeline-visualization/SKILL.md) | Draw prepared event intervals and time bands | 0 / 13 / 0 | 15 |
-| [factorial-cell-tukey-contrast-analysis](.agents/skills/factorial-cell-tukey-contrast-analysis/SKILL.md) | Contrast all cells of a supplied factorial model | 0 / 0 / 6 | 11 |
-| [fixed-effect-binomial-count-model-analysis](.agents/skills/fixed-effect-binomial-count-model-analysis/SKILL.md) | Fit binomial counts with explicit normal priors | 0 / 0 / 2 | 7 |
 | [fungal-eligibility-filtering](.agents/skills/fungal-eligibility-filtering/SKILL.md) | Filter fungal identifications by authority | 3 / 0 / 0 | 10 |
-| [gamma-log-fixed-effect-model-analysis](.agents/skills/gamma-log-fixed-effect-model-analysis/SKILL.md) | Fit a positive-response Gamma log model | 0 / 0 / 1 | 7 |
-| [gamma-log-random-intercept-model-analysis](.agents/skills/gamma-log-random-intercept-model-analysis/SKILL.md) | Fit Gamma random intercepts and group contrasts | 0 / 0 / 8 | 14 |
-| [grouped-binomial-trial-aggregation](.agents/skills/grouped-binomial-trial-aggregation/SKILL.md) | Aggregate binary trials into grouped counts | 2 / 0 / 0 | 8 |
 | [grouped-rate-mean-sd-visualization](.agents/skills/grouped-rate-mean-sd-visualization/SKILL.md) | Draw grouped rates with mean and SD | 0 / 5 / 0 | 8 |
 | [grouped-response-box-jitter-visualization](.agents/skills/grouped-response-box-jitter-visualization/SKILL.md) | Draw response boxplots with jittered points | 0 / 6 / 0 | 11 |
 | [kingdom-abundance-summary](.agents/skills/kingdom-abundance-summary/SKILL.md) | Summarize abundance by unit and kingdom | 1 / 0 / 0 | 7 |
 | [multiresponse-category-analysis-preparation](.agents/skills/multiresponse-category-analysis-preparation/SKILL.md) | Prepare category-coded response-wise tables | 11 / 0 / 0 | 16 |
 | [multiresponse-category-model-preparation](.agents/skills/multiresponse-category-model-preparation/SKILL.md) | Prepare category-by-response input bundles | 11 / 0 / 0 | 15 |
 | [multivariate-dispersion-analysis](.agents/skills/multivariate-dispersion-analysis/SKILL.md) | Test dispersion of a supplied distance | 0 / 0 / 2 | 8 |
-| [nested-random-intercept-binomial-count-model-analysis](.agents/skills/nested-random-intercept-binomial-count-model-analysis/SKILL.md) | Fit two-intercept binomial counts and contrasts | 0 / 0 / 3 | 12 |
 | [nmds-group-hull-visualization](.agents/skills/nmds-group-hull-visualization/SKILL.md) | Draw NMDS groups with hulls and labels | 0 / 14 / 0 | 37 |
 | [occurrence-coordinate-point-preparation](.agents/skills/occurrence-coordinate-point-preparation/SKILL.md) | Prepare occurrence points from supplied tables | 4 / 0 / 0 | 10 |
-| [penalized-binomial-mixed-model-sensitivity-analysis](.agents/skills/penalized-binomial-mixed-model-sensitivity-analysis/SKILL.md) | Fit a declared penalized binomial sensitivity model | 0 / 0 / 5 | 13 |
 | [phylogeny-reference-record-preparation](.agents/skills/phylogeny-reference-record-preparation/SKILL.md) | Normalize supplied phylogeny references | 17 / 0 / 0 | 16 |
 | [pipeline-count-total-comparison](.agents/skills/pipeline-count-total-comparison/SKILL.md) | Compare supplied pipeline count totals | 4 / 0 / 0 | 11 |
 | [pipeline-structural-table-comparison](.agents/skills/pipeline-structural-table-comparison/SKILL.md) | Inspect structural differences between tables | 1 / 0 / 0 | 10 |
-| [poisson-log-fixed-effect-model-analysis](.agents/skills/poisson-log-fixed-effect-model-analysis/SKILL.md) | Fit a fixed-effect Poisson log count model | 0 / 0 / 1 | 7 |
-| [poisson-mixed-count-model-analysis](.agents/skills/poisson-mixed-count-model-analysis/SKILL.md) | Fit Poisson random intercepts and Tukey contrasts | 0 / 0 / 7 | 13 |
 | [pre-experimental-isotope-subset-preparation](.agents/skills/pre-experimental-isotope-subset-preparation/SKILL.md) | Prepare a selected-time isotope subset | 6 / 0 / 0 | 11 |
 | [prepared-backbone-rank-subsetting](.agents/skills/prepared-backbone-rank-subsetting/SKILL.md) | Subset a prepared taxonomy backbone by rank | 2 / 0 / 0 | 9 |
 | [prepared-umap-coordinate-visualization](.agents/skills/prepared-umap-coordinate-visualization/SKILL.md) | Draw one prepared UMAP view | 0 / 4 / 0 | 9 |
-| [random-intercept-binomial-count-model-analysis](.agents/skills/random-intercept-binomial-count-model-analysis/SKILL.md) | Fit binomial mixed counts with gated diagnostics | 0 / 0 / 10 | 17 |
 | [rnaseq-pca-score-visualization](.agents/skills/rnaseq-pca-score-visualization/SKILL.md) | Draw supplied PCA scores and variance labels | 0 / 4 / 0 | 8 |
 | [transition-scenario-sensitivity-heatmap](.agents/skills/transition-scenario-sensitivity-heatmap/SKILL.md) | Draw a prepared scenario probability heatmap | 0 / 7 / 0 | 13 |
 | [two-group-welch-audit](.agents/skills/two-group-welch-audit/SKILL.md) | Audit a declared two-group Welch mean difference | 4 / 0 / 3 | 7 |
 | [two-row-tagged-plot-composition](.agents/skills/two-row-tagged-plot-composition/SKILL.md) | Compose two prepared plots with semantic tags | 0 / 23 / 0 | 12 |
-| [zero-inflated-binomial-mixed-model-analysis](.agents/skills/zero-inflated-binomial-mixed-model-analysis/SKILL.md) | Fit and diagnose a zero-inflated binomial model | 0 / 0 / 4 | 10 |
 
 ## 調査と未解決範囲
 
@@ -137,7 +132,7 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 
 通常の個人Skillセットアップで、各正本からグローバル環境へリンクを作成します。既存の同名パスは退避する方式です。導入・復元は対象を確認してから行い、追加後は新しいCodex runで検出を確認してください。手順は [INSTALL.md](INSTALL.md#個人作成skillのリンク管理) を参照してください。
 
-現行配布台帳 `scripts/atomic-analysis-active-index.json` に載る61パッケージをオフラインで検証できます。初回66件の受入台帳・manifestsは履歴として保持し、通常の検査やセットアップは現行台帳・正本を使用します。
+現行配布台帳 `scripts/atomic-analysis-active-index.json` に載る46パッケージをオフラインで検証できます。初回66件の受入台帳・manifestsは履歴として保持し、通常の検査やセットアップは現行台帳・正本を使用します。統合先の `glm-glmm-modeling` はこの固定仕様検査には含めず、統合Skillの動作を別途検証します。
 
 ```sh
 python3 -B scripts/check-atomic-analysis-skills.py --root .

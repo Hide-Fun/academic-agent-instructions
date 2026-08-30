@@ -1,4 +1,0 @@
-interface:
-  display_name: "Contrast all cells of a supplied factorial model"
-  short_description: "Contrast all cells of a supplied factorial model"
-  default_prompt: "Use $factorial-cell-tukey-contrast-analysis when compatible fitted factorial or combined-cell models need all-cell Tukey comparisons without refitting."

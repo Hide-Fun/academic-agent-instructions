@@ -1,4 +1,0 @@
-interface:
-  display_name: "Aggregate binary trials into grouped counts"
-  short_description: "Aggregate binary trials into grouped counts"
-  default_prompt: "Use $grouped-binomial-trial-aggregation to filter a declared control category and aggregate binary outcomes into successes and total trials."

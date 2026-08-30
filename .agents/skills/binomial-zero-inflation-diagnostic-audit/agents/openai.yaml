@@ -1,4 +1,0 @@
-interface:
-  display_name: "Audit zero inflation in a supplied model"
-  short_description: "Audit zero inflation in a supplied model"
-  default_prompt: "Use $binomial-zero-inflation-diagnostic-audit when an existing binomial model needs a zero-inflation check and observed zero-rate audit."

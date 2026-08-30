@@ -1,0 +1,39 @@
+---
+name: glm-glmm-modeling
+description: Build and revise user-confirmed GLM or GLMM models in three interactive steps, show model summaries and DHARMa diagnostics, then export an approved model and emmeans comparisons. Use for binomial, count, or positive continuous responses with optional random effects, dispersion, zero inflation, and priors.
+---
+
+# GLM / GLMM modeling
+
+Use one single-project analysis at a time. This Skill combines preparation, fitting, diagnostics, revision, and approved-model comparisons. It does not select a model automatically from significance or diagnostic p-values.
+
+Read [the three-step workflow](references/workflow.md) first. Use [decision guidance](references/decisions.md) for recommendations and [the R interface](references/r-interface.md) when executing. The [parameter template](references/parameters.json) records proposals separately from confirmed choices.
+
+## Interview and execution gates
+
+Use the grilling interview format: ask the currently answerable questions together, number them, and attach a recommendation with its reason. Questions depending on an unanswered choice belong to the next round. Inspect discoverable facts yourself; the user decides scientific choices. This pattern is self-contained and does not require installing another Skill.
+
+```text
+❓ Q1 — モデル式: 実験単位と反復構造に対して、このformulaでよいですか？
+➡️ 推奨: <formulaと理由。不明な研究デザインは推測しない>
+
+❓ Q2 — 応答分布とlink: この応答の生成過程に合う候補を採用しますか？
+➡️ 推奨: <family / linkと理由>
+```
+
+Wait for answers. Do not treat recommendations, silence, a constructor default, or a synthetic-example confirmation as consent. Record the actual answer and the exact choices it approves.
+
+1. **Basic model.** Confirm preparation, research design, `formula`, `family`, `link`, and the complete base specification. Fit only after confirmation. Show `summary(mod)`, the DHARMa residual plot, diagnostic table and fit warnings. The real API is `DHARMa::simulateResiduals()` (plural).
+2. **Review and update.** Explain the diagnostics and ask again about overdispersion, the mean/random structure, `dispformula`, `ziformula`, and priors. Do not add a component because a test is significant. Refit the confirmed revision and show the new summary and diagnostics. If the user retains the same specification, still run the second-stage fit. Repeat this stage as needed. Obtain an explicit **OK for this displayed model revision** before proceeding.
+3. **Compare and save.** For the approved second-stage model, confirm the EMM targets, `by` families, covariate settings, scale, weights and model component. Propose pairwise Tukey adjustment by default. Run `emmeans` and save the fitted-model RDS, `broom.mixed::tidy()` CSV, EMM CSV and pairwise-comparison CSV in a new output directory. Keep decisions, diagnostic evidence and session versions with them.
+
+`glm_glmm_confirm()` records caller-supplied consent; it cannot authenticate a human. Set its confirmation flag only from an actual user answer. Spec/data hashes and model revisions prevent accidental reuse after changes. Neither step1 nor step2 exports final comparisons.
+
+## Execution resources
+
+- `scripts/glm_glmm_modeling.R`: staged GLM/GLMM fitting through `glmmTMB`, DHARMa, revision checks and final export. A fixed-only formula is a GLM even though the engine is named glmmTMB.
+- `scripts/glm_glmm_preparation.R`: optional explicit success/trial conversion and binary-trial aggregation. Never invent a denominator or round proportions into counts.
+- [Synthetic example](references/example.md): runnable demonstration with fictional data, not permission to approve real models.
+- [Migration](references/migration.md): the 15 retired entrypoints and intentional changes in engines and comparisons. LM/LMM isotope analysis remains in `isotope-statistical-processing`.
+
+No package installation, original-study execution, global setup or external upload is implicit. Missing dependencies, failed fits, unsupported settings and incomplete diagnostics are reported, not silently replaced with another method. Candidate checkpoints and model RDS files may contain the input data; save them only to the agreed local destination, not automatically into Git.

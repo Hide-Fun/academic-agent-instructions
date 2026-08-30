@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit and diagnose a zero-inflated binomial model"
-  short_description: "Fit and diagnose a zero-inflated binomial model"
-  default_prompt: "Use $zero-inflated-binomial-mixed-model-analysis when an explicitly justified zero-inflated count branch needs one declared random intercept and residual diagnostics."

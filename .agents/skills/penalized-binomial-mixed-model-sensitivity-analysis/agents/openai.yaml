@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit a declared penalized binomial sensitivity model"
-  short_description: "Fit a declared penalized binomial sensitivity model"
-  default_prompt: "Use $penalized-binomial-mixed-model-sensitivity-analysis when an explicitly requested penalized binomial random-intercept branch has author-specified prior settings."

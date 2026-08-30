@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit a positive-response Gamma log model"
-  short_description: "Fit a positive-response Gamma log model"
-  default_prompt: "Use $gamma-log-fixed-effect-model-analysis when a positive continuous response needs a preselected fixed-effect Gamma log-link fit."

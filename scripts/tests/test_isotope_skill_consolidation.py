@@ -26,8 +26,15 @@ class IsotopeConsolidationTests(unittest.TestCase):
         self.assertEqual(current["bindings"], historical["bindings"])
         old = {row["family_id"]: row for row in historical["families"]}
         active = {row["family_id"]: row for row in current["families"]}
-        self.assertEqual(set(old) - set(active), RETIRED | REMOVED)
-        self.assertEqual(active, {name: row for name, row in old.items() if name not in RETIRED | REMOVED})
+        glm_migration = json.loads(
+            (ROOT / ".agents/skills/glm-glmm-modeling/references/migration-provenance.json").read_text()
+        )
+        glm_retired = {row["name"] for row in glm_migration["retired_packages"]}
+        self.assertEqual(glm_migration["replacement_skill"], "glm-glmm-modeling")
+        self.assertTrue(glm_retired.isdisjoint(RETIRED | REMOVED))
+        all_retired = RETIRED | REMOVED | glm_retired
+        self.assertEqual(set(old) - set(active), all_retired)
+        self.assertEqual(active, {name: row for name, row in old.items() if name not in all_retired})
         self.assertEqual(current["create_new_count"], len(active))
 
     def test_removed_seasonal_packages_are_not_discoverable(self) -> None:

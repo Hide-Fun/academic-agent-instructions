@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit binomial mixed counts with gated diagnostics"
-  short_description: "Fit binomial mixed counts with gated diagnostics"
-  default_prompt: "Use $random-intercept-binomial-count-model-analysis when validated success/failure counts need one random intercept and an explicitly selected source diagnostic branch."

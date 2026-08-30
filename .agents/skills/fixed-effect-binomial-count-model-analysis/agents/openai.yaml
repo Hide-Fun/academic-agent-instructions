@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit binomial counts with explicit normal priors"
-  short_description: "Fit binomial counts with explicit normal priors"
-  default_prompt: "Use $fixed-effect-binomial-count-model-analysis when validated success/failure counts need the fixed-effect binomial model with source-explicit coefficient priors."

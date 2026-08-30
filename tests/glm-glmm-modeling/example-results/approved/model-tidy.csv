@@ -1,0 +1,6 @@
+"effect","component","term","estimate","std.error","statistic","p.value","conf.low","conf.high","source","group"
+"fixed","cond","(Intercept)",-0.722460344921776,0.110499635511634,-6.53812423522168,6.22951695380858e-11,-0.939035650829382,-0.50588503901417,"broom.mixed::tidy (fixed effects; Wald intervals)",
+"fixed","cond","treatmentlow",0.515677090458444,0.104481934849448,4.93556222136873,7.99201954034183e-07,0.310896261118466,0.720457919798422,"broom.mixed::tidy (fixed effects; Wald intervals)",
+"fixed","cond","treatmenthigh",0.872809101820577,0.104195276456902,8.37666669257885,5.44477593997747e-17,0.668590112605855,1.0770280910353,"broom.mixed::tidy (fixed effects; Wald intervals)",
+"ran_pars","cond","sd__(Intercept)",0.340730640186513,,,,,,"broom.mixed::tidy (random parameter CIs not computed)","block"
+"fixed","disp","(Intercept)",2.91216424915451,0.176207211212503,16.5269300224183,2.34801889659861e-61,2.56680446136176,3.25752403694726,"glmmTMB::fixef + vcov supplement (log-dispersion; Wald intervals)",

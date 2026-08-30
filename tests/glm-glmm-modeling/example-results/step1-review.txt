@@ -1,0 +1,39 @@
+Step 1 | model revision 19ff7f6033ed17c995a96f01643453f9f163cf1b56fd6ab9a6ee81c8e1a42a9a
+ Family: binomial  ( logit )
+Formula:          cbind(successes, failures) ~ treatment + (1 | block)
+Data: data
+
+      AIC       BIC    logLik -2*log(L)  df.resid
+   1289.8    1303.3    -640.9    1281.8       212
+
+Random effects:
+
+Conditional model:
+ Groups Name        Variance Std.Dev.
+ block  (Intercept) 0.1353   0.3678
+Number of obs: 216, groups:  block, 18
+
+Conditional model:
+              Estimate Std. Error z value Pr(>|z|)
+(Intercept)   -0.72315    0.10054  -7.192 6.37e-13 ***
+treatmentlow   0.51306    0.07001   7.328 2.34e-13 ***
+treatmenthigh  0.87431    0.07003  12.485  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Convergence gate: PASS
+           test                    statistic    p_value
+     uniformity         D 0.0908797181244526 0.05642649
+     dispersion  dispersion 1.48443036472634 0.00800000
+       outliers outliers at both margin(s) 7 0.02000000
+ zero_inflation                ratioObsSim 0 1.00000000
+                                                                                              method
+                                                       Asymptotic one-sample Kolmogorov-Smirnov test
+                       DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+                                                                    DHARMa bootstrapped outlier test
+ DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 = fitted model
+   status
+ computed
+ computed
+ computed
+ computed
+Review design, effect estimates, residual plots, dispersion, zero inflation and prior sensitivity; p-values do not automatically select a model.

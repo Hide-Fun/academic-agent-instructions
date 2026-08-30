@@ -102,7 +102,7 @@ python3 scripts/manage-locked-skills.py rollback \
 $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 ```
 
-リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様Skillも通常のセットアップ対象です。名前を別の導入リストへ追加する必要はありません。解析仕様の導入はファイルのリンク作成だけで、元データの読込・解析・作図・解析環境の導入は行いません。
+リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様46件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill74件が通常のセットアップ対象です。名前を別の導入リストへ追加する必要はありません。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
 
 OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。
 リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。
@@ -145,7 +145,9 @@ bash scripts/manage-personal-skills.sh rollback --backup /absolute/path/to/backu
 このリンク配線は、実体ファイルだけを配置するグローバルAGENTSの導入とは独立しています。
 グローバルAGENTSと詳細文書ライブラリには、引き続きシンボリックリンクを許可しません。
 
-追加・統合したSkillの検出は、新しいCodex runで確認してください。同位体統計の旧3 Skillは `isotope-statistical-processing` へ統合済みです。現在の正本だけをリンクし、過去の受入台帳から旧Skillを再配置しないでください。過去に旧名をグローバル導入している場合は、対象リンクを確認して別途整理してください。
+追加・統合したSkillの検出は、新しいCodex runで確認してください。同位体統計の旧3件は `isotope-statistical-processing` へ、GLM・GLMM・二項前処理・診断・多重比較の旧15件は `glm-glmm-modeling` へ統合済みです。旧名と変更点は [GLM・GLMM移行記録](.agents/skills/glm-glmm-modeling/references/migration.md) を参照してください。現在の正本だけをリンクし、過去の受入台帳から旧Skillを再配置しないでください。
+
+統合によってグローバル環境を自動変更することはありません。リンク管理スクリプトは正本に存在しない旧名を自動削除しないため、以前のグローバルリンクが残る場合は対象・リンク先・利用者変更を確認して別途整理します。異なるリンクや実体ファイルを無断で削除せず、置換が必要なら退避して復元可能にしてください。
 
 ## 導入前の条件
 

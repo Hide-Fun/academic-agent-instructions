@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit Poisson random intercepts and Tukey contrasts"
-  short_description: "Fit Poisson random intercepts and Tukey contrasts"
-  default_prompt: "Use $poisson-mixed-count-model-analysis when count outcomes need the declared Poisson random-intercept model with residual and dispersion checks."
