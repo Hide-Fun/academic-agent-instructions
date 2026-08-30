@@ -1,0 +1,44 @@
+"""Current distribution stays tied to the historical acceptance without reviving retired Skills."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+RETIRED = {
+    "amino-acid-isotope-direct-category-model-analysis",
+    "multiresponse-isotope-mixed-model-analysis",
+    "multiresponse-isotope-tukey-contrast-analysis",
+}
+
+
+class IsotopeConsolidationTests(unittest.TestCase):
+    def test_active_index_preserves_all_other_accepted_hashes(self) -> None:
+        historical = json.loads((ROOT / ".collective/artifacts/accepted/atomic-analysis-acceptance-index.json").read_text())
+        current = json.loads((ROOT / "scripts/atomic-analysis-active-index.json").read_text())
+        self.assertEqual(current["bindings"], historical["bindings"])
+        old = {row["family_id"]: row for row in historical["families"]}
+        active = {row["family_id"]: row for row in current["families"]}
+        self.assertEqual(set(old) - set(active), RETIRED)
+        self.assertEqual(active, {name: row for name, row in old.items() if name not in RETIRED})
+        self.assertEqual(current["create_new_count"], len(active))
+
+    def test_retired_provenance_is_retained_in_the_replacement(self) -> None:
+        replacement = ROOT / ".agents/skills/isotope-statistical-processing"
+        migration = json.loads((replacement / "references/migration-provenance.json").read_text())
+        historical = json.loads((ROOT / migration["historical_acceptance_index"]).read_text())
+        hashes = {row["family_id"]: row["tree_sha256"] for row in historical["families"]}
+        self.assertEqual(migration["replacement_skill"], replacement.name)
+        self.assertEqual({row["name"] for row in migration["retired_packages"]}, RETIRED)
+        for row in migration["retired_packages"]:
+            self.assertEqual(row["accepted_tree_sha256"], hashes[row["name"]])
+            self.assertTrue(row["source_provenance"]["sources"])
+            self.assertFalse((ROOT / ".agents/skills" / row["name"]).exists())
+        self.assertTrue((replacement / "scripts/example_isotope_statistical_processing.R").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

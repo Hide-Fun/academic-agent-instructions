@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit a single isotope group linear model"
-  short_description: "Fit a single isotope group linear model"
-  default_prompt: "Use $amino-acid-isotope-direct-category-model-analysis when a single prepared isotope response needs a two-group fit without posthoc inference."

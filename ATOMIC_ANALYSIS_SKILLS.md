@@ -2,22 +2,22 @@
 
 手元の解析スクリプトを静的に調査し、再利用する処理の入力・順序・パラメータ・停止条件をSkillへまとめました。スクリプト1本につき1件ではなく、用途と処理契約が同じ範囲を一つのfamilyとして整理しています。
 
-新規は66件です。既存27件を変更・置換せず、個人作成Skillの配布対象は計93件になります。これらは手順仕様であり、元の解析を一括実行するランナーではありません。
+現行の原子的解析仕様は63件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` に統合し、個人作成Skillの配布対象は計90件になりました。この一覧の63件は手順仕様であり、統合先の同位体統計SkillにはR実装と使用例があります。
 
 | 構成 | Skill数 |
 | --- | ---: |
 | 前処理のみ | 31 |
 | 可視化のみ | 13 |
-| 統計のみ | 20 |
+| 統計のみ | 17 |
 | 前処理と統計 | 2 |
 
-原子的処理は前処理163、可視化119、統計100。未確定事項は計768件（前処理309・可視化239・統計220）です。同じ種類の判断が複数Skillに必要な場合もあるため、独立した科学的疑問がこの数だけあるという意味ではありません。
+現行63件の原子的処理は前処理163、可視化119、統計82。未確定事項は計737件（前処理309・可視化239・統計189）です。同じ種類の判断が複数Skillに必要な場合もあるため、独立した科学的疑問がこの数だけあるという意味ではありません。
 
 ## 使う前に
 
 入力は一つの解析対象に限定します。必要なモジュールの手順MDとパラメータJSONを読み、列の役割、キー、採用する分岐、欠測方針などを実データに合わせて確定してください。未確認値は `null` と `author_input_needed` に残してあり、便宜的な既定値ではありません。
 
-統計モジュールを持つ22件は、実験単位・反復構造・block・比較familyなどの判断が終わるまで `execution_readiness.status = blocked` です。構造検査に通っても、独立性やモデルの妥当性が確認されたことにはなりません。
+統計モジュールを持つ19件は、実験単位・反復構造・block・比較familyなどの判断が終わるまで `execution_readiness.status = blocked` です。構造検査に通っても、独立性やモデルの妥当性が確認されたことにはなりません。
 
 例えば次のように、先に適用条件を確認できます。
 
@@ -25,7 +25,17 @@
 $two-group-welch-audit を使い、この2群データに必要な列対応と研究デザイン上の確認事項を整理してください。未確定事項を埋めるまで検定は実行しないでください。
 ```
 
-既存の `isotope-data-processing`、`isotope-statistical-processing`、`isotope-plot-delta`、`isotope-plot-epsilon` はそのまま利用できます。新しい動的軸・季節別同位体Skillは、軸の決め方、入力role、描画helper、layer順などが異なる範囲です。既存Skillの単なる改名や置換ではありません。
+`isotope-data-processing`、`isotope-plot-delta`、`isotope-plot-epsilon` は変更していません。`isotope-statistical-processing` はLMを初期候補とするユーザー確認方式へ更新し、モデル適合・診断・emmeans比較を統合しました。新しい動的軸・季節別同位体Skillは、軸の決め方、入力role、描画helper、layer順などが異なる範囲です。既存Skillの単なる改名や置換ではありません。
+
+## 統合した同位体統計Skill
+
+次の旧入口は廃止し、[isotope-statistical-processing](.agents/skills/isotope-statistical-processing/SKILL.md) に統合しました。
+
+- `amino-acid-isotope-direct-category-model-analysis`
+- `multiresponse-isotope-mixed-model-analysis`
+- `multiresponse-isotope-tukey-contrast-analysis`
+
+[移行記録](.agents/skills/isotope-statistical-processing/references/migration.md) と [実行例](.agents/skills/isotope-statistical-processing/references/example.md) を参照してください。過去の出典照合結果は当時の仕様の記録であり、この統合後の実装検証とは区別します。
 
 ## 同梱内容
 
@@ -45,7 +55,6 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 
 | Skill | 用途 | 処理数 | 未確定 |
 | --- | --- | ---: | ---: |
-| [amino-acid-isotope-direct-category-model-analysis](.agents/skills/amino-acid-isotope-direct-category-model-analysis/SKILL.md) | Fit a single isotope group linear model | 0 / 0 / 1 | 6 |
 | [amplicon-type-feature-abundance-summary](.agents/skills/amplicon-type-feature-abundance-summary/SKILL.md) | Summarize abundance by type and feature | 2 / 0 / 0 | 6 |
 | [annotated-fungal-otu-assembly](.agents/skills/annotated-fungal-otu-assembly/SKILL.md) | Assemble counts with fungal annotations | 9 / 0 / 0 | 24 |
 | [beta-binomial-mixed-count-model-analysis](.agents/skills/beta-binomial-mixed-count-model-analysis/SKILL.md) | Fit beta-binomial mixed counts and contrasts | 0 / 0 / 8 | 14 |
@@ -88,8 +97,6 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 | [kingdom-abundance-summary](.agents/skills/kingdom-abundance-summary/SKILL.md) | Summarize abundance by unit and kingdom | 1 / 0 / 0 | 7 |
 | [multiresponse-category-analysis-preparation](.agents/skills/multiresponse-category-analysis-preparation/SKILL.md) | Prepare category-coded response-wise tables | 11 / 0 / 0 | 16 |
 | [multiresponse-category-model-preparation](.agents/skills/multiresponse-category-model-preparation/SKILL.md) | Prepare category-by-response input bundles | 11 / 0 / 0 | 15 |
-| [multiresponse-isotope-mixed-model-analysis](.agents/skills/multiresponse-isotope-mixed-model-analysis/SKILL.md) | Fit and summarize response-wise isotope models | 0 / 0 / 13 | 16 |
-| [multiresponse-isotope-tukey-contrast-analysis](.agents/skills/multiresponse-isotope-tukey-contrast-analysis/SKILL.md) | Extract Tukey contrasts from isotope models | 0 / 0 / 4 | 9 |
 | [multivariate-dispersion-analysis](.agents/skills/multivariate-dispersion-analysis/SKILL.md) | Test dispersion of a supplied distance | 0 / 0 / 2 | 8 |
 | [nested-random-intercept-binomial-count-model-analysis](.agents/skills/nested-random-intercept-binomial-count-model-analysis/SKILL.md) | Fit two-intercept binomial counts and contrasts | 0 / 0 / 3 | 12 |
 | [nmds-group-hull-visualization](.agents/skills/nmds-group-hull-visualization/SKILL.md) | Draw NMDS groups with hulls and labels | 0 / 14 / 0 | 37 |
@@ -116,7 +123,7 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 
 一次探索では147 Git repository rootから2371候補ファイルを列挙し、1771件に解析・ワークフローのシグナルがありました。生成物、外部依存、環境、test fixtureなどを区別しており、この数はSkill化した解析数ではありません。
 
-精査した出典台帳は457 block、177 source fileです。採用94 blockを66 familyへまとめ、358 blockは採用経路・境界などが未解決、5 blockは非解析として除外しました。未解決blockを完成Skillとして配布していません。
+初回調査時の出典台帳は457 block、177 source fileです。当時の採用94 blockを66 familyへまとめ、358 blockは採用経路・境界などが未解決、5 blockは非解析として除外しました。未解決blockを完成Skillとして配布していません。
 
 静的なソース照合、独立したoperationによる仕様レビュー、null／質問／停止条件、原子的処理の対応、既存Skillとの用途重複を検査しました。途中で検出した既定値の誤記、前処理と統計の混在、同位体ラベルのgroup継承契約の欠落は修正しています。
 
@@ -132,7 +139,7 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 
 通常の個人Skillセットアップで、各正本からグローバル環境へリンクを作成します。既存の同名パスは退避する方式です。導入・復元は対象を確認してから行い、追加後は新しいCodex runで検出を確認してください。手順は [INSTALL.md](INSTALL.md#個人作成skillのリンク管理) を参照してください。
 
-受入台帳に載るパッケージだけをオフラインで検証できます。
+現行配布台帳 `scripts/atomic-analysis-active-index.json` に載る63パッケージをオフラインで検証できます。初回66件の受入台帳・manifestsは履歴として保持し、通常の検査やセットアップは現行台帳・正本を使用します。
 
 ```sh
 python3 -B scripts/check-atomic-analysis-skills.py --root .

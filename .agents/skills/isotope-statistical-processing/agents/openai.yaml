@@ -1,4 +1,4 @@
 interface:
   display_name: "isotope_statistical_processing"
-  short_description: "Fit isotope models and produce EMM and CLD results"
-  default_prompt: "Use $isotope-statistical-processing to fit a design-selected isotope model and produce diagnostics, EMMs, comparisons, and CLD results."
+  short_description: "Confirm LM/LMM and run unified isotope inference"
+  default_prompt: "Use $isotope-statistical-processing to propose LM, confirm my model choice, and run isotope fitting, diagnostics, EMMs, and Tukey comparisons together."

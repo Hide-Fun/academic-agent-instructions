@@ -21,7 +21,8 @@ from pathlib import Path
 from typing import Any
 
 
-DEFAULT_INDEX = ".collective/artifacts/accepted/atomic-analysis-acceptance-index.json"
+# Historical acceptance remains immutable; this index is the current distribution.
+DEFAULT_INDEX = "scripts/atomic-analysis-active-index.json"
 SKILLS = ".agents/skills"
 VALIDATOR = "scripts/atomic-analysis-skill-validator.py"
 GENERATOR = "scripts/generate-atomic-analysis-skill.py"

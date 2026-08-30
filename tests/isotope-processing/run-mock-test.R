@@ -103,6 +103,8 @@ stopifnot(
 )
 
 design <- list(
+  model_choice_confirmed = TRUE,
+  model_choice_reason = "Synthetic regression: the fixed-block branch is explicitly selected by the test.",
   experimental_unit = "biological sample",
   technical_replicate_policy = "none",
   plot_role = "fixed_block",
@@ -172,6 +174,7 @@ multiple_projects_error <- tryCatch(
 stopifnot(grepl("exactly one", multiple_projects_error, fixed = TRUE))
 
 independent_design <- design
+independent_design$model_choice_reason <- "Synthetic regression: independent LM is explicitly selected by the test."
 independent_design$plot_role <- "independent_confirmed"
 independent_design$selected_branch <- "independent_lm"
 independent_design$within_plot_independence_confirmed <- TRUE
@@ -184,6 +187,7 @@ independent <- isotope_statistical_processing(
 stopifnot(!is.null(independent$results$d13c$model))
 
 mixed_design <- design
+mixed_design$model_choice_reason <- "Synthetic regression: random-intercept LMM is explicitly selected by the test."
 mixed_design$plot_role <- "random_intercept"
 mixed_design$selected_branch <- "mixed_random_plot"
 mixed <- isotope_statistical_processing(

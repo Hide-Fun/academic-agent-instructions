@@ -6,7 +6,7 @@
 
 グローバルAGENTS、Rテンプレート、hookの詳細はstandalone HTMLの [`MANUAL.html`](MANUAL.html)、現在のSkill配布構成は [`SKILLS.md`](SKILLS.md) で確認できます。
 
-解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の66 Skill一覧を参照してください。前処理・可視化・統計を分離し、元コードと未確定条件を区別しています。
+解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行63 Skill一覧を参照してください。初回66件のうち同位体統計3件は、実行例付きの [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) に統合しました。
 
 ## 特徴
 
@@ -130,7 +130,7 @@ bash scripts/check-global-distribution.sh
 python3 -B scripts/check-atomic-analysis-skills.py --root .
 ```
 
-検査対象は受入台帳に列挙したSkillに限り、仕様ファイル・検証器・最小contract testの内容hashを確認してから、その構造検査だけを実行します。既存の研究用helperや元の解析スクリプトは実行しません。この検査は `scripts/check-skills.sh` にも含まれます。
+検査対象は現行配布台帳 `scripts/atomic-analysis-active-index.json` に列挙したSkillに限り、仕様ファイル・検証器・最小contract testの内容hashを確認してから、その構造検査だけを実行します。既存の研究用helperや元の解析スクリプトは実行しません。この検査は `scripts/check-skills.sh` にも含まれます。
 
 ## Codex の instruction chain
 

@@ -7,6 +7,22 @@ suppressPackageStartupMessages({
   library(multcompView)
 })
 
+isotope_statistical_processing_design <- function() {
+  list(
+    selected_branch = "independent_lm",
+    model_choice_confirmed = FALSE,
+    model_choice_reason = NULL,
+    experimental_unit = NULL,
+    technical_replicate_policy = NULL,
+    plot_role = "independent_confirmed",
+    within_plot_independence_confirmed = FALSE,
+    singleton_policy = NULL,
+    exclusion_policy = NULL,
+    interaction_terms = character(),
+    covariates = character()
+  )
+}
+
 isotope_statistical_processing_scalar_text <- function(value, name) {
   if (!is.character(value) || length(value) != 1L || is.na(value) ||
       !nzchar(trimws(value)) || grepl("AUTHOR_INPUT_NEEDED", value, fixed = TRUE)) {
@@ -43,7 +59,11 @@ isotope_statistical_processing_validate_design <- function(design, responses) {
   if (!is.list(design) || is.null(names(design))) {
     stop("`design` must be a named list.", call. = FALSE)
   }
+  if (!isTRUE(design$model_choice_confirmed)) {
+    stop("Confirm the LM/LMM choice with the user before fitting: set `model_choice_confirmed = TRUE` only after that decision.", call. = FALSE)
+  }
   required <- c(
+    "model_choice_reason",
     "experimental_unit",
     "technical_replicate_policy",
     "plot_role",
@@ -129,12 +149,14 @@ isotope_statistical_processing_capture_warnings <- function(expression) {
 }
 
 isotope_statistical_processing_formula <- function(response, branch) {
-  switch(
+  right_hand_side <- switch(
     branch,
-    mixed_random_plot = as.formula(paste(response, "~ label + (1 | plot)")),
-    fixed_plot_block = as.formula(paste(response, "~ plot + label")),
-    independent_lm = as.formula(paste(response, "~ label"))
+    mixed_random_plot = quote(label + (1 | plot)),
+    fixed_plot_block = quote(plot + label),
+    independent_lm = quote(label)
   )
+  # Construct a symbol, not executable formula text supplied through a column name.
+  as.formula(call("~", as.name(response), right_hand_side), env = parent.frame())
 }
 
 isotope_statistical_processing_fit <- function(data, response, branch) {
@@ -290,6 +312,18 @@ isotope_statistical_processing_emmeans <- function(model, analysis_id, response)
     infer = c(TRUE, TRUE),
     level = 0.95
   ))
+  unadjusted <- as.data.frame(summary(
+    contrast(emm, method = "pairwise", adjust = "none"),
+    infer = c(FALSE, TRUE)
+  ))
+  if (!identical(as.character(pairwise_table$contrast), as.character(unadjusted$contrast))) {
+    stop("Adjusted and unadjusted contrast identities differ.", call. = FALSE)
+  }
+  pairwise_table$unadjusted_p_value <- unadjusted$p.value
+  pairwise_table$adjustment <- "tukey"
+  pairwise_table$analysis_id <- analysis_id
+  pairwise_table$response <- response
+  pairwise_table$comparison_family_id <- analysis_id
   cld_raw <- suppressMessages(as.data.frame(cld(
       emm,
       adjust = "tukey",
@@ -334,24 +368,54 @@ isotope_statistical_processing_emmeans <- function(model, analysis_id, response)
   )
 }
 
+isotope_statistical_processing_summary <- function(model, emm_table, analysis_id, response) {
+  coefficients <- if (inherits(model, "glmmTMB")) {
+    summary(model)$coefficients$cond
+  } else {
+    coef(summary(model))
+  }
+  fixed_rows <- data.frame(
+    analysis_id = analysis_id, response = response, result_type = "fixed_effect",
+    term_or_group = rownames(coefficients), estimate = coefficients[, 1],
+    se = coefficients[, 2],
+    df = if (inherits(model, "lm")) df.residual(model) else Inf,
+    lower_ci = NA_real_, upper_ci = NA_real_,
+    model_family = "gaussian", rows_used = nobs(model), row.names = NULL
+  )
+  # Fixed-effect coefficients and marginal means are not interchangeable.
+  if (is.null(emm_table)) return(fixed_rows)
+  mean_rows <- data.frame(
+    analysis_id = analysis_id, response = response, result_type = "emmean",
+    term_or_group = emm_table$label, estimate = emm_table$estimate,
+    se = emm_table$se, df = emm_table$df,
+    lower_ci = emm_table$lower_ci, upper_ci = emm_table$upper_ci,
+    model_family = "gaussian", rows_used = nobs(model), row.names = NULL
+  )
+  rbind(fixed_rows, mean_rows)
+}
+
 isotope_statistical_processing <- function(
     data,
-    design,
+    design = isotope_statistical_processing_design(),
     label_levels,
     responses = c("d13c", "d15n", "e13c", "e15n")) {
   if (!is.data.frame(data)) {
     stop("`data` must be a data frame.", call. = FALSE)
   }
-  allowed_responses <- c("d13c", "d15n", "e13c", "e15n")
   if (!is.character(responses) || length(responses) == 0L || anyNA(responses) ||
-      anyDuplicated(responses) || length(setdiff(responses, allowed_responses)) > 0L) {
+      anyDuplicated(responses) || any(!nzchar(responses)) ||
+      any(responses %in% c("label", "plot", "project", "observation_id"))) {
     stop(
-      "`responses` must be a non-empty unique subset of: ",
-      paste(allowed_responses, collapse = ", "),
+      "`responses` must name distinct nonempty numeric response columns, not metadata roles.",
       call. = FALSE
     )
   }
-  required_columns <- c("label", "plot", responses)
+  if (anyDuplicated(names(data))) stop("Input column names must be unique.", call. = FALSE)
+  if (!is.list(design) || is.null(names(design))) stop("`design` must be a named list.", call. = FALSE)
+  design$selected_branch <- design$selected_branch %||% "independent_lm"
+  design_check <- isotope_statistical_processing_validate_design(design, responses)
+  requires_plot <- any(design_check$branches != "independent_lm")
+  required_columns <- c("label", if (requires_plot) "plot", responses)
   missing_columns <- setdiff(required_columns, names(data))
   if (length(missing_columns) > 0L) {
     stop("Missing required column(s): ", paste(missing_columns, collapse = ", "), call. = FALSE)
@@ -364,8 +428,13 @@ isotope_statistical_processing <- function(
   if (any(is.na(data$label)) || any(!nzchar(trimws(as.character(data$label))))) {
     stop("`label` contains missing or empty values.", call. = FALSE)
   }
-  if (any(is.na(data$plot))) {
+  if ("plot" %in% names(data) && any(is.na(data$plot))) {
     stop("`plot` contains missing values.", call. = FALSE)
+  }
+  if ("observation_id" %in% names(data) &&
+      (anyNA(data$observation_id) || anyDuplicated(data$observation_id) ||
+       any(!nzchar(trimws(as.character(data$observation_id)))))) {
+    stop("`observation_id` must be nonempty, nonmissing and unique when supplied.", call. = FALSE)
   }
   non_numeric <- responses[!vapply(data[responses], is.numeric, logical(1))]
   if (length(non_numeric) > 0L) {
@@ -384,10 +453,10 @@ isotope_statistical_processing <- function(
     stop("`label_levels` must uniquely contain exactly the observed labels.", call. = FALSE)
   }
 
-  design_check <- isotope_statistical_processing_validate_design(design, responses)
   analysis_data <- data
   analysis_data$label <- factor(as.character(analysis_data$label), levels = label_levels)
-  analysis_data$plot <- factor(analysis_data$plot)
+  if (nlevels(analysis_data$label) < 2L) stop("At least two observed labels are required for comparison.", call. = FALSE)
+  if ("plot" %in% names(analysis_data)) analysis_data$plot <- factor(analysis_data$plot)
   label_counts <- as.data.frame(table(analysis_data$label), stringsAsFactors = FALSE)
   names(label_counts) <- c("label", "n")
   singleton_labels <- as.character(label_counts$label[label_counts$n == 1L])
@@ -400,10 +469,13 @@ isotope_statistical_processing <- function(
     )
   }
 
-  plot_counts <- as.data.frame(table(analysis_data$plot), stringsAsFactors = FALSE)
-  names(plot_counts) <- c("plot", "n")
-  coverage <- as.data.frame(table(analysis_data$label, analysis_data$plot), stringsAsFactors = FALSE)
-  names(coverage) <- c("label", "plot", "n")
+  plot_counts <- coverage <- NULL
+  if ("plot" %in% names(analysis_data)) {
+    plot_counts <- as.data.frame(table(analysis_data$plot), stringsAsFactors = FALSE)
+    names(plot_counts) <- c("plot", "n")
+    coverage <- as.data.frame(table(analysis_data$label, analysis_data$plot), stringsAsFactors = FALSE)
+    names(coverage) <- c("label", "plot", "n")
+  }
 
   if (identical(design_check$plot_role, "random_intercept") && nlevels(analysis_data$plot) < 2L) {
     stop("A random plot intercept requires at least two observed plot levels.", call. = FALSE)
@@ -464,6 +536,11 @@ isotope_statistical_processing <- function(
       inherits(diagnostics_attempt, "error") ||
       inherits(emm_attempt, "error") ||
       (!inherits(diagnostics_attempt, "error") && diagnostics_attempt$review_required)
+    summary_table <- isotope_statistical_processing_summary(
+      model,
+      if (inherits(emm_attempt, "error")) NULL else emm_attempt$emm_table,
+      analysis_id, response
+    )
 
     results[[response]] <- list(
       analysis_id = analysis_id,
@@ -472,6 +549,7 @@ isotope_statistical_processing <- function(
       formula = formula,
       status = if (review_required) "review_required" else "ok",
       model = model,
+      model_summary_table = summary_table,
       fit_checks = fit_checks$checks,
       diagnostics = if (inherits(diagnostics_attempt, "error")) NULL else diagnostics_attempt,
       diagnostics_error = if (inherits(diagnostics_attempt, "error")) {
@@ -493,6 +571,13 @@ isotope_statistical_processing <- function(
       "review_required"
     },
     design = design,
+    model_selection = list(
+      recommended_default = "independent_lm",
+      confirmed_by_user = TRUE,
+      reason = design$model_choice_reason,
+      selected_branches = design_check$branches,
+      automatic_switching = FALSE
+    ),
     prefit_audit = list(
       rows = nrow(analysis_data),
       missing_rows = 0L,
@@ -501,8 +586,13 @@ isotope_statistical_processing <- function(
       plot_counts = plot_counts,
       label_by_plot_coverage = coverage,
       singleton_labels = singleton_labels,
+      observation_ids = if ("observation_id" %in% names(data)) data$observation_id else rownames(data),
       review_required = prefit_review_required
     ),
-    results = results
+    results = results,
+    model_summary_table = do.call(rbind, lapply(results, function(result) result$model_summary_table)),
+    contrast_table = do.call(rbind, lapply(results, function(result) {
+      if (is.null(result$emmeans)) NULL else result$emmeans$pairwise_table
+    }))
   )
 }

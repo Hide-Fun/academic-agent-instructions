@@ -145,7 +145,7 @@ bash scripts/manage-personal-skills.sh rollback --backup /absolute/path/to/backu
 このリンク配線は、実体ファイルだけを配置するグローバルAGENTSの導入とは独立しています。
 グローバルAGENTSと詳細文書ライブラリには、引き続きシンボリックリンクを許可しません。
 
-追加したSkillの検出は、新しいCodex runで確認してください。既存の同位体Skillと新しい解析仕様Skillは、それぞれの入力契約と用途に応じて使い分けます。
+追加・統合したSkillの検出は、新しいCodex runで確認してください。同位体統計の旧3 Skillは `isotope-statistical-processing` へ統合済みです。現在の正本だけをリンクし、過去の受入台帳から旧Skillを再配置しないでください。過去に旧名をグローバル導入している場合は、対象リンクを確認して別途整理してください。
 
 ## 導入前の条件
 

@@ -13,19 +13,22 @@
     "plot_variable": "plot",
     "factor_levels": {
       "label": "AUTHOR_INPUT_NEEDED: ordered levels for the input dataset"
-    }
+    },
+    "response_selection": "Explicit nonempty set of numeric response columns; the listed responses are defaults, not all mandatory."
   },
   "design_decisions": {
     "experimental_unit": "AUTHOR_INPUT_NEEDED",
     "technical_replicate_policy": "AUTHOR_INPUT_NEEDED",
-    "plot_role": "AUTHOR_INPUT_NEEDED: random_intercept | fixed_block",
+    "plot_role": "AUTHOR_INPUT_NEEDED: independent_confirmed | random_intercept | fixed_block",
     "singleton_policy": "AUTHOR_INPUT_NEEDED: include | exclude_with_justification",
     "include_reference_group": true,
     "missing_value_policy": "fail_before_fit",
     "exclusion_policy": "none_unless_prespecified",
     "response_transformation": "identity",
     "interaction_terms": [],
-    "covariates": []
+    "covariates": [],
+    "model_choice_confirmed": false,
+    "model_choice_reason": "AUTHOR_INPUT_NEEDED: record the user's LM/LMM decision and reason"
   },
   "model_branches": {
     "mixed_random_plot": {
@@ -57,11 +60,14 @@
     }
   },
   "branch_selection": {
-    "mode": "design_based_before_model_fit",
-    "selected_branch": "AUTHOR_INPUT_NEEDED",
+    "mode": "user_confirmed_before_model_fit",
+    "selected_branch": "independent_lm",
     "do_not_select_from_dharma_p_values": true,
     "do_not_auto_fallback_after_fit_failure": true,
-    "fit_failure_status": "review_required"
+    "fit_failure_status": "review_required",
+    "recommended_default": "independent_lm",
+    "require_user_confirmation": true,
+    "do_not_select_from_random_variance": true
   },
   "pre_fit_checks": {
     "required_columns_present": true,
@@ -71,7 +77,12 @@
     "report_label_counts": true,
     "report_plot_counts": true,
     "report_label_by_plot_coverage": true,
-    "singleton_status": "review_required"
+    "singleton_status": "review_required",
+    "plot_required_for": [
+      "mixed_random_plot",
+      "fixed_plot_block"
+    ],
+    "observation_id_unique_when_supplied": true
   },
   "fit_checks": {
     "glmmTMB": {
@@ -132,7 +143,10 @@
       "weights": "equal"
     },
     "summary": {
-      "infer": [true, true],
+      "infer": [
+        true,
+        true
+      ],
       "level": 0.95
     },
     "interaction_specs_template": "~ label | {by_variables}"
@@ -144,19 +158,52 @@
       "adjust": "tukey"
     },
     "summary": {
-      "infer": [true, true],
+      "infer": [
+        true,
+        true
+      ],
       "level": 0.95
     },
     "comparison_family_by": [
       "response"
-    ]
+    ],
+    "record_unadjusted_p_value": true,
+    "record_comparison_family_id": true,
+    "backend": "emmeans"
   },
   "compact_letter_display": {
     "call": "multcomp::cld",
     "arguments": {
       "adjust": "tukey",
       "alpha": 0.05,
-      "Letters": ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"],
+      "Letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
       "sort": false
     },
     "source_column": ".group",
@@ -184,5 +231,9 @@
     "lower_ci",
     "upper_ci",
     "cld"
-  ]
+  ],
+  "result_tables": {
+    "model_summary_table": "Fixed-effect coefficients and EMMs distinguished by result_type; uncomputed fixed-effect intervals are NA.",
+    "contrast_table": "Response-wise Tukey comparisons with adjusted/unadjusted p-values, intervals and explicit family identity."
+  }
 }

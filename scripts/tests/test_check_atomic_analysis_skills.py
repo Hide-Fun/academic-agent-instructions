@@ -43,7 +43,7 @@ class CheckAtomicAnalysisSkillsTests(unittest.TestCase):
         self.name = self.manifest["name"]
         self.package = self.add_package(self.name)
         self.index_path = self.root / CHECKER["DEFAULT_INDEX"]
-        self.index_path.parent.mkdir(parents=True)
+        self.index_path.parent.mkdir(parents=True, exist_ok=True)
         self.index = {
             "schema_version": "1.0",
             "bindings": self.manifest["bindings"],

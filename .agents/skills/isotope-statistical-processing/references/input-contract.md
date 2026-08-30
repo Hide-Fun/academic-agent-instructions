@@ -1,44 +1,50 @@
 # Input contract
 
-`isotope_statistical_processing()` accepts a data frame already restricted to one project, a design list, and ordered label levels.
+`isotope_statistical_processing(data, design, label_levels, responses)` accepts one project's prepared wide data frame. One or more explicitly named numeric response columns may be used; the default response vector is c("d13c", "d15n", "e13c", "e15n"). A delta-only run can use responses = "d13c" and does not need epsilon columns.
 
-Required data columns:
+## Data roles
 
-- `label`
-- `plot`
-- `d13c`
-- `d15n`
-- `e13c`
-- `e15n`
+- label: group labels; at least two observed labels.
+- responses: distinct numeric finite columns, not metadata roles. General response names are supported without evaluating their text as R code.
+- plot: required for mixed_random_plot and fixed_plot_block, optional for independent_lm. Do not invent a dummy plot to satisfy a schema.
+- project: optional; when provided, exactly one nonmissing identifier.
+- observation_id: optional nonempty, nonmissing unique record ID. If absent, input row names are retained as record IDs, not independent experimental units.
 
-An optional `project` column must contain one unique non-missing identifier. All four responses must be numeric and finite; missing values are rejected before fitting. The function does not aggregate technical replicates or remove singleton groups. Label counts therefore describe analysis rows after the declared technical-replicate policy has already been applied. A retained singleton makes the overall status `review_required` even when the explicit policy is `include`.
+Input column names must be unique. label_levels must be a unique ordered character vector containing exactly the observed labels. The function does not aggregate technical replicates, drop missing rows, or remove singleton groups.
 
-Required design entries:
+Long response/group/cluster inputs from the retired Skills must be mapped upstream: select or reshape the declared responses into columns, map the group to label and the actual block to plot when needed. Validate keys before reshaping; do not pool projects or silently average duplicates.
+
+## User-confirmed design
+
+`isotope_statistical_processing_design()` returns an **unconfirmed** proposal: selected_branch = "independent_lm", model_choice_confirmed = FALSE. It cannot run until the user has decided.
+
+After confirmation, supply:
 
 ```r
-design <- list(
-  experimental_unit = "author-defined unit",
-  technical_replicate_policy = "author-defined policy",
-  plot_role = "fixed_block", # random_intercept | fixed_block | independent_confirmed
-  singleton_policy = "include", # include | exclude_with_justification
-  exclusion_policy = "none unless prespecified",
-  selected_branch = "fixed_plot_block", # mixed_random_plot | fixed_plot_block | independent_lm
-  within_plot_independence_confirmed = FALSE,
-  interaction_terms = character(),
-  covariates = character()
-)
+design <- isotope_statistical_processing_design()
+design$model_choice_confirmed <- TRUE  # only after the user's decision
+design$model_choice_reason <- "Recorded reason for this analysis"
+design$experimental_unit <- "Author-defined independent unit"
+design$technical_replicate_policy <- "Author-defined upstream treatment"
+design$singleton_policy <- "include"
+design$exclusion_policy <- "Prespecified exclusions, or explicitly none"
+design$within_plot_independence_confirmed <- TRUE  # only if confirmed
 ```
 
-Branch and plot-role combinations are fixed:
+Do not use example answers as evidence about real data. The runner requires a resolved model_choice_reason and all design entries. If selected_branch is omitted from a supplied list, the LM proposal is used but the confirmation and design checks remain mandatory.
 
-| `plot_role` | `selected_branch` |
-|---|---|
-| `random_intercept` | `mixed_random_plot` |
-| `fixed_block` | `fixed_plot_block` |
-| `independent_confirmed` | `independent_lm` |
+| Decision | plot_role | selected_branch | Other condition |
+| --- | --- | --- | --- |
+| LM | independent_confirmed | independent_lm | within_plot_independence_confirmed = TRUE |
+| LMM | random_intercept | mixed_random_plot | actual plot column with at least two levels |
+| Fixed-block LM | fixed_block | fixed_plot_block | actual plot column |
 
-For `independent_lm`, `within_plot_independence_confirmed` must be `TRUE`. A scalar branch applies to all responses; alternatively, provide a named character vector with one branch for each response.
+Branches may be scalar or named per response, but must agree with the declared plot_role. No automatic switch is made from variance, convergence or significance. A stored decision is reusable only for the same research design.
 
-`label_levels` must be a unique ordered character vector containing exactly the observed labels. If `singleton_policy` is `exclude_with_justification`, singleton rows must already be absent from the supplied analysis data.
+## Outputs
 
-The return value contains the design record, pre-fit audit, one result per response, and an overall status. Each successful response includes the fitted model, fit checks, one DHARMa simulation object and its four tests, EMM and pairwise tables, CLD, and a normalized result table keyed by `analysis_id + response + label`.
+The result retains the resolved design and model_selection record, prefit_audit (including record IDs), and one result per response. A successful fit retains the model, fit checks, diagnostic objects, EMM and comparison/CLD tables. Fit or diagnostic failures are reported, not replaced with another model.
+
+Top-level model_summary_table combines fixed-effect coefficient and marginal-mean rows, distinguished by result_type. The contrast_table combines emmeans Tukey comparisons and records analysis_id, response, comparison_family_id, adjustment and unadjusted_p_value in addition to the source-returned estimates, intervals and adjusted p.value. Separate responses form separate comparison families.
+
+Files and plots are not written by the runner.

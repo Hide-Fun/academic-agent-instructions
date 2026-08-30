@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fit and summarize response-wise isotope models"
-  short_description: "Fit and summarize response-wise isotope models"
-  default_prompt: "Use $multiresponse-isotope-mixed-model-analysis when aligned per-response isotope tables need Gaussian random-intercept fits, diagnostics and Tukey EMM contrasts."

@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "create_new_count": 63,
+  "families": [
+    {
+      "family_id": "amplicon-type-feature-abundance-summary",
+      "tree_sha256": "f5332a3b843da5ce63330a8610aa4bf95ccc6f87d933b95934d62d5b6762e838"
+    },
+    {
+      "family_id": "annotated-fungal-otu-assembly",
+      "tree_sha256": "9122a5bbdd91304090b1501622ad485027e760f9e34013c2719d1174cc00ecc8"
+    },
+    {
+      "family_id": "beta-binomial-mixed-count-model-analysis",
+      "tree_sha256": "59cbd7897cb7f6979b1cded8526b5b3f7193936957a9e79aa540a95511494af3"
+    },
+    {
+      "family_id": "binomial-count-role-preparation",
+      "tree_sha256": "8b9856ee5d29de10f01eba10f36fe52d0061ab9eff78b2019978193e6ae8beeb"
+    },
+    {
+      "family_id": "binomial-denominator-count-preparation",
+      "tree_sha256": "8227ff9e10151e61b446ff3bf952076c33b2862dbbea39d34cf7fed9275c88db"
+    },
+    {
+      "family_id": "binomial-zero-inflation-diagnostic-audit",
+      "tree_sha256": "e232c4b8520e5d8ba717644ef5c0cc2643820023e144b9d2596c861dc65ce339"
+    },
+    {
+      "family_id": "bray-group-permutation-analysis",
+      "tree_sha256": "e12ce901d418e0e372e3cb4ada48444c7fcf22696f425b07b4348b188b161c73"
+    },
+    {
+      "family_id": "camera-event-interval-outlier-filtering",
+      "tree_sha256": "e795806cbb919a625b50596699b8217e1f6665ec4d943e1e43b4b93fe6e9877b"
+    },
+    {
+      "family_id": "categorical-evidence-priority-aggregation",
+      "tree_sha256": "571911afd45f76eadeed3275618acaea0e901106fd8833d816dcdf22b8f20e44"
+    },
+    {
+      "family_id": "community-count-matrix-preparation",
+      "tree_sha256": "24c53f8325be6754caf275e3eb8dc2072f97c0230d4261a0e7a3f00ebc5a061b"
+    },
+    {
+      "family_id": "community-feature-label-normalization",
+      "tree_sha256": "81c79ea06699ec384427b647a131f09ee83a92b3dd139ab80e195eeff6787578"
+    },
+    {
+      "family_id": "community-gunifrac-distance-preparation",
+      "tree_sha256": "e89fdb73ed9d48f56ddb6433ec876b47853439506a24fb71c1224bd0f1f47712"
+    },
+    {
+      "family_id": "community-gunifrac-metadata-alignment",
+      "tree_sha256": "3d1932af4c622546d65dc51b9d5ced450b56c01c9b89e5f738b0904eb2dae452"
+    },
+    {
+      "family_id": "community-log-abundance-heatmap-visualization",
+      "tree_sha256": "91a157e24174e7d33e041f834a6312ab2a81c780f1ae4ac6420d62a5a591292a"
+    },
+    {
+      "family_id": "community-pcoa-embedding-preparation",
+      "tree_sha256": "56b6a09e90b9e9090ca105b8ccead64d40f52c6e9c5ef8f0ea635d8a14110509"
+    },
+    {
+      "family_id": "community-presence-absence-preparation",
+      "tree_sha256": "5015ca62c1ec225e5db86f655244a803aa03173e3fa423a8afe6716245cef0ff"
+    },
+    {
+      "family_id": "community-richness-extrema-audit",
+      "tree_sha256": "7bb5618403c88f523469a7a100963847aa8ec94e295a80afdf0d56d9a012040e"
+    },
+    {
+      "family_id": "community-single-predictor-permanova-analysis",
+      "tree_sha256": "c03144aac063160d5a6f14bdefb86ff93b9d91a0970856d08c623f7eba47fd3c"
+    },
+    {
+      "family_id": "community-stratified-group-permanova-analysis",
+      "tree_sha256": "88b6abc64633e8a85ec908fe3f891157b1227a1b59507c7491a09727c401389d"
+    },
+    {
+      "family_id": "community-stratified-pairwise-permanova-analysis",
+      "tree_sha256": "4d5cd7c2af993f714be2669f8556dbdf76e1a18bdda5c97793dc8052eaf7c2a8"
+    },
+    {
+      "family_id": "compositional-bray-distance-calculation",
+      "tree_sha256": "61e3264fa8e73bacac195754e1223f55e4be9cb503feb9990ca2b71f97cb7efa"
+    },
+    {
+      "family_id": "compositional-clr-transformation",
+      "tree_sha256": "e6b82eaae5c0ba1c032b9bf667a860f8249b936b22c8f3c42e1960bb8b7da6c1"
+    },
+    {
+      "family_id": "compositional-simper-analysis",
+      "tree_sha256": "eb09ace6cb34ee808fbcb1b8b4dfaa1fb636380352634e091f386f25c64e151c"
+    },
+    {
+      "family_id": "count-response-reshape-preparation",
+      "tree_sha256": "4460bc1ff10fbdf9e9c6aa73d6e2b45e197d5b485fe70a517eff0a7c6691edc2"
+    },
+    {
+      "family_id": "demultiplexed-length-total-summary",
+      "tree_sha256": "13904f2632113e6a91c0a31e7634d706294d8b9364d273bdcf65155ff43c83e6"
+    },
+    {
+      "family_id": "direct-category-comparison-preparation",
+      "tree_sha256": "4b7a002df3b00b5f6f69968819b2991799580d4b98466d7b0efd64739f9b8a20"
+    },
+    {
+      "family_id": "diversity-stratified-outgroup-sampling",
+      "tree_sha256": "4127a983750f6faa2261fa1f3f36009bd40b1708510c284fce477b9680ed5de5"
+    },
+    {
+      "family_id": "dynamic-limit-isotope-delta-visualization",
+      "tree_sha256": "7b466e03149c4dbc4b7cef9ddc4a30a7805c12c7a0a58ca6d4d20cd4db0301c0"
+    },
+    {
+      "family_id": "dynamic-limit-isotope-epsilon-visualization",
+      "tree_sha256": "d30f2a1d870aa932582b6001957315c1f9cd05de08bcfd8731e582d6ec068a73"
+    },
+    {
+      "family_id": "embedding-coordinate-metadata-join",
+      "tree_sha256": "d41b192e47c7045c3758b8d4a6b4e15b6a62218cfd1ba615d002fdc621666598"
+    },
+    {
+      "family_id": "event-interval-timeline-visualization",
+      "tree_sha256": "85548915d9257367d80eeff50193b1bd90447709214300e5a5112c64946c9402"
+    },
+    {
+      "family_id": "factorial-cell-tukey-contrast-analysis",
+      "tree_sha256": "b388cb7899c115c5dc036bdca69ae02f76f5dd6cbff10180e5d669a41849faa5"
+    },
+    {
+      "family_id": "fixed-effect-binomial-count-model-analysis",
+      "tree_sha256": "5d0c0cd9cccb03037635709622ef30666421e21fcdec4e916745b439d9d64de2"
+    },
+    {
+      "family_id": "fungal-eligibility-filtering",
+      "tree_sha256": "f9335594ae296f4df3aef76de39701849f8d4025d5093a77e614a7061af4956a"
+    },
+    {
+      "family_id": "gamma-log-fixed-effect-model-analysis",
+      "tree_sha256": "a651692922bc1f11f010f028f55f33362183bed9901a7fc83032f3ff5db46827"
+    },
+    {
+      "family_id": "gamma-log-random-intercept-model-analysis",
+      "tree_sha256": "ea325d7b2ae101b363b9cf2c39b061c42be5a31fe337b16cd025ee0d52ca6d42"
+    },
+    {
+      "family_id": "grouped-binomial-trial-aggregation",
+      "tree_sha256": "5aa5d0f308af0dcb3484cef6416fd7c8abb0d45b88b54a945cbf3e687f904d33"
+    },
+    {
+      "family_id": "grouped-rate-mean-sd-visualization",
+      "tree_sha256": "54ae4f23d1a278ee8cd57a7417dc0884446adb61f197fd079d7acc418e3630f6"
+    },
+    {
+      "family_id": "grouped-response-box-jitter-visualization",
+      "tree_sha256": "afe51bd4df1c28b514a43dafdf68bc90789dee1fe3f376db59dc6ad34e8ce95c"
+    },
+    {
+      "family_id": "kingdom-abundance-summary",
+      "tree_sha256": "6b9c17fd0af48f8bfda0d3130e2d5670a2ed9b35bfd2edcc043d72e023cad408"
+    },
+    {
+      "family_id": "multiresponse-category-analysis-preparation",
+      "tree_sha256": "c75044f61c0a0af67f6178bad4cdb417d368ed44630267eee4b7fa035c6b8a27"
+    },
+    {
+      "family_id": "multiresponse-category-model-preparation",
+      "tree_sha256": "7a94999df11f844d91b6e4dd4f3f8f8ae4344174e61ed20477d90ba578f780b5"
+    },
+    {
+      "family_id": "multivariate-dispersion-analysis",
+      "tree_sha256": "baf6479cd0b051bb49711466a764b0d4d01ab981225a2e1de492aab90f7357be"
+    },
+    {
+      "family_id": "nested-random-intercept-binomial-count-model-analysis",
+      "tree_sha256": "2856f0aa51fa84a38bf32d6c359790e78d2ee513794e4bfccf35b98c92193614"
+    },
+    {
+      "family_id": "nmds-group-hull-visualization",
+      "tree_sha256": "6f616441ac8d8b526f6b646fd104c0a545d7d182d1456b1d44cf1f79d5208546"
+    },
+    {
+      "family_id": "occurrence-coordinate-point-preparation",
+      "tree_sha256": "a8ace8512244a3c4be2ffe5d4cc9f2544cf0df7dad888bd5a57570f6e5f9d929"
+    },
+    {
+      "family_id": "penalized-binomial-mixed-model-sensitivity-analysis",
+      "tree_sha256": "dc5189ace5d130f0f0408ecd0bbd522974411a2f1269b74c3a03ba01a55be6c1"
+    },
+    {
+      "family_id": "phylogeny-reference-record-preparation",
+      "tree_sha256": "b8d9a2f66bdf1b22ca293939cb6976c1627de91164f62cfdfbc4206b4b5173c6"
+    },
+    {
+      "family_id": "pipeline-count-total-comparison",
+      "tree_sha256": "a4a8954b97e3bab04838d94168fbb1cd629aebf26719c98a5b87687d5c4aa731"
+    },
+    {
+      "family_id": "pipeline-structural-table-comparison",
+      "tree_sha256": "1596e7c575623c195b72df55594ec44aaf9564394e9c93d261d61531915749a8"
+    },
+    {
+      "family_id": "poisson-log-fixed-effect-model-analysis",
+      "tree_sha256": "f8efa365bbd3e4ba524746a2594efdfb59ee2a6c62a1f457050a0bd65d8bbd1e"
+    },
+    {
+      "family_id": "poisson-mixed-count-model-analysis",
+      "tree_sha256": "bbb21295ca79b5489299266d6234aa8aae0a9c2b61e4cb8826a20263cf82bdb7"
+    },
+    {
+      "family_id": "pre-experimental-isotope-subset-preparation",
+      "tree_sha256": "418d771d581790f67be8dabe7dec9949ae7e655c3f2af67e19c656b383c91dbe"
+    },
+    {
+      "family_id": "prepared-backbone-rank-subsetting",
+      "tree_sha256": "77c694b8bcb4d39aa4dd34d414bf60f3e6ef46a47fc527b97430ca263372efec"
+    },
+    {
+      "family_id": "prepared-umap-coordinate-visualization",
+      "tree_sha256": "2fe81e631dfce863f9c0484d16edc2a7f11ec688168b64ebd357b7e588fd84a1"
+    },
+    {
+      "family_id": "random-intercept-binomial-count-model-analysis",
+      "tree_sha256": "bdbf2139177fd15883a6f72488030949ca12b122b8ecee6b17c1be811fa3e168"
+    },
+    {
+      "family_id": "rnaseq-pca-score-visualization",
+      "tree_sha256": "81478f298ba85504cbb65a83d1e834c9feb3bf06813720394dda548c3ed7d5fc"
+    },
+    {
+      "family_id": "seasonal-isotope-delta-visualization",
+      "tree_sha256": "1c8ef67f5f77796e223dd01e1dbf68584fbb824818f3694011da112f4a753358"
+    },
+    {
+      "family_id": "seasonal-isotope-epsilon-visualization",
+      "tree_sha256": "8be0d7438d8ab052879ebc70daeece32c38d64657dff14abf756511c2ef718e3"
+    },
+    {
+      "family_id": "transition-scenario-sensitivity-heatmap",
+      "tree_sha256": "4b334ba44a7c59e0846b513af03451e72fab18bad01cadf93e4c13d27a68641d"
+    },
+    {
+      "family_id": "two-group-welch-audit",
+      "tree_sha256": "42dd2fb333cfe8ce3f8f9d0dcf5bec40a1fa63ee0796113e599f1af62ecd83bc"
+    },
+    {
+      "family_id": "two-row-tagged-plot-composition",
+      "tree_sha256": "46c7693f0a7be90f00467483e44bfff91a3356e3f0e093c09d898dd68ee2505d"
+    },
+    {
+      "family_id": "zero-inflated-binomial-mixed-model-analysis",
+      "tree_sha256": "3a8921af2c8010238274ac292d5f0a278d23a8026eb47a6a02c8d0b1e0424daf"
+    }
+  ]
+}
