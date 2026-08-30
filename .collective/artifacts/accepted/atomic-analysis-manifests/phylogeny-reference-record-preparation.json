@@ -1,0 +1,532 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "phylogeny-reference-record-preparation",
+  "description": "Normalize supplied reference headers and metadata into labeled sequence records using one explicit header-format branch. Use before tree-input construction, without retrieval, clustering or inference.",
+  "display_name": "Normalize supplied phylogeny references",
+  "short_description": "Normalize supplied phylogeny references",
+  "default_prompt": "Use $phylogeny-reference-record-preparation to normalize supplied reference headers and metadata into labeled sequence records using one explicit header-format branch.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Normalize supplied reference headers and metadata into labeled sequence records using one explicit header-format branch. Use before tree-input construction, without retrieval, clustering or inference.",
+      "input_contract_text": "Supply reference_records and explicitly select one header-format branch. Supply accession_metadata only for accession_header; taxonomy_path does not consume it. Resolve branch-applicable helper and input decisions before execution.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Select the reference-format branch",
+          "input": "reference_records",
+          "operation": "Select the explicitly declared accession-header or taxonomy-path branch; do not run both transformations on the same record.",
+          "output": "format_branch",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "selected_branch": null,
+            "allowed_branches": [
+              "accession_header",
+              "taxonomy_path"
+            ]
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Split accession headers",
+          "input": "reference_records",
+          "operation": "Split each header on the vertical bar delimiter.",
+          "output": "header_parts",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "separator": "|"
+          }
+        },
+        {
+          "id": "PREP-03",
+          "title": "Check accession header structure",
+          "input": "header_parts",
+          "operation": "Raise an error if fewer than two header parts are present.",
+          "output": "header_structure_check",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "minimum_parts": 2,
+            "action": "raise ValueError"
+          }
+        },
+        {
+          "id": "PREP-04",
+          "title": "Extract the accession",
+          "input": "header_parts",
+          "operation": "Use the second header part as accession.",
+          "output": "accession_records",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "part_index": 2
+          }
+        },
+        {
+          "id": "PREP-05",
+          "title": "Look up accession metadata",
+          "input": "accession_records; accession_metadata",
+          "operation": "Look up metadata by accession, using an empty metadata record when absent.",
+          "output": "metadata_linked_records",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "lookup_key": "accession",
+            "missing_lookup": "empty record"
+          }
+        },
+        {
+          "id": "PREP-06",
+          "title": "Resolve the current taxon name",
+          "input": "metadata_linked_records",
+          "operation": "Use a nonempty current_name metadata value or the first header part with underscores replaced by spaces.",
+          "output": "current_name_records",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "precedence": [
+              "nonempty metadata current_name",
+              "first header part with underscore replaced by space"
+            ]
+          }
+        },
+        {
+          "id": "PREP-07",
+          "title": "Split current name roles",
+          "input": "current_name_records",
+          "operation": "Call split_current_name to derive genus and species without expanding its internal rules.",
+          "output": "current_binomial_records",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "helper": "split_current_name",
+            "argument": "current_name",
+            "helper_contract": null
+          }
+        },
+        {
+          "id": "PREP-08",
+          "title": "Parse the original binomial",
+          "input": "metadata_linked_records",
+          "operation": "Call extract_original_binomial on original_name or the empty-string fallback.",
+          "output": "original_binomial_records",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "helper": "extract_original_binomial",
+            "argument": "original_name",
+            "missing_value": "",
+            "helper_contract": null
+          }
+        },
+        {
+          "id": "PREP-09",
+          "title": "Retain only changed original names",
+          "input": "current_binomial_records; original_binomial_records",
+          "operation": "Set old_name to a nonempty original binomial only if it differs from genus plus space plus species; otherwise set it empty.",
+          "output": "name_history_records",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "expression": "old_name = original_binomial if nonempty and original_binomial != genus + space + species else empty string"
+          }
+        },
+        {
+          "id": "PREP-10",
+          "title": "Resolve the accession-record marker",
+          "input": "metadata_linked_records; header_parts",
+          "operation": "Use a nonempty metadata marker, otherwise the third header part when present, otherwise nrDNA.",
+          "output": "marker_records",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "precedence": [
+              "nonempty metadata marker",
+              "third header part if present",
+              "nrDNA"
+            ]
+          }
+        },
+        {
+          "id": "PREP-11",
+          "title": "Create accession-record labels",
+          "input": "name_history_records; accession_records",
+          "operation": "Call make_labels with genus, species, old_name and accession.",
+          "output": "accession_record_labels",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "helper": "make_labels",
+            "arguments": [
+              "genus",
+              "species",
+              "old_name",
+              "accession"
+            ],
+            "helper_contract": null
+          }
+        },
+        {
+          "id": "PREP-12",
+          "title": "Assemble accession reference records",
+          "input": "accession_record_labels; marker_records; reference_records",
+          "operation": "Construct labeled records with unchanged sequence/header, accession as original_id, inclusion in the backbone and exclusion as a fragment.",
+          "output": "prepared_reference_records",
+          "condition": "selected_branch is accession_header.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "include_in_backbone": true,
+            "include_as_fragment": false,
+            "sequence_action": "unchanged",
+            "record_role": "high-confidence reference candidate"
+          }
+        },
+        {
+          "id": "PREP-13",
+          "title": "Parse taxonomy-path headers",
+          "input": "reference_records",
+          "operation": "Call parse_taxonomy_path on the supplied header without inventing parser internals.",
+          "output": "taxonomy_path_records",
+          "condition": "selected_branch is taxonomy_path.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "helper": "parse_taxonomy_path",
+            "argument": "header",
+            "helper_contract": null
+          }
+        },
+        {
+          "id": "PREP-14",
+          "title": "Extract taxonomy-record identity",
+          "input": "reference_records",
+          "operation": "Use the header segment before its first semicolon as original_id.",
+          "output": "taxonomy_record_ids",
+          "condition": "selected_branch is taxonomy_path.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "separator": ";",
+            "max_splits": 1,
+            "segment": 1
+          }
+        },
+        {
+          "id": "PREP-15",
+          "title": "Normalize missing taxonomic names",
+          "input": "taxonomy_path_records",
+          "operation": "Replace missing or empty genus by unclassified; replace missing or empty species by sp and also normalize unclassified, uncultured or sp. to sp.",
+          "output": "normalized_taxonomy_records",
+          "condition": "selected_branch is taxonomy_path.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "genus_fallback": "unclassified",
+            "species_fallback": "sp",
+            "species_replacements": {
+              "unclassified": "sp",
+              "uncultured": "sp",
+              "sp.": "sp"
+            }
+          }
+        },
+        {
+          "id": "PREP-16",
+          "title": "Create taxonomy-record labels",
+          "input": "normalized_taxonomy_records; taxonomy_record_ids",
+          "operation": "Call make_labels with genus, species, an empty old-name argument and the extracted identifier.",
+          "output": "taxonomy_record_labels",
+          "condition": "selected_branch is taxonomy_path.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "helper": "make_labels",
+            "arguments": [
+              "genus",
+              "species",
+              "empty string",
+              "original_id"
+            ],
+            "helper_contract_ref": "parameters_by_step.PREP-11.helper_contract"
+          }
+        },
+        {
+          "id": "PREP-17",
+          "title": "Assemble taxonomy reference records",
+          "input": "taxonomy_record_labels; reference_records",
+          "operation": "Construct labeled records with unchanged sequence/header and declared marker identity, included in the backbone and excluded as a fragment.",
+          "output": "prepared_reference_records",
+          "condition": "selected_branch is taxonomy_path.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "marker_identity": null,
+            "include_in_backbone": true,
+            "include_as_fragment": false,
+            "sequence_action": "unchanged",
+            "record_role": null
+          }
+        }
+      ],
+      "output_contract_text": "Return prepared_reference_records. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Sequence acquisition, marker extraction, clustering, phylogenetic inference and expansion of unprovided parser helpers are excluded.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "accession": "accession",
+        "analysis_label": "analysis_label",
+        "current_name": "current_name",
+        "display_label": "display_label",
+        "genus": "genus",
+        "header": "header",
+        "include_as_fragment": "include_as_fragment",
+        "include_in_backbone": "include_in_backbone",
+        "marker": "marker",
+        "old_name": "old_name",
+        "original_header": "original_header",
+        "original_id": "original_id",
+        "original_name": "original_name",
+        "record_id": "record_id",
+        "sequence": "sequence",
+        "species": "species"
+      },
+      "input_contract": {
+        "reference_records": {
+          "required_columns": [
+            "record_id",
+            "header",
+            "sequence"
+          ],
+          "unique_key": [
+            "record_id"
+          ]
+        },
+        "accession_metadata": {
+          "required_columns": [
+            "accession",
+            "current_name",
+            "original_name",
+            "marker"
+          ],
+          "unique_key": [
+            "accession"
+          ],
+          "applicability": "selected_branch == accession_header"
+        }
+      },
+      "output_contract": {
+        "prepared_reference_records": {
+          "required_columns": [
+            "analysis_label",
+            "display_label",
+            "original_id",
+            "original_header",
+            "sequence",
+            "genus",
+            "species",
+            "old_name",
+            "marker",
+            "include_in_backbone",
+            "include_as_fragment"
+          ],
+          "unique_key": null
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "duplicate_or_collision_policy": null,
+          "key_or_order_policy": null,
+          "confirm_marker_boundaries_record_inclusion_clustering_policy_and_metadata_authority": null,
+          "marker_boundary_policy": null,
+          "record_inclusion_policy": null,
+          "clustering_policy": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "output_contract.prepared_reference_records.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+          "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.key_or_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.confirm_marker_boundaries_record_inclusion_clustering_policy_and_metadata_authority",
+          "question": "AUTHOR_INPUT_NEEDED: Which metadata authority governs normalization of these supplied reference records?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.marker_boundary_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What marker boundaries must supplied sequences already satisfy?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.record_inclusion_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What policy establishes inclusion eligibility before this normalization?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.clustering_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What upstream clustering policy, if any, defines these reference records?"
+        },
+        {
+          "path": "parameters_by_step.PREP-01.selected_branch",
+          "question": "AUTHOR_INPUT_NEEDED: Do these records use accession-separated headers or taxonomy-path headers?"
+        },
+        {
+          "path": "parameters_by_step.PREP-07.helper_contract",
+          "question": "AUTHOR_INPUT_NEEDED: What current-name parsing contract derives genus and species?"
+        },
+        {
+          "path": "parameters_by_step.PREP-08.helper_contract",
+          "question": "AUTHOR_INPUT_NEEDED: What original-binomial parsing contract applies to metadata names?"
+        },
+        {
+          "path": "parameters_by_step.PREP-11.helper_contract",
+          "question": "AUTHOR_INPUT_NEEDED: What label construction contract guarantees the required analysis and display labels?"
+        },
+        {
+          "path": "parameters_by_step.PREP-13.helper_contract",
+          "question": "AUTHOR_INPUT_NEEDED: What taxonomy-path parsing contract supplies genus and species?"
+        },
+        {
+          "path": "parameters_by_step.PREP-17.marker_identity",
+          "question": "AUTHOR_INPUT_NEEDED: Which scientific marker does the taxonomy-path source represent?"
+        },
+        {
+          "path": "parameters_by_step.PREP-17.record_role",
+          "question": "AUTHOR_INPUT_NEEDED: Which semantic reference role applies to these taxonomy-path records?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns prepared_reference_records from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns prepared_reference_records from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns prepared_reference_records from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns prepared_reference_records from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns prepared_reference_records from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns prepared_reference_records from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-51de283da7f6f378",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04",
+        "PREP-05",
+        "PREP-06",
+        "PREP-07",
+        "PREP-08",
+        "PREP-09",
+        "PREP-10",
+        "PREP-11",
+        "PREP-12",
+        "PREP-13",
+        "PREP-14",
+        "PREP-15",
+        "PREP-16",
+        "PREP-17"
+      ],
+      "evidence_source_ids": [
+        "source-afea0d714be45efe"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-afea0d714be45efe",
+        "repository_id": "amf_reference_phylogeny",
+        "repository_revision": "179150d0c52bbd26ee5e671cce9c0db937ff18a3",
+        "relative_path": "scripts/prepare_base_tree_inputs.py",
+        "content_sha256": "585e3f1578a29e7a424f54d199e7efd125276390e435b4234b78d9541173e452",
+        "role": "implementation",
+        "evidence": "L187-249: Select the reference-format branch; Split accession headers; Check accession header structure; Extract the accession; Look up accession metadata; Resolve the current taxon name; Split current name roles; Parse the original binomial; Retain only changed original names; Resolve the accession-record marker; Create accession-record labels; Assemble accession reference records; Parse taxonomy-path headers; Extract taxonomy-record identity; Normalize missing taxonomic names; Create taxonomy-record labels; Assemble taxonomy reference records"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "phylogeny-reference-record-preparation",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Normalize supplied reference headers and metadata into labeled sequence records using one explicit header-format branch.",
+          "select-phylogeny-sequences: Supplied-reference normalization with explicit marker boundaries, clustering and metadata authority. Existing callable scope: evidence-tiered ingroup/outgroup sequence selection and documented reference records.",
+          "unite-taxon-phylogeny: Standalone supplied-reference and metadata normalization without query screening/inference. Existing callable scope: end-to-end local-UNITE fungal ITS screening, named-reference curation, inference and tree visualization."
+        ],
+        "evidence_source_ids": [
+          "source-afea0d714be45efe"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "phylogeny-reference-record-preparation",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-ddc6d31cc143e13a",
+        "operation_ids": [
+          "op-51de283da7f6f378"
+        ],
+        "evidence_source_ids": [
+          "source-afea0d714be45efe"
+        ],
+        "compatibility": "compatible",
+        "applicability": "For each record use only the explicitly selected accession_header or taxonomy_path branch in PREP-01; preserve the branch-specific inputs and normalization, with no automatic format selection."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

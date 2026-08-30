@@ -1,0 +1,4 @@
+interface:
+  display_name: "Normalize community feature labels"
+  short_description: "Normalize community feature labels"
+  default_prompt: "Use $community-feature-label-normalization to construct an identifier-to-label replacement map and apply it to community feature columns."

@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "axes": "axes",
+    "axis": "axis",
+    "correction": "correction",
+    "distance": "distance",
+    "distance_id": "distance_id",
+    "eigenvalue_fields": "eigenvalue_fields",
+    "eigenvalue_summary": "eigenvalue_summary",
+    "paired_sample_id": "paired_sample_id",
+    "reason": "reason",
+    "sample_id": "sample_id",
+    "status": "status"
+  },
+  "input_contract": {
+    "distance_objects": {
+      "required_columns": [
+        "distance_id",
+        "sample_id",
+        "paired_sample_id",
+        "distance"
+      ],
+      "unique_key": [
+        "distance_id",
+        "sample_id",
+        "paired_sample_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "pcoa_scores": {
+      "required_columns": [
+        "distance_id",
+        "sample_id",
+        "axes"
+      ],
+      "unique_key": [
+        "distance_id",
+        "sample_id"
+      ]
+    },
+    "eigenvalue_table": {
+      "required_columns": [
+        "distance_id",
+        "axis",
+        "eigenvalue_fields"
+      ],
+      "unique_key": [
+        "distance_id",
+        "axis"
+      ]
+    },
+    "embedding_diagnostics": {
+      "required_columns": [
+        "distance_id",
+        "status",
+        "reason",
+        "correction",
+        "eigenvalue_summary"
+      ],
+      "unique_key": [
+        "distance_id"
+      ]
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04",
+    "PREP-05",
+    "PREP-06",
+    "PREP-07",
+    "PREP-08",
+    "PREP-09",
+    "PREP-10",
+    "PREP-11",
+    "PREP-12"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "function": "ape::pcoa",
+      "correction": "cailliez",
+      "iteration_role": "distance_id",
+      "error_handling": "capture error object"
+    },
+    "PREP-02": {
+      "predicate": "corrected result is an error",
+      "failure_status": "fail",
+      "failure_tables": [
+        "empty scores",
+        "empty eigenvalues"
+      ]
+    },
+    "PREP-03": {
+      "function": "ape::pcoa",
+      "correction": "none",
+      "error_handling": "capture error; raw diagnostic values become missing"
+    },
+    "PREP-04": {
+      "expression": "sum(raw Eigenvalues < 0, na.rm = TRUE)",
+      "on_raw_failure": "missing integer"
+    },
+    "PREP-05": {
+      "required_fields": [
+        "Corr_eig",
+        "Rel_corr_eig"
+      ],
+      "action_on_absence": "stop"
+    },
+    "PREP-06": {
+      "eigenvalue_field": "Corr_eig",
+      "relative_eigenvalue_field": "Rel_corr_eig",
+      "score_source": "vectors.cor"
+    },
+    "PREP-07": {
+      "predicate": "vectors.cor is null",
+      "failure_status": "fail"
+    },
+    "PREP-08": {
+      "representation": "table",
+      "row_names_to": "sample_id"
+    },
+    "PREP-09": {
+      "new_column": "distance_id",
+      "value_from": "current distance identity"
+    },
+    "PREP-10": {
+      "retain": "all returned values columns",
+      "row_names_to": "axis"
+    },
+    "PREP-11": {
+      "new_column": "distance_id",
+      "value_from": "current distance identity"
+    },
+    "PREP-12": {
+      "raw_statistics": [
+        "min Eigenvalues",
+        "count Eigenvalues < 0",
+        "count Eigenvalues > 0"
+      ],
+      "corrected_statistics": [
+        "min Corr_eig",
+        "count Corr_eig < 0",
+        "count Corr_eig > 0",
+        "Rel_corr_eig[1]",
+        "Rel_corr_eig[2]",
+        "sum Rel_corr_eig"
+      ],
+      "na_rm": true,
+      "raw_failure": "missing numeric diagnostics",
+      "note_join": " | ",
+      "success_status": "success"
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "experimental_unit": null,
+      "transformation": null,
+      "distance_metric": null,
+      "minimum_score_axes": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.experimental_unit",
+      "question": "AUTHOR_INPUT_NEEDED: What observational unit does each supplied distance row represent?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.transformation",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream transformation was used to construct the supplied distances?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.distance_metric",
+      "question": "AUTHOR_INPUT_NEEDED: Which distance metric does each distance_id represent?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.minimum_score_axes",
+      "question": "AUTHOR_INPUT_NEEDED: Can each successful corrected embedding supply the two relative eigenvalues accessed by the summary?"
+    }
+  ]
+}

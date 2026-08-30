@@ -1,0 +1,306 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "community-gunifrac-distance-preparation",
+  "description": "Intersect community features with tree tips, enforce a minimum overlap, and calculate generalized UniFrac at alpha zero and one. Use for a supplied count matrix and tree whose identifiers are already comparable.",
+  "display_name": "Align features and calculate UniFrac variants",
+  "short_description": "Align features and calculate UniFrac variants",
+  "default_prompt": "Use $community-gunifrac-distance-preparation to intersect community features with tree tips, enforce a minimum overlap, and calculate generalized UniFrac at alpha zero and one.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Intersect community features with tree tips, enforce a minimum overlap, and calculate generalized UniFrac at alpha zero and one. Use for a supplied count matrix and tree whose identifiers are already comparable.",
+      "input_contract_text": "Supply community_matrix, phylogenetic_tree using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Intersect feature and tip identifiers",
+          "input": "community_matrix; phylogenetic_tree",
+          "operation": "Compute the intersection of matrix column names and tree tip labels.",
+          "output": "shared_features",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "set_operation": "intersect",
+            "left": "community feature identifiers",
+            "right": "tree tip identifiers"
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Check shared-feature minimum",
+          "input": "shared_features",
+          "operation": "Stop when fewer than two shared features are available.",
+          "output": "overlap_check",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "minimum_shared_features": 2,
+            "predicate": "length(shared_features) < 2",
+            "action": "stop"
+          }
+        },
+        {
+          "id": "PREP-03",
+          "title": "Prune unmatched tree tips",
+          "input": "phylogenetic_tree; shared_features",
+          "operation": "Remove tips not belonging to shared_features.",
+          "output": "pruned_tree",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "ape::drop.tip",
+            "remove": "setdiff(tree tips, shared_features)"
+          }
+        },
+        {
+          "id": "PREP-04",
+          "title": "Subset community feature columns",
+          "input": "community_matrix; shared_features",
+          "operation": "Select shared feature columns in the intersection order and preserve matrix dimensions.",
+          "output": "aligned_community",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "columns": "shared_features",
+            "drop": false
+          }
+        },
+        {
+          "id": "PREP-05",
+          "title": "Calculate generalized UniFrac array",
+          "input": "aligned_community; pruned_tree",
+          "operation": "Call GUniFrac with alpha zero and one; retain its unifracs component without expanding internal calculations.",
+          "output": "distance_variants",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "GUniFrac",
+            "alpha": [
+              0,
+              1
+            ],
+            "component": "unifracs",
+            "identity_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.confirm_otu_to_tip_identity_rules_and_collision_handling"
+            },
+            "variant_confirmation": {
+              "parameter_ref": "validation_parameters.input_preconditions.confirm_the_required_unifrac_distance_variants"
+            }
+          }
+        },
+        {
+          "id": "PREP-06",
+          "title": "Extract distance variant names",
+          "input": "distance_variants",
+          "operation": "Read names of the third array dimension.",
+          "output": "variant_names",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "expression": "dimnames(distance_variants)[[3]]"
+          }
+        }
+      ],
+      "output_contract_text": "Return distance_variants, variant_names. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Inference, drawing, acquisition, persistence and environment setup are excluded. Do not add source-absent correction, deduplication or missing-value imputation.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "branch_lengths": "branch_lengths",
+        "distance": "distance",
+        "feature_counts": "feature_counts",
+        "paired_sample_id": "paired_sample_id",
+        "sample_id": "sample_id",
+        "tip_id": "tip_id",
+        "variant": "variant"
+      },
+      "input_contract": {
+        "community_matrix": {
+          "required_columns": [
+            "sample_id",
+            "feature_counts"
+          ],
+          "unique_key": [
+            "sample_id"
+          ]
+        },
+        "phylogenetic_tree": {
+          "required_columns": [
+            "tip_id",
+            "branch_lengths"
+          ],
+          "unique_key": [
+            "tip_id"
+          ]
+        }
+      },
+      "output_contract": {
+        "distance_variants": {
+          "required_columns": [
+            "sample_id",
+            "paired_sample_id",
+            "distance",
+            "variant"
+          ],
+          "unique_key": [
+            "sample_id",
+            "paired_sample_id",
+            "variant"
+          ]
+        },
+        "variant_names": {
+          "required_columns": [
+            "variant"
+          ],
+          "unique_key": [
+            "variant"
+          ]
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "duplicate_or_collision_policy": null,
+          "key_or_order_policy": null,
+          "confirm_otu_to_tip_identity_rules_and_collision_handling": null,
+          "confirm_the_required_unifrac_distance_variants": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "validation_parameters.input_preconditions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+          "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.key_or_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.confirm_otu_to_tip_identity_rules_and_collision_handling",
+          "question": "AUTHOR_INPUT_NEEDED: What identity rule resolves community identifiers against tree tips without collisions?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.confirm_the_required_unifrac_distance_variants",
+          "question": "AUTHOR_INPUT_NEEDED: Are the returned alpha-zero and alpha-one distance variants the required outputs?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns distance_variants, variant_names from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns distance_variants, variant_names from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns distance_variants, variant_names from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns distance_variants, variant_names from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns distance_variants, variant_names from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns distance_variants, variant_names from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-feb0b8770e3791c9",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04",
+        "PREP-05",
+        "PREP-06"
+      ],
+      "evidence_source_ids": [
+        "source-d994a6cd8b6a2aa0"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-d994a6cd8b6a2aa0",
+        "repository_id": "seed_baiting_caphylla",
+        "repository_revision": "a86fc3b95f46ade05fe5b2a738cd3bf8b27140b0",
+        "relative_path": "scripts/02_preprocess.R",
+        "content_sha256": "772e327ba1ccdd4ab6d11606661ad68066b289d1fcbc892cd3c2cad7a09f7db0",
+        "role": "implementation",
+        "evidence": "L473-484: Intersect feature and tip identifiers; Check shared-feature minimum; Prune unmatched tree tips; Subset community feature columns; Calculate generalized UniFrac array; Extract distance variant names"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "community-gunifrac-distance-preparation",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Intersect community features with tree tips, enforce a minimum overlap, and calculate generalized UniFrac at alpha zero and one.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-d994a6cd8b6a2aa0"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "community-gunifrac-distance-preparation",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-e445f68ad34eede2",
+        "operation_ids": [
+          "op-feb0b8770e3791c9"
+        ],
+        "evidence_source_ids": [
+          "source-d994a6cd8b6a2aa0"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to community_matrix, phylogenetic_tree for Intersect feature and tip identifiers, Check shared-feature minimum, Prune unmatched tree tips, Subset community feature columns, Calculate generalized UniFrac array, Extract distance variant names. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

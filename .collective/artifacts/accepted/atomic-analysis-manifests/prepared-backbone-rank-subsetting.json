@@ -1,0 +1,249 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "prepared-backbone-rank-subsetting",
+  "description": "Filter a prepared taxonomy backbone by one rank/value and retain taxon identities, authority links and lineage fields. Use for a rank-restricted taxonomy subset without downloading or rebuilding a backbone.",
+  "display_name": "Subset a prepared taxonomy backbone by rank",
+  "short_description": "Subset a prepared taxonomy backbone by rank",
+  "default_prompt": "Use $prepared-backbone-rank-subsetting to filter a prepared taxonomy backbone by one rank/value and retain taxon identities, authority links and lineage fields.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Filter a prepared taxonomy backbone by one rank/value and retain taxon identities, authority links and lineage fields. Use for a rank-restricted taxonomy subset without downloading or rebuilding a backbone.",
+      "input_contract_text": "Supply prepared_backbone using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Filter the selected rank value",
+          "input": "prepared_backbone",
+          "operation": "Retain rows whose selected rank field equals the supplied target value.",
+          "output": "rank_filtered_backbone",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "rank_column": {
+              "parameter_ref": "validation_parameters.input_preconditions.target_rank"
+            },
+            "target_value": {
+              "parameter_ref": "validation_parameters.input_preconditions.target_value"
+            },
+            "predicate": "selected rank field == target_value"
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Retain identity and lineage roles",
+          "input": "rank_filtered_backbone",
+          "operation": "Select taxon identity, accepted and original usage linkage, status, canonical name, rank and the contiguous lineage field range. Do not resolve synonyms or validate links here.",
+          "output": "rank_subset",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "columns": [
+              "taxon_id",
+              "accepted_usage_id",
+              "original_usage_id",
+              "taxonomic_status",
+              "canonical_name",
+              "taxon_rank"
+            ],
+            "lineage_fields": null,
+            "preserve_authority_linkage": true
+          }
+        }
+      ],
+      "output_contract_text": "Return rank_subset. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Inference, drawing, acquisition, persistence and environment setup are excluded. Do not add source-absent correction, deduplication or missing-value imputation.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "accepted_usage_id": "accepted_usage_id",
+        "canonical_name": "canonical_name",
+        "lineage_fields": "lineage_fields",
+        "original_usage_id": "original_usage_id",
+        "taxon_id": "taxon_id",
+        "taxon_rank": "taxon_rank",
+        "taxonomic_status": "taxonomic_status"
+      },
+      "input_contract": {
+        "prepared_backbone": {
+          "required_columns": [
+            "taxon_id",
+            "accepted_usage_id",
+            "original_usage_id",
+            "taxonomic_status",
+            "canonical_name",
+            "taxon_rank",
+            "lineage_fields"
+          ],
+          "unique_key": null
+        }
+      },
+      "output_contract": {
+        "rank_subset": {
+          "required_columns": [
+            "taxon_id",
+            "accepted_usage_id",
+            "original_usage_id",
+            "taxonomic_status",
+            "canonical_name",
+            "taxon_rank",
+            "lineage_fields"
+          ],
+          "unique_key": null
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "source_release_identity": null,
+          "target_rank": null,
+          "target_value": null,
+          "input_schema_mapping": null,
+          "taxon_id_uniqueness_policy": null,
+          "authority_linkage_referential_checks": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "input_contract.prepared_backbone.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "output_contract.rank_subset.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.source_release_identity",
+          "question": "AUTHOR_INPUT_NEEDED: Which release authority identifies the already supplied backbone?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.target_rank",
+          "question": "AUTHOR_INPUT_NEEDED: Which taxonomic rank field should be filtered?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.target_value",
+          "question": "AUTHOR_INPUT_NEEDED: Which taxon value should the selected rank equal?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.input_schema_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which supplied fields map to the declared backbone roles?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.taxon_id_uniqueness_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What uniqueness policy is required for taxon identifiers before subsetting?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.authority_linkage_referential_checks",
+          "question": "AUTHOR_INPUT_NEEDED: What upstream referential-integrity policy applies to accepted and original usage identifiers?"
+        },
+        {
+          "path": "parameters_by_step.PREP-02.lineage_fields",
+          "question": "AUTHOR_INPUT_NEEDED: Which ordered lineage columns correspond to the intended kingdom-through-genus range?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns rank_subset from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns rank_subset from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns rank_subset from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns rank_subset from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns rank_subset from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns rank_subset from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-01995b464aa3e70a",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02"
+      ],
+      "evidence_source_ids": [
+        "source-738c2a08d628b334"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-738c2a08d628b334",
+        "repository_id": "gbif_backbone_taxonomy",
+        "repository_revision": "000f887b9fb5f4817b61c1f5385ef806fbc01887",
+        "relative_path": "prepare_dataset.R",
+        "content_sha256": "027a32fbdc12eb82952a6678ffd61f5b41cd70894a73e79e2acf510cf4387edd",
+        "role": "implementation",
+        "evidence": "L61-71: Filter the selected rank value; Retain identity and lineage roles"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "prepared-backbone-rank-subsetting",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Filter a prepared taxonomy backbone by one rank/value and retain taxon identities, authority links and lineage fields.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-738c2a08d628b334"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "prepared-backbone-rank-subsetting",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-86b57bfe1f125880",
+        "operation_ids": [
+          "op-01995b464aa3e70a"
+        ],
+        "evidence_source_ids": [
+          "source-738c2a08d628b334"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to prepared_backbone for Filter the selected rank value, Retain identity and lineage roles. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

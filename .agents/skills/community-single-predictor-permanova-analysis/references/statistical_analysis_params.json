@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "module": "statistics",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "execution_readiness": {
+    "status": "blocked",
+    "blocked_by": [
+      "design_parameters.experimental_unit",
+      "design_parameters.replicate_structure",
+      "design_parameters.block_role",
+      "design_parameters.comparison_family",
+      "design_parameters.permutation_restriction",
+      "design_parameters.seed",
+      "design_parameters.predictor_roles",
+      "design_parameters.missing_data_policy"
+    ]
+  },
+  "design_parameters": {
+    "experimental_unit": null,
+    "replicate_structure": null,
+    "block_role": null,
+    "comparison_family": null,
+    "permutation_restriction": null,
+    "seed": null,
+    "predictor_roles": null,
+    "missing_data_policy": null
+  },
+  "column_roles": {
+    "sample_id": "sample_id",
+    "predictor_a": "predictor_a",
+    "predictor_b": "predictor_b"
+  },
+  "input_contract": {
+    "bray_distance": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "prepared Bray distance",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "analysis_ready_data": {
+      "role": "analysis_ready_data",
+      "required_columns": [
+        "sample_id",
+        "predictor_a",
+        "predictor_b"
+      ],
+      "unique_key": [
+        "sample_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "predictor_a_test": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "adonis2 result",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "predictor_b_test": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "adonis2 result",
+      "key_semantics": "Nontabular object; no row key applies."
+    }
+  },
+  "step_order": [
+    "STAT-01",
+    "STAT-02"
+  ],
+  "parameters_by_step": {
+    "STAT-01": {
+      "function": "vegan::adonis2",
+      "formula": "bray_distance ~ predictor_a",
+      "permutations": 9999,
+      "strata_ref": "design_parameters.permutation_restriction",
+      "seed_ref": "design_parameters.seed"
+    },
+    "STAT-02": {
+      "function": "vegan::adonis2",
+      "formula": "bray_distance ~ predictor_b",
+      "permutations": 9999,
+      "strata_ref": "design_parameters.permutation_restriction",
+      "seed_ref": "design_parameters.seed"
+    }
+  },
+  "validation_parameters": {
+    "require_resolved_design": true,
+    "allow_diagnostic_model_selection": false,
+    "allow_implicit_independent_rows": false,
+    "source_defaults_expanded": false
+  },
+  "author_input_needed": [
+    {
+      "path": "design_parameters.experimental_unit",
+      "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+    },
+    {
+      "path": "design_parameters.replicate_structure",
+      "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+    },
+    {
+      "path": "design_parameters.block_role",
+      "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+    },
+    {
+      "path": "design_parameters.comparison_family",
+      "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+    },
+    {
+      "path": "design_parameters.permutation_restriction",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the permutation restrictions or an explicitly justified unrestricted design."
+    },
+    {
+      "path": "design_parameters.seed",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the permutation seed."
+    },
+    {
+      "path": "design_parameters.predictor_roles",
+      "question": "AUTHOR_INPUT_NEEDED: Identify the two predictors that require separate tests."
+    },
+    {
+      "path": "design_parameters.missing_data_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+    }
+  ]
+}

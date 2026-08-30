@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-54dc2acbbf63905a",
+      "canonical_step_ids": [
+        "STAT-01",
+        "STAT-02",
+        "STAT-03",
+        "STAT-04",
+        "STAT-05",
+        "STAT-06"
+      ],
+      "evidence_source_ids": [
+        "source-81d6e1e80d076b6e"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-81d6e1e80d076b6e",
+      "repository_id": "isotope_of_two_cremastra",
+      "repository_revision": "5dbb2d618233b22a777f304dd50af33dac028757",
+      "relative_path": "stat_interaction_vs_label.qmd",
+      "content_sha256": "bdd0aa5e6bb2746c5853d7e99bb502ade0159a6733f037625929112032cbf173",
+      "role": "implementation",
+      "evidence": "Lines 154-182: choose the supplied-model grid contract, estimate all-cell marginal means, compute all-cell tukey contrasts, extract each all-cell contrast table, attach response identity to cell contrasts, combine all-cell contrast tables. Static source reading only; no analysis executed."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "factorial-cell-tukey-contrast-analysis",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "isotope-statistical-processing: Supplied factorial/cell-label models with explicit all-cell comparison family and contrast-only outputs.",
+        "Current runner rejects interactions/covariates and uses specs ~label with equal weights; factorial all-cell comparison semantics and a contrast-only path are not represented."
+      ],
+      "evidence_source_ids": [
+        "source-81d6e1e80d076b6e"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-c02ca4f77761032b",
+      "operation_ids": [
+        "op-54dc2acbbf63905a"
+      ],
+      "evidence_source_ids": [
+        "source-81d6e1e80d076b6e"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Choose the supplied-model grid contract, Estimate all-cell marginal means, Compute all-cell Tukey contrasts, Extract each all-cell contrast table, Attach response identity to cell contrasts, Combine all-cell contrast tables. Follow canonical order and do not import adjacent source stages."
+    }
+  ],
+  "parameter_conflicts": []
+}

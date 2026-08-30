@@ -1,0 +1,236 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "grouped-binomial-trial-aggregation",
+  "description": "Filter a declared control category and aggregate binary outcomes into successes and total trials. Use when each input row is a confirmed trial and the pooling policy is explicit.",
+  "display_name": "Aggregate binary trials into grouped counts",
+  "short_description": "Aggregate binary trials into grouped counts",
+  "default_prompt": "Use $grouped-binomial-trial-aggregation to filter a declared control category and aggregate binary outcomes into successes and total trials.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Filter a declared control category and aggregate binary outcomes into successes and total trials. Use when each input row is a confirmed trial and the pooling policy is explicit.",
+      "input_contract_text": "Supply binary_trials using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Select the declared comparison group",
+          "input": "binary_trials",
+          "operation": "Retain rows whose group is among the supplied inclusion values.",
+          "output": "selected_trials",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "predicate": "group in included_groups",
+            "included_groups": null
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Aggregate successes and trial rows",
+          "input": "selected_trials",
+          "operation": "Group by group and compute sum(success) and n(); n counts rows, not only nonmissing outcomes. Do not reinterpret repeated rows as independent trials.",
+          "output": "grouped_trials",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "group_by": [
+              "group"
+            ],
+            "statistics": {
+              "successes": "sum(success)",
+              "trials": "n()"
+            },
+            "missingness_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+            },
+            "trial_unit_confirmation": {
+              "parameter_ref": "validation_parameters.input_preconditions.confirm_the_independent_trial_unit"
+            },
+            "pooling_confirmation": {
+              "parameter_ref": "validation_parameters.input_preconditions.confirm_the_pooling_policy"
+            }
+          }
+        }
+      ],
+      "output_contract_text": "Return grouped_trials. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Inference, drawing, acquisition, persistence and environment setup are excluded. Do not add source-absent correction, deduplication or missing-value imputation.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "group": "group",
+        "success": "success",
+        "successes": "successes",
+        "trials": "trials"
+      },
+      "input_contract": {
+        "binary_trials": {
+          "required_columns": [
+            "group",
+            "success"
+          ],
+          "unique_key": null
+        }
+      },
+      "output_contract": {
+        "grouped_trials": {
+          "required_columns": [
+            "group",
+            "successes",
+            "trials"
+          ],
+          "unique_key": [
+            "group"
+          ]
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "duplicate_or_collision_policy": null,
+          "key_or_order_policy": null,
+          "confirm_the_independent_trial_unit": null,
+          "confirm_the_pooling_policy": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "input_contract.binary_trials.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+          "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.key_or_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.confirm_the_independent_trial_unit",
+          "question": "AUTHOR_INPUT_NEEDED: What independent trial does one input row represent?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.confirm_the_pooling_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Is pooling all rows within each retained group scientifically justified?"
+        },
+        {
+          "path": "parameters_by_step.PREP-01.included_groups",
+          "question": "AUTHOR_INPUT_NEEDED: Which group values define the trial subset?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns grouped_trials from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns grouped_trials from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns grouped_trials from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns grouped_trials from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns grouped_trials from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns grouped_trials from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-216e7004f8442058",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02"
+      ],
+      "evidence_source_ids": [
+        "source-4a53019ffd073103"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-4a53019ffd073103",
+        "repository_id": "dasineura_pollination_of_smilax_insularis",
+        "repository_revision": "5ca214db90081ac89c82ffef8cce0df46752e74d",
+        "relative_path": "scripts/03_bioassay.R",
+        "content_sha256": "5f3ffe9f7c5585708390a7ac1cc57013c4088af5de56433366bb9b92e3117bdc",
+        "role": "implementation",
+        "evidence": "L22-28: Select the declared comparison group; Aggregate successes and trial rows"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "grouped-binomial-trial-aggregation",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Filter a declared control category and aggregate binary outcomes into successes and total trials.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-4a53019ffd073103"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "grouped-binomial-trial-aggregation",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-81475ccee4732e8a",
+        "operation_ids": [
+          "op-216e7004f8442058"
+        ],
+        "evidence_source_ids": [
+          "source-4a53019ffd073103"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to binary_trials for Select the declared comparison group, Aggregate successes and trial rows. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

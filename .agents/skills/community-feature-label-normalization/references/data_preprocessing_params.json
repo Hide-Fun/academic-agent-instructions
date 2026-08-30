@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "feature_counts": "feature_counts",
+    "label": "label",
+    "query_id": "query_id",
+    "sample_id": "sample_id"
+  },
+  "input_contract": {
+    "identification_labels": {
+      "required_columns": [
+        "query_id",
+        "label"
+      ],
+      "unique_key": null
+    },
+    "community_table": {
+      "required_columns": [
+        "sample_id",
+        "feature_counts"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "labeled_community_table": {
+      "required_columns": [
+        "sample_id",
+        "feature_counts"
+      ],
+      "unique_key": null
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "function": "str_replace",
+      "pattern": "-",
+      "replacement": "_"
+    },
+    "PREP-02": {
+      "function": "str_extract",
+      "pattern": null
+    },
+    "PREP-03": {
+      "key": "extracted feature identifier",
+      "value": "label",
+      "collision_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.confirm_label_map_uniqueness_and_collision_policy"
+      }
+    },
+    "PREP-04": {
+      "function": "rename_with(str_replace_all)",
+      "feature_columns": null,
+      "replacement_map": "feature_label_map"
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "confirm_label_map_uniqueness_and_collision_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.identification_labels.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "input_contract.community_table.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "output_contract.labeled_community_table.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_label_map_uniqueness_and_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What policy resolves duplicate map keys or colliding output labels?"
+    },
+    {
+      "path": "parameters_by_step.PREP-02.pattern",
+      "question": "AUTHOR_INPUT_NEEDED: Which regular expression extracts the feature identifier after separator normalization?"
+    },
+    {
+      "path": "parameters_by_step.PREP-04.feature_columns",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns are community features eligible for replacement?"
+    }
+  ]
+}

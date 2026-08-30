@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-f07bd093696b538d",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03"
+      ],
+      "evidence_source_ids": [
+        "source-d994a6cd8b6a2aa0"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-d994a6cd8b6a2aa0",
+      "repository_id": "seed_baiting_caphylla",
+      "repository_revision": "a86fc3b95f46ade05fe5b2a738cd3bf8b27140b0",
+      "relative_path": "scripts/02_preprocess.R",
+      "content_sha256": "772e327ba1ccdd4ab6d11606661ad68066b289d1fcbc892cd3c2cad7a09f7db0",
+      "role": "implementation",
+      "evidence": "L43-55: Deduplicate authority families; Remove missing authority families; Apply the eligibility predicate"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "fungal-eligibility-filtering",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Select fungal identifications using an eligible-family authority with explicit order-level inclusions.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-d994a6cd8b6a2aa0"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "fungal-eligibility-filtering",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-4b6e2cda149e04e7",
+      "operation_ids": [
+        "op-f07bd093696b538d"
+      ],
+      "evidence_source_ids": [
+        "source-d994a6cd8b6a2aa0"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to eligibility_authority, identifications for Deduplicate authority families, Remove missing authority families, Apply the eligibility predicate. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

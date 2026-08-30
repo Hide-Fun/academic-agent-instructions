@@ -1,0 +1,397 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "grouped-response-box-jitter-visualization",
+  "description": "Draw grouped responses using a boxplot followed by jittered observations and explicit classic-theme typography. Use when grouping, response units and display order are already prepared.",
+  "display_name": "Draw response boxplots with jittered points",
+  "short_description": "Draw response boxplots with jittered points",
+  "default_prompt": "Use $grouped-response-box-jitter-visualization to draw grouped responses using a boxplot followed by jittered observations and explicit classic-theme typography.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "out_of_scope",
+      "reason": "This family draws supplied prepared roles; data transformation is a separate upstream responsibility.",
+      "scope": "This family draws supplied prepared roles; data transformation is a separate upstream responsibility.",
+      "input_contract_text": "No data transformation input is consumed by this drawing-only module.",
+      "steps": [],
+      "output_contract_text": "No data transformation result is produced.",
+      "completion_text": "No steps are applicable.",
+      "out_of_scope_text": "This family draws supplied prepared roles; data transformation is a separate upstream responsibility.",
+      "author_input_needed_text": "No author decisions apply to this intentionally excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "visualization": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Draw grouped responses using a boxplot followed by jittered observations and explicit classic-theme typography. Use when grouping, response units and display order are already prepared.",
+      "input_contract_text": "Supply response_observations. The input is already limited to one analysis; mixed project inputs must be separated upstream. ",
+      "steps": [
+        {
+          "id": "VIZ-01",
+          "title": "Initialize grouped response mapping",
+          "input": "response_observations",
+          "operation": "Map the prepared group and response to x and y.",
+          "output": "response_base",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "ggplot",
+            "arguments": {
+              "data": "response_observations",
+              "mapping": {
+                "x": "group",
+                "y": "response"
+              }
+            }
+          }
+        },
+        {
+          "id": "VIZ-02",
+          "title": "Draw response boxplots",
+          "input": "response_base",
+          "operation": "Add boxplots with explicit box width 0.5. Do not expand internal boxplot statistics.",
+          "output": "response_boxes",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "geom_boxplot",
+            "arguments": {
+              "width": 0.5
+            }
+          }
+        },
+        {
+          "id": "VIZ-03",
+          "title": "Overlay jittered observations",
+          "input": "response_boxes",
+          "operation": "Add jittered observations with horizontal width 0.3; no vertical jitter or seed is explicitly specified.",
+          "output": "response_points",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "geom_jitter",
+            "arguments": {
+              "width": 0.3
+            }
+          }
+        },
+        {
+          "id": "VIZ-04",
+          "title": "Apply classic Arial typography",
+          "input": "response_points",
+          "operation": "Apply theme_classic with Arial as its base family.",
+          "output": "classic_response_plot",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "theme_classic",
+            "arguments": {
+              "base_family": "Arial"
+            }
+          }
+        },
+        {
+          "id": "VIZ-05",
+          "title": "Set exact response-plot text margins",
+          "input": "classic_response_plot",
+          "operation": "Apply the explicit title and axis text sizes, faces and millimetre margins.",
+          "output": "styled_response_plot",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "theme",
+            "arguments": {
+              "plot.title": {
+                "function": "element_text",
+                "arguments": {
+                  "face": "bold",
+                  "size": 23,
+                  "hjust": 0.5,
+                  "margin": {
+                    "function": "margin",
+                    "arguments": {
+                      "t": 0,
+                      "r": 0,
+                      "b": 5,
+                      "l": 0,
+                      "unit": "mm"
+                    }
+                  }
+                }
+              },
+              "axis.title.x": {
+                "function": "element_text",
+                "arguments": {
+                  "face": "bold",
+                  "size": 20,
+                  "margin": {
+                    "function": "margin",
+                    "arguments": {
+                      "t": 7,
+                      "r": 0,
+                      "b": 0,
+                      "l": 0,
+                      "unit": "mm"
+                    }
+                  }
+                }
+              },
+              "axis.title.y": {
+                "function": "element_text",
+                "arguments": {
+                  "face": "bold",
+                  "size": 20,
+                  "margin": {
+                    "function": "margin",
+                    "arguments": {
+                      "t": 0,
+                      "r": 7,
+                      "b": 0,
+                      "l": 3,
+                      "unit": "mm"
+                    }
+                  }
+                }
+              },
+              "axis.text.x": {
+                "function": "element_text",
+                "arguments": {
+                  "face": "bold",
+                  "colour": "black",
+                  "size": 17,
+                  "margin": {
+                    "function": "margin",
+                    "arguments": {
+                      "t": 3,
+                      "r": 0,
+                      "b": 0,
+                      "l": 0,
+                      "unit": "mm"
+                    }
+                  }
+                }
+              },
+              "axis.text.y": {
+                "function": "element_text",
+                "arguments": {
+                  "face": "bold",
+                  "colour": "black",
+                  "size": 17,
+                  "margin": {
+                    "function": "margin",
+                    "arguments": {
+                      "t": 0,
+                      "r": 2,
+                      "b": 0,
+                      "l": 0,
+                      "unit": "mm"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "VIZ-06",
+          "title": "Attach semantic response labels",
+          "input": "styled_response_plot",
+          "operation": "Attach the supplied title, group-axis label and response-axis label.",
+          "output": "response_plot",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "labs",
+            "arguments": {
+              "title": {
+                "author_input_ref": "validation_parameters.author_decisions.title"
+              },
+              "x": {
+                "author_input_ref": "validation_parameters.author_decisions.x_label"
+              },
+              "y": {
+                "author_input_ref": "validation_parameters.author_decisions.y_label"
+              }
+            }
+          }
+        }
+      ],
+      "output_contract_text": "Return one drawing object for the requested source-supported display. The data and scientific results are unchanged.",
+      "completion_text": "The selected layer sequence and explicit arguments match the specification. Check omissions, clipping and label collisions without silently modifying limits, nudges or label policy. Rendering itself was not executed during authoring.",
+      "out_of_scope_text": "Upstream category assignment, filtering, ordering, derived values, fitting, hypothesis tests, persistence and environment setup are excluded. Named drawing-helper internals are not expanded.",
+      "author_input_needed_text": "Resolve each applicable null decision before drawing. Input safety and semantic preparation are preconditions, not extra source-implemented audits. No unobserved package defaults may be supplied.",
+      "column_roles": {
+        "group": "group",
+        "response": "response"
+      },
+      "input_contract": {
+        "response_observations": {
+          "required_columns": [
+            "group",
+            "response"
+          ],
+          "unique_key": null
+        }
+      },
+      "output_contract": {
+        "drawing_object": {
+          "required_columns": [],
+          "unique_key": [],
+          "type": "plot or composed drawing object"
+        }
+      },
+      "validation_parameters": {
+        "author_decisions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "display_order_policy": null,
+          "annotation_or_scale_policy": null,
+          "semantic_x_and_y_role_mapping": null,
+          "category_display_order_and_axis_labels": null,
+          "title": null,
+          "x_label": null,
+          "y_label": null,
+          "jitter_reproducibility": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "input_contract.response_observations.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which fields, if any, uniquely identify one supplied drawing record?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which supplied columns provide the semantic drawing roles?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes admissible missing or nonfinite drawing values?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.display_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What display order is already encoded in the categorical aesthetics?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.annotation_or_scale_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Are the source-supported annotations and scales appropriate for these prepared data?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.semantic_x_and_y_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which fields provide the categorical x role and numeric y role?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.category_display_order_and_axis_labels",
+          "question": "AUTHOR_INPUT_NEEDED: Which category display order must already be encoded?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.title",
+          "question": "AUTHOR_INPUT_NEEDED: What title should describe the comparison without a local place label?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.x_label",
+          "question": "AUTHOR_INPUT_NEEDED: What label describes the grouping variable?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.y_label",
+          "question": "AUTHOR_INPUT_NEEDED: What label and unit describe the response?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.jitter_reproducibility",
+          "question": "AUTHOR_INPUT_NEEDED: What jitter reproducibility policy is required when the source supplies no seed?"
+        }
+      ]
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family draws supplied prepared roles; statistical inference is a separate upstream responsibility.",
+      "scope": "This family draws supplied prepared roles; statistical inference is a separate upstream responsibility.",
+      "input_contract_text": "No statistical inference input is consumed by this drawing-only module.",
+      "steps": [],
+      "output_contract_text": "No statistical inference result is produced.",
+      "completion_text": "No steps are applicable.",
+      "out_of_scope_text": "This family draws supplied prepared roles; statistical inference is a separate upstream responsibility.",
+      "author_input_needed_text": "No author decisions apply to this intentionally excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-14059dccd7ee84b7",
+      "canonical_step_ids": [
+        "VIZ-01",
+        "VIZ-02",
+        "VIZ-03",
+        "VIZ-04",
+        "VIZ-05",
+        "VIZ-06"
+      ],
+      "evidence_source_ids": [
+        "source-932725afdef122f5"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-932725afdef122f5",
+        "repository_id": "ecology_of_sambuscus",
+        "repository_revision": "5e6a0f54b271b8c54645b25907223a49c0aa4039",
+        "relative_path": "script/fruit_rate.R",
+        "content_sha256": "643be9e5ec4faff272423a1df2457b5bba5f4af65ba8a4c2e0b319b98068552e",
+        "role": "implementation",
+        "evidence": "L152-187: Initialize grouped response mapping; Draw response boxplots; Overlay jittered observations; Apply classic Arial typography; Set exact response-plot text margins; Attach semantic response labels"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "grouped-response-box-jitter-visualization",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Draw grouped responses using a boxplot followed by jittered observations and explicit classic-theme typography.",
+          "The current pair audit found no matching callable intent with these prepared input roles, ordered drawing grammar and output meaning."
+        ],
+        "evidence_source_ids": [
+          "source-932725afdef122f5"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "grouped-response-box-jitter-visualization"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-ec05e71c0d9248a7",
+        "operation_ids": [
+          "op-14059dccd7ee84b7"
+        ],
+        "evidence_source_ids": [
+          "source-932725afdef122f5"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Use the ordered drawing grammar on response_observations once the applicable author decisions are supplied."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

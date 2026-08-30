@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "module": "statistics",
+  "module_applicability": {
+    "status": "out_of_scope",
+    "reason": "This family returns eligible_identifications from explicit data preparation; statistical inference is a separate downstream request."
+  },
+  "execution_readiness": {
+    "status": "not_applicable",
+    "blocked_by": []
+  },
+  "design_parameters": {},
+  "column_roles": {},
+  "input_contract": {},
+  "output_contract": {},
+  "step_order": [],
+  "parameters_by_step": {},
+  "validation_parameters": {},
+  "author_input_needed": []
+}

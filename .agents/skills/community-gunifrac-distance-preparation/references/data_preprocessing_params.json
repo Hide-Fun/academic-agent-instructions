@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "branch_lengths": "branch_lengths",
+    "distance": "distance",
+    "feature_counts": "feature_counts",
+    "paired_sample_id": "paired_sample_id",
+    "sample_id": "sample_id",
+    "tip_id": "tip_id",
+    "variant": "variant"
+  },
+  "input_contract": {
+    "community_matrix": {
+      "required_columns": [
+        "sample_id",
+        "feature_counts"
+      ],
+      "unique_key": [
+        "sample_id"
+      ]
+    },
+    "phylogenetic_tree": {
+      "required_columns": [
+        "tip_id",
+        "branch_lengths"
+      ],
+      "unique_key": [
+        "tip_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "distance_variants": {
+      "required_columns": [
+        "sample_id",
+        "paired_sample_id",
+        "distance",
+        "variant"
+      ],
+      "unique_key": [
+        "sample_id",
+        "paired_sample_id",
+        "variant"
+      ]
+    },
+    "variant_names": {
+      "required_columns": [
+        "variant"
+      ],
+      "unique_key": [
+        "variant"
+      ]
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04",
+    "PREP-05",
+    "PREP-06"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "set_operation": "intersect",
+      "left": "community feature identifiers",
+      "right": "tree tip identifiers"
+    },
+    "PREP-02": {
+      "minimum_shared_features": 2,
+      "predicate": "length(shared_features) < 2",
+      "action": "stop"
+    },
+    "PREP-03": {
+      "function": "ape::drop.tip",
+      "remove": "setdiff(tree tips, shared_features)"
+    },
+    "PREP-04": {
+      "columns": "shared_features",
+      "drop": false
+    },
+    "PREP-05": {
+      "function": "GUniFrac",
+      "alpha": [
+        0,
+        1
+      ],
+      "component": "unifracs",
+      "identity_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.confirm_otu_to_tip_identity_rules_and_collision_handling"
+      },
+      "variant_confirmation": {
+        "parameter_ref": "validation_parameters.input_preconditions.confirm_the_required_unifrac_distance_variants"
+      }
+    },
+    "PREP-06": {
+      "expression": "dimnames(distance_variants)[[3]]"
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "confirm_otu_to_tip_identity_rules_and_collision_handling": null,
+      "confirm_the_required_unifrac_distance_variants": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_otu_to_tip_identity_rules_and_collision_handling",
+      "question": "AUTHOR_INPUT_NEEDED: What identity rule resolves community identifiers against tree tips without collisions?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_the_required_unifrac_distance_variants",
+      "question": "AUTHOR_INPUT_NEEDED: Are the returned alpha-zero and alpha-one distance variants the required outputs?"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv5-ca73ca6d914ba4a1",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03"
+      ],
+      "evidence_source_ids": [
+        "source-6c5ec6379937553d"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-6c5ec6379937553d",
+      "repository_id": "temporal_turnover_of_sceptridium",
+      "repository_revision": "5f80cb6aedffe64c4b6b0792da98a7eb891bb792",
+      "relative_path": "script/01_preprocess_data.R",
+      "content_sha256": "421b6ec9bd02f7d4f5fdcd8881ea1eb0c103b9bff7af8980db2c068701eb3241",
+      "role": "implementation",
+      "evidence": "L58-59: Sum feature presence by unit; Extract minimum richness; Extract maximum richness"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "community-richness-extrema-audit",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Sum binary feature presence by unit and report the minimum and maximum richness.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-6c5ec6379937553d"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "community-richness-extrema-audit",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-a1fd514812de1f97",
+      "operation_ids": [
+        "opv5-ca73ca6d914ba4a1"
+      ],
+      "evidence_source_ids": [
+        "source-6c5ec6379937553d"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to binary_feature_records for Sum feature presence by unit, Extract minimum richness, Extract maximum richness. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

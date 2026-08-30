@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subset a prepared taxonomy backbone by rank"
+  short_description: "Subset a prepared taxonomy backbone by rank"
+  default_prompt: "Use $prepared-backbone-rank-subsetting to filter a prepared taxonomy backbone by one rank/value and retain taxon identities, authority links and lineage fields."

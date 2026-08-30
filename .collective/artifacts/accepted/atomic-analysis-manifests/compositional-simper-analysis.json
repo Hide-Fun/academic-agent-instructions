@@ -1,0 +1,237 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "compositional-simper-analysis",
+  "description": "Run SIMPER on a validated composition and declared grouping under an explicit permutation design. Use when a prepared composition matrix needs groupwise SIMPER under a declared permutation design.",
+  "display_name": "Compute SIMPER composition contributions",
+  "short_description": "Compute SIMPER composition contributions",
+  "default_prompt": "Use $compositional-simper-analysis when a prepared composition matrix needs groupwise SIMPER under a declared permutation design.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "out_of_scope",
+      "reason": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "scope": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "input_contract_text": "No preprocessing input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No preprocessing output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "scope": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "input_contract_text": "No visualization input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No visualization output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Run SIMPER on a validated composition and declared grouping under an explicit permutation design.",
+      "input_contract_text": "Consume only the declared prepared data or supplied model roles. Match response/model/group identities and preserve the declared replication; no project pooling or implicit independent-row assumption is permitted. Supply a stable observation identifier where no natural row key exists; this is record identity only and never an independent experimental unit.",
+      "steps": [
+        {
+          "id": "STAT-01",
+          "title": "Run SIMPER decomposition",
+          "input": "analysis_ready_data composition matrix with aligned group",
+          "operation": "Run vegan::simper(composition, group, permutations = 999) after setting seed 123; preserve the supplied composition without zero replacement or geometry changes.",
+          "output": "simper_result",
+          "parameters": {
+            "function": "vegan::simper",
+            "permutations": 999,
+            "seed": 123
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop for unresolved composition geometry, zero handling, comparison family or permutation exchangeability."
+        },
+        {
+          "id": "STAT-02",
+          "title": "Summarize SIMPER contributions",
+          "input": "simper_result",
+          "operation": "Call summary(simper_result) and retain its returned group-pair/feature contributions without claiming a source-specified tabular extraction policy.",
+          "output": "simper_summary",
+          "parameters": {
+            "function": "summary"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if the SIMPER result is unavailable or requested inferential columns are not returned."
+        }
+      ],
+      "output_contract_text": "Return simper_result, simper_summary. Required result columns distinguish source-retained fields from requested extraction metadata; unavailable inferential columns block the relevant extraction rather than being invented.",
+      "completion_text": "Complete this static specification when each active source stage has coverage. Statistical execution remains blocked until every listed design decision is supplied; successful syntax validation does not establish scientific validity.",
+      "out_of_scope_text": "Zero replacement, composition transformation, distance generation, PERMANOVA and plotting are excluded.",
+      "author_input_needed_text": "Resolve each author-input path exactly once before statistical execution. Do not choose the design from diagnostic p-values, convergence or significance.",
+      "column_roles": {
+        "sample_id": "sample_id",
+        "group": "group",
+        "features": "features",
+        "observation_id": "observation_id"
+      },
+      "input_contract": {
+        "analysis_ready_data": {
+          "role": "analysis_ready_data",
+          "required_columns": [
+            "sample_id",
+            "group",
+            "features",
+            "observation_id"
+          ],
+          "unique_key": [
+            "observation_id"
+          ]
+        }
+      },
+      "output_contract": {
+        "simper_result": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "simper object",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "simper_summary": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "SIMPER summary",
+          "key_semantics": "Nontabular object; no row key applies."
+        }
+      },
+      "validation_parameters": {
+        "require_resolved_design": true,
+        "allow_diagnostic_model_selection": false,
+        "allow_implicit_independent_rows": false,
+        "source_defaults_expanded": false
+      },
+      "author_input_needed": [
+        {
+          "path": "design_parameters.experimental_unit",
+          "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+        },
+        {
+          "path": "design_parameters.replicate_structure",
+          "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+        },
+        {
+          "path": "design_parameters.block_role",
+          "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+        },
+        {
+          "path": "design_parameters.comparison_family",
+          "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+        },
+        {
+          "path": "design_parameters.zero_replacement",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the upstream zero-handling policy for the supplied composition."
+        },
+        {
+          "path": "design_parameters.distance_geometry",
+          "question": "AUTHOR_INPUT_NEEDED: Confirm the geometry represented by the supplied composition."
+        },
+        {
+          "path": "design_parameters.permutation_strata",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the exchangeability restriction required by the experimental design."
+        },
+        {
+          "path": "design_parameters.missing_data_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+        }
+      ],
+      "execution_readiness": {
+        "status": "blocked",
+        "blocked_by": [
+          "design_parameters.experimental_unit",
+          "design_parameters.replicate_structure",
+          "design_parameters.block_role",
+          "design_parameters.comparison_family",
+          "design_parameters.zero_replacement",
+          "design_parameters.distance_geometry",
+          "design_parameters.permutation_strata",
+          "design_parameters.missing_data_policy"
+        ]
+      },
+      "design_parameters": {
+        "experimental_unit": null,
+        "replicate_structure": null,
+        "block_role": null,
+        "comparison_family": null,
+        "zero_replacement": null,
+        "distance_geometry": null,
+        "permutation_strata": null,
+        "missing_data_policy": null
+      }
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-c116e953156b7eb7",
+      "canonical_step_ids": [
+        "STAT-01",
+        "STAT-02"
+      ],
+      "evidence_source_ids": [
+        "source-ca0f4b454f0e0af2"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-ca0f4b454f0e0af2",
+        "repository_id": "fatty_acid_of_mycoheterotrophs",
+        "repository_revision": "5fe628fe2734b3957617ac1529550da085e21de8",
+        "relative_path": "scripts/脂肪酸解析_論文用.R",
+        "content_sha256": "6d79c7392a16cbb53179794681ecbb0589da9e47ef79d1cbafb22d19cbb367bf",
+        "role": "implementation",
+        "evidence": "Lines 619-621: run simper decomposition, summarize simper contributions. Static source reading only; no analysis executed."
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "compositional-simper-analysis",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "The audited current skill set has no callable contract for: Run SIMPER on a validated composition and declared grouping under an explicit permutation design.",
+          "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+        ],
+        "evidence_source_ids": [
+          "source-ca0f4b454f0e0af2"
+        ]
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-85cd2465271619a7",
+        "operation_ids": [
+          "op-c116e953156b7eb7"
+        ],
+        "evidence_source_ids": [
+          "source-ca0f4b454f0e0af2"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Run SIMPER decomposition, Summarize SIMPER contributions. Follow canonical order and do not import adjacent source stages."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

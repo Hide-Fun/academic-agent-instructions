@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "module": "visualization",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "focal_category": "focal_category",
+    "probability": "probability",
+    "scenario": "scenario",
+    "tile_label": "tile_label"
+  },
+  "input_contract": {
+    "scenario_probabilities": {
+      "required_columns": [
+        "focal_category",
+        "scenario",
+        "probability",
+        "tile_label"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "drawing_object": {
+      "required_columns": [],
+      "unique_key": [],
+      "type": "plot or composed drawing object"
+    }
+  },
+  "step_order": [
+    "VIZ-01",
+    "VIZ-02",
+    "VIZ-03",
+    "VIZ-04",
+    "VIZ-05",
+    "VIZ-06",
+    "VIZ-07"
+  ],
+  "parameters_by_step": {
+    "VIZ-01": {
+      "function": "ggplot2::ggplot",
+      "arguments": {
+        "data": "scenario_probabilities",
+        "mapping": {
+          "x": "focal_category",
+          "y": "scenario",
+          "fill": "probability"
+        }
+      }
+    },
+    "VIZ-02": {
+      "function": "ggplot2::geom_tile",
+      "arguments": {
+        "color": "white",
+        "linewidth": 0.3
+      }
+    },
+    "VIZ-03": {
+      "function": "ggplot2::geom_text",
+      "arguments": {
+        "mapping": {
+          "label": "tile_label"
+        },
+        "size": 3.2,
+        "na.rm": true
+      }
+    },
+    "VIZ-04": {
+      "function": "ggplot2::scale_fill_gradient",
+      "arguments": {
+        "name": {
+          "author_input_ref": "validation_parameters.author_decisions.legend_title"
+        },
+        "limits": [
+          0,
+          1
+        ],
+        "low": "#FFF7EC",
+        "high": "#7F0000",
+        "na.value": "grey85"
+      }
+    },
+    "VIZ-05": {
+      "function": "ggplot2::labs",
+      "arguments": {
+        "x": {
+          "author_input_ref": "validation_parameters.author_decisions.x_label"
+        },
+        "y": {
+          "author_input_ref": "validation_parameters.author_decisions.y_label"
+        },
+        "title": {
+          "author_input_ref": "validation_parameters.author_decisions.title"
+        },
+        "subtitle": {
+          "author_input_ref": "validation_parameters.author_decisions.subtitle"
+        }
+      }
+    },
+    "VIZ-06": {
+      "function": "ggplot2::theme_minimal",
+      "arguments": {
+        "base_size": 10
+      }
+    },
+    "VIZ-07": {
+      "function": "ggplot2::theme",
+      "arguments": {
+        "panel.grid": {
+          "function": "ggplot2::element_blank",
+          "arguments": {}
+        },
+        "axis.text.x": {
+          "function": "ggplot2::element_text",
+          "arguments": {
+            "angle": 30,
+            "hjust": 1
+          }
+        },
+        "plot.title.position": "plot"
+      }
+    }
+  },
+  "validation_parameters": {
+    "author_decisions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "display_order_policy": null,
+      "annotation_or_scale_policy": null,
+      "legend_title": null,
+      "x_label": null,
+      "y_label": null,
+      "title": null,
+      "subtitle": null,
+      "focal_order": null,
+      "scenario_order": null,
+      "estimability_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.scenario_probabilities.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which fields, if any, uniquely identify one supplied drawing record?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which supplied columns provide the semantic drawing roles?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes admissible missing or nonfinite drawing values?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.display_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What display order is already encoded in the categorical aesthetics?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_or_scale_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Are the source-supported annotations and scales appropriate for these prepared data?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.legend_title",
+      "question": "AUTHOR_INPUT_NEEDED: Which event probability does the fill legend describe?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.x_label",
+      "question": "AUTHOR_INPUT_NEEDED: What semantic label describes the focal categories?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.y_label",
+      "question": "AUTHOR_INPUT_NEEDED: What semantic label describes the scenarios?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.title",
+      "question": "AUTHOR_INPUT_NEEDED: What title identifies the sensitivity question?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.subtitle",
+      "question": "AUTHOR_INPUT_NEEDED: What subtitle is supported by the actual scenario comparability assumptions?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.focal_order",
+      "question": "AUTHOR_INPUT_NEEDED: Which focal-category factor order must be supplied?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.scenario_order",
+      "question": "AUTHOR_INPUT_NEEDED: Which scenario order must be reversed upstream for the display?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.estimability_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which upstream criterion determines whether a tile is estimable?"
+    }
+  ]
+}

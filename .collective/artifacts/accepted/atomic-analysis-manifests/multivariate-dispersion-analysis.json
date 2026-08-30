@@ -1,0 +1,238 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "multivariate-dispersion-analysis",
+  "description": "Compute multivariate dispersion from a supplied compatible distance and test it across a declared grouping role. Use when a compatible distance and aligned groups need a betadisper dispersion analysis.",
+  "display_name": "Test dispersion of a supplied distance",
+  "short_description": "Test dispersion of a supplied distance",
+  "default_prompt": "Use $multivariate-dispersion-analysis when a compatible distance and aligned groups need a betadisper dispersion analysis.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "out_of_scope",
+      "reason": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "scope": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "input_contract_text": "No preprocessing input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No preprocessing output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "scope": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "input_contract_text": "No visualization input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No visualization output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Compute multivariate dispersion from a supplied compatible distance and test it across a declared grouping role.",
+      "input_contract_text": "Consume only the declared prepared data or supplied model roles. Match response/model/group identities and preserve the declared replication; no project pooling or implicit independent-row assumption is permitted. Supply a stable observation identifier where no natural row key exists; this is record identity only and never an independent experimental unit.",
+      "steps": [
+        {
+          "id": "STAT-01",
+          "title": "Compute multivariate group dispersion",
+          "input": "distance_object and aligned group",
+          "operation": "Apply vegan::betadisper(distance_object, group) without inventing an unobserved centre, bias-adjustment or eigenvalue policy.",
+          "output": "dispersion_object",
+          "parameters": {
+            "function": "vegan::betadisper",
+            "settings_ref": "design_parameters.dispersion_settings"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if distance geometry, group alignment or necessary dispersion settings are unresolved."
+        },
+        {
+          "id": "STAT-02",
+          "title": "Test the dispersion object with ANOVA",
+          "input": "dispersion_object",
+          "operation": "Call anova(dispersion_object); this source performs ANOVA, not a separately configured permutation dispersion test.",
+          "output": "dispersion_anova",
+          "parameters": {
+            "function": "anova"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if ANOVA assumptions are incompatible with the declared independent units; do not switch silently to a permutation test."
+        }
+      ],
+      "output_contract_text": "Return dispersion_object, dispersion_anova. Required result columns distinguish source-retained fields from requested extraction metadata; unavailable inferential columns block the relevant extraction rather than being invented.",
+      "completion_text": "Complete this static specification when each active source stage has coverage. Statistical execution remains blocked until every listed design decision is supplied; successful syntax validation does not establish scientific validity.",
+      "out_of_scope_text": "No distance computation, PERMANOVA, pairwise contrasts or permutation-test stage.",
+      "author_input_needed_text": "Resolve each author-input path exactly once before statistical execution. Do not choose the design from diagnostic p-values, convergence or significance.",
+      "column_roles": {
+        "sample_id": "sample_id",
+        "group": "group"
+      },
+      "input_contract": {
+        "distance_object": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "supplied compatible distance",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "analysis_ready_data": {
+          "role": "analysis_ready_data",
+          "required_columns": [
+            "sample_id",
+            "group"
+          ],
+          "unique_key": [
+            "sample_id"
+          ]
+        }
+      },
+      "output_contract": {
+        "dispersion_object": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "betadisper object",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "dispersion_anova": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "dispersion ANOVA table",
+          "key_semantics": "Nontabular object; no row key applies."
+        }
+      },
+      "validation_parameters": {
+        "require_resolved_design": true,
+        "allow_diagnostic_model_selection": false,
+        "allow_implicit_independent_rows": false,
+        "source_defaults_expanded": false
+      },
+      "author_input_needed": [
+        {
+          "path": "design_parameters.experimental_unit",
+          "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+        },
+        {
+          "path": "design_parameters.replicate_structure",
+          "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+        },
+        {
+          "path": "design_parameters.block_role",
+          "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+        },
+        {
+          "path": "design_parameters.comparison_family",
+          "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+        },
+        {
+          "path": "design_parameters.group_role",
+          "question": "AUTHOR_INPUT_NEEDED: Identify the grouping predictor used in the supplied metadata."
+        },
+        {
+          "path": "design_parameters.distance_role",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the supplied distance geometry."
+        },
+        {
+          "path": "design_parameters.dispersion_settings",
+          "question": "AUTHOR_INPUT_NEEDED: Specify output-determining betadisper settings not explicitly supplied by the source."
+        },
+        {
+          "path": "design_parameters.missing_data_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+        }
+      ],
+      "execution_readiness": {
+        "status": "blocked",
+        "blocked_by": [
+          "design_parameters.experimental_unit",
+          "design_parameters.replicate_structure",
+          "design_parameters.block_role",
+          "design_parameters.comparison_family",
+          "design_parameters.group_role",
+          "design_parameters.distance_role",
+          "design_parameters.dispersion_settings",
+          "design_parameters.missing_data_policy"
+        ]
+      },
+      "design_parameters": {
+        "experimental_unit": null,
+        "replicate_structure": null,
+        "block_role": null,
+        "comparison_family": null,
+        "group_role": null,
+        "distance_role": null,
+        "dispersion_settings": null,
+        "missing_data_policy": null
+      }
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-c67c6e3daea67ef6",
+      "canonical_step_ids": [
+        "STAT-01",
+        "STAT-02"
+      ],
+      "evidence_source_ids": [
+        "source-ca0f4b454f0e0af2"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-ca0f4b454f0e0af2",
+        "repository_id": "fatty_acid_of_mycoheterotrophs",
+        "repository_revision": "5fe628fe2734b3957617ac1529550da085e21de8",
+        "relative_path": "scripts/脂肪酸解析_論文用.R",
+        "content_sha256": "6d79c7392a16cbb53179794681ecbb0589da9e47ef79d1cbafb22d19cbb367bf",
+        "role": "implementation",
+        "evidence": "Lines 584-585: compute multivariate group dispersion, test the dispersion object with anova. Static source reading only; no analysis executed."
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "multivariate-dispersion-analysis",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "The audited current skill set has no callable contract for: Compute multivariate dispersion from a supplied compatible distance and test it across a declared grouping role.",
+          "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+        ],
+        "evidence_source_ids": [
+          "source-ca0f4b454f0e0af2"
+        ]
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-0bf5070f05fa539f",
+        "operation_ids": [
+          "op-c67c6e3daea67ef6"
+        ],
+        "evidence_source_ids": [
+          "source-ca0f4b454f0e0af2"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Compute multivariate group dispersion, Test the dispersion object with ANOVA. Follow canonical order and do not import adjacent source stages."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

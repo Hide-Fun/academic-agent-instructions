@@ -1,0 +1,4 @@
+interface:
+  display_name: "Convert feature counts to binary presence"
+  short_description: "Convert feature counts to binary presence"
+  default_prompt: "Use $community-presence-absence-preparation to reshape feature count columns and encode positive counts as presence."

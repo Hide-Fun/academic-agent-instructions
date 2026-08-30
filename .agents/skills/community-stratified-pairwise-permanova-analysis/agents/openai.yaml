@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test pairwise groups with blocked permutations"
+  short_description: "Test pairwise groups with blocked permutations"
+  default_prompt: "Use $community-stratified-pairwise-permanova-analysis when pairwise tests on a supplied distance require within-block exchangeability and within-distance BH correction."

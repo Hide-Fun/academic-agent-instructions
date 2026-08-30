@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "module": "visualization",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "all_observations": {
+      "x": null,
+      "y": null,
+      "group": null
+    },
+    "multiple_observations": {
+      "x": null,
+      "y": null,
+      "group": null
+    },
+    "singleton_observations": {
+      "x": null,
+      "y": null,
+      "group": null
+    },
+    "labels": {
+      "label_x": null,
+      "label_y": null,
+      "label_text": null,
+      "group": null
+    }
+  },
+  "input_contract": {
+    "roles": {
+      "all_observations": {
+        "type": "prepared_table",
+        "required_columns": [
+          "x",
+          "y",
+          "group"
+        ],
+        "unique_key": null
+      },
+      "multiple_observations": {
+        "type": "prepared_table",
+        "required_columns": [
+          "x",
+          "y",
+          "group"
+        ],
+        "unique_key": null
+      },
+      "singleton_observations": {
+        "type": "prepared_table",
+        "required_columns": [
+          "x",
+          "y",
+          "group"
+        ],
+        "unique_key": null
+      },
+      "labels": {
+        "type": "prepared_table",
+        "required_columns": [
+          "label_x",
+          "label_y",
+          "label_text",
+          "group"
+        ],
+        "unique_key": null
+      },
+      "has_singletons": {
+        "type": "boolean",
+        "required_columns": [],
+        "unique_key": []
+      }
+    }
+  },
+  "output_contract": {
+    "roles": {
+      "plot_object": {
+        "type": "ggplot_object",
+        "required_columns": [],
+        "unique_key": []
+      }
+    }
+  },
+  "step_order": [
+    "VIZ-01",
+    "VIZ-02",
+    "VIZ-03",
+    "VIZ-04",
+    "VIZ-05",
+    "VIZ-06",
+    "VIZ-07",
+    "VIZ-08"
+  ],
+  "parameters_by_step": {
+    "VIZ-01": {
+      "selector_role": "has_singletons",
+      "allowed_values": [
+        false,
+        true
+      ],
+      "false": {
+        "singleton_layer": false,
+        "base_data": "all_observations"
+      },
+      "true": {
+        "singleton_layer": true,
+        "base_data": "multiple_observations"
+      }
+    },
+    "VIZ-02": {
+      "function": "ggplot",
+      "arguments": {
+        "data_role": "selected_base_data",
+        "mapping": {
+          "x": "x",
+          "y": "y",
+          "group": "group"
+        }
+      }
+    },
+    "VIZ-03": {
+      "function": "geom_errorbarb",
+      "arguments": {
+        "errorbar_tip_size": 2,
+        "linewidth": 0.6
+      }
+    },
+    "VIZ-04": {
+      "function": "stat_mean_point",
+      "arguments": {
+        "size": 3.7
+      }
+    },
+    "VIZ-05": {
+      "function": "geom_point",
+      "arguments": {
+        "data_role": "singleton_observations",
+        "mapping": {
+          "x": "x",
+          "y": "y"
+        },
+        "size": 3.7
+      }
+    },
+    "VIZ-06": {
+      "function": "geom_text",
+      "arguments": {
+        "data_role": "labels",
+        "mapping": {
+          "x": "label_x",
+          "y": "label_y",
+          "label": "label_text"
+        },
+        "size": {
+          "author_input_ref": "validation_parameters.author_decisions.public_text_size"
+        },
+        "nudge_x": 0.5,
+        "nudge_y": 0.5
+      }
+    },
+    "VIZ-07": {
+      "function": "labs",
+      "arguments": {
+        "x": {
+          "function": "label_isotope",
+          "arguments": {
+            "positional": [
+              13,
+              "C",
+              "delta"
+            ]
+          }
+        },
+        "y": {
+          "function": "label_isotope",
+          "arguments": {
+            "positional": [
+              15,
+              "N",
+              "delta"
+            ]
+          }
+        }
+      }
+    },
+    "VIZ-08": {
+      "function": "fix_limit",
+      "arguments": {
+        "positional": [
+          {
+            "object_role": "current_plot"
+          }
+        ],
+        ".ratio": 0.65
+      }
+    }
+  },
+  "validation_parameters": {
+    "single_analysis_required": true,
+    "input_preconditions_are_source_audits": false,
+    "unresolved_branch_requirements_stop": true,
+    "unexpected_row_omission_requires_confirmation": true,
+    "upstream_rules": {
+      "singleton_flag": {
+        "supplied_flag": "has_singletons",
+        "rule": "at least one drawing group has exactly one observation",
+        "classification_performed_here": false
+      }
+    },
+    "author_decisions": {
+      "delta_axis_roles": null,
+      "group_role": null,
+      "uncertainty_helper_contract": null,
+      "label_position_contract": null,
+      "data_derived_limit_rule": null,
+      "fixed_vs_dynamic_branch": null,
+      "annotation_overlap_policy": null,
+      "missing_coordinate_policy": null,
+      "prepared_role_identity": null,
+      "mean_point_helper_contract": null,
+      "public_text_size": null,
+      "singleton_branch_contract": null
+    },
+    "inherited_aesthetic_bindings": [
+      {
+        "layer_data_role": "labels",
+        "aesthetic": "group",
+        "same_column_required": true,
+        "shared_binding_paths": [
+          "column_roles.all_observations.group",
+          "column_roles.multiple_observations.group",
+          "column_roles.labels.group",
+          "column_roles.labels.label_text"
+        ]
+      }
+    ]
+  },
+  "author_input_needed": [
+    {
+      "path": "column_roles.all_observations.group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the group column in the prepared all_observations object."
+    },
+    {
+      "path": "column_roles.all_observations.x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the x column in the prepared all_observations object."
+    },
+    {
+      "path": "column_roles.all_observations.y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the y column in the prepared all_observations object."
+    },
+    {
+      "path": "column_roles.labels.group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the group column in the prepared labels object."
+    },
+    {
+      "path": "column_roles.labels.label_text",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_text column in the prepared labels object."
+    },
+    {
+      "path": "column_roles.labels.label_x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_x column in the prepared labels object."
+    },
+    {
+      "path": "column_roles.labels.label_y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_y column in the prepared labels object."
+    },
+    {
+      "path": "column_roles.multiple_observations.group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the group column in the prepared multiple_observations object."
+    },
+    {
+      "path": "column_roles.multiple_observations.x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the x column in the prepared multiple_observations object."
+    },
+    {
+      "path": "column_roles.multiple_observations.y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the y column in the prepared multiple_observations object."
+    },
+    {
+      "path": "column_roles.singleton_observations.group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the group column in the prepared singleton_observations object."
+    },
+    {
+      "path": "column_roles.singleton_observations.x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the x column in the prepared singleton_observations object."
+    },
+    {
+      "path": "column_roles.singleton_observations.y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the y column in the prepared singleton_observations object."
+    },
+    {
+      "path": "input_contract.roles.all_observations.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for all_observations; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "input_contract.roles.labels.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for labels; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "input_contract.roles.multiple_observations.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for multiple_observations; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "input_contract.roles.singleton_observations.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for singleton_observations; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_overlap_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Define annotation overlap policy."
+    },
+    {
+      "path": "validation_parameters.author_decisions.data_derived_limit_rule",
+      "question": "AUTHOR_INPUT_NEEDED: Define data derived limit rule."
+    },
+    {
+      "path": "validation_parameters.author_decisions.delta_axis_roles",
+      "question": "AUTHOR_INPUT_NEEDED: Define delta axis roles."
+    },
+    {
+      "path": "validation_parameters.author_decisions.fixed_vs_dynamic_branch",
+      "question": "AUTHOR_INPUT_NEEDED: Define fixed vs dynamic branch."
+    },
+    {
+      "path": "validation_parameters.author_decisions.group_role",
+      "question": "AUTHOR_INPUT_NEEDED: Define group role."
+    },
+    {
+      "path": "validation_parameters.author_decisions.label_position_contract",
+      "question": "AUTHOR_INPUT_NEEDED: Define label position contract."
+    },
+    {
+      "path": "validation_parameters.author_decisions.mean_point_helper_contract",
+      "question": "AUTHOR_INPUT_NEEDED: Confirm the public stat_mean_point contract and required prepared columns without expanding its internals."
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_coordinate_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the prepared-input policy for missing or non-finite coordinates and any permitted omitted rows."
+    },
+    {
+      "path": "validation_parameters.author_decisions.prepared_role_identity",
+      "question": "AUTHOR_INPUT_NEEDED: Confirm each prepared object represents the declared role for one analysis target."
+    },
+    {
+      "path": "validation_parameters.author_decisions.public_text_size",
+      "question": "AUTHOR_INPUT_NEEDED: Choose the public geom_text size for the intended label measure; the source conversion cannot be ported as an unconfirmed constant."
+    },
+    {
+      "path": "validation_parameters.author_decisions.singleton_branch_contract",
+      "question": "AUTHOR_INPUT_NEEDED: Confirm that has_singletons and all prepared subsets are consistent, including reference-group singletons where applicable."
+    },
+    {
+      "path": "validation_parameters.author_decisions.uncertainty_helper_contract",
+      "question": "AUTHOR_INPUT_NEEDED: Define uncertainty helper contract."
+    }
+  ]
+}

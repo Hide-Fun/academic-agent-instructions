@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv10-22867dd2ab7965ba",
+      "canonical_step_ids": [
+        "STAT-01"
+      ],
+      "evidence_source_ids": [
+        "source-b4de4ac276fe9741"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-b4de4ac276fe9741",
+      "repository_id": "dasineura_pollination_of_smilax_insularis",
+      "repository_revision": "5ca214db90081ac89c82ffef8cce0df46752e74d",
+      "relative_path": "scripts/01_pollinator_behavior.R",
+      "content_sha256": "eae12aa140ca10428700535cd12dd27c9495a76a0425363ecb377ddb43b922d2",
+      "role": "implementation",
+      "evidence": "Lines 76-80: fit the declared model. Static source reading only; no analysis executed."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "poisson-log-fixed-effect-model-analysis",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "The audited current skill set has no callable contract for: Fit a fixed-effect Poisson log-link model to validated counts under an explicit design.",
+        "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+      ],
+      "evidence_source_ids": [
+        "source-b4de4ac276fe9741"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-6b574bcb5ea80ce9",
+      "operation_ids": [
+        "opv10-22867dd2ab7965ba"
+      ],
+      "evidence_source_ids": [
+        "source-b4de4ac276fe9741"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Fit the declared model. Follow canonical order and do not import adjacent source stages."
+    }
+  ],
+  "parameter_conflicts": []
+}

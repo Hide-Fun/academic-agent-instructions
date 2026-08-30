@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-b28ba1f5544a101b",
+      "canonical_step_ids": [
+        "VIZ-01",
+        "VIZ-02",
+        "VIZ-03",
+        "VIZ-04",
+        "VIZ-05",
+        "VIZ-06",
+        "VIZ-07",
+        "VIZ-08",
+        "VIZ-09",
+        "VIZ-10",
+        "VIZ-11",
+        "VIZ-12",
+        "VIZ-13",
+        "VIZ-14"
+      ],
+      "evidence_source_ids": [
+        "source-3f825991fd49dbce"
+      ]
+    },
+    {
+      "operation_id": "opv3-85a0205415605dd8",
+      "canonical_step_ids": [
+        "VIZ-01",
+        "VIZ-02",
+        "VIZ-03",
+        "VIZ-04",
+        "VIZ-06",
+        "VIZ-07",
+        "VIZ-08",
+        "VIZ-09",
+        "VIZ-10",
+        "VIZ-11",
+        "VIZ-12",
+        "VIZ-13",
+        "VIZ-14"
+      ],
+      "evidence_source_ids": [
+        "source-d39b358a9675711b"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-3f825991fd49dbce",
+      "repository_id": "japanese_arisaema",
+      "repository_revision": "b2d66990c231b6a177ee34d6618875f9712111a1",
+      "relative_path": "scripts/create_nmds_leader_lines_figure.R",
+      "content_sha256": "8fa916ae82907e595498eb7c37840f81d6f709f03ae8ae2e3458ccc502a15c33",
+      "role": "implementation",
+      "evidence": "Static prepared-data drawing calls and their explicit arguments at lines 229-331; upstream preparation is represented only as an input precondition."
+    },
+    {
+      "source_id": "source-d39b358a9675711b",
+      "repository_id": "japanese_arisaema",
+      "repository_revision": "b2d66990c231b6a177ee34d6618875f9712111a1",
+      "relative_path": "scripts/rerun_table425_statistical_analyses.R",
+      "content_sha256": "965a4f93822107198fee8116f803c3ba44191e4bcf7d5243e6043a9fa97f53c7",
+      "role": "implementation",
+      "evidence": "Static prepared-data drawing calls and their explicit arguments at lines 703-820; upstream preparation is represented only as an input precondition."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "nmds-group-hull-visualization",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [
+        "Prepared-data visualization without new inferential analysis."
+      ],
+      "unmatched_contracts": [
+        "No existing personal Skill has the supplied NMDS score/hull/leader data contract and exact dual-legend plot grammar; phylogeny and isotope plotting intents are not substitutes."
+      ],
+      "evidence_source_ids": [
+        "source-3f825991fd49dbce",
+        "source-d39b358a9675711b"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-f8f7684f89fd92fc",
+      "operation_ids": [
+        "op-b28ba1f5544a101b"
+      ],
+      "evidence_source_ids": [
+        "source-3f825991fd49dbce"
+      ],
+      "compatibility": "distinct_contract",
+      "applicability": "Use only when selected_drawing_variant is with_leaders and prepared leader endpoints are supplied."
+    },
+    {
+      "variant_id": "variant-317f500816006c6b",
+      "operation_ids": [
+        "opv3-85a0205415605dd8"
+      ],
+      "evidence_source_ids": [
+        "source-d39b358a9675711b"
+      ],
+      "compatibility": "distinct_contract",
+      "applicability": "Use only when selected_drawing_variant is without_leaders; no leader-line layer is added."
+    }
+  ],
+  "parameter_conflicts": []
+}

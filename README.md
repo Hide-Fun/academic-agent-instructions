@@ -6,6 +6,8 @@
 
 グローバルAGENTS、Rテンプレート、hookの詳細はstandalone HTMLの [`MANUAL.html`](MANUAL.html)、現在のSkill配布構成は [`SKILLS.md`](SKILLS.md) で確認できます。
 
+解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の66 Skill一覧を参照してください。前処理・可視化・統計を分離し、元コードと未確定条件を区別しています。
+
 ## 特徴
 
 - 主張や論文を、論理、方法、再現性、代替説明の観点から批判的に検討する。
@@ -27,6 +29,7 @@
 | [`.agents/skills/`](.agents/skills/) | 個人作成 Skill の正本。リポジトリ内利用とグローバルリンクの共通ソース |
 | [`skills.lock.json`](skills.lock.json) | 公式・第三者 standalone Skill の配布元、commit、内容ハッシュ |
 | [`SKILLS.md`](SKILLS.md) | Skillの分類、配布元、セットアップ、安全境界 |
+| [`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) | 原子的解析Skillの用途、入力契約、未確定条件、静的検証の限界 |
 | [`scripts/`](scripts/) | 配布物の検査、導入、検証、退避、ロールバックを行う OS 別スクリプト |
 | [`INSTALL.md`](INSTALL.md) | 導入条件、OS 別手順、ロールバックの詳細 |
 
@@ -120,6 +123,14 @@ bash scripts/check-global-distribution.sh
 この検査では、生成後のグローバル `AGENTS.md` が 8 KiB 以下であること、未解決のプレースホルダーや不正な相対参照がないこと、R 固有規則がグローバル配布物へ混入していないことなどを確認します。
 
 導入処理を変更した場合は、Bash 版と PowerShell 版のインターフェース、および `.agents/skills/manage-academic-agent-instructions/` の安全境界を一致させてください。Skill配布は `scripts/check-skills.sh` で個人Skill構造、lock、管理スクリプトを検査し、一時的な `CODEX_HOME` でリンクと固定Skillの退避、配置、検証、rollbackを回帰確認します。R テンプレートを変更した場合の確認項目は [`templates/research-r/README.md`](templates/research-r/README.md) にあります。
+
+原子的解析Skillだけをオフライン検証する場合は、次を実行します。
+
+```sh
+python3 -B scripts/check-atomic-analysis-skills.py --root .
+```
+
+検査対象は受入台帳に列挙したSkillに限り、仕様ファイル・検証器・最小contract testの内容hashを確認してから、その構造検査だけを実行します。既存の研究用helperや元の解析スクリプトは実行しません。この検査は `scripts/check-skills.sh` にも含まれます。
 
 ## Codex の instruction chain
 

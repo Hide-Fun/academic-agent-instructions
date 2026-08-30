@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fit beta-binomial mixed counts and contrasts"
+  short_description: "Fit beta-binomial mixed counts and contrasts"
+  default_prompt: "Use $beta-binomial-mixed-count-model-analysis when validated success/failure counts need a beta-binomial random-intercept model and its bound group comparison."

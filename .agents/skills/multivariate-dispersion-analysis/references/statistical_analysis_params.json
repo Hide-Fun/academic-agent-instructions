@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "module": "statistics",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "execution_readiness": {
+    "status": "blocked",
+    "blocked_by": [
+      "design_parameters.experimental_unit",
+      "design_parameters.replicate_structure",
+      "design_parameters.block_role",
+      "design_parameters.comparison_family",
+      "design_parameters.group_role",
+      "design_parameters.distance_role",
+      "design_parameters.dispersion_settings",
+      "design_parameters.missing_data_policy"
+    ]
+  },
+  "design_parameters": {
+    "experimental_unit": null,
+    "replicate_structure": null,
+    "block_role": null,
+    "comparison_family": null,
+    "group_role": null,
+    "distance_role": null,
+    "dispersion_settings": null,
+    "missing_data_policy": null
+  },
+  "column_roles": {
+    "sample_id": "sample_id",
+    "group": "group"
+  },
+  "input_contract": {
+    "distance_object": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "supplied compatible distance",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "analysis_ready_data": {
+      "role": "analysis_ready_data",
+      "required_columns": [
+        "sample_id",
+        "group"
+      ],
+      "unique_key": [
+        "sample_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "dispersion_object": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "betadisper object",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "dispersion_anova": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "dispersion ANOVA table",
+      "key_semantics": "Nontabular object; no row key applies."
+    }
+  },
+  "step_order": [
+    "STAT-01",
+    "STAT-02"
+  ],
+  "parameters_by_step": {
+    "STAT-01": {
+      "function": "vegan::betadisper",
+      "settings_ref": "design_parameters.dispersion_settings"
+    },
+    "STAT-02": {
+      "function": "anova"
+    }
+  },
+  "validation_parameters": {
+    "require_resolved_design": true,
+    "allow_diagnostic_model_selection": false,
+    "allow_implicit_independent_rows": false,
+    "source_defaults_expanded": false
+  },
+  "author_input_needed": [
+    {
+      "path": "design_parameters.experimental_unit",
+      "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+    },
+    {
+      "path": "design_parameters.replicate_structure",
+      "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+    },
+    {
+      "path": "design_parameters.block_role",
+      "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+    },
+    {
+      "path": "design_parameters.comparison_family",
+      "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+    },
+    {
+      "path": "design_parameters.group_role",
+      "question": "AUTHOR_INPUT_NEEDED: Identify the grouping predictor used in the supplied metadata."
+    },
+    {
+      "path": "design_parameters.distance_role",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the supplied distance geometry."
+    },
+    {
+      "path": "design_parameters.dispersion_settings",
+      "question": "AUTHOR_INPUT_NEEDED: Specify output-determining betadisper settings not explicitly supplied by the source."
+    },
+    {
+      "path": "design_parameters.missing_data_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+    }
+  ]
+}

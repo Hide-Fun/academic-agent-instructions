@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare binomial success and failure counts"
+  short_description: "Prepare binomial success and failure counts"
+  default_prompt: "Use $binomial-count-role-preparation to construct failure counts as denominator minus successes and encode grouping factors."

@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "group": "group",
+    "success": "success",
+    "successes": "successes",
+    "trials": "trials"
+  },
+  "input_contract": {
+    "binary_trials": {
+      "required_columns": [
+        "group",
+        "success"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "grouped_trials": {
+      "required_columns": [
+        "group",
+        "successes",
+        "trials"
+      ],
+      "unique_key": [
+        "group"
+      ]
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "predicate": "group in included_groups",
+      "included_groups": null
+    },
+    "PREP-02": {
+      "group_by": [
+        "group"
+      ],
+      "statistics": {
+        "successes": "sum(success)",
+        "trials": "n()"
+      },
+      "missingness_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+      },
+      "trial_unit_confirmation": {
+        "parameter_ref": "validation_parameters.input_preconditions.confirm_the_independent_trial_unit"
+      },
+      "pooling_confirmation": {
+        "parameter_ref": "validation_parameters.input_preconditions.confirm_the_pooling_policy"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "confirm_the_independent_trial_unit": null,
+      "confirm_the_pooling_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.binary_trials.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_the_independent_trial_unit",
+      "question": "AUTHOR_INPUT_NEEDED: What independent trial does one input row represent?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_the_pooling_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Is pooling all rows within each retained group scientifically justified?"
+    },
+    {
+      "path": "parameters_by_step.PREP-01.included_groups",
+      "question": "AUTHOR_INPUT_NEEDED: Which group values define the trial subset?"
+    }
+  ]
+}

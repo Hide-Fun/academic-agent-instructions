@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "module": "statistics",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "execution_readiness": {
+    "status": "blocked",
+    "blocked_by": [
+      "design_parameters.experimental_unit",
+      "design_parameters.replicate_structure",
+      "design_parameters.block_role",
+      "design_parameters.comparison_family",
+      "design_parameters.response_roles",
+      "design_parameters.cluster_semantics",
+      "design_parameters.marginal_mean_grid",
+      "design_parameters.technical_replicate_policy",
+      "design_parameters.reference_group",
+      "design_parameters.diagnostic_seed",
+      "design_parameters.diagnostic_simulations",
+      "design_parameters.contrast_extraction_policy",
+      "design_parameters.missing_data_policy",
+      "design_parameters.emm_estimation_scale",
+      "design_parameters.emm_weights",
+      "design_parameters.emm_confidence_level"
+    ]
+  },
+  "design_parameters": {
+    "experimental_unit": null,
+    "replicate_structure": null,
+    "block_role": null,
+    "comparison_family": null,
+    "response_roles": null,
+    "cluster_semantics": null,
+    "marginal_mean_grid": null,
+    "technical_replicate_policy": null,
+    "reference_group": null,
+    "diagnostic_seed": null,
+    "diagnostic_simulations": null,
+    "contrast_extraction_policy": null,
+    "missing_data_policy": null,
+    "emm_estimation_scale": null,
+    "emm_weights": null,
+    "emm_confidence_level": null
+  },
+  "column_roles": {
+    "response_id": "response_id",
+    "response": "response",
+    "group": "group",
+    "cluster": "cluster",
+    "group_count": "group_count",
+    "observation_id": "observation_id"
+  },
+  "input_contract": {
+    "analysis_ready_data": {
+      "role": "analysis_ready_data",
+      "required_columns": [
+        "response_id",
+        "response",
+        "group",
+        "cluster",
+        "observation_id"
+      ],
+      "unique_key": [
+        "response_id",
+        "observation_id"
+      ]
+    },
+    "group_counts": {
+      "required_columns": [
+        "response_id",
+        "group",
+        "group_count"
+      ],
+      "unique_key": [
+        "response_id",
+        "group"
+      ]
+    }
+  },
+  "output_contract": {
+    "fitted_model": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "response-indexed Gaussian glmmTMB models",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "simulated_residuals": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "aligned response-indexed DHARMa residuals",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "model_summary_table": {
+      "required_columns": [
+        "response_id",
+        "result_type",
+        "estimate",
+        "model_family",
+        "rows_used",
+        "group_counts"
+      ],
+      "unique_key": [
+        "response_id",
+        "result_type",
+        "term_or_group"
+      ],
+      "requested_columns": [
+        "std_error",
+        "degrees_of_freedom_or_asymptotic",
+        "confidence_low",
+        "confidence_high",
+        "scale"
+      ],
+      "source_retention": "Source EMM summaries request interval and test inference; fixed-effect tidy calls do not explicitly request intervals."
+    },
+    "contrast_table": {
+      "required_columns": [
+        "response_id",
+        "contrast",
+        "estimate",
+        "std_error",
+        "statistic",
+        "confidence_low",
+        "confidence_high",
+        "adjusted_p_value",
+        "model_family",
+        "rows_used",
+        "group_counts"
+      ],
+      "unique_key": [
+        "response_id",
+        "comparison_family_id",
+        "contrast"
+      ],
+      "requested_columns": [
+        "unadjusted_p_value",
+        "adjustment",
+        "comparison_family_id"
+      ],
+      "extraction_policy_ref": "design_parameters.contrast_extraction_policy",
+      "source_retention": "Source requests contrast intervals and tests with infer TRUE/TRUE; raw p-values and explicit family IDs require declared extraction/annotation."
+    }
+  },
+  "step_order": [
+    "STAT-01",
+    "STAT-02",
+    "STAT-03",
+    "STAT-04",
+    "STAT-05",
+    "STAT-06",
+    "STAT-07",
+    "STAT-08",
+    "STAT-09",
+    "STAT-10",
+    "STAT-11",
+    "STAT-12",
+    "STAT-13"
+  ],
+  "parameters_by_step": {
+    "STAT-01": {
+      "engine": "glmmTMB::glmmTMB",
+      "formula": "response ~ group + (1 | cluster)",
+      "family": "gaussian",
+      "iteration": "one model per declared response_id"
+    },
+    "STAT-02": {
+      "function": "emmeans::emmeans",
+      "specs": "~ group",
+      "grid_ref": "design_parameters.marginal_mean_grid",
+      "estimation_scale_ref": "design_parameters.emm_estimation_scale",
+      "weights_ref": "design_parameters.emm_weights",
+      "confidence_level_ref": "design_parameters.emm_confidence_level"
+    },
+    "STAT-03": {
+      "function": "DHARMa::simulateResiduals",
+      "seed_ref": "design_parameters.diagnostic_seed",
+      "simulation_count_ref": "design_parameters.diagnostic_simulations"
+    },
+    "STAT-04": {
+      "function": "broom.mixed::tidy",
+      "effects": "fixed",
+      "component": "cond"
+    },
+    "STAT-05": {
+      "metadata": [
+        "response_id",
+        "result_type",
+        "model_family",
+        "rows_used",
+        "group_counts"
+      ]
+    },
+    "STAT-06": {
+      "function": "summary",
+      "infer": [
+        true,
+        true
+      ],
+      "estimation_scale_ref": "design_parameters.emm_estimation_scale",
+      "weights_ref": "design_parameters.emm_weights",
+      "confidence_level_ref": "design_parameters.emm_confidence_level"
+    },
+    "STAT-07": {
+      "metadata": [
+        "response_id",
+        "result_type",
+        "model_family",
+        "rows_used",
+        "group_counts"
+      ]
+    },
+    "STAT-08": {
+      "result_types": [
+        "fixed_effect",
+        "emmean"
+      ],
+      "keys": [
+        "response_id",
+        "result_type",
+        "term_or_group"
+      ]
+    },
+    "STAT-09": {
+      "function": "pairs",
+      "adjust": "tukey",
+      "family_ref": "design_parameters.comparison_family"
+    },
+    "STAT-10": {
+      "function": "summary",
+      "infer": [
+        true,
+        true
+      ],
+      "extraction_policy_ref": "design_parameters.contrast_extraction_policy"
+    },
+    "STAT-11": {
+      "metadata": [
+        "response_id",
+        "model_family",
+        "rows_used",
+        "group_counts"
+      ]
+    },
+    "STAT-12": {
+      "function": "tibble::as_tibble"
+    },
+    "STAT-13": {
+      "keys": [
+        "response_id",
+        "comparison_family_id",
+        "contrast"
+      ]
+    }
+  },
+  "validation_parameters": {
+    "require_resolved_design": true,
+    "allow_diagnostic_model_selection": false,
+    "allow_implicit_independent_rows": false,
+    "source_defaults_expanded": false
+  },
+  "author_input_needed": [
+    {
+      "path": "design_parameters.experimental_unit",
+      "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+    },
+    {
+      "path": "design_parameters.replicate_structure",
+      "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+    },
+    {
+      "path": "design_parameters.block_role",
+      "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+    },
+    {
+      "path": "design_parameters.comparison_family",
+      "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+    },
+    {
+      "path": "design_parameters.response_roles",
+      "question": "AUTHOR_INPUT_NEEDED: Identify the nonempty set of responses represented by the supplied tables or models."
+    },
+    {
+      "path": "design_parameters.cluster_semantics",
+      "question": "AUTHOR_INPUT_NEEDED: Define the sampling or grouping role represented by the random-intercept cluster."
+    },
+    {
+      "path": "design_parameters.marginal_mean_grid",
+      "question": "AUTHOR_INPUT_NEEDED: Define the response-specific group grid for marginal means."
+    },
+    {
+      "path": "design_parameters.technical_replicate_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify how technical replicates are represented in the prepared analysis data."
+    },
+    {
+      "path": "design_parameters.reference_group",
+      "question": "AUTHOR_INPUT_NEEDED: Define the reference group or explicitly state that no reference coding is required."
+    },
+    {
+      "path": "design_parameters.diagnostic_seed",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the seed for residual simulation."
+    },
+    {
+      "path": "design_parameters.diagnostic_simulations",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the residual simulation count; the source does not explicitly set it."
+    },
+    {
+      "path": "design_parameters.contrast_extraction_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify extraction of unadjusted p-values and explicit comparison-family metadata."
+    },
+    {
+      "path": "design_parameters.missing_data_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+    },
+    {
+      "path": "design_parameters.emm_estimation_scale",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the estimation scale for the marginal means."
+    },
+    {
+      "path": "design_parameters.emm_weights",
+      "question": "AUTHOR_INPUT_NEEDED: Specify how marginal means weight the reference grid."
+    },
+    {
+      "path": "design_parameters.emm_confidence_level",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the marginal-mean confidence level."
+    }
+  ]
+}

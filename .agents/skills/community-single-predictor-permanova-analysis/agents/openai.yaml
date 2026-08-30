@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test separate Bray single-predictor effects"
+  short_description: "Test separate Bray single-predictor effects"
+  default_prompt: "Use $community-single-predictor-permanova-analysis when one prepared Bray distance needs separate single-predictor tests, not a joint multivariable model."

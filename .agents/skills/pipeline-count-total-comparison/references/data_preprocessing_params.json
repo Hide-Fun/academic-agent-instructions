@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "feature_counts": "feature_counts",
+    "sample_id": "sample_id",
+    "total_count": "total_count"
+  },
+  "input_contract": {
+    "first_count_table": {
+      "required_columns": [
+        "sample_id",
+        "feature_counts"
+      ],
+      "unique_key": null
+    },
+    "second_count_table": {
+      "required_columns": [
+        "sample_id",
+        "feature_counts"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "first_total": {
+      "required_columns": [
+        "total_count"
+      ],
+      "unique_key": []
+    },
+    "second_total": {
+      "required_columns": [
+        "total_count"
+      ],
+      "unique_key": []
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "helper": "tibble_to_matrix",
+      "row_identifier": "sample_id",
+      "helper_contract": null
+    },
+    "PREP-02": {
+      "function": "sum",
+      "scope": "all matrix entries",
+      "missingness_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+      }
+    },
+    "PREP-03": {
+      "helper": "tibble_to_matrix",
+      "row_identifier": "sample_id",
+      "helper_contract_ref": "parameters_by_step.PREP-01.helper_contract"
+    },
+    "PREP-04": {
+      "function": "sum",
+      "scope": "all matrix entries",
+      "missingness_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "matching_key": null,
+      "denominator": null,
+      "comparable_pipeline_stages": null,
+      "discordance_tolerance": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.first_count_table.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "input_contract.second_count_table.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.matching_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which sample identity makes the two supplied inputs comparable?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.denominator",
+      "question": "AUTHOR_INPUT_NEEDED: What common count denominator is intended for interpreting both totals?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.comparable_pipeline_stages",
+      "question": "AUTHOR_INPUT_NEEDED: Which equivalent processing stages do the two tables represent?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.discordance_tolerance",
+      "question": "AUTHOR_INPUT_NEEDED: What discordance tolerance would a separate downstream comparison require?"
+    },
+    {
+      "path": "parameters_by_step.PREP-01.helper_contract",
+      "question": "AUTHOR_INPUT_NEEDED: What table-to-matrix helper contract isolates numeric counts and preserves sample identities?"
+    }
+  ]
+}

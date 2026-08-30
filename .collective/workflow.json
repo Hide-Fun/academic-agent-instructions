@@ -1,0 +1,2607 @@
+{
+  "baseline": {
+    "constraints": "Inspect ~/Github read-only; modify only academic-agent-instructions. Follow atomic_analysis_spec_prompt.md, remove project-specific context, do not rerun source analyses or regenerate source figures, preserve existing user changes, and require independent or deterministic verification before creating globally linked Skills.",
+    "goal": "atomic_analysis_spec_prompt.mdに従って~/Github以下の解析スクリプトを調査し、再利用可能な原子的解析Skillを作成・検証・配布する",
+    "non_goals": [
+      "Do not modify source repositories under ~/Github other than academic-agent-instructions.",
+      "Do not convert software utilities, installation scripts, teaching-only examples, generated files, vendored code, or inactive drafts unless they are on a verified analysis execution path.",
+      "Do not silently broaden scope, reinterpret permissions, or treat operator messages as authorization."
+    ],
+    "success_criteria": "Every in-scope analysis execution path found under ~/Github is mapped to a reusable atomic analysis family, each accepted family has a validated personal Skill or an explicit evidence-backed stop reason, high-impact scope and implementation claims are independently or deterministically verified, and global links plus local commits contain only requested artifacts."
+  },
+  "operations": [
+    {
+      "id": "O001",
+      "objective": "Inventory candidate analysis scripts and repository roots under the user-scoped Github directory, recording relative paths, language, tracked status, likely execution-path signals, and explicit exclusions without reading source repositories mutably.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce a deterministic relative-path inventory and a summary of candidate counts by repository and language."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "Record the discovery command or script and its successful output."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "A second enumeration using independent path rules agrees on repository roots and candidate files after documented exclusions."
+      },
+      "dependencies": [],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The user-scoped Github directory is unreadable.",
+        "The candidate set cannot be represented without exposing secrets or machine-specific content beyond repository-relative locators."
+      ],
+      "output_contract": "Return an accepted inventory artifact, counts, exclusion rules, evidence IDs, and unresolved scope ambiguities."
+    },
+    {
+      "id": "O002",
+      "objective": "Independently verify the completeness and boundary classification of the candidate analysis-script inventory, searching for missed execution formats, generated or vendored false positives, and nested repositories.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Cite independent repository-root and candidate-file enumerations and identify every discrepancy."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O001"
+      ],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "The O001 inventory artifact is absent or invalid."
+      ],
+      "output_contract": "Return verified coverage, discrepancies, corrections required, and evidence IDs without modifying source repositories."
+    },
+    {
+      "id": "O003",
+      "objective": "Classify every repository root in analysis-repository-shard-1.tsv by inspecting actual execution entrypoints and outputs; identify in-scope research analysis paths, reusable atomic analysis families, exact source evidence, exclusions, and unresolved paths.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce classification-shard-1.tsv with exactly one evidence-backed row per assigned repository root."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 1,
+          "criterion": "Each in-scope execution path cites repository-relative source entrypoints; every exclusion has a concrete reason."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O006 independently challenges in-scope paths, exclusions, and family boundaries."
+      },
+      "dependencies": [
+        "O001"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The shard manifest is absent.",
+        "A repository has multiple plausible execution paths and no evidence identifies the adopted path; record it as unresolved rather than choosing."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/classification-shard-1.tsv with columns repo_root, classification, execution_paths, analysis_families, evidence, exclusion_reason, unresolved; return evidence and claim proposals."
+    },
+    {
+      "id": "O004",
+      "objective": "Classify every repository root in analysis-repository-shard-2.tsv by inspecting actual execution entrypoints and outputs; identify in-scope research analysis paths, reusable atomic analysis families, exact source evidence, exclusions, and unresolved paths.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce classification-shard-2.tsv with exactly one evidence-backed row per assigned repository root."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 1,
+          "criterion": "Each in-scope execution path cites repository-relative source entrypoints; every exclusion has a concrete reason."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O006 independently challenges in-scope paths, exclusions, and family boundaries."
+      },
+      "dependencies": [
+        "O001"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The shard manifest is absent.",
+        "A repository has multiple plausible execution paths and no evidence identifies the adopted path; record it as unresolved rather than choosing."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/classification-shard-2.tsv with columns repo_root, classification, execution_paths, analysis_families, evidence, exclusion_reason, unresolved; return evidence and claim proposals."
+    },
+    {
+      "id": "O005",
+      "objective": "Classify every repository root in analysis-repository-shard-3.tsv by inspecting actual execution entrypoints and outputs; identify in-scope research analysis paths, reusable atomic analysis families, exact source evidence, exclusions, and unresolved paths.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce classification-shard-3.tsv with exactly one evidence-backed row per assigned repository root."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 1,
+          "criterion": "Each in-scope execution path cites repository-relative source entrypoints; every exclusion has a concrete reason."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O006 independently challenges in-scope paths, exclusions, and family boundaries."
+      },
+      "dependencies": [
+        "O001"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The shard manifest is absent.",
+        "A repository has multiple plausible execution paths and no evidence identifies the adopted path; record it as unresolved rather than choosing."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/classification-shard-3.tsv with columns repo_root, classification, execution_paths, analysis_families, evidence, exclusion_reason, unresolved; return evidence and claim proposals."
+    },
+    {
+      "id": "O006",
+      "objective": "Independently challenge and merge the three repository classifications, checking every row, resolving discrepancies against source entrypoints, and producing a complete accepted map of in-scope execution paths and exclusions.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce a merged classification with one row per inventory repository and explicit verification status."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Reinspect source evidence for all in-scope rows and a risk-based sample of exclusions, documenting discrepancies."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Merged row keys exactly equal the union of the three shard manifests and contain no duplicate repository roots."
+      },
+      "dependencies": [
+        "O002",
+        "O003",
+        "O004",
+        "O005",
+        "O008"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A shard classification is missing or structurally invalid.",
+        "High-impact discrepancies cannot be resolved from available source evidence; retain them as unresolved."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/analysis-execution-path-map.tsv and a discrepancy report; return verified claims, evidence, and unresolved scope gaps."
+    },
+    {
+      "id": "O007",
+      "objective": "Derive a scalable Skill packaging contract from atomic_analysis_spec_prompt.md and the existing isotope Skills, defining when analysis paths share one reusable family, which six specification references each family must expose, how blocked author decisions are represented, and what deterministic validation every generated Skill must pass.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce a packaging contract that maps every atomic prompt requirement to a Skill artifact or validation rule."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Cite the atomic specification and at least two existing isotope Skill structures or tests."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "A validator can check required files, MD/JSON step parity, module boundaries, author-input null paths, and project-context leakage."
+      },
+      "dependencies": [
+        "O001"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The atomic specification or existing isotope examples are unreadable.",
+        "A packaging decision would require inventing scientific parameters not present in source evidence."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/skill-packaging-contract.md with naming, structure, clustering, blocked-state, validation, and overlap-reuse rules; return evidence and claim proposals."
+    },
+    {
+      "id": "O008",
+      "objective": "Reconcile the candidate inventory against O002's independent challenge by adding omitted PowerShell scripts, removing stale paths, separating generated and vendored boundaries, and excluding environment-derived pseudo repositories without losing portable provenance.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce a corrected immutable v2 inventory and summary with explicit boundary_class values and current relative paths."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "Independent os.walk and rg enumerations agree after the declared format and boundary rules."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "The corrected inventory has no stale paths, includes all tracked PowerShell candidates, excludes environment pseudo roots, and assigns generated or vendored boundary classes deterministically."
+      },
+      "dependencies": [
+        "O002"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "O002 discrepancy evidence is unavailable.",
+        "A boundary cannot be decided from deterministic path, repository, or tracking evidence; retain it as unresolved rather than guessing."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/analysis-script-inventory-v2.tsv and analysis-script-inventory-summary-v2.md; return correction counts, evidence, and remaining ambiguous boundaries."
+    },
+    {
+      "id": "O009",
+      "objective": "Normalize the verified execution-path map into a reusable analysis-family catalog, collapsing lexical synonyms and copied workflows, preserving materially different statistical designs, and mapping each family to an existing Skill, a new Skill, or an explicit evidence-backed blocked state.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce a catalog whose source rows cover every verified in-scope execution path exactly once through an explicit family mapping."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Each reuse or merge decision cites source execution-path evidence and the relevant existing Skill or packaging rule."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O010 independently challenges completeness, false merges, duplicate Skills, and unsupported scientific assumptions."
+      },
+      "dependencies": [
+        "O006",
+        "O007",
+        "O011",
+        "O013",
+        "O014"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The execution-path map or packaging contract is absent or invalid.",
+        "Scientific designs differ materially but available evidence cannot justify merging; keep separate or blocked rather than guessing."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/analysis-family-catalog.tsv and analysis-family-catalog-summary.md with source coverage, canonical family, module scope, existing-Skill overlap, action, evidence, and unresolved author inputs."
+    },
+    {
+      "id": "O010",
+      "objective": "Independently verify the analysis-family catalog, challenging every proposed new or reused Skill boundary and a risk-based sample of exclusions, with particular attention to statistical design, unit-of-analysis ambiguity, and source coverage.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Trace each high-impact family decision to source entrypoints and the atomic packaging contract."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O009"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "The family catalog is absent or structurally invalid."
+      ],
+      "output_contract": "Return confirmed mappings, contradicted merges, evidence-backed but unverified decisions, unresolved author inputs, and exact catalog corrections required before implementation."
+    },
+    {
+      "id": "O011",
+      "objective": "Produce a preliminary normalization of raw analysis-family labels across the three validated shards, identifying lexical synonyms, obvious copied workflows, existing-Skill overlaps, and high-risk labels that must remain separate pending source-level review.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Map every distinct non-empty raw family label exactly once to a proposed canonical label or an explicit review-required state."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Raw family keys equal the distinct union from the three shard artifacts, with no duplicate keys or missing labels."
+      },
+      "dependencies": [
+        "O003",
+        "O004",
+        "O005"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A shard artifact is missing or structurally invalid.",
+        "A proposed merge would collapse materially different statistical designs; flag it for source review instead."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/analysis-family-alias-proposals.tsv with raw_family, source_count, proposed_family, merge_basis, existing_skill_candidate, and risk_flags; return counts and unresolved clusters."
+    },
+    {
+      "id": "O012",
+      "objective": "Implement and test the deterministic offline validator template required by the Skill packaging contract so every generated analysis Skill can enforce structure, step parity, module boundaries, structured unknowns, statistical blocked states, portable provenance, and context-leakage rules.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Provide a standard-library validator that can run as a repository tool or be copied verbatim into a Skill as scripts/quick_validate.py."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "Unit tests cover a valid minimal package and representative failures for parity, unknown-null mapping, blocked statistics, provenance, and context leakage."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Repeated validation of the same fixture produces the same sorted diagnostics and exit status without network or source-analysis execution."
+      },
+      "dependencies": [
+        "O007"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The packaging contract is missing or internally inconsistent.",
+        "A semantic invariant cannot be checked mechanically; report it as semantic-review-only instead of encoding an unsound regex claim."
+      ],
+      "output_contract": "Create scripts/atomic-analysis-skill-validator.py and scripts/tests/test_atomic_analysis_skill_validator.py; return covered rules, known semantic limits, test results, and evidence proposals."
+    },
+    {
+      "id": "O013",
+      "objective": "Audit existing repository-backed personal Skills against the packaging contract's five reuse criteria for the discovered analysis families, identifying exact reuse, safe extension candidates, false-positive overlaps, and contract gaps without modifying any Skill.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce an evidence-backed audit covering every existing Skill candidate named by O011 and any additional direct description overlap."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Every audited decision records all five reuse criteria, a valid decision vocabulary, and source-relative Skill evidence."
+      },
+      "dependencies": [
+        "O007",
+        "O011"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A candidate Skill is absent or unreadable.",
+        "Coverage cannot be established from its current contract; classify as not_reusable or extension_review rather than assuming."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/existing-skill-reuse-audit.tsv with family cluster, existing Skill, five criterion results, decision, evidence, and required extension; return reuse counts and high-impact gaps."
+    },
+    {
+      "id": "O014",
+      "objective": "Create a portable content-provenance index for every provisional in-scope execution-path file, resolving inconsistent shard path forms to repository-relative locators and recording immutable content hashes, confirmed repository revisions, tracked state, and O008 boundary class without copying source content.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Index every distinct provisional in-scope path that exists, and explicitly record missing or ambiguous locators instead of dropping them."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Each existing file hash recomputes exactly, every locator is repository-relative and traversal-free, and full Git revisions are used only when confirmed."
+      },
+      "dependencies": [
+        "O003",
+        "O004",
+        "O005",
+        "O008"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A path resolves to multiple source files; retain an ambiguous record rather than selecting by mtime or discovery order.",
+        "Reading a source file would expose a secret-like value; hash the file without embedding content and flag the locator for review."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/analysis-source-provenance-index.tsv with repo_root, relative_path, locator_status, repository_revision, content_sha256, tracked_state, boundary_class, and source_rows; return counts and unresolved locators."
+    },
+    {
+      "id": "O015",
+      "objective": "Implement and test a deterministic manifest-driven scaffold generator for atomic-analysis Skills, formatting SKILL routing, UI metadata, six module references, provenance, package-local validation, and contract tests without inventing scientific content.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Provide a generator that accepts only explicit family/module content and emits the required package deterministically."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "Tests generate a minimal synthetic Skill twice, prove byte-identical manifests, and pass the O012 validator."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Identical normalized manifests produce identical package trees; missing scientific or contract fields fail instead of being guessed."
+      },
+      "dependencies": [
+        "O007",
+        "O012"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The generator would need to infer a model, plot layer, comparison family, experimental unit, or other scientific parameter; require it explicitly in the manifest.",
+        "An output directory already contains non-generated user files; refuse to overwrite."
+      ],
+      "output_contract": "Create scripts/generate-atomic-analysis-skill.py and scripts/tests/test_generate_atomic_analysis_skill.py; return manifest schema, overwrite safety, deterministic hash results, tests, and evidence proposals."
+    },
+    {
+      "id": "O016",
+      "objective": "Independently audit every catalog family containing a STAT module against source formulas and study-design evidence, challenging model-family merges, repeated or blocked structure, experimental-unit assumptions, comparison families, and readiness requirements.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Each required correction cites the catalog row and independent source formula or design locator."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O009"
+      ],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "A design decision cannot be established statically; require a blocked null rather than selecting a model branch."
+      ],
+      "output_contract": "Return per-family confirmed, contradicted, and unresolved statistical boundaries; exact author-input and blocked-state corrections; evidence locators; and an overall disposition without modifying files."
+    },
+    {
+      "id": "O017",
+      "objective": "Independently audit catalog families without a STAT module and all reuse decisions, challenging preprocessing and visualization merges, source-specific I/O families, tree-rendering grammars, and atomic-prompt context-removal boundaries.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Each required correction cites independent source operations and the relevant atomic-prompt or reuse-contract boundary."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O009"
+      ],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "A plot or preprocessing grammar cannot be distinguished statically; mark source review rather than merging by label."
+      ],
+      "output_contract": "Return confirmed, contradicted, redundant, and unresolved PREP/VIZ/reuse boundaries; exact corrections and evidence; and an overall disposition without modifying files."
+    },
+    {
+      "id": "O018",
+      "objective": "Reconstruct operation-level source provenance and corrected family assignments for initial canonical families whose names sort from accession through fungal, mapping every assigned source_unit to the exact implementing file block instead of repository-wide execution paths.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce exactly one primary mapping row per assigned source_unit, plus explicit rows for source-supported missing entrypoints or exclusions."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Every accepted mapping records a repository-relative file and a narrow line range or an explicit whole-file justification."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Assigned source_unit keys equal the accession-through-fungal catalog partition exactly; paths exist, line bounds are valid, and content hashes match the provenance index or an explicitly added locator."
+      },
+      "dependencies": [
+        "O009",
+        "O013",
+        "O014",
+        "O017"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The O010, O016, or O017 audit artifact is missing.",
+        "A source_unit cannot be tied to a unique implementation block; record it as unresolved rather than inheriting all repository paths.",
+        "A family correction would require executing an analysis or inferring an unstated scientific parameter."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/operation-source-map-a-f.tsv with source_unit, initial_family, proposed_family, disposition, module, repo_root, relative_path, line_start, line_end, operation_summary, source_confirmed_parameters, author_input_needed, and evidence_note; return split, merge, exclusion, and unresolved counts."
+    },
+    {
+      "id": "O019",
+      "objective": "Reconstruct operation-level source provenance and corrected family assignments for initial canonical families whose names sort from gamma through pollinator, mapping every assigned source_unit to the exact implementing file block instead of repository-wide execution paths.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce exactly one primary mapping row per assigned source_unit, plus explicit rows for source-supported missing entrypoints or exclusions."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Every accepted mapping records a repository-relative file and a narrow line range or an explicit whole-file justification."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Assigned source_unit keys equal the gamma-through-pollinator catalog partition exactly; paths exist, line bounds are valid, and content hashes match the provenance index or an explicitly added locator."
+      },
+      "dependencies": [
+        "O009",
+        "O013",
+        "O014",
+        "O017"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The O010, O016, or O017 audit artifact is missing.",
+        "A source_unit cannot be tied to a unique implementation block; record it as unresolved rather than inheriting all repository paths.",
+        "A family correction would require executing an analysis or inferring an unstated scientific parameter."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/operation-source-map-g-p.tsv with source_unit, initial_family, proposed_family, disposition, module, repo_root, relative_path, line_start, line_end, operation_summary, source_confirmed_parameters, author_input_needed, and evidence_note; return split, merge, exclusion, and unresolved counts."
+    },
+    {
+      "id": "O020",
+      "objective": "Reconstruct operation-level source provenance and corrected family assignments for initial canonical families whose names sort from red-list through transcriptome, mapping every assigned source_unit to exact implementing file blocks and adding the source-supported orthology entrypoints omitted from the initial provenance index.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce exactly one primary mapping row per assigned source_unit, plus explicit rows for source-supported missing entrypoints or exclusions."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Every accepted mapping records a repository-relative file and a narrow line range or an explicit whole-file justification."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Assigned source_unit keys equal the red-list-through-transcriptome catalog partition exactly; paths exist, line bounds are valid, and omitted orthology locators receive recomputable hashes."
+      },
+      "dependencies": [
+        "O009",
+        "O013",
+        "O014",
+        "O017"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The O010, O016, or O017 audit artifact is missing.",
+        "A source_unit cannot be tied to a unique implementation block; record it as unresolved rather than inheriting all repository paths.",
+        "A family correction would require executing an analysis or inferring an unstated scientific parameter."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/operation-source-map-r-z.tsv with source_unit, initial_family, proposed_family, disposition, module, repo_root, relative_path, line_start, line_end, operation_summary, source_confirmed_parameters, author_input_needed, and evidence_note; return split, merge, exclusion, and unresolved counts."
+    },
+    {
+      "id": "O021",
+      "objective": "Merge the three operation-level source maps, apply the independent catalog and module-audit corrections, and produce a reconciled canonical family catalog whose source blocks, family boundaries, reuse actions, readiness states, and excluded or unresolved sources are explicit.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce a reconciled catalog and a machine-readable operation-level provenance index without repository-wide path fan-out."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves source-unit partition coverage, valid paths and line bounds, stable family actions, and no leakage from unresolved repositories."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O022 independently challenges every split, merge, removal, reuse, author-input, and readiness decision against source blocks and all three audit reports."
+      },
+      "dependencies": [
+        "O018",
+        "O019",
+        "O020"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "Any mapping shard is structurally invalid or does not cover its assigned source-unit partition.",
+        "A high-impact audit contradiction cannot be resolved from static source evidence; retain a blocked or unresolved family rather than generating it.",
+        "A reconciled family requires inventing a scientific parameter or treating I/O format as its semantic identity."
+      ],
+      "output_contract": "Write .collective/artifacts/accepted/analysis-family-catalog-v2.tsv, analysis-operation-provenance.tsv, and analysis-family-catalog-v2-summary.md plus a deterministic validator; return create, reuse, blocked, excluded, and unresolved counts."
+    },
+    {
+      "id": "O022",
+      "objective": "Independently verify the reconciled catalog and operation-level provenance, searching for false merges, redundant splits, missing source blocks, unsupported source-confirmed values, unblocked design unknowns, and incorrect existing-Skill reuse before any package generation.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Every contradiction cites a reconciled catalog row and the exact static source block or packaging rule it violates."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "Re-run the reconciled catalog validator and report its exact result independently."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O021"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "The reconciled artifacts or validator are missing.",
+        "Any high-impact semantic contradiction remains; reject generation and return exact corrections."
+      ],
+      "output_contract": "Return verified, contradicted, evidence-backed-unverified, excluded, and unresolved decisions; an overall generate-or-reconcile disposition; and exact evidence without modifying files."
+    },
+    {
+      "id": "O023",
+      "objective": "Independently challenge the three operation-source maps before catalog synthesis, focusing on cross-partition family collisions, remaining false merges or redundant splits, semicolon-valued pseudo-families, incorrect reuse routing, and operation summaries that do not support the proposed family.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Every required correction cites map rows and exact static source blocks or an accepted audit rule."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O018",
+        "O019",
+        "O020"
+      ],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "A proposed correction cannot be established from static sources; retain it as an explicit challenge for O022 rather than choosing."
+      ],
+      "output_contract": "Return a prioritized correction list for O021, a list of source-backed families safe to aggregate, unresolved semantic collisions, and exact evidence without modifying files."
+    },
+    {
+      "id": "O024",
+      "objective": "Reconcile every O022 contradiction against exact static source blocks and the actual skill-packaging-contract.md, producing a generation-safe catalog v3 and operation provenance v3 without executing analyses or broadening existing-Skill contracts.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce revised catalog and provenance artifacts plus a correction ledger covering every O022 contradiction."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves coverage, source locators and hashes, action consistency, and isolation of unsupported rows."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O025 independently checks every correction and challenges remaining reuse, family-boundary, module, readiness, and locator claims against static sources and the correct packaging contract."
+      },
+      "dependencies": [
+        "O021"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A contradicted row cannot be tied to an exact source block; retain it as unresolved rather than guessing.",
+        "An existing Skill does not satisfy all five reuse conditions; split the supported component or create a new family rather than broadening reuse.",
+        "A correction would require executing an original analysis or inventing a scientific parameter."
+      ],
+      "output_contract": "Write analysis-family-catalog-v3.tsv, analysis-operation-provenance-v3.tsv, analysis-family-catalog-v3-summary.md, analysis-family-catalog-v3-corrections.md, and a deterministic validator under .collective/artifacts/accepted; report revised action, readiness, excluded, and unresolved counts."
+    },
+    {
+      "id": "O025",
+      "objective": "Independently verify catalog v3 and provenance v3 before manifest authoring, checking all O022 corrections plus any new family split, locator, module, readiness, or existing-Skill reuse decision against static source evidence and the correct packaging contract.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 2,
+          "criterion": "Every contradiction cites exact v3 rows, source file lines, existing-Skill contract lines when applicable, and the violated packaging rule."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "Run the v3 validator and report its exact deterministic result."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O024"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any high-impact semantic contradiction remains; reject manifest authoring and return exact corrections.",
+        "The v3 validator or correction ledger is missing or inconsistent."
+      ],
+      "output_contract": "Return confirmed, contradicted, evidence-backed-unverified, excluded, and unresolved decisions plus an explicit AUTHOR_MANIFESTS or RECONCILE disposition without modifying files."
+    },
+    {
+      "id": "O026",
+      "objective": "Harden the atomic manifest compiler and package validator before batch authoring by adding schema/version and evidence binding, operation-to-step coverage, provenance-ID linkage, cross-module handoff completeness, deterministic batch checks, and representative negative contract tests without adding scientific content.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Unit tests cover valid manifests and representative failures for unknowns, blocked STAT, handoff contracts, provenance references, unsafe context values, target collisions, and deterministic double generation."
+        },
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "The compiler and validator expose a deterministic manifest-check and batch acceptance path without inferring family semantics."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "All compiler/validator tests pass twice, Python syntax checks pass, generated negative fixtures fail for the expected rule, and no original analysis is executed."
+      },
+      "dependencies": [
+        "O007",
+        "O012",
+        "O015"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A proposed check would require natural-language semantic inference rather than a mechanical invariant.",
+        "A schema change would invalidate existing generated-package contracts without an explicit compatibility path.",
+        "A test would execute a source analysis, model, plot, pipeline, or network request."
+      ],
+      "output_contract": "Update scripts/generate-atomic-analysis-skill.py, scripts/atomic-analysis-skill-validator.py, and their unit tests; add only the minimal deterministic batch/check helper needed; return exact test results and remaining semantic-review limits."
+    },
+    {
+      "id": "O027",
+      "objective": "Author explicit schema-1.1 manifests for every PREP-only create_new family in the independently accepted v11 catalog, with precise atomic transformations, semantic input/output roles, source-supported parameters and unresolved author decisions.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce exactly one explicit manifest for every assigned accepted v11 create_new family and no unassigned family."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "Every assigned manifest passes --check-manifest and operation-to-step/source coverage checks."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O031 independently challenges canonical steps, source-normalized parameters, blocked decisions, and module boundaries before generation."
+      },
+      "dependencies": [
+        "O052",
+        "O026",
+        "O037",
+        "O040"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A canonical step order or scientific setting cannot be established statically; encode the exact null author decision and stop condition rather than guessing.",
+        "A family still depends on a blocked, excluded, or reuse-only operation row.",
+        "A source value contains project, path, output-format, or display-device context that cannot be semantically normalized."
+      ],
+      "output_contract": "Write only PREP-only assigned manifests under .collective/artifacts/accepted/atomic-analysis-manifests/ and a separate preprocessing review-roster shard; do not edit the shared roster or create Skill packages."
+    },
+    {
+      "id": "O028",
+      "objective": "Author explicit schema-1.1 manifests for every STAT-only create_new family in the independently accepted v11 catalog, preserving separate model, diagnostic and contrast steps and blocking all unresolved scientific design decisions.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce exactly one explicit manifest for every assigned accepted v11 create_new family and no unassigned family."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "Every assigned manifest passes --check-manifest and operation-to-step/source coverage checks."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O031 independently challenges canonical steps, source-normalized parameters, blocked decisions, and module boundaries before generation."
+      },
+      "dependencies": [
+        "O052",
+        "O026",
+        "O037",
+        "O040"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A canonical step order or scientific setting cannot be established statically; encode the exact null author decision and stop condition rather than guessing.",
+        "A family still depends on a blocked, excluded, or reuse-only operation row.",
+        "A source value contains project, path, output-format, or display-device context that cannot be semantically normalized."
+      ],
+      "output_contract": "Write only STAT-only assigned manifests under .collective/artifacts/accepted/atomic-analysis-manifests/ and a separate statistics review-roster shard; do not edit the shared roster or create Skill packages."
+    },
+    {
+      "id": "O029",
+      "objective": "Author explicit schema-1.1 manifests for every VIZ-only create_new family in the independently accepted v11 catalog, preserving the ordered prepared-data plot grammar without importing preprocessing, inference, saving or local display context.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce exactly one explicit manifest for every assigned accepted v11 create_new family and no unassigned family."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "Every assigned manifest passes --check-manifest and operation-to-step/source coverage checks."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O031 independently challenges canonical steps, source-normalized parameters, blocked decisions, and module boundaries before generation."
+      },
+      "dependencies": [
+        "O052",
+        "O026",
+        "O037",
+        "O040"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A canonical step order or scientific setting cannot be established statically; encode the exact null author decision and stop condition rather than guessing.",
+        "A family still depends on a blocked, excluded, or reuse-only operation row.",
+        "A source value contains project, path, output-format, or display-device context that cannot be semantically normalized."
+      ],
+      "output_contract": "Write only VIZ-only assigned manifests under .collective/artifacts/accepted/atomic-analysis-manifests/ and a separate visualization review-roster shard; do not edit the shared roster or create Skill packages."
+    },
+    {
+      "id": "O030",
+      "objective": "Mechanically bind the three independently reviewed manifest shards to accepted v12 catalog/provenance/O079 verification, prove exact equality with the unchanged66 create_new family set, run every manifest check plus semantic lint, and emit deterministic manifest inventory and review statistics without promoting Skill packages.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Prove exact family-set equality and successful schema/package-render validation for every manifest."
+        },
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce the deterministic batch manifest and inventory with fixed v12 catalog/provenance, packaging contract, and O079 verification hashes; prove all nonbinding manifest content remains accepted."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O031 independently reviews all high-risk manifests and deterministic invariants before package generation."
+      },
+      "dependencies": [
+        "O027",
+        "O028",
+        "O029",
+        "O058",
+        "O066",
+        "O067",
+        "O070",
+        "O071",
+      "O072",
+      "O074",
+      "O075",
+      "O078",
+      "O079"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "Any create_new family is absent, duplicated, unbound, or has a manifest-name mismatch.",
+        "Any manifest check fails or cites a blocked/excluded provenance operation.",
+        "Shard reports disagree on a family boundary or canonical operation sequence."
+      ],
+      "output_contract": "Write atomic-analysis-skill-batch.json, atomic-analysis-manifest-inventory.tsv, and atomic-analysis-manifest-summary.md under .collective/artifacts/accepted."
+    },
+    {
+      "id": "O031",
+      "objective": "Independently audit the final mechanically bound manifest batch before package generation, proving content identity with O073/O076/O079 accepted source reviews and exact family/provenance/roster/hash closure; revisit source only where changed evidence or a new contradiction requires it.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 3,
+          "criterion": "Bind O073/O076/O079 source review evidence to the final content by digest parity; any new semantic contradiction cites exact fields, operation IDs and source or contract lines."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 2,
+          "criterion": "Re-run complete family equality, hash bindings, roster closure and in-memory manifest/semantic validation independently, without temporary rendering or source analysis."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O030",
+        "O073",
+        "O076"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any unsupported scientific setting, false step order, unblocked critical unknown, or context leak remains; reject package generation with exact corrections."
+      ],
+      "output_contract": "Return confirmed, contradicted, evidence-backed-unverified, and unresolved manifest findings plus an explicit GENERATE_PACKAGES or RECONCILE_MANIFESTS disposition."
+    },
+    {
+      "id": "O032",
+      "objective": "Generate and promote every accepted create_new atomic Skill package from the independently verified manifest batch, using two-root byte-equivalence checks and collision-safe no-overwrite while leaving every pre-existing Skill untouched.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce one package per accepted create_new family plus acceptance index and report with tree hashes."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Two-root trees are byte-identical and every package-local plus generic Skill validator passes without source analysis execution."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Package set equals the accepted manifest set, no pre-existing Skill is overwritten, all contract tests pass, and a second generation in isolated roots is identical."
+      },
+      "dependencies": [
+        "O031"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "Any target Skill directory already exists or appears during generation.",
+        "Any package or generic validator fails.",
+        "The two generated roots differ byte-for-byte or a package tree hash is absent."
+      ],
+      "output_contract": "Create accepted Skill directories under .agents/skills without overwriting existing Skills; write acceptance index/report under .collective/artifacts/accepted; return counts, blocked states, author inputs, hashes, and validation results."
+    },
+    {
+      "id": "O033",
+      "objective": "Reconcile every O025 v3 contradiction into catalog and provenance v4, removing unsupported reuse and epsilon/distance claims, correcting module splits and plot grammar, retaining all result-affecting simulation settings, and isolating any source block that still cannot support its claimed operation.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce catalog/provenance v4 and a complete correction ledger covering every O025 contradiction."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves primary/synthetic/split coverage, locators, hashes, action parity, and isolation of unresolved facts."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O034 independently verifies all v4 corrections and searches for remaining high-impact semantic contradictions before manifest authoring."
+      },
+      "dependencies": [
+        "O024"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A contradicted operation has no exact supporting source block; retain it as blocked_unresolved instead of guessing.",
+        "A reuse decision fails any packaging criterion; create a separate reviewed family or remove reuse.",
+        "A correction requires executing original analysis code or inferring an unstated parameter."
+      ],
+      "output_contract": "Write analysis-family-catalog-v4.tsv, analysis-operation-provenance-v4.tsv, analysis-family-catalog-v4-summary.md, analysis-family-catalog-v4-corrections.md, and validate-analysis-family-catalog-v4.py under .collective/artifacts/accepted."
+    },
+    {
+      "id": "O034",
+      "objective": "Independently verify catalog/provenance v4 and the complete v4 correction ledger before manifest authoring, checking every O025 contradiction plus any changed family, readiness, module, locator, source setting, or reuse action against static sources and the packaging contract.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 3,
+          "criterion": "Every contradiction cites the v4 row, exact source lines, and the violated packaging rule."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "Run the v4 validator and report its exact deterministic output."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O033"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any high-impact contradiction remains; reject authoring and return exact static corrections.",
+        "The v4 validator, correction ledger, or bound source artifact is missing."
+      ],
+      "output_contract": "Return confirmed, contradicted, evidence-backed-unverified, excluded, and unresolved findings plus exactly AUTHOR_MANIFESTS or RECONCILE."
+    },
+    {
+      "id": "O035",
+      "objective": "Reconcile every O034 v4 contradiction into catalog and provenance v5, correcting the eight cited atomicity, summary, module-boundary, duplicate-lineage, and excluded-row isolation defects, and conservatively blocking any source block whose meaning cannot be established statically.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce catalog/provenance v5 plus a complete v4-to-v5 correction ledger covering every O034 contradiction."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves primary/synthetic/split coverage, exact source locators and hashes, action and readiness parity, duplicate-lineage handling, and both blocked and excluded fact isolation."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O036 independently verifies every v5 correction and searches for remaining high-impact semantic contradictions before manifest authoring."
+      },
+      "dependencies": [
+        "O033"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A contradicted operation has no exact supporting source block; retain it as blocked_unresolved instead of guessing.",
+        "A split would invent a scientific operation or parameter not present in the cited source block.",
+        "A correction requires executing an original analysis, model, plot, pipeline, download, or network operation."
+      ],
+      "output_contract": "Write analysis-family-catalog-v5.tsv, analysis-operation-provenance-v5.tsv, analysis-family-catalog-v5-summary.md, analysis-family-catalog-v5-corrections.md, and validate-analysis-family-catalog-v5.py under .collective/artifacts/accepted."
+    },
+    {
+      "id": "O036",
+      "objective": "Independently verify catalog/provenance v5 and the complete v5 correction ledger before manifest authoring, checking every O034 contradiction plus all changed families, readiness values, module assignments, source locators, normalized settings, duplicate lineages, excluded rows, and reuse decisions against static sources and the packaging contract.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 3,
+          "criterion": "Every contradiction cites the v5 row, exact source lines, and the violated packaging rule."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "Run the v5 validator and report its exact deterministic output."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O035"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any high-impact contradiction remains; reject authoring and return exact static corrections.",
+        "The v5 validator, correction ledger, or bound source artifact is missing."
+      ],
+      "output_contract": "Return confirmed, contradicted, evidence-backed-unverified, excluded, and unresolved findings plus exactly AUTHOR_MANIFESTS or RECONCILE."
+    },
+    {
+      "id": "O037",
+      "objective": "Implement and test a deterministic schema-1.1 manifest scaffold author that binds supplied catalog, provenance, packaging-contract, and verification artifacts, verifies source locators and operation membership, emits review rosters, and leaves semantic step consolidation, module contracts, context normalization, and design decisions visibly review-required rather than inventing them.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Provide a reusable manifest-scaffold author that refuses target collisions and produces deterministic schema-1.1 drafts plus an explicit semantic-review roster."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Tests cover deterministic output, complete create_new family and operation coverage, actual binding hashes, source path/hash/line validation, collision refusal, blocked STAT author-input shape, and unsafe-context review surfacing."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Unit tests pass twice, Python syntax checks pass, and generated fixtures contain no inferred scientific values or executed source analyses."
+      },
+      "dependencies": [
+        "O007",
+        "O026"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A field cannot be derived mechanically without interpreting scientific meaning; emit an explicit review item instead of inferring it.",
+        "A target manifest path already exists.",
+        "A source locator, content hash, line bound, action, family, or operation join does not match the supplied artifacts."
+      ],
+      "output_contract": "Create scripts/author-atomic-analysis-manifests.py and its focused unit tests; do not author accepted production manifests or Skill packages in this operation."
+    },
+    {
+      "id": "O038",
+      "objective": "Reconcile every O036 v5 contradiction into catalog and provenance v6, removing incomplete or overlapping operation variants, narrowing mixed I/O locators, deleting unsupported author questions, and adding a complete one-row-per-family five-gate existing-Skill reuse audit before manifest authoring.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce catalog/provenance v6, a complete correction ledger, and a deterministic all-family five-gate reuse audit with exact existing-Skill evidence."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves source coverage and hashes, exact atomic locators, action/readiness parity, blocked/excluded isolation, and reuse-audit equality with the complete create-new family set."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O039 independently verifies every v6 correction, the full reuse audit, and remaining high-impact family boundaries before manifest authoring."
+      },
+      "dependencies": [
+        "O035"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "An operation cannot be bounded to one complete static source transformation; isolate it as blocked_unresolved instead of guessing.",
+        "An existing Skill cannot be compared from its current contract; record the evidence limit and do not claim a five-gate pass.",
+        "A correction requires executing source analysis, model, plot, pipeline, download, network, or generated outputs."
+      ],
+      "output_contract": "Write analysis-family-catalog-v6.tsv, analysis-operation-provenance-v6.tsv, analysis-family-catalog-v6-summary.md, analysis-family-catalog-v6-corrections.md, existing-skill-reuse-audit-v6.tsv, and validate-analysis-family-catalog-v6.py under .collective/artifacts/accepted."
+    },
+    {
+      "id": "O039",
+      "objective": "Independently verify catalog/provenance v6, every O036 correction, and the complete five-gate existing-Skill reuse audit against exact static source blocks, current personal Skill contracts, and the packaging contract before manifest authoring.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 4,
+          "criterion": "Every contradiction cites the v6 row, exact source or existing-Skill contract lines, and the violated packaging rule."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "Run the v6 validator and report its exact deterministic output."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O038"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any high-impact atomicity, locator, author-input, module, readiness, or reuse contradiction remains; reject authoring and return exact static corrections.",
+        "The v6 validator, correction ledger, reuse audit, or bound source artifact is missing."
+      ],
+      "output_contract": "Return confirmed, contradicted, evidence-backed-unverified, excluded, and unresolved findings plus exactly AUTHOR_MANIFESTS or RECONCILE."
+    },
+    {
+      "id": "O041",
+      "objective": "Reconcile every O039 v6 contradiction into catalog and provenance v7 by correcting the accession-label reuse rationale, blocking the non-operational matrix-constant row, removing inherited ordination questions, and narrowing dataset validation to an I/O-free atomic validation core with exact source-supported decisions.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce catalog/provenance v7, correction ledger, and a complete updated five-gate reuse audit whose family set equals the final create-new catalog."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves primary/synthetic coverage, exact locators and hashes, action/readiness parity, blocked/excluded isolation, operation-specific author inputs, and reuse-audit equality."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O042 independently verifies the v7 corrections and searches risk-based for any remaining high-impact semantic contradiction before manifest authoring."
+      },
+      "dependencies": [
+        "O038"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The validation core cannot be bounded without source I/O or reporting; block the source unit rather than guessing.",
+        "A proposed author question is not an actual unresolved parameter of the adopted operation.",
+        "A correction requires executing source analysis, model, plot, pipeline, download, or network operations."
+      ],
+      "output_contract": "Write analysis-family-catalog-v7.tsv, analysis-operation-provenance-v7.tsv, analysis-family-catalog-v7-summary.md, analysis-family-catalog-v7-corrections.md, existing-skill-reuse-audit-v7.tsv, and validate-analysis-family-catalog-v7.py under .collective/artifacts/accepted."
+    },
+    {
+      "id": "O042",
+      "objective": "Independently verify catalog/provenance v7, every O039 correction, and the complete updated five-gate reuse audit against exact static source blocks, current personal Skill contracts, and the packaging contract before manifest authoring.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 4,
+          "criterion": "Every contradiction cites the v7 row, exact source or existing-Skill contract lines, and the violated packaging rule."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "Run the v7 validator and report its exact deterministic output."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O041"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any high-impact atomicity, locator, author-input, module, readiness, or reuse contradiction remains; reject authoring and return exact static corrections.",
+        "The v7 validator, correction ledger, reuse audit, or bound source artifact is missing."
+      ],
+      "output_contract": "Return confirmed, contradicted, evidence-backed-unverified, excluded, and unresolved findings plus exactly AUTHOR_MANIFESTS or RECONCILE."
+    },
+    {
+      "id": "O040",
+      "objective": "Materialize the deterministic schema-1.1 production manifest scaffold from the independently accepted v11 catalog, provenance, packaging contract, and O052 verification artifact, proving exact create-new family and operation coverage before semantic shard authoring.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce exactly one bound draft manifest for every accepted v9 create-new family plus a complete semantic-review roster."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Prove exact family/operation set equality and byte-identical regeneration in an isolated second output root."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "All generated drafts pass --check-manifest, carry the four accepted binding hashes, and a second clean generation is byte-identical."
+      },
+      "dependencies": [
+        "O052",
+        "O026",
+        "O037",
+        "O063"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "O052 does not return AUTHOR_MANIFESTS.",
+        "The output root already exists or any bound input hash, source hash, locator, line bound, family membership, or operation membership fails.",
+        "Producing a draft would require executing original analysis code or inventing a scientific setting."
+      ],
+      "output_contract": "Write deterministic drafts and review-roster.json under .collective/artifacts/accepted/atomic-analysis-manifests; retain explicit semantic-review requirements and do not create Skill packages."
+    },
+    {
+      "id": "O043",
+      "objective": "Classify every create-new PREP and VIZ source locator containing file-I/O, save, device, or output-like tokens, and inspect operation-block completeness so each row has an exact clean, narrow, block, or evidence-backed non-I/O disposition without executing source code.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce a one-row-per-hit audit with operation ID, exact token lines, source-supported block boundaries, classification, proposed locator/action, and rationale."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "A deterministic scanner proves complete coverage of the PREP/VIZ risk roster and reports classified totals."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "The audit covers every scanner hit exactly once, proposed line bounds are valid and hash-bound, and no clean disposition contains executable file I/O inside the adopted operation."
+      },
+      "dependencies": [
+        "O041"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A complete transformation or drawing block cannot be isolated statically; propose blocked_unresolved instead of guessing.",
+        "Classification would require running the source analysis or reading generated outputs."
+      ],
+      "output_contract": "Write prep-viz-locator-boundary-audit-v7.tsv, its deterministic scanner/validator, and a concise summary under .collective/artifacts/accepted; do not alter v7 inputs."
+    },
+    {
+      "id": "O044",
+      "objective": "Audit every v7 create-new operation and family for module-specific author-input relevance, semantic-contract support, atomic step completeness, and PREP/VIZ/STAT boundary leakage, returning exact row-level corrections without executing source code.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 1,
+          "criterion": "Produce a complete operation-level audit plus family-level correction ledger covering all 360 create-new rows and all 137 create-new families."
+        },
+        {
+          "kind": "source_reference",
+          "minimum": 3,
+          "criterion": "Every proposed correction cites exact source lines and the violated module, atomicity, author-input, or semantic-contract rule."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Coverage scripts prove exact operation/family equality and reject generic inherited question bundles that are unsupported by an operation's module and static block."
+      },
+      "dependencies": [
+        "O041"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A question or contract cannot be supported by the exact source block; recommend removal, null author decision, family split, or blocked status rather than infer intent.",
+        "The audit would require running a model, plot, pipeline, download, or network request."
+      ],
+      "output_contract": "Write operation-module-semantic-audit-v7.tsv, family-semantic-corrections-v7.tsv, deterministic validation, and summary under .collective/artifacts/accepted; do not alter v7 inputs."
+    },
+    {
+      "id": "O045",
+      "objective": "Build inspectable gate-by-gate reuse evidence for every v7 create-new family against all 27 current personal Skill contracts, strengthening no-candidate rows and identifying any true reuse or extension candidate without changing existing Skills.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce a complete 137-by-27 comparison matrix and a one-row-per-family five-gate decision derived from inspectable Skill contract evidence."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves all family-Skill pairs, contract hashes, gate fields, and chosen nearest candidates are complete."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Every current personal Skill contract is hash-bound, all 3,699 pairs are present exactly once, and no reuse claim is made unless all five gates pass."
+      },
+      "dependencies": [
+        "O041"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A current Skill contract is unreadable or inventory membership is ambiguous.",
+        "Lexical similarity alone would be used as a five-gate pass; retain not_reusable and record the evidence limit instead."
+      ],
+      "output_contract": "Write existing-skill-reuse-pair-matrix-v7.tsv, existing-skill-reuse-audit-v7-complete.tsv, validator, and summary under .collective/artifacts/accepted; do not change existing Skills."
+    },
+    {
+      "id": "O046",
+      "objective": "Reconcile v7 into catalog/provenance v8 using the complete locator, module-semantic, and all-Skill reuse audits, narrowing or blocking unsafe locators, correcting author questions and family contracts, and preserving exact source coverage and decisions.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce v8 catalog/provenance, correction ledger, and complete all-Skill five-gate reuse audit derived from O043-O045."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Validators prove full source lineage, exact hashes and locators, module-specific questions, family/action/readiness parity, risk-roster closure, and byte-identical regeneration."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O047 independently verifies every O042 contradiction and all O043-O045 correction decisions before manifest authoring."
+      },
+      "dependencies": [
+        "O043",
+        "O044",
+        "O045"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The audits disagree on a source boundary or module assignment; preserve the row as blocked and document the conflict.",
+        "A correction requires source execution, invented scientific settings, or mutation outside this repository."
+      ],
+      "output_contract": "Write analysis-family-catalog-v8.tsv, analysis-operation-provenance-v8.tsv, analysis-family-catalog-v8-summary.md, analysis-family-catalog-v8-corrections.md, existing-skill-reuse-audit-v8.tsv, and deterministic validators under .collective/artifacts/accepted."
+    },
+    {
+      "id": "O047",
+      "objective": "Independently verify catalog/provenance v8, every O042 contradiction, all O043-O045 risk-roster dispositions, and the complete all-Skill reuse evidence before manifest authoring.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 5,
+          "criterion": "Confirm or contradict corrections using exact v8 rows, source blocks, existing-Skill contracts, and packaging rules."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 2,
+          "criterion": "Run all v8 and risk-roster validators and report their exact deterministic output."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O046"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any high-impact locator, module, author-input, family-contract, readiness, or reuse-evidence contradiction remains; return RECONCILE with exact corrections.",
+        "Any risk-roster row or validator is absent."
+      ],
+      "output_contract": "Return confirmed, contradicted, evidence-backed-unverified, excluded, and unresolved findings plus exactly AUTHOR_MANIFESTS or RECONCILE."
+    },
+    {
+      "id": "O048",
+      "objective": "Audit every one of the 147 v8 create-new survivor operations and all 67 survivor families from first principles for complete I/O-free implementation blocks, wrapper-only entrypoints, source-specific module questions, post-pruning family contracts, and readiness, closing every O047 contradiction without trusting prior clean labels.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce one operation audit row for every v8 create-new survivor and one family audit row for every v8 family, each with exact source evidence and a retain, correct, or block disposition."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 2,
+          "criterion": "Deterministic validation proves exact survivor coverage, source hashes/bounds, robust I/O and wrapper detection, module-question checks, family-survivor parity, and all known O047 assertions."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Every retained operation has a complete source block that implements the claimed operation without file I/O/output side effects; every family contract and question list is derived solely from retained operations; fresh rebuild is byte-identical."
+      },
+      "dependencies": [
+        "O046"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A source block is wrapper-only, mixes I/O, is incomplete, or does not implement the claimed operation; mark it block rather than infer through the called script.",
+        "A family contract, module question, grain, or design decision is unsupported by retained exact blocks; narrow it or leave the operation/family blocked.",
+        "Any check would require executing source code or generated outputs."
+      ],
+      "output_contract": "Write survivor-operation-safety-audit-v8.tsv, survivor-family-semantic-audit-v8.tsv, summary, builder, and validators under .collective/artifacts/accepted/ or ignored temporary state; do not alter v8 inputs."
+    },
+    {
+      "id": "O049",
+      "objective": "Reconcile v8 and the complete O048 survivor audit into a conservative v9 candidate provenance and catalog, blocking every failed survivor, applying exact corrections, and rebuilding family contracts, questions, modules, and readiness solely from retained source-supported operations.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce candidate v9 provenance, catalog, and correction ledger with full primary/synthetic/split lineage and explicit blocked stop evidence."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Validators prove source lineage, exact O048 disposition closure, locator/hash/bound validity, operation-to-family parity, module-specific questions, readiness, and byte-identical regeneration."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "The candidate catalog contains exactly families with at least one O048-retained operation and no blocked operation contributes implementation facts."
+      },
+      "dependencies": [
+        "O048"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "An O048 correction lacks an exact safe locator or source-supported semantic contract; block it.",
+        "A family cannot be coherently rebuilt from survivors; omit it from the candidate catalog while retaining provenance stop evidence."
+      ],
+      "output_contract": "Write analysis-family-catalog-v9-candidate.tsv, analysis-operation-provenance-v9-candidate.tsv, v9 candidate summary/corrections, and validators under .collective/artifacts/accepted."
+    },
+    {
+      "id": "O050",
+      "objective": "Recompute the complete all-pairs five-gate existing-Skill reuse evidence from the current v9 candidate family contracts against all current personal Skills, without reusing v7/v8 intent judgments for changed contracts.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce a complete candidate-family by current-Skill pair matrix and one strongest five-gate decision per candidate family, bound to current catalog/provenance and Skill-contract hashes."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves exact Cartesian coverage, current contract hashes, ordered gates, strongest-candidate derivation, and no reuse without five passes."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Every family decision evaluates the current v9 semantic contract; no stale v7/v8 family text or hash is accepted."
+      },
+      "dependencies": [
+        "O049"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "Any current personal Skill contract is unreadable or the family/Skill Cartesian set is incomplete.",
+        "Lexical similarity alone would be treated as a pass."
+      ],
+      "output_contract": "Write existing-skill-reuse-pair-matrix-v9.tsv, existing-skill-reuse-audit-v9-candidate.tsv, summary, builder, and validator under .collective/artifacts/accepted or ignored temporary state."
+    },
+    {
+      "id": "O051",
+      "objective": "Finalize catalog/provenance v11 from the independently accepted atomic candidate artifacts and current all-pairs reuse audit, applying any proven reuse or extension action, emitting the final one-row reuse audit, and proving complete deterministic closure before independent verification.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce final v11 catalog, provenance, reuse audit, summary, and correction ledger bound to the accepted v11r3 candidate and current reuse matrix."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Final validators prove action/family/reuse parity, source lineage and risk closure, current reuse bindings, exact hashes, and byte-identical regeneration."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O052 independently verifies final v11 source safety, family contracts, questions/readiness, and current five-gate reuse evidence before manifest authoring."
+      },
+      "dependencies": [
+        "O055"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A reuse decision and candidate family action disagree; stop rather than silently prefer one.",
+        "Any final family lacks a retained source-supported operation or current five-gate decision."
+      ],
+      "output_contract": "Write analysis-family-catalog-v11.tsv, analysis-operation-provenance-v11.tsv, existing-skill-reuse-audit-v11.tsv, final summary/corrections, and validators under .collective/artifacts/accepted."
+    },
+    {
+      "id": "O052",
+      "objective": "Independently verify final v11, the complete survivor-safety and semantic-atomicity audits, every prior correction, all current family contracts and module questions, and the current all-Skill five-gate matrix before manifest authoring.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 6,
+          "criterion": "Confirm or contradict retained and blocked decisions against exact source blocks, current Skill contracts, and packaging rules, including every prior false-clean and wrapper-only example."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 3,
+          "criterion": "Run the accepted candidate, final v11, and current reuse validators and report exact output, relying on accepted source review only when exact diff closure preserves it."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O051"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any unsupported retained locator, operation, family contract, module question, readiness state, or reuse gate remains; return RECONCILE with exact evidence.",
+        "Any required validator, audit row, or current binding is absent."
+      ],
+      "output_contract": "Return confirmed, contradicted, evidence-backed-unverified, excluded, and unresolved findings plus exactly AUTHOR_MANIFESTS or RECONCILE."
+    },
+    {
+      "id": "O053",
+      "objective": "Reconcile the structurally safe v9 candidate with the complete static semantic preflight, splitting non-atomic clusters, merging duplicate operations, correcting module scope, removing false handoffs and overclaims, and producing a source-supported atomic v10 candidate without executing source analyses.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce v10 candidate catalog, provenance, and a complete v9-to-v10 family/operation reconciliation ledger covering every one of the 84 v9 create_new operations."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Deterministic validators prove exact lineage, atomic family membership, overlap disposition, source-contract parity, module scope, STAT critical-design blocking, context removal, and byte-identical regeneration."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O054 independently challenges every split, merge, retained family, blocked conflict, handoff, question, and readiness state before reuse analysis."
+      },
+      "dependencies": [
+        "O049"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "An operation cannot be assigned to one atomic source-supported intent without guessing; block it with locator-only evidence.",
+        "A source bug, mutable external helper, overlap, or helper contract cannot be resolved statically; do not normalize it into a reusable contract.",
+        "A STAT family lacks any critical design value; encode null, author input, and blocked readiness rather than assuming it."
+      ],
+      "output_contract": "Write analysis-family-catalog-v10-candidate.tsv, analysis-operation-provenance-v10-candidate.tsv, atomic-family-reconciliation-v10.tsv, summary/corrections, deterministic builder, and validators under accepted or ignored temporary state."
+    },
+    {
+      "id": "O054",
+      "objective": "Independently verify the atomic v10 candidate against all accepted source blocks and the semantic preflight, with adversarial checks for overclustering, duplicate locators, false handoffs, module errors, readiness errors, apparent source bugs, and unsupported helper semantics.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 8,
+          "criterion": "Confirm or contradict every high-impact v9 preflight issue with exact operation IDs, locators, v10 family fields, and source text."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 2,
+          "criterion": "Run all v10 candidate structural, safety, atomicity, and deterministic rebuild validators independently."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O053"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any active family remains non-atomic, unsupported, falsely connected, duplicated, or incorrectly ready; return RECONCILE with exact corrections."
+      ],
+      "output_contract": "Write an independent v10 candidate verification report and return exactly REUSE_AUDIT or RECONCILE."
+    },
+    {
+      "id": "O055",
+      "objective": "Compute the complete current-contract all-pairs five-gate reuse evidence from the independently accepted atomic v11r3 candidate against every current personal Skill, with no prior-version verdict or lexical shortcut reused.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Produce the exact independently accepted v11r3 candidate-family by current-Skill Cartesian matrix and one current-contract decision per family."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 1,
+          "criterion": "A deterministic validator proves current hashes, exact Cartesian coverage, evidence-backed ordered gates, no arbitrary strongest candidate, no reuse without five passes, and byte-identical rebuild."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Every decision cites the current v11r3 family contract and current Skill bundle; extension requires explicit backward-compatible branch evidence."
+      },
+      "dependencies": [
+        "O065"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "Any family or Skill contract is unreadable, any Cartesian pair is missing, or lexical similarity would be treated as proof.",
+        "More than one Skill passes reuse or extension gates for one family; stop rather than tie-break."
+      ],
+      "output_contract": "Write existing-skill-reuse-pair-matrix-v11.tsv, existing-skill-reuse-audit-v11-candidate.tsv, summary, deterministic builder, and validator."
+    },
+    {
+      "id": "O058",
+      "objective": "Build a deterministic semantic manifest linter that rejects mechanically valid but unauthored atomic-analysis scaffolds and proves operation closure, role contracts, variant resolution, STAT design blocking, source bindings, and completed semantic review before package generation.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Create the semantic linter and focused unit tests without changing any existing Skill or source repository."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Positive fixtures pass deterministically and negative fixtures reject generic scaffold text, empty applicable role contracts, unresolved variants, incomplete operation coverage, missing STAT design fields, and unclosed review items."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Diagnostics are stable and sorted; the linter binds manifests to the supplied catalog, provenance, packaging contract, and independent verification artifact."
+      },
+      "dependencies": [
+        "O026",
+        "O037"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A natural-language semantic equivalence claim cannot be decided mechanically; report it as an explicit human-review limit rather than pretending to prove it.",
+        "Implementing the linter would require executing original analysis code or modifying existing Skills."
+      ],
+      "output_contract": "Create scripts/validate-atomic-analysis-manifest-semantics.py and scripts/tests/test_validate_atomic_analysis_manifest_semantics.py with deterministic CLI diagnostics and no external dependencies."
+    },
+    {
+      "id": "O059",
+      "objective": "Reconcile the independently rejected v10 candidate into v11 by repairing split lineage, accounting for the omitted dbRDA stage, correcting Bray-distance module scope, making operation summaries locator-specific, replacing stale or generic author questions, and strengthening validators against every O054 counterexample.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce v11 candidate catalog, provenance, reconciliation ledger, summary, and correction ledger with every O054 finding explicitly closed."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Strengthened deterministic validators reject out-of-parent children, unaccounted parent gaps, module-stage errors, neighboring-stage summary leakage, and missing named semantic questions; fresh rebuild is byte-identical."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O060 independently replays every O054 counterexample and seeks new contradictions before reuse analysis."
+      },
+      "dependencies": [
+        "O054"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A child requires substantive lines outside its recorded parent and no explicit adjacent-source lineage can be justified; narrow or block it.",
+        "A source stage is syntactically contextual rather than independently callable; preserve it as blocked lineage instead of dropping or overclaiming it.",
+        "A question or summary cannot be supported by the exact locator; remove or replace it with a structured unknown."
+      ],
+      "output_contract": "Write analysis-family-catalog-v11-candidate.tsv, analysis-operation-provenance-v11-candidate.tsv, atomic-family-reconciliation-v11.tsv, v11 summary/corrections, deterministic builder, and strengthened validators."
+    },
+    {
+      "id": "O060",
+      "objective": "Independently verify v11 candidate closure by replaying every O054 contradiction, all earlier high-impact atomicity and safety counterexamples, exact lineage and stage accounting, named author questions, and strengthened deterministic rebuild checks.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 8,
+          "criterion": "Confirm or contradict each repaired lineage, module, stage-summary, and semantic-question decision against exact source and candidate fields."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 3,
+          "criterion": "Run strengthened structural, safety, semantic, and rebuild validators independently and report exact outputs."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O059"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any O054 contradiction or new unsupported active contract remains; return RECONCILE with exact minimal corrections."
+      ],
+      "output_contract": "Write no source or candidate files; return confirmed, contradicted, evidence-backed-unverified, excluded, unresolved, and exactly REUSE_AUDIT or RECONCILE."
+    },
+    {
+      "id": "O061",
+      "objective": "Reconcile the two independently rejected v11 family-level semantic contracts into an immutable v11r2 candidate and strengthen deterministic semantic validation against unsupported duplicate-resolution and cross-family stage claims.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce separate v11r2 catalog, provenance, reconciliation, summary, and corrections artifacts while preserving the rejected v11 candidate for evidence reproducibility."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Deterministic validators reject an unsupported occurrence duplicate-resolution contract and a nested-binomial diagnosis claim whose active family variants lack a diagnostic stage; fresh rebuild is byte-identical."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O062 independently checks both O060 contradictions against source and challenges all family-level semantic contracts before reuse analysis."
+      },
+      "dependencies": [
+        "O060"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "A family semantic contract cannot be supported by all claimed stages in its own active operation variants; narrow the contract or block the family.",
+        "Correcting either contract changes operation lineage, locator bounds, action counts, or family membership; stop and report broader reconciliation needs."
+      ],
+      "output_contract": "Write immutable analysis-family-catalog-v11r2-candidate.tsv and companion provenance/reconciliation/summary/corrections artifacts, a deterministic builder, and strengthened structural/safety/semantic validators."
+    },
+    {
+      "id": "O062",
+      "objective": "Independently verify the v11r2 candidate, replay both O060 family-contract contradictions and every earlier high-impact lineage, stage, module, question, and safety counterexample, and require a fresh byte-identical rebuild before reuse analysis.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 8,
+          "criterion": "Confirm or contradict both corrected family contracts and representative contracts from every PREP, STAT, and VIZ stage class against exact active source locators."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 3,
+          "criterion": "Run all strengthened v11r2 validators, negative fixtures, exact closure checks, and isolated deterministic rebuild comparison."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O061"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Either O060 contradiction remains or any new unsupported family-level behavior is found; return RECONCILE with exact minimal corrections."
+      ],
+      "output_contract": "Write no candidate or source files; return an independent verification report and exactly REUSE_AUDIT or RECONCILE."
+    },
+    {
+      "id": "O063",
+      "objective": "Adapt the deterministic manifest scaffold author and its tests to the accepted v11 structured-question and seven-field variant schemas, preserving semantic order and explicit alternative-stage uncertainty before O040 materializes production scaffolds.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Update only the manifest scaffold author and its focused unit tests with an exact v11 schema adapter and deterministic question/variant conversion."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Regression fixtures cover structured questions, review-required blocked inputs, catalog-order preservation, duplicate fields, stage ordering, alternatives, and malformed locators/orders; the full atomic compiler suite remains green."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Two isolated scaffold builds from the same v11-schema fixtures are byte-identical and both pass structural manifest checking; generic scaffold output remains explicitly unaccepted by semantic lint."
+      },
+      "dependencies": [
+        "O026",
+        "O037",
+        "O058"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The adapter would need to invent a semantic answer for duplicated fields or alternative stages; preserve an explicit review item instead.",
+        "A change would weaken source hash/locator binding, output collision safety, or semantic-linter rejection of unauthored scaffolds."
+      ],
+      "output_contract": "Update scripts/author-atomic-analysis-manifests.py and scripts/tests/test_author_atomic_analysis_manifests.py only, with deterministic v11 schema conversion and focused regression coverage."
+    },
+    {
+      "id": "O064",
+      "objective": "Reconcile all O062 source-to-contract findings into an immutable v11r3 candidate by removing unsupported denominator boundary auditing, correcting the NMDS alternative without leader lines, and separating occurrence-coordinate and label-uniqueness preconditions from implemented guarantees.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 3,
+          "criterion": "Produce separate v11r3 catalog, provenance, reconciliation, summary, and corrections with only the exact O062 contract/variant/summary fields changed and all rejected versions preserved."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "End-to-end mutated-ledger tests reject both confirmed mismatches and both ambiguous implemented-guarantee phrasings; all previous structural, source-safety, stage, question, and family guards remain effective."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "fresh_context",
+        "criterion": "O065 independently verifies all O062 corrections and current family/variant contracts before reuse analysis."
+      },
+      "dependencies": [
+        "O062"
+      ],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "Correction requires changing lineage, source bounds, action counts, family membership, or scientific parameters; stop and report rather than silently expanding the patch.",
+        "An unresolved safety precondition would be turned into a source-confirmed implementation claim; retain it as author input and an execution gate."
+      ],
+      "output_contract": "Write immutable analysis-family-catalog-v11r3-candidate.tsv and companion provenance/reconciliation/summary/corrections, a deterministic builder, and strengthened structural/safety/semantic validators with full mutated-ledger regression checks."
+    },
+    {
+      "id": "O065",
+      "objective": "Independently verify the v11r3 candidate against the complete O062 all-family review, exact source blocks, every confirmed correction, explicit input-precondition boundaries, and deterministic lineage/rebuild checks before reuse analysis.",
+      "capabilities": [
+        "workspace.read",
+        "shell.readonly"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "source_reference",
+          "minimum": 8,
+          "criterion": "Confirm every O062 family/variant correction and distinguish source-implemented functionality from input preconditions across the active family set."
+        },
+        {
+          "kind": "command_output",
+          "minimum": 3,
+          "criterion": "Run current validators, complete mutated-ledger negative fixtures, source hash/bounds checks, exact diff closure, and an isolated byte-identical rebuild."
+        }
+      ],
+      "verification": {
+        "required": false,
+        "mode": "none",
+        "criterion": ""
+      },
+      "dependencies": [
+        "O064"
+      ],
+      "parallel_safe": false,
+      "execution_class": "epistemic",
+      "stop_conditions": [
+        "Any O062 contradiction remains or a new active family/variant claims unsupported source functionality; return RECONCILE with exact evidence."
+      ],
+      "output_contract": "Write no candidate or source files; return an independent verification report and exactly REUSE_AUDIT or RECONCILE."
+    },
+    {
+      "id": "O066",
+      "objective": "Align semantic manifest STAT blocking with the packaging contract and package validator so every unresolved design leaf, not only the four mandatory design keys, is linked exactly once and included in blocked_by.",
+      "capabilities": [
+        "workspace.read",
+        "workspace.write",
+        "shell.execute"
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "artifact",
+          "minimum": 2,
+          "criterion": "Update only the semantic manifest linter and its focused tests to use complete unresolved-design-path closure, retaining mandatory critical-field checks."
+        },
+        {
+          "kind": "test_result",
+          "minimum": 2,
+          "criterion": "Fixtures with additional and nested unresolved design fields pass only with complete author-input and blocker linkage, and incomplete or validation-only execution-blocking conflicts fail; the full atomic suite remains green."
+        }
+      ],
+      "verification": {
+        "required": true,
+        "mode": "deterministic",
+        "criterion": "Semantic and package validator blocker sets agree for all focused positive/negative fixtures."
+      },
+      "dependencies": [
+        "O058",
+        "O063"
+      ],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": [
+        "The change would permit any unresolved critical design field to execute or omit a required blocker; preserve the stricter complete-design closure."
+      ],
+      "output_contract": "Update scripts/validate-atomic-analysis-manifest-semantics.py and scripts/tests/test_validate_atomic_analysis_manifest_semantics.py only, with complete STAT design blocker closure and regression tests."
+    },
+    {
+      "id": "O067",
+      "objective": "Remove false-positive duplicate-field linting that would force distinct atomic steps to invent different input roles or stop conditions, while retaining rejection of unauthored scaffolds and duplicated complete operation descriptions.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "artifact", "minimum": 2, "criterion": "Update only the semantic linter and its focused tests, documenting the distinction between shared fields and duplicated complete semantic steps."},
+        {"kind": "test_result", "minimum": 2, "criterion": "A real-shaped two-step fixture with shared input and stop conditions passes; duplicated complete semantic descriptions and scaffold phrases still fail; the atomic suite remains green."}
+      ],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "Positive shared-role and negative duplicated-step fixtures exercise the complete manifest validation path."},
+      "dependencies": ["O066"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["The change would weaken source coverage, parameter safety, design blocking, or scaffold rejection; limit it to the duplicate-field predicate."],
+      "output_contract": "Update scripts/validate-atomic-analysis-manifest-semantics.py and scripts/tests/test_validate_atomic_analysis_manifest_semantics.py; record focused positive/negative evidence."
+    },
+    {
+      "id": "O068",
+      "objective": "Identify the minimal complete repository integration, isolated global-link backup/rollback checks, and inventory documentation updates required for the forthcoming atomic Skill packages, without running source analyses or changing files.",
+      "capabilities": ["workspace.read", "shell.readonly"],
+      "evidence_requirements": [
+        {"kind": "source_reference", "minimum": 3, "criterion": "Cite current README/INSTALL/SKILLS inventory rules and exact existing test/installer interfaces, distinguishing static checks from source-analysis execution."}
+      ],
+      "verification": {"required": false, "mode": "none", "criterion": ""},
+      "dependencies": ["O026", "O063"],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": ["A test would rerun source research analyses or install network dependencies; exclude it and explain the narrower safe alternative."],
+      "output_contract": "Return exact safe test and temporary-CODEX_HOME link/backup/rollback commands, documentation update locations, and permission requirements; no file changes or test execution."
+    },
+    {
+      "id": "O069",
+      "objective": "Implement an offline index-bound atomic Skill integration checker that validates only accepted generated packages, their unchanged validator bytes and tree hashes, and their minimal contract tests without invoking research analysis helpers.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "artifact", "minimum": 2, "criterion": "Produce a standard-library integration checker and focused tests; do not alter existing Skills or installers."},
+        {"kind": "test_result", "minimum": 1, "criterion": "Artificial generated-package fixtures cover accepted closure, missing/extra package, tree mismatch, unsafe path/symlink, failing contract and validator mismatch; no external analysis executes."}
+      ],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "The focused fixture suite passes and every invalid package condition fails deterministically before unrelated code can execute."},
+      "dependencies": ["O068", "O026"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["A proposed checker would execute unlisted or pre-existing research analysis tests, access network, or weaken package closure/hashes; constrain it to the accepted package allowlist."],
+      "output_contract": "Create scripts/check-atomic-analysis-skills.py and scripts/tests/test_check_atomic_analysis_skills.py only; return exact invocation and offline test evidence."
+    },
+    {
+      "id": "O070",
+      "objective": "Distinguish source-explicit geometric width and height arguments from forbidden output-device dimensions so visualization specifications can preserve their exact plot grammar without weakening file-output exclusions.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "artifact", "minimum": 2, "criterion": "Update only the atomic package validator and focused tests with a narrow visualization call-argument exception."},
+        {"kind": "test_result", "minimum": 1, "criterion": "Explicit geom/position width/height arguments pass; device/figure/root dimensions and nonvisualization variants still fail; all atomic tests remain green."}
+      ],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "Complete-package fixtures distinguish geometric call arguments from output dimensions using module, step path and explicit function identity."},
+      "dependencies": ["O012"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["A proposed exception would allow root-level dimensions, output functions, or nonvisualization width/height context; keep the exception restricted to explicit drawing-call arguments."],
+      "output_contract": "Update scripts/atomic-analysis-skill-validator.py and scripts/tests/test_atomic_analysis_skill_validator.py only, with positive and negative geometry/dimension tests."
+    },
+    {
+      "id": "O071",
+      "objective": "Derive exact prepared-data plot grammars and unresolved branch questions for the two dynamic isotope views, two seasonal isotope views and NMDS hull view from their active source blocks, supporting local manifest authoring without file changes.",
+      "capabilities": ["workspace.read", "shell.readonly"],
+      "evidence_requirements": [
+        {"kind": "source_reference", "minimum": 5, "criterion": "Return each of the five families' source-bound operation IDs, exact layer/scale/coordinate/theme settings, role mappings, branch differences and unknowns with line evidence."}
+      ],
+      "verification": {"required": false, "mode": "none", "criterion": ""},
+      "dependencies": ["O052"],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": ["An argument or helper meaning is not explicit in the active source block; record it as unresolved rather than consulting package defaults or executing it."],
+      "output_contract": "Return concise structured source-to-atomic-step derivations for the five assigned visualization families; no file edits, model or plot execution."
+    },
+    {
+      "id": "O072",
+      "objective": "Preserve source-explicit summary-layer cap widths and normalized drawing-canvas extents as visualization geometry, applying the O070 boundary to the two additional observed call identities.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "source_reference", "minimum": 2, "criterion": "Source stat_summary width and cowplot::draw_plot width/height are drawing arguments, not saved-output dimensions."},
+        {"kind": "test_result", "minimum": 1, "criterion": "Complete-package tests accept those exact call arguments while retaining all output-dimension rejection tests."}
+      ],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "Only the explicit stat_summary and cowplot::draw_plot call identities are added to the VIZ argument exception; full fixture suite remains green."},
+      "dependencies": ["O070"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["Output-device calls or nonvisualization dimensions become accepted; retain the existing prohibition."],
+      "output_contract": "Update only the package validator drawing-call predicate and its positive source-shaped fixtures."
+    }
+    ,{
+      "id": "O073",
+      "objective": "Independently challenge the completed preprocessing and statistics manifest shards while visualization authoring continues, checking all active source blocks for unsupported parameters, incorrect ordering, module leakage, unresolved design blocking, and lost author questions.",
+      "capabilities": ["workspace.read", "shell.readonly"],
+      "evidence_requirements": [
+        {"kind": "source_reference", "minimum": 3, "criterion": "Inspect all 53 assigned families against their 73 active source operations; cite exact manifest fields and source lines for contradictions and distinguish untested scientific assumptions."},
+        {"kind": "command_output", "minimum": 1, "criterion": "Independently run read-only in-memory manifest schema validation and per-shard semantic checks with bytecode disabled; do not use --check-manifest because that implementation writes temporary rendered packages."}
+      ],
+      "verification": {"required": false, "mode": "none", "criterion": ""},
+      "dependencies": ["O027", "O028"],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": ["Any source-unsupported setting, wrong transformation, unresolved critical design without blocking, or lost source question remains; return bounded reconciliation findings."],
+      "output_contract": "Return a read-only review of the 31 PREP and 22 STAT manifests with inspected coverage, exact findings and PASS_SHARDS or RECONCILE_SHARDS disposition; no file changes."
+    }
+    ,{
+      "id": "O074",
+      "objective": "Author the eight non-isotope/non-NMDS visualization manifests as a disjoint child operation while O029 authors five complex isotope/NMDS manifests, preserving exact observed drawing calls and prepared-input contracts.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "artifact", "minimum": 1, "criterion": "Write only the eight assigned VIZ manifests plus an eight-family roster and author report."},
+        {"kind": "test_result", "minimum": 1, "criterion": "All eight manifest checks, shard semantic validation, source bindings and deterministic rerender pass."}
+      ],
+      "verification": {"required": true, "mode": "fresh_context", "criterion": "O031 independently reviews visualization semantics before packaging."},
+      "dependencies": ["O052", "O040", "O072"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["A source argument or helper definition is not explicit; encode the author decision instead of guessing."],
+      "output_contract": "Write the community heatmap, event timeline, mean/SD rates, box/jitter response, UMAP scores, PCA scores, transition sensitivity tiles, and two-row composition manifests only, with separate visualization-simple roster/report."
+    }
+    ,{
+      "id": "O075",
+      "objective": "Reconcile the three independently confirmed O073 specification defects: remove the inferred Poisson link default, split explicit observation-table operations from two statistical audits, and produce a narrowly derived v12 catalog/provenance/reuse amendment without losing source operations or changing existing family identities.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "artifact", "minimum": 3, "criterion": "Produce corrected immutable v12 catalog, provenance and reuse derivation evidence plus exactly three corrected manifests; preserve v11 snapshots and all other authored manifests."},
+        {"kind": "test_result", "minimum": 1, "criterion": "Deterministic amendment checks enforce exact allowed parent deltas, source hashes, module separation, source-operation coverage, no inferred link default, blocked STAT design and negative mutation rejection."}
+      ],
+      "verification": {"required": true, "mode": "fresh_context", "criterion": "O031 independently verifies the bounded v12 amendment and all completed manifests before generation."},
+      "dependencies": ["O073"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["A proposed amendment changes unrelated families, silently deletes source operations, executes source code, or infers a new setting; limit reconciliation to the three confirmed defects."],
+      "output_contract": "Write v12 amendment artifacts, a deterministic validator, and the poisson-mixed-count-model-analysis, binomial-zero-inflation-diagnostic-audit and two-group-welch-audit manifests plus affected STAT roster/report entries; no other manifests, source files, existing Skills or packaging tooling changes."
+    }
+    ,{
+      "id": "O076",
+      "objective": "Independently verify all thirteen completed visualization manifests against their seventeen source blocks, preserving exact plot grammar and meaningful alternatives while excluding upstream computation and local output context.",
+      "capabilities": ["workspace.read", "shell.readonly"],
+      "evidence_requirements": [
+        {"kind": "source_reference", "minimum": 3, "criterion": "Review all VIZ source blocks for exact layer order, explicit arguments, scale/facet/coordinate/theme and branch differences; cite any contradiction exactly."},
+        {"kind": "command_output", "minimum": 1, "criterion": "Read-only in-memory manifest/schema and semantic checks pass; all null paths/questions, role contracts and source hashes are independently verified."}
+      ],
+      "verification": {"required": false, "mode": "none", "criterion": ""},
+      "dependencies": ["O029", "O074"],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": ["A source argument is invented or omitted, a variant is improperly serialized, an input transformation is placed in VIZ, or a required decision is unrecorded; return exact reconciliation findings."],
+      "output_contract": "Return an independent read-only review of all13 VIZ families with full inspected coverage and PASS_VIZ or RECONCILE_VIZ disposition; no file or temporary-file writes."
+    }
+    ,{
+      "id": "O077",
+      "objective": "Integrate the accepted atomic Skill package family into repository documentation and offline checks, explaining specification-only boundaries, author decisions, discovery limits, existing Skill preservation and automatic personal-link setup.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "artifact", "minimum": 2, "criterion": "Update README, INSTALL, SKILLS and a concise atomic family index, plus invoke the allowlisted package checker from check-skills.sh."},
+        {"kind": "test_result", "minimum": 1, "criterion": "After package generation, documentation family counts/links match the accepted index and offline repository checks pass without source analysis execution."}
+      ],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "Inventory and documentation agree with the generated package set, and the offline accepted-package checker is part of normal Skill validation."},
+      "dependencies": ["O068", "O069"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["Documentation would present static acceptance as scientific validation or claim ungenerated/uninstalled Skills are verified; complete validation only after actual generation."],
+      "output_contract": "Update only task-relevant inventory/setup/test documentation and check-skills.sh; leave global instructions, source research repositories, external Skill lock and installers unchanged."
+    }
+    ,{
+      "id": "O078",
+      "objective": "Repair the three independently confirmed isotope label-input contract gaps by preserving the source-shared group/text binding without altering any plot call, and add focused positive/negative semantic-contract regressions.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "artifact", "minimum": 1, "criterion": "Only dynamic delta and the two seasonal isotope manifests gain the missing prepared-label group binding and inherited-aesthetic equality contract; rosters and correction report reflect this."},
+        {"kind": "test_result", "minimum": 1, "criterion": "All three amended manifests pass rendered checks; regressions reject absent group roles, absent binding equality and source-absent inheritance overrides; drawing steps remain byte-equivalent."}
+      ],
+      "verification": {"required": true, "mode": "fresh_context", "criterion": "O031 independently confirms the exact role-only correction against O076 source evidence."},
+      "dependencies": ["O076"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["A correction changes layer ordering, adds an unsourced argument, or modifies an unrelated family; constrain it to the required input relationship."],
+      "output_contract": "Update exactly three complex isotope input contracts, the affected complex/merged VIZ rosters, one focused regression test module and a correction report; no source or existing Skill changes."
+    }
+    ,{
+      "id": "O079",
+      "objective": "Independently verify the bounded v12 source/module amendment and three isotope label-contract corrections, combining exact unchanged-artifact parity with O073/O076 all-family source reviews before final batch binding.",
+      "capabilities": ["workspace.read", "shell.readonly"],
+      "evidence_requirements": [
+        {"kind": "source_reference", "minimum": 3, "criterion": "Check all six corrected families against exact source blocks and prior independent findings, ensuring no remaining unsupported setting or module/role gap."},
+        {"kind": "command_output", "minimum": 2, "criterion": "Independently verify v12 parent-delta/binding/operation closure and all final manifest schema/null/role semantics in memory, with no temporary package rendering."}
+      ],
+      "verification": {"required": false, "mode": "none", "criterion": ""},
+      "dependencies": ["O075", "O078"],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": ["Any prior defect persists, the amendment changes an unrelated semantic contract, or source-operation/reuse evidence is lost; reject final binding with exact findings."],
+      "output_contract": "Return a complete independent acceptance report with exact v12 hashes, reviewed limits, confirmed/refuted/unverified/unresolved distinctions and ACCEPT_V12_MANIFESTS or RECONCILE disposition. Coordinator records the immutable verification artifact from the returned report."
+    },
+    {
+      "id": "O080",
+      "objective": "Implement a bounded offline regression that exercises the existing personal Skill link manager across the repository's complete dynamic Skill set using only an isolated temporary CODEX_HOME, including nonmutating inspection, conflicts, idempotence and exact rollback.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [
+        {"kind": "artifact", "minimum": 1, "criterion": "Add one unittest module covering the existing manager without altering installers or research source."},
+        {"kind": "test_result", "minimum": 1, "criterion": "The test verifies every discovered Skill link, preservation and backup of conflicting file/directory paths, a pre-existing correct link, unmanaged content, no-op reinstall and rollback to the exact starting skill tree."}
+      ],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "After O032 generation the same regression passes for all93 repository Skills and normal check-skills.sh includes it through unittest discovery."},
+      "dependencies": ["O007"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["Any command could select the real global environment or mutate a source Skill; require an explicit generated temporary absolute target for every manager call."],
+      "output_contract": "Own only scripts/tests/test_personal_skill_link_lifecycle.py and an optional isolated temporary fixture. Return reviewed fixture coverage and test results; do not modify global links, installers, .agents files or unrelated code."
+    },
+    {
+      "id": "O081",
+      "objective": "Determine a supported, auditable way to correct two coordinator-created invalid claim status enum values without directly editing SQLite, manually editing checkpoint JSON or modifying the existing collective Skill.",
+      "capabilities": ["workspace.read", "shell.readonly"],
+      "evidence_requirements": [{"kind": "source_reference", "minimum": 2, "criterion": "Inspect the supplied runtime/checkpoint APIs and propose a reversible exact-record replay or explicit stop reason, retaining all evidence and refutations."}],
+      "verification": {"required": false, "mode": "none", "criterion": ""},
+      "dependencies": ["O030"],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": ["The proposed repair needs undocumented database changes, loss of progress or widened authority; report the missing supported path instead of executing it."],
+      "output_contract": "Return a read-only repair recommendation for C068/C071 CONTRADICTED-to-REJECTED enum normalization; no writes, code changes or state mutation."
+    },
+    {
+      "id": "O082",
+      "objective": "Forward-test three representative generated Skills with realistic new requests and minimal synthetic inputs, evaluating actual decision behavior in fresh context without prior author conclusions or scientific execution.",
+      "capabilities": ["workspace.read", "shell.readonly"],
+      "evidence_requirements": [{"kind": "artifact", "minimum": 1, "criterion": "Return actual preparation/inference/visualization plans from the three supplied Skill entrypoints, with questions and applicability boundaries inferred from their contents."}],
+      "verification": {"required": false, "mode": "none", "criterion": ""},
+      "dependencies": ["O032"],
+      "parallel_safe": true,
+      "execution_class": "epistemic",
+      "stop_conditions": ["A task requires executing a research analysis, writing data or contacting a service; return the requested plan only."],
+      "output_contract": "Return three user-facing plans and exact resources read. Do not run analysis, tests, helpers or drawing calls, and do not alter files. Coordinator assesses behavior against package contracts."
+    },
+    {
+      "id": "O083",
+      "objective": "Complete repository integration checks for the accepted66-package addition, verify all93 personal Skills, preserve the original27 and research source snapshots, and report actual global deployment state without changing it.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [{"kind": "test_result", "minimum": 3, "criterion": "Run the normal offline Skill checks, all93 isolated personal-link lifecycle checks, and global distribution size/boundary checks; verify documentation/index closure and baseline preservation."}],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "All executed checks pass with exact counts and hashes; distinguish structural from scientific validity and real global links from isolated fixtures."},
+      "dependencies": ["O032", "O080"],
+      "parallel_safe": true,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["A failure concerns the requested changes or cannot be explained safely; do not claim integration complete.", "Real global installation would violate the clean-source guard or need ungranted authority; report without modifying user files."],
+      "output_contract": "Write a concise integration report with commands, results, source preservation and unresolved deployment/runtime limits; no original research execution, installer changes or global mutation."
+    },
+    {
+      "id": "O084",
+      "objective": "Repair the two coordinator-created invalid claim status enums through exact official-API replay into a fresh runtime, preserving the original runtime/checkpoint recoverably and all portable evidence and refutations.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [{"kind": "test_result", "minimum": 2, "criterion": "The reconstructed portable payload differs only in C068/C071 status, an explicit diagnosis and derived checksum; official export/import/validation pass without SQLite edits or manual checkpoint changes."}],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "Exact payload comparison and fresh official import/export verify preservation; old runtime remains recoverable and volatile-state limits are explicit."},
+      "dependencies": ["O077", "O080", "O081", "O082", "O083"],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["Replay cannot preserve portable evidence/operation history, needs direct database edits, or a live process still writes state; preserve the original state and report rather than forcing replacement."],
+      "output_contract": "Correct only enum spelling to REJECTED with original invalid records retained as diagnosis; add an auditable recovery report and validated portable state; leave existing Skill sources and scientific artifacts unchanged."
+    },
+    {
+      "id": "O085",
+      "objective": "Commit only the validated new Skills, related tooling/documentation and portable collective evidence in a scoped local commit, preserving unrelated user files and recording final limitations without pushing.",
+      "capabilities": ["workspace.read", "workspace.write", "shell.execute"],
+      "evidence_requirements": [{"kind": "command_output", "minimum": 2, "criterion": "Inspect the staged exact task allowlist, successful local commit and post-commit unrelated-file preservation; export/validate portable state before handoff."}],
+      "verification": {"required": true, "mode": "deterministic", "criterion": "Staged paths exclude tmp, runtime and temporary artifacts; tests and workspace validation are recorded; final Git status contains no unexpected task changes and no push occurred."},
+      "dependencies": ["O084"],
+      "parallel_safe": false,
+      "execution_class": "workspace_write",
+      "stop_conditions": ["Task changes cannot be separated from existing user changes, validation fails, or a hook rejects the commit; do not bypass safeguards."],
+      "output_contract": "Create a why-focused local commit and final portable closure record, report created Skill count, verification limits, deferred global setup and preserved user tmp; never push or alter history."
+    }
+  ],
+  "operator_defaults": {
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "medium"
+  },
+  "progress_budget_per_blocker": 3,
+  "schema_version": 3,
+  "workflow_revision": 56
+}

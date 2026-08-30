@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "feature_values": "feature_values",
+    "sample_id": "sample_id",
+    "transformed_feature_values": "transformed_feature_values"
+  },
+  "input_contract": {
+    "composition_data": {
+      "required_columns": [
+        "sample_id",
+        "feature_values"
+      ],
+      "unique_key": [
+        "sample_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "clr_matrix": {
+      "required_columns": [
+        "sample_id",
+        "transformed_feature_values"
+      ],
+      "unique_key": [
+        "sample_id"
+      ]
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04",
+    "PREP-05",
+    "PREP-06"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "function": "as.matrix"
+    },
+    "PREP-02": {
+      "expression": "min(composition_matrix[composition_matrix > 0])",
+      "domain_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.confirm_whether_non_positive_or_all_zero_rows_can_occur"
+      }
+    },
+    "PREP-03": {
+      "expression": "pseudocount = minimum_positive / 2"
+    },
+    "PREP-04": {
+      "expression": "shifted_composition = composition_matrix + pseudocount",
+      "addition_scope": "all entries"
+    },
+    "PREP-05": {
+      "function": "log",
+      "base": "natural"
+    },
+    "PREP-06": {
+      "expression": "clr_matrix = log_composition - rowMeans(log_composition)"
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "confirm_whether_non_positive_or_all_zero_rows_can_occur": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_whether_non_positive_or_all_zero_rows_can_occur",
+      "question": "AUTHOR_INPUT_NEEDED: Can nonpositive entries, all-zero rows or an entirely nonpositive matrix occur in the intended input?"
+    }
+  ]
+}

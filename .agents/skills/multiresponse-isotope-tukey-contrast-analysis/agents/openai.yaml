@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extract Tukey contrasts from isotope models"
+  short_description: "Extract Tukey contrasts from isotope models"
+  default_prompt: "Use $multiresponse-isotope-tukey-contrast-analysis when a supplied isotope-model set needs glht Tukey results without refitting or EMM construction."

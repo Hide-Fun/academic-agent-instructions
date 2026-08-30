@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "module": "visualization",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "group": "group",
+    "rate": "rate"
+  },
+  "input_contract": {
+    "rate_observations": {
+      "required_columns": [
+        "group",
+        "rate"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "drawing_object": {
+      "required_columns": [],
+      "unique_key": [],
+      "type": "plot or composed drawing object"
+    }
+  },
+  "step_order": [
+    "VIZ-01",
+    "VIZ-02",
+    "VIZ-03",
+    "VIZ-04",
+    "VIZ-05"
+  ],
+  "parameters_by_step": {
+    "VIZ-01": {
+      "function": "ggplot",
+      "arguments": {
+        "data": "rate_observations",
+        "mapping": {
+          "x": "group",
+          "y": "rate"
+        }
+      }
+    },
+    "VIZ-02": {
+      "function": "ggbeeswarm::geom_quasirandom",
+      "arguments": {
+        "width": 0.1,
+        "alpha": 0.2
+      }
+    },
+    "VIZ-03": {
+      "function": "stat_summary",
+      "arguments": {
+        "fun.data": "mean_sdl",
+        "fun.args": {
+          "mult": 1
+        },
+        "geom": "errorbar",
+        "linewidth": 1,
+        "width": 0.2
+      }
+    },
+    "VIZ-04": {
+      "function": "stat_summary",
+      "arguments": {
+        "fun": "mean",
+        "size": 4,
+        "geom": "point",
+        "shape": 21,
+        "fill": "steelblue",
+        "colour": "black",
+        "stroke": 1.5
+      }
+    },
+    "VIZ-05": {
+      "function": "labs",
+      "arguments": {
+        "caption": "mean ± SD"
+      }
+    }
+  },
+  "validation_parameters": {
+    "author_decisions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "display_order_policy": null,
+      "annotation_or_scale_policy": null,
+      "confirm_treatment_display_order": null,
+      "confirm_semantic_axis_labels": null,
+      "randomness_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.rate_observations.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which fields, if any, uniquely identify one supplied drawing record?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which supplied columns provide the semantic drawing roles?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes admissible missing or nonfinite drawing values?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.display_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What display order is already encoded in the categorical aesthetics?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_or_scale_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Are the source-supported annotations and scales appropriate for these prepared data?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.confirm_treatment_display_order",
+      "question": "AUTHOR_INPUT_NEEDED: Which order must already be encoded in the categorical group?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.confirm_semantic_axis_labels",
+      "question": "AUTHOR_INPUT_NEEDED: Which supplied semantic group and rate names should label the axes?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.randomness_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What reproducibility policy applies to the quasirandom layer when no seed is explicit in the source?"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draw one prepared UMAP view"
+  short_description: "Draw one prepared UMAP view"
+  default_prompt: "Use $prepared-umap-coordinate-visualization to draw coloured, labelled or highlighted views of supplied UMAP coordinates."

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "out_of_scope",
+    "reason": "This family draws supplied prepared roles; data transformation is a separate upstream responsibility."
+  },
+  "column_roles": {},
+  "input_contract": {},
+  "output_contract": {},
+  "step_order": [],
+  "parameters_by_step": {},
+  "validation_parameters": {},
+  "author_input_needed": []
+}

@@ -1,0 +1,264 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "compositional-clr-transformation",
+  "description": "Add half the global minimum positive value to every composition entry, take natural logs and center each row. Use when this specific pseudocount CLR definition is scientifically justified.",
+  "display_name": "Apply an all-value pseudocount CLR transform",
+  "short_description": "Apply an all-value pseudocount CLR transform",
+  "default_prompt": "Use $compositional-clr-transformation to add half the global minimum positive value to every composition entry, take natural logs and center each row.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Add half the global minimum positive value to every composition entry, take natural logs and center each row. Use when this specific pseudocount CLR definition is scientifically justified.",
+      "input_contract_text": "Supply composition_data using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Represent the composition as a matrix",
+          "input": "composition_data",
+          "operation": "Convert supplied composition values to a matrix without changing their numeric values.",
+          "output": "composition_matrix",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "as.matrix"
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Find the global positive minimum",
+          "input": "composition_matrix",
+          "operation": "Take min over all entries greater than zero, with no missing-value argument supplied.",
+          "output": "minimum_positive",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "expression": "min(composition_matrix[composition_matrix > 0])",
+            "domain_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.confirm_whether_non_positive_or_all_zero_rows_can_occur"
+            }
+          }
+        },
+        {
+          "id": "PREP-03",
+          "title": "Derive the pseudocount",
+          "input": "minimum_positive",
+          "operation": "Divide the global minimum positive value by two.",
+          "output": "pseudocount",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "expression": "pseudocount = minimum_positive / 2"
+          }
+        },
+        {
+          "id": "PREP-04",
+          "title": "Shift all composition values",
+          "input": "composition_matrix; pseudocount",
+          "operation": "Add the pseudocount to every entry, not only to zeros.",
+          "output": "shifted_composition",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "expression": "shifted_composition = composition_matrix + pseudocount",
+            "addition_scope": "all entries"
+          }
+        },
+        {
+          "id": "PREP-05",
+          "title": "Take natural logarithms",
+          "input": "shifted_composition",
+          "operation": "Apply the natural logarithm elementwise.",
+          "output": "log_composition",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "log",
+            "base": "natural"
+          }
+        },
+        {
+          "id": "PREP-06",
+          "title": "Center each log-composition row",
+          "input": "log_composition",
+          "operation": "Subtract each row mean from every entry of that row; no missing-value argument is supplied to rowMeans.",
+          "output": "clr_matrix",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "expression": "clr_matrix = log_composition - rowMeans(log_composition)"
+          }
+        }
+      ],
+      "output_contract_text": "Return clr_matrix. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Inference, drawing, acquisition, persistence and environment setup are excluded. Do not add source-absent correction, deduplication or missing-value imputation.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "feature_values": "feature_values",
+        "sample_id": "sample_id",
+        "transformed_feature_values": "transformed_feature_values"
+      },
+      "input_contract": {
+        "composition_data": {
+          "required_columns": [
+            "sample_id",
+            "feature_values"
+          ],
+          "unique_key": [
+            "sample_id"
+          ]
+        }
+      },
+      "output_contract": {
+        "clr_matrix": {
+          "required_columns": [
+            "sample_id",
+            "transformed_feature_values"
+          ],
+          "unique_key": [
+            "sample_id"
+          ]
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "duplicate_or_collision_policy": null,
+          "key_or_order_policy": null,
+          "confirm_whether_non_positive_or_all_zero_rows_can_occur": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "validation_parameters.input_preconditions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+          "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.key_or_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.confirm_whether_non_positive_or_all_zero_rows_can_occur",
+          "question": "AUTHOR_INPUT_NEEDED: Can nonpositive entries, all-zero rows or an entirely nonpositive matrix occur in the intended input?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns clr_matrix from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns clr_matrix from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns clr_matrix from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns clr_matrix from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns clr_matrix from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns clr_matrix from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-065c04bc9aac7fc4",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04",
+        "PREP-05",
+        "PREP-06"
+      ],
+      "evidence_source_ids": [
+        "source-ca0f4b454f0e0af2"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-ca0f4b454f0e0af2",
+        "repository_id": "fatty_acid_of_mycoheterotrophs",
+        "repository_revision": "5fe628fe2734b3957617ac1529550da085e21de8",
+        "relative_path": "scripts/脂肪酸解析_論文用.R",
+        "content_sha256": "6d79c7392a16cbb53179794681ecbb0589da9e47ef79d1cbafb22d19cbb367bf",
+        "role": "implementation",
+        "evidence": "L267-273: Represent the composition as a matrix; Find the global positive minimum; Derive the pseudocount; Shift all composition values; Take natural logarithms; Center each log-composition row"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "compositional-clr-transformation",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Add half the global minimum positive value to every composition entry, take natural logs and center each row.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-ca0f4b454f0e0af2"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "compositional-clr-transformation",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-8ef9191d41d37ec4",
+        "operation_ids": [
+          "op-065c04bc9aac7fc4"
+        ],
+        "evidence_source_ids": [
+          "source-ca0f4b454f0e0af2"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to composition_data for Represent the composition as a matrix, Find the global positive minimum, Derive the pseudocount, Shift all composition values, Take natural logarithms, Center each log-composition row. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "module": "visualization",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "group": "group",
+    "response": "response"
+  },
+  "input_contract": {
+    "response_observations": {
+      "required_columns": [
+        "group",
+        "response"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "drawing_object": {
+      "required_columns": [],
+      "unique_key": [],
+      "type": "plot or composed drawing object"
+    }
+  },
+  "step_order": [
+    "VIZ-01",
+    "VIZ-02",
+    "VIZ-03",
+    "VIZ-04",
+    "VIZ-05",
+    "VIZ-06"
+  ],
+  "parameters_by_step": {
+    "VIZ-01": {
+      "function": "ggplot",
+      "arguments": {
+        "data": "response_observations",
+        "mapping": {
+          "x": "group",
+          "y": "response"
+        }
+      }
+    },
+    "VIZ-02": {
+      "function": "geom_boxplot",
+      "arguments": {
+        "width": 0.5
+      }
+    },
+    "VIZ-03": {
+      "function": "geom_jitter",
+      "arguments": {
+        "width": 0.3
+      }
+    },
+    "VIZ-04": {
+      "function": "theme_classic",
+      "arguments": {
+        "base_family": "Arial"
+      }
+    },
+    "VIZ-05": {
+      "function": "theme",
+      "arguments": {
+        "plot.title": {
+          "function": "element_text",
+          "arguments": {
+            "face": "bold",
+            "size": 23,
+            "hjust": 0.5,
+            "margin": {
+              "function": "margin",
+              "arguments": {
+                "t": 0,
+                "r": 0,
+                "b": 5,
+                "l": 0,
+                "unit": "mm"
+              }
+            }
+          }
+        },
+        "axis.title.x": {
+          "function": "element_text",
+          "arguments": {
+            "face": "bold",
+            "size": 20,
+            "margin": {
+              "function": "margin",
+              "arguments": {
+                "t": 7,
+                "r": 0,
+                "b": 0,
+                "l": 0,
+                "unit": "mm"
+              }
+            }
+          }
+        },
+        "axis.title.y": {
+          "function": "element_text",
+          "arguments": {
+            "face": "bold",
+            "size": 20,
+            "margin": {
+              "function": "margin",
+              "arguments": {
+                "t": 0,
+                "r": 7,
+                "b": 0,
+                "l": 3,
+                "unit": "mm"
+              }
+            }
+          }
+        },
+        "axis.text.x": {
+          "function": "element_text",
+          "arguments": {
+            "face": "bold",
+            "colour": "black",
+            "size": 17,
+            "margin": {
+              "function": "margin",
+              "arguments": {
+                "t": 3,
+                "r": 0,
+                "b": 0,
+                "l": 0,
+                "unit": "mm"
+              }
+            }
+          }
+        },
+        "axis.text.y": {
+          "function": "element_text",
+          "arguments": {
+            "face": "bold",
+            "colour": "black",
+            "size": 17,
+            "margin": {
+              "function": "margin",
+              "arguments": {
+                "t": 0,
+                "r": 2,
+                "b": 0,
+                "l": 0,
+                "unit": "mm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "VIZ-06": {
+      "function": "labs",
+      "arguments": {
+        "title": {
+          "author_input_ref": "validation_parameters.author_decisions.title"
+        },
+        "x": {
+          "author_input_ref": "validation_parameters.author_decisions.x_label"
+        },
+        "y": {
+          "author_input_ref": "validation_parameters.author_decisions.y_label"
+        }
+      }
+    }
+  },
+  "validation_parameters": {
+    "author_decisions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "display_order_policy": null,
+      "annotation_or_scale_policy": null,
+      "semantic_x_and_y_role_mapping": null,
+      "category_display_order_and_axis_labels": null,
+      "title": null,
+      "x_label": null,
+      "y_label": null,
+      "jitter_reproducibility": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.response_observations.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which fields, if any, uniquely identify one supplied drawing record?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which supplied columns provide the semantic drawing roles?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes admissible missing or nonfinite drawing values?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.display_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What display order is already encoded in the categorical aesthetics?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_or_scale_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Are the source-supported annotations and scales appropriate for these prepared data?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.semantic_x_and_y_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which fields provide the categorical x role and numeric y role?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.category_display_order_and_axis_labels",
+      "question": "AUTHOR_INPUT_NEEDED: Which category display order must already be encoded?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.title",
+      "question": "AUTHOR_INPUT_NEEDED: What title should describe the comparison without a local place label?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.x_label",
+      "question": "AUTHOR_INPUT_NEEDED: What label describes the grouping variable?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.y_label",
+      "question": "AUTHOR_INPUT_NEEDED: What label and unit describe the response?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.jitter_reproducibility",
+      "question": "AUTHOR_INPUT_NEEDED: What jitter reproducibility policy is required when the source supplies no seed?"
+    }
+  ]
+}

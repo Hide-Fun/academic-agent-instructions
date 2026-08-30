@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draw a selected-season isotope delta view"
+  short_description: "Draw a selected-season isotope delta view"
+  default_prompt: "Use $seasonal-isotope-delta-visualization to specify the prepared-input drawing steps after resolving the applicable role and branch decisions."

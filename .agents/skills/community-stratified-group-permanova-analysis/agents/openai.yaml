@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test overall group effects with blocked permutations"
+  short_description: "Test overall group effects with blocked permutations"
+  default_prompt: "Use $community-stratified-group-permanova-analysis when an overall group effect must be tested on a supplied distance using within-block permutations."

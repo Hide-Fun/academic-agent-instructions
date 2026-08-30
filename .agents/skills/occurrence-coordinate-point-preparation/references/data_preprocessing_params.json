@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "display_taxon": "display_taxon",
+    "geometry": "geometry",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "input_contract": {
+    "occurrence_tables": {
+      "required_columns": [
+        "longitude",
+        "latitude",
+        "display_taxon"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "occurrence_points": {
+      "required_columns": [
+        "geometry",
+        "display_taxon"
+      ],
+      "unique_key": null
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "function": "list_rbind",
+      "duplicate_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.duplicate_record_policy"
+      }
+    },
+    "PREP-02": {
+      "predicate": "NOT is.na(latitude)",
+      "latitude_policy": {
+        "parameter_ref": "validation_parameters.input_preconditions.latitude_missing_policy"
+      }
+    },
+    "PREP-03": {
+      "expression": "display_taxon = str_c(\"*\", display_taxon, \"*\")"
+    },
+    "PREP-04": {
+      "function": "st_as_sf",
+      "coords": [
+        "longitude",
+        "latitude"
+      ],
+      "crs": 4326,
+      "validity_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.invalid_coordinate_action"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "longitude_missing_policy": null,
+      "latitude_missing_policy": null,
+      "position_finiteness_policy": null,
+      "longitude_range_policy": null,
+      "latitude_range_policy": null,
+      "invalid_coordinate_action": null,
+      "duplicate_record_policy": null,
+      "output_unique_key": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.occurrence_tables.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "output_contract.occurrence_points.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.longitude_missing_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes admissible missing longitudes?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.latitude_missing_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Is removal of missing-latitude rows the intended selection policy?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.position_finiteness_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes finiteness of both position values?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.longitude_range_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which longitude range is admissible?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.latitude_range_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which latitude range is admissible?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.invalid_coordinate_action",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream action is required for invalid position pairs?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_record_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream duplicate-occurrence policy is required?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.output_unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which input identity must remain unique after point conversion?"
+    }
+  ]
+}

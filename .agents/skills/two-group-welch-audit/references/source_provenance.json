@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-f523415d70b94656",
+      "canonical_step_ids": [
+        "STAT-01"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ]
+    },
+    {
+      "operation_id": "opv12-6c9d34d5cb8dc8d6",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ]
+    },
+    {
+      "operation_id": "opv12-ad251fe2fa8760be",
+      "canonical_step_ids": [
+        "PREP-03",
+        "PREP-04"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ]
+    },
+    {
+      "operation_id": "opv12-cba346dfd57ccbc5",
+      "canonical_step_ids": [
+        "STAT-02",
+        "STAT-03"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-69263b950b35b20d",
+      "repository_id": "time_course_isotope_of_sceptridium",
+      "repository_revision": "33edd4cefbc6c1ec7ffe643f8c97f0e065674403",
+      "relative_path": "scripts/04_pre_experimental_normality_welch_audit.R",
+      "content_sha256": "26a0c4b19ddd0b1ec412ff61e5d23539d5e4f02b4c16804455b2f0075d1ded33",
+      "role": "implementation",
+      "evidence": "Lines 48-55 PREP: nonmissing pair filter and factor order; 57-60 STAT: Welch test; 62-75 PREP: group n/mean/sd and mean extraction; 77-104 STAT: ordered mean difference and complete audit result. Source stage order is preserved as provenance; no test result is used to compute descriptive summaries."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "two-group-welch-audit",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "isotope-statistical-processing: Two-group Welch mean difference, unequal-variance standard error, degrees of freedom and confidence interval.",
+        "Independent lm and label EMM Tukey comparisons do not implement unequal-variance Welch standard error and degrees-of-freedom inference."
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-2271d11a4c6e8228",
+      "operation_ids": [
+        "op-f523415d70b94656"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Compute the Welch test from the supplied nonmissing, two-group factor-ordered sample; no filtering or descriptive aggregation belongs to this stage. Apply only with resolved input roles and design; source stage order does not impose a dependency absent from the source."
+    },
+    {
+      "variant_id": "variant-031de3224fb84d05",
+      "operation_ids": [
+        "opv12-6c9d34d5cb8dc8d6"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Filter nonmissing responses to the declared two-group pair, then set the factor levels to the declared ordered pair. Apply only with resolved input roles and design; source stage order does not impose a dependency absent from the source."
+    },
+    {
+      "variant_id": "variant-82b39e25f01dd5f9",
+      "operation_ids": [
+        "opv12-ad251fe2fa8760be"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Summarize row count, mean and sample standard deviation by group, then extract the mean of each declared group. Apply only with resolved input roles and design; source stage order does not impose a dependency absent from the source."
+    },
+    {
+      "variant_id": "variant-906024074d64bdde",
+      "operation_ids": [
+        "opv12-cba346dfd57ccbc5"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Assemble the Welch audit from the test and observed summaries, retaining mean_a-mean_b, group n/mean/sd, t, df, p-value and confidence limits. Apply only with resolved input roles and design; source stage order does not impose a dependency absent from the source."
+    }
+  ],
+  "parameter_conflicts": []
+}

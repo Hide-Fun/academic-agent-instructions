@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draw dynamic-limit isotope delta values"
+  short_description: "Draw dynamic-limit isotope delta values"
+  default_prompt: "Use $dynamic-limit-isotope-delta-visualization to specify the prepared-input drawing steps after resolving the applicable role and branch decisions."

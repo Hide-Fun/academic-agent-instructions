@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "response": "response",
+    "group": "group",
+    "observation_id": "observation_id"
+  },
+  "input_contract": {
+    "observed_response_data": {
+      "role": "observed_response_data",
+      "required_columns": [
+        "response",
+        "group",
+        "observation_id"
+      ],
+      "unique_key": [
+        "observation_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "analysis_ready_data": {
+      "role": "analysis_ready_data",
+      "required_columns": [
+        "response",
+        "group",
+        "observation_id"
+      ],
+      "unique_key": [
+        "observation_id"
+      ]
+    },
+    "welch_group_summary": {
+      "role": "welch_group_summary",
+      "required_columns": [
+        "group",
+        "n",
+        "mean",
+        "sd"
+      ],
+      "unique_key": [
+        "group"
+      ]
+    },
+    "ordered_group_means": {
+      "role": "ordered_group_means",
+      "required_columns": [
+        "group_position",
+        "group",
+        "mean"
+      ],
+      "unique_key": [
+        "group_position"
+      ]
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "missing_response": "exclude",
+      "ordered_group_pair_ref": "validation_parameters.author_decisions.ordered_group_pair"
+    },
+    "PREP-02": {
+      "ordered_roles": [
+        "group_a",
+        "group_b"
+      ],
+      "ordered_group_pair_ref": "validation_parameters.author_decisions.ordered_group_pair"
+    },
+    "PREP-03": {
+      "group_by": [
+        "group"
+      ],
+      "statistics": [
+        "n()",
+        "mean(response)",
+        "sd(response)"
+      ]
+    },
+    "PREP-04": {
+      "ordered_group_pair_ref": "validation_parameters.author_decisions.ordered_group_pair",
+      "value_column": "mean"
+    }
+  },
+  "validation_parameters": {
+    "author_decisions": {
+      "ordered_group_pair": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "validation_parameters.author_decisions.ordered_group_pair",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the ordered pair group_a then group_b to retain."
+    }
+  ]
+}

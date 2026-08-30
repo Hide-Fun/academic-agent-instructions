@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "sample_id": "sample_id",
+    "sequence_length": "sequence_length",
+    "total_length": "total_length"
+  },
+  "input_contract": {
+    "length_records": {
+      "required_columns": [
+        "sample_id",
+        "sequence_length"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "sample_length_totals": {
+      "required_columns": [
+        "sample_id",
+        "total_length"
+      ],
+      "unique_key": [
+        "sample_id"
+      ]
+    }
+  },
+  "step_order": [
+    "PREP-01"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "group_by": [
+        "sample_id"
+      ],
+      "expression": "total_length = sum(sequence_length)",
+      "sample_key": {
+        "parameter_ref": "validation_parameters.input_preconditions.sample_key_role"
+      },
+      "length_semantics": {
+        "parameter_ref": "validation_parameters.input_preconditions.length_field_semantics"
+      },
+      "missingness_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.missing_length_policy"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "sample_key_role": null,
+      "length_field_semantics": null,
+      "missing_length_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.length_records.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.sample_key_role",
+      "question": "AUTHOR_INPUT_NEEDED: Which field identifies the sample for length aggregation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.length_field_semantics",
+      "question": "AUTHOR_INPUT_NEEDED: What quantity and unit does the length field measure?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_length_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Are missing lengths admissible when no missing-value argument is supplied to sum?"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "abundance": "abundance",
+    "kingdom": "kingdom",
+    "total_abundance": "total_abundance",
+    "unit_id": "unit_id"
+  },
+  "input_contract": {
+    "annotated_abundance": {
+      "required_columns": [
+        "unit_id",
+        "kingdom",
+        "abundance"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "kingdom_totals": {
+      "required_columns": [
+        "unit_id",
+        "kingdom",
+        "total_abundance"
+      ],
+      "unique_key": [
+        "unit_id",
+        "kingdom"
+      ]
+    }
+  },
+  "step_order": [
+    "PREP-01"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "group_by": [
+        "unit_id",
+        "kingdom"
+      ],
+      "expression": "total_abundance = sum(abundance)",
+      "unassigned_policy": {
+        "parameter_ref": "validation_parameters.input_preconditions.confirm_denominator_and_unassigned_kingdom_policy"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "confirm_denominator_and_unassigned_kingdom_policy": null,
+      "denominator_interpretation": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.annotated_abundance.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_denominator_and_unassigned_kingdom_policy",
+      "question": "AUTHOR_INPUT_NEEDED: May records with missing or unassigned kingdom remain in their own grouped total?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.denominator_interpretation",
+      "question": "AUTHOR_INPUT_NEEDED: What common abundance denominator makes the absolute kingdom totals comparable?"
+    }
+  ]
+}

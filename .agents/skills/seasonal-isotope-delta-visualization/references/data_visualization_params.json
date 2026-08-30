@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0",
+  "module": "visualization",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "selected_season_observations": {
+      "x": null,
+      "y": null,
+      "group": null,
+      "fill_group": null
+    },
+    "selected_season_labels": {
+      "label_x": null,
+      "label_y": null,
+      "label_text": null,
+      "group": null
+    }
+  },
+  "input_contract": {
+    "roles": {
+      "selected_season_observations": {
+        "type": "prepared_table",
+        "required_columns": [
+          "x",
+          "y",
+          "group",
+          "fill_group"
+        ],
+        "unique_key": null
+      },
+      "selected_season_labels": {
+        "type": "prepared_table",
+        "required_columns": [
+          "label_x",
+          "label_y",
+          "label_text",
+          "group"
+        ],
+        "unique_key": null
+      }
+    }
+  },
+  "output_contract": {
+    "roles": {
+      "plot_object": {
+        "type": "ggplot_object",
+        "required_columns": [],
+        "unique_key": []
+      }
+    }
+  },
+  "step_order": [
+    "VIZ-01",
+    "VIZ-02",
+    "VIZ-03",
+    "VIZ-04",
+    "VIZ-05",
+    "VIZ-06",
+    "VIZ-07",
+    "VIZ-08",
+    "VIZ-09"
+  ],
+  "parameters_by_step": {
+    "VIZ-01": {
+      "selector": {
+        "author_input_ref": "validation_parameters.author_decisions.selected_drawing_variant"
+      },
+      "allowed_values": [
+        "ordered_fill",
+        "palette_only"
+      ],
+      "selected_season": {
+        "author_input_ref": "validation_parameters.author_decisions.selected_season"
+      }
+    },
+    "VIZ-02": {
+      "function": "ggplot",
+      "arguments": {
+        "data_role": "selected_season_observations",
+        "mapping": {
+          "x": "x",
+          "y": "y",
+          "group": "group"
+        }
+      }
+    },
+    "VIZ-03": {
+      "function": "geom_errorbarb",
+      "arguments": {
+        "errorbar_tip_size": 2,
+        "linewidth": 0.6
+      }
+    },
+    "VIZ-04": {
+      "function": "stat_mean_point",
+      "arguments": {
+        "mapping": {
+          "fill": "fill_group"
+        },
+        "size": 3.7,
+        "shape": 21
+      }
+    },
+    "VIZ-05": {
+      "function": "geom_marquee",
+      "arguments": {
+        "data_role": "selected_season_labels",
+        "mapping": {
+          "x": "label_x",
+          "y": "label_y",
+          "label": "label_text"
+        },
+        "size": {
+          "author_input_ref": "validation_parameters.author_decisions.public_text_size"
+        },
+        "family": {
+          "author_input_ref": "validation_parameters.author_decisions.font_family"
+        },
+        "hjust": 1
+      }
+    },
+    "VIZ-06": {
+      "function": "scale_fill_manual",
+      "arguments": {
+        "values": {
+          "author_input_ref": "validation_parameters.author_decisions.fill_palette"
+        },
+        "limits": {
+          "author_input_ref": "validation_parameters.author_decisions.fill_order"
+        },
+        "breaks": {
+          "author_input_ref": "validation_parameters.author_decisions.fill_order"
+        },
+        "drop": false
+      }
+    },
+    "VIZ-07": {
+      "function": "scale_fill_manual",
+      "arguments": {
+        "values": {
+          "author_input_ref": "validation_parameters.author_decisions.fill_palette"
+        }
+      }
+    },
+    "VIZ-08": {
+      "function": "labs",
+      "arguments": {
+        "x": {
+          "function": "label_isotope",
+          "arguments": {
+            "positional": [
+              13,
+              "C",
+              "delta"
+            ],
+            "is_markdown": false
+          }
+        },
+        "y": {
+          "function": "label_isotope",
+          "arguments": {
+            "positional": [
+              15,
+              "N",
+              "delta"
+            ],
+            "is_markdown": false
+          }
+        }
+      }
+    },
+    "VIZ-09": {
+      "function": "theme",
+      "arguments": {
+        "plot.margin": {
+          "function": "margin_auto",
+          "arguments": {
+            "positional": [
+              0.5
+            ],
+            "unit": "mm"
+          }
+        },
+        "axis.title.x": {
+          "author_input_ref": "validation_parameters.author_decisions.axis_title_element"
+        },
+        "axis.title.y": {
+          "author_input_ref": "validation_parameters.author_decisions.axis_title_element"
+        },
+        "axis.text.x": {
+          "author_input_ref": "validation_parameters.author_decisions.axis_text_element"
+        },
+        "axis.text.y": {
+          "author_input_ref": "validation_parameters.author_decisions.axis_text_element"
+        },
+        "axis.line": {
+          "function": "element_line",
+          "arguments": {
+            "linewidth": 0.7
+          }
+        },
+        "axis.ticks": {
+          "function": "element_line",
+          "arguments": {
+            "linewidth": 0.7
+          }
+        }
+      }
+    }
+  },
+  "validation_parameters": {
+    "single_analysis_required": true,
+    "input_preconditions_are_source_audits": false,
+    "unresolved_branch_requirements_stop": true,
+    "unexpected_row_omission_requires_confirmation": true,
+    "upstream_rules": {
+      "label_coordinates": {
+        "label_x_rule": "group coordinate mean plus x_offset",
+        "label_y_rule": "group coordinate mean plus y_offset",
+        "x_offset": 1,
+        "y_offset": 1.2,
+        "calculation_performed_here": false
+      }
+    },
+    "author_decisions": {
+      "missing_value_policy": null,
+      "display_order_policy": null,
+      "annotation_or_scale_policy": null,
+      "selected_season": null,
+      "group_order": null,
+      "uncertainty_summary": null,
+      "label_positions": null,
+      "missing_coordinate_policy": null,
+      "prepared_role_identity": null,
+      "selected_drawing_variant": null,
+      "fill_palette": null,
+      "font_family": null,
+      "public_text_size": null,
+      "axis_title_element": null,
+      "axis_text_element": null,
+      "mean_point_helper_contract": null,
+      "uncertainty_helper_contract": null,
+      "fill_order": null
+    },
+    "inherited_aesthetic_bindings": [
+      {
+        "layer_data_role": "selected_season_labels",
+        "aesthetic": "group",
+        "same_column_required": true,
+        "shared_binding_paths": [
+          "column_roles.selected_season_observations.group",
+          "column_roles.selected_season_labels.group",
+          "column_roles.selected_season_labels.label_text"
+        ]
+      }
+    ]
+  },
+  "author_input_needed": [
+    {
+      "path": "column_roles.selected_season_labels.group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the group column in the prepared selected_season_labels object."
+    },
+    {
+      "path": "column_roles.selected_season_labels.label_text",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_text column in the prepared selected_season_labels object."
+    },
+    {
+      "path": "column_roles.selected_season_labels.label_x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_x column in the prepared selected_season_labels object."
+    },
+    {
+      "path": "column_roles.selected_season_labels.label_y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_y column in the prepared selected_season_labels object."
+    },
+    {
+      "path": "column_roles.selected_season_observations.fill_group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the fill_group column in the prepared selected_season_observations object."
+    },
+    {
+      "path": "column_roles.selected_season_observations.group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the group column in the prepared selected_season_observations object."
+    },
+    {
+      "path": "column_roles.selected_season_observations.x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the x column in the prepared selected_season_observations object."
+    },
+    {
+      "path": "column_roles.selected_season_observations.y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the y column in the prepared selected_season_observations object."
+    },
+    {
+      "path": "input_contract.roles.selected_season_labels.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for selected_season_labels; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "input_contract.roles.selected_season_observations.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for selected_season_observations; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_or_scale_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Define annotation or scale policy."
+    },
+    {
+      "path": "validation_parameters.author_decisions.axis_text_element",
+      "question": "AUTHOR_INPUT_NEEDED: Supply the external axis-text theme element with explicit supported settings."
+    },
+    {
+      "path": "validation_parameters.author_decisions.axis_title_element",
+      "question": "AUTHOR_INPUT_NEEDED: Supply the external axis-title theme element with explicit supported settings."
+    },
+    {
+      "path": "validation_parameters.author_decisions.display_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Define display order policy."
+    },
+    {
+      "path": "validation_parameters.author_decisions.fill_order",
+      "question": "AUTHOR_INPUT_NEEDED: Supply the ordered fill categories for the limits-and-breaks alternative."
+    },
+    {
+      "path": "validation_parameters.author_decisions.fill_palette",
+      "question": "AUTHOR_INPUT_NEEDED: Supply the semantic fill-group to colour mapping."
+    },
+    {
+      "path": "validation_parameters.author_decisions.font_family",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the label font family."
+    },
+    {
+      "path": "validation_parameters.author_decisions.group_order",
+      "question": "AUTHOR_INPUT_NEEDED: group order."
+    },
+    {
+      "path": "validation_parameters.author_decisions.label_positions",
+      "question": "AUTHOR_INPUT_NEEDED: label positions."
+    },
+    {
+      "path": "validation_parameters.author_decisions.mean_point_helper_contract",
+      "question": "AUTHOR_INPUT_NEEDED: Confirm the public stat_mean_point input contract and the intended meaning of its marker."
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_coordinate_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the prepared-input policy for missing or non-finite coordinates and any permitted omitted rows."
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Define missing value policy."
+    },
+    {
+      "path": "validation_parameters.author_decisions.prepared_role_identity",
+      "question": "AUTHOR_INPUT_NEEDED: Confirm each prepared object represents the declared role for one analysis target."
+    },
+    {
+      "path": "validation_parameters.author_decisions.public_text_size",
+      "question": "AUTHOR_INPUT_NEEDED: Choose the public geom_marquee size for the intended label measure without an unconfirmed conversion constant."
+    },
+    {
+      "path": "validation_parameters.author_decisions.selected_drawing_variant",
+      "question": "AUTHOR_INPUT_NEEDED: Select the supported seasonal drawing alternative for the already selected input."
+    },
+    {
+      "path": "validation_parameters.author_decisions.selected_season",
+      "question": "AUTHOR_INPUT_NEEDED: selected season."
+    },
+    {
+      "path": "validation_parameters.author_decisions.uncertainty_helper_contract",
+      "question": "AUTHOR_INPUT_NEEDED: Confirm the public geom_errorbarb input contract and uncertainty semantics."
+    },
+    {
+      "path": "validation_parameters.author_decisions.uncertainty_summary",
+      "question": "AUTHOR_INPUT_NEEDED: uncertainty summary."
+    }
+  ]
+}

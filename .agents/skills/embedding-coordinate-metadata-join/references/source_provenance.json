@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv5-2a7338b478285a39",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04",
+        "PREP-05"
+      ],
+      "evidence_source_ids": [
+        "source-ba8a454a2d252646"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-ba8a454a2d252646",
+      "repository_id": "omf_genome_analysis",
+      "repository_revision": "ddd2939303fd88c03ff6e720613732c2a3f89dc6",
+      "relative_path": "scripts/analysis.R",
+      "content_sha256": "6956137041ecdb124a2fafcfec2f4a52f8125d53119ef7606e4a96888ba91396",
+      "role": "implementation",
+      "evidence": "L212-218: Expose embedding row identifiers; Remove the terminal identifier suffix; Replace the identifier numeric-suffix separator; Uppercase normalized identifiers; Join embedding metadata"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "embedding-coordinate-metadata-join",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Normalize supplied embedding identifiers and left-join metadata.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-ba8a454a2d252646"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "embedding-coordinate-metadata-join",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-4b2328955fa1e322",
+      "operation_ids": [
+        "opv5-2a7338b478285a39"
+      ],
+      "evidence_source_ids": [
+        "source-ba8a454a2d252646"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to embedding_matrix, metadata for Expose embedding row identifiers, Remove the terminal identifier suffix, Replace the identifier numeric-suffix separator, Uppercase normalized identifiers, Join embedding metadata. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

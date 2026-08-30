@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compose two prepared plots with semantic tags"
+  short_description: "Compose two prepared plots with semantic tags"
+  default_prompt: "Use $two-row-tagged-plot-composition to compose supplied upper and lower plots with separate tag columns using one explicit layout branch."

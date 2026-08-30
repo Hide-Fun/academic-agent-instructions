@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "delta13c": "delta13c",
+    "delta15n": "delta15n",
+    "display_group": "display_group",
+    "group": "group",
+    "response": "response",
+    "response_label": "response_label",
+    "sampling_time": "sampling_time",
+    "value": "value"
+  },
+  "input_contract": {
+    "isotope_input": {
+      "required_columns": [
+        "sampling_time",
+        "group",
+        "delta13c",
+        "delta15n"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "isotope_subset": {
+      "required_columns": [
+        "sampling_time",
+        "group",
+        "response",
+        "value",
+        "display_group",
+        "response_label"
+      ],
+      "unique_key": null
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04",
+    "PREP-05",
+    "PREP-06"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "helper_role": "supplied isotope preparation helper",
+      "helper_contract": null
+    },
+    "PREP-02": {
+      "predicate": "sampling_time == selected_time",
+      "selected_time": null
+    },
+    "PREP-03": {
+      "columns": [
+        "delta13c",
+        "delta15n"
+      ],
+      "names_to": "response",
+      "values_to": "value"
+    },
+    "PREP-04": {
+      "predicate": "NOT is.na(value)"
+    },
+    "PREP-05": {
+      "function": "recode",
+      "reference_group": null,
+      "reference_display_label": null
+    },
+    "PREP-06": {
+      "function": "recode",
+      "labels": {
+        "delta13c": "delta13C",
+        "delta15n": "delta15N"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "confirm_whether_this_auxiliary_audit_belongs_in_the_callable_longitudinal_contract": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.isotope_input.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "output_contract.isotope_subset.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_whether_this_auxiliary_audit_belongs_in_the_callable_longitudinal_contract",
+      "question": "AUTHOR_INPUT_NEEDED: Should this time-restricted preparation be exposed as a callable step in the longitudinal workflow?"
+    },
+    {
+      "path": "parameters_by_step.PREP-01.helper_contract",
+      "question": "AUTHOR_INPUT_NEEDED: What exact input-to-output contract does the upstream isotope preparation helper implement?"
+    },
+    {
+      "path": "parameters_by_step.PREP-02.selected_time",
+      "question": "AUTHOR_INPUT_NEEDED: Which sampling-time value defines the intended pre-experimental subset?"
+    },
+    {
+      "path": "parameters_by_step.PREP-05.reference_group",
+      "question": "AUTHOR_INPUT_NEEDED: Which input group is the reference role?"
+    },
+    {
+      "path": "parameters_by_step.PREP-05.reference_display_label",
+      "question": "AUTHOR_INPUT_NEEDED: What display label identifies the reference role?"
+    }
+  ]
+}

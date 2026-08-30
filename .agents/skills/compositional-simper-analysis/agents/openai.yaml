@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compute SIMPER composition contributions"
+  short_description: "Compute SIMPER composition contributions"
+  default_prompt: "Use $compositional-simper-analysis when a prepared composition matrix needs groupwise SIMPER under a declared permutation design."

@@ -1,0 +1,586 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "multiresponse-isotope-mixed-model-analysis",
+  "description": "Fit and evaluate source-compatible mixed models over declared isotope response roles, with diagnostics and contrasts governed by one explicit design. Use when aligned per-response isotope tables need Gaussian random-intercept fits, diagnostics and Tukey EMM contrasts.",
+  "display_name": "Fit and summarize response-wise isotope models",
+  "short_description": "Fit and summarize response-wise isotope models",
+  "default_prompt": "Use $multiresponse-isotope-mixed-model-analysis when aligned per-response isotope tables need Gaussian random-intercept fits, diagnostics and Tukey EMM contrasts.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "out_of_scope",
+      "reason": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "scope": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "input_contract_text": "No preprocessing input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No preprocessing output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "scope": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "input_contract_text": "No visualization input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No visualization output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Fit and evaluate source-compatible mixed models over declared isotope response roles, with diagnostics and contrasts governed by one explicit design.",
+      "input_contract_text": "Consume only the declared prepared data or supplied model roles. Match response/model/group identities and preserve the declared replication; no project pooling or implicit independent-row assumption is permitted. Supply a stable observation identifier where no natural row key exists; this is record identity only and never an independent experimental unit.",
+      "steps": [
+        {
+          "id": "STAT-01",
+          "title": "Fit one Gaussian model per response",
+          "input": "analysis_ready_data",
+          "operation": "Fit the specified formula using the declared engine and explicit family/link arguments; do not add covariates, offsets, random effects, or package defaults.",
+          "output": "fitted_model",
+          "parameters": {
+            "engine": "glmmTMB::glmmTMB",
+            "formula": "response ~ group + (1 | cluster)",
+            "family": "gaussian",
+            "iteration": "one model per declared response_id"
+          },
+          "condition": "The experimental-unit, replication, block and comparison decisions are resolved; response and predictor roles satisfy the formula.",
+          "stop": "Stop for unresolved design, invalid response support, missing role mapping, or a failed fit; do not switch model branches in response to significance or convergence."
+        },
+        {
+          "id": "STAT-02",
+          "title": "Estimate group marginal means per response",
+          "input": "response-indexed fitted models",
+          "operation": "Call emmeans::emmeans(model, ~ group) for each fitted response model using the declared group grid and EMM settings.",
+          "output": "response_emm_grids",
+          "parameters": {
+            "function": "emmeans::emmeans",
+            "specs": "~ group",
+            "grid_ref": "design_parameters.marginal_mean_grid",
+            "estimation_scale_ref": "design_parameters.emm_estimation_scale",
+            "weights_ref": "design_parameters.emm_weights",
+            "confidence_level_ref": "design_parameters.emm_confidence_level"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop for unresolved grid, response/model alignment or non-estimable group means."
+        },
+        {
+          "id": "STAT-03",
+          "title": "Simulate model residuals",
+          "input": "fitted_model",
+          "operation": "Simulate residuals with DHARMa::simulateResiduals using the author-supplied simulation configuration; retain the residual object without drawing a plot.",
+          "output": "simulated_residuals",
+          "parameters": {
+            "function": "DHARMa::simulateResiduals",
+            "seed_ref": "design_parameters.diagnostic_seed",
+            "simulation_count_ref": "design_parameters.diagnostic_simulations"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if seed, simulation count or fitted-model provenance is unresolved; plot rendering is outside this statistics contract."
+        },
+        {
+          "id": "STAT-04",
+          "title": "Extract conditional model coefficients",
+          "input": "aligned response-indexed fitted models",
+          "operation": "Apply broom.mixed::tidy(model, effects = \"fixed\", component = \"cond\") independently to each model.",
+          "output": "conditional_coefficient_tables",
+          "parameters": {
+            "function": "broom.mixed::tidy",
+            "effects": "fixed",
+            "component": "cond"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if response/model identity or supported model component is unresolved."
+        },
+        {
+          "id": "STAT-05",
+          "title": "Annotate conditional fixed-effect rows",
+          "input": "conditional_coefficient_tables and aligned response/group-count bundles",
+          "operation": "Attach response identity, fixed_effect result type, model family, rows used and supplied group counts without changing coefficient estimates.",
+          "output": "fixed_effect_rows",
+          "parameters": {
+            "metadata": [
+              "response_id",
+              "result_type",
+              "model_family",
+              "rows_used",
+              "group_counts"
+            ]
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if bundles are misaligned; upstream counts are not asserted to be independent replicates."
+        },
+        {
+          "id": "STAT-06",
+          "title": "Summarize marginal means with inference",
+          "input": "response_emm_grids and aligned metadata",
+          "operation": "Call summary(emm_grid, infer = c(TRUE, TRUE)) per response to request confidence intervals and tests for the declared EMM settings.",
+          "output": "emm_inference_objects",
+          "parameters": {
+            "function": "summary",
+            "infer": [
+              true,
+              true
+            ],
+            "estimation_scale_ref": "design_parameters.emm_estimation_scale",
+            "weights_ref": "design_parameters.emm_weights",
+            "confidence_level_ref": "design_parameters.emm_confidence_level"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if EMMs are non-estimable or scale and confidence settings are unresolved."
+        },
+        {
+          "id": "STAT-07",
+          "title": "Annotate marginal-mean summary rows",
+          "input": "emm_inference_objects and aligned response/group-count bundles",
+          "operation": "Convert summaries to tabular rows with response identity, emmean result type, model family, rows used and supplied group counts.",
+          "output": "emm_summary_rows",
+          "parameters": {
+            "metadata": [
+              "response_id",
+              "result_type",
+              "model_family",
+              "rows_used",
+              "group_counts"
+            ]
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if model, response table and group counts are misaligned."
+        },
+        {
+          "id": "STAT-08",
+          "title": "Combine fixed-effect and EMM summaries",
+          "input": "fixed_effect_rows and emm_summary_rows",
+          "operation": "Concatenate fixed-effect and EMM rows using an explicit result_type discriminator, preserving response identity and the distinct meanings of coefficient and mean estimates.",
+          "output": "model_summary_table",
+          "parameters": {
+            "result_types": [
+              "fixed_effect",
+              "emmean"
+            ],
+            "keys": [
+              "response_id",
+              "result_type",
+              "term_or_group"
+            ]
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if effect and EMM records lose their result-type identity."
+        },
+        {
+          "id": "STAT-09",
+          "title": "Construct response-wise Tukey EMM contrasts",
+          "input": "response_emm_grids",
+          "operation": "Apply pairs(emm_grid, adjust = \"tukey\") within each declared response-specific all-pairs group family.",
+          "output": "response_contrast_objects",
+          "parameters": {
+            "function": "pairs",
+            "adjust": "tukey",
+            "family_ref": "design_parameters.comparison_family"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop for undefined response-specific families or non-estimable contrasts."
+        },
+        {
+          "id": "STAT-10",
+          "title": "Summarize response-wise contrast uncertainty",
+          "input": "response_contrast_objects and aligned metadata",
+          "operation": "Call summary(contrast, infer = c(TRUE, TRUE)) per response to request intervals and adjusted tests.",
+          "output": "contrast_inference_objects",
+          "parameters": {
+            "function": "summary",
+            "infer": [
+              true,
+              true
+            ],
+            "extraction_policy_ref": "design_parameters.contrast_extraction_policy"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if requested unadjusted p-values or scale metadata lack an approved extraction policy."
+        },
+        {
+          "id": "STAT-11",
+          "title": "Annotate response-wise contrast inference",
+          "input": "contrast_inference_objects and aligned response/group-count bundles",
+          "operation": "Attach response identity, model family, rows used and supplied group counts to the source-returned contrast inference.",
+          "output": "response_contrast_summaries",
+          "parameters": {
+            "metadata": [
+              "response_id",
+              "model_family",
+              "rows_used",
+              "group_counts"
+            ]
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if response or group-count alignment is not one-to-one."
+        },
+        {
+          "id": "STAT-12",
+          "title": "Coerce response contrast summaries to tables",
+          "input": "response_contrast_summaries",
+          "operation": "Apply tibble::as_tibble separately to each response contrast summary without changing its inference values.",
+          "output": "response_contrast_tables",
+          "parameters": {
+            "function": "tibble::as_tibble"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if result columns cannot be mapped to the declared output contract."
+        },
+        {
+          "id": "STAT-13",
+          "title": "Combine response contrast summaries",
+          "input": "response_contrast_tables",
+          "operation": "Concatenate response contrast tables while preserving response_id and comparison_family_id.",
+          "output": "contrast_table",
+          "parameters": {
+            "keys": [
+              "response_id",
+              "comparison_family_id",
+              "contrast"
+            ]
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if response or comparison-family keys collide."
+        }
+      ],
+      "output_contract_text": "Return fitted_model, simulated_residuals, model_summary_table, contrast_table. Required result columns distinguish source-retained fields from requested extraction metadata; unavailable inferential columns block the relevant extraction rather than being invented.",
+      "completion_text": "Complete this static specification when each active source stage has coverage. Statistical execution remains blocked until every listed design decision is supplied; successful syntax validation does not establish scientific validity.",
+      "out_of_scope_text": "No CLD, no automatic response discovery, no reference normalization or data transformation. Source response names and fixed group labels are semantic roles, not a requirement to provide all isotope responses.",
+      "author_input_needed_text": "Resolve each author-input path exactly once before statistical execution. Do not choose the design from diagnostic p-values, convergence or significance.",
+      "column_roles": {
+        "response_id": "response_id",
+        "response": "response",
+        "group": "group",
+        "cluster": "cluster",
+        "group_count": "group_count",
+        "observation_id": "observation_id"
+      },
+      "input_contract": {
+        "analysis_ready_data": {
+          "role": "analysis_ready_data",
+          "required_columns": [
+            "response_id",
+            "response",
+            "group",
+            "cluster",
+            "observation_id"
+          ],
+          "unique_key": [
+            "response_id",
+            "observation_id"
+          ]
+        },
+        "group_counts": {
+          "required_columns": [
+            "response_id",
+            "group",
+            "group_count"
+          ],
+          "unique_key": [
+            "response_id",
+            "group"
+          ]
+        }
+      },
+      "output_contract": {
+        "fitted_model": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "response-indexed Gaussian glmmTMB models",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "simulated_residuals": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "aligned response-indexed DHARMa residuals",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "model_summary_table": {
+          "required_columns": [
+            "response_id",
+            "result_type",
+            "estimate",
+            "model_family",
+            "rows_used",
+            "group_counts"
+          ],
+          "unique_key": [
+            "response_id",
+            "result_type",
+            "term_or_group"
+          ],
+          "requested_columns": [
+            "std_error",
+            "degrees_of_freedom_or_asymptotic",
+            "confidence_low",
+            "confidence_high",
+            "scale"
+          ],
+          "source_retention": "Source EMM summaries request interval and test inference; fixed-effect tidy calls do not explicitly request intervals."
+        },
+        "contrast_table": {
+          "required_columns": [
+            "response_id",
+            "contrast",
+            "estimate",
+            "std_error",
+            "statistic",
+            "confidence_low",
+            "confidence_high",
+            "adjusted_p_value",
+            "model_family",
+            "rows_used",
+            "group_counts"
+          ],
+          "unique_key": [
+            "response_id",
+            "comparison_family_id",
+            "contrast"
+          ],
+          "requested_columns": [
+            "unadjusted_p_value",
+            "adjustment",
+            "comparison_family_id"
+          ],
+          "extraction_policy_ref": "design_parameters.contrast_extraction_policy",
+          "source_retention": "Source requests contrast intervals and tests with infer TRUE/TRUE; raw p-values and explicit family IDs require declared extraction/annotation."
+        }
+      },
+      "validation_parameters": {
+        "require_resolved_design": true,
+        "allow_diagnostic_model_selection": false,
+        "allow_implicit_independent_rows": false,
+        "source_defaults_expanded": false
+      },
+      "author_input_needed": [
+        {
+          "path": "design_parameters.experimental_unit",
+          "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+        },
+        {
+          "path": "design_parameters.replicate_structure",
+          "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+        },
+        {
+          "path": "design_parameters.block_role",
+          "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+        },
+        {
+          "path": "design_parameters.comparison_family",
+          "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+        },
+        {
+          "path": "design_parameters.response_roles",
+          "question": "AUTHOR_INPUT_NEEDED: Identify the nonempty set of responses represented by the supplied tables or models."
+        },
+        {
+          "path": "design_parameters.cluster_semantics",
+          "question": "AUTHOR_INPUT_NEEDED: Define the sampling or grouping role represented by the random-intercept cluster."
+        },
+        {
+          "path": "design_parameters.marginal_mean_grid",
+          "question": "AUTHOR_INPUT_NEEDED: Define the response-specific group grid for marginal means."
+        },
+        {
+          "path": "design_parameters.technical_replicate_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Specify how technical replicates are represented in the prepared analysis data."
+        },
+        {
+          "path": "design_parameters.reference_group",
+          "question": "AUTHOR_INPUT_NEEDED: Define the reference group or explicitly state that no reference coding is required."
+        },
+        {
+          "path": "design_parameters.diagnostic_seed",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the seed for residual simulation."
+        },
+        {
+          "path": "design_parameters.diagnostic_simulations",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the residual simulation count; the source does not explicitly set it."
+        },
+        {
+          "path": "design_parameters.contrast_extraction_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Specify extraction of unadjusted p-values and explicit comparison-family metadata."
+        },
+        {
+          "path": "design_parameters.missing_data_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+        },
+        {
+          "path": "design_parameters.emm_estimation_scale",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the estimation scale for the marginal means."
+        },
+        {
+          "path": "design_parameters.emm_weights",
+          "question": "AUTHOR_INPUT_NEEDED: Specify how marginal means weight the reference grid."
+        },
+        {
+          "path": "design_parameters.emm_confidence_level",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the marginal-mean confidence level."
+        }
+      ],
+      "execution_readiness": {
+        "status": "blocked",
+        "blocked_by": [
+          "design_parameters.experimental_unit",
+          "design_parameters.replicate_structure",
+          "design_parameters.block_role",
+          "design_parameters.comparison_family",
+          "design_parameters.response_roles",
+          "design_parameters.cluster_semantics",
+          "design_parameters.marginal_mean_grid",
+          "design_parameters.technical_replicate_policy",
+          "design_parameters.reference_group",
+          "design_parameters.diagnostic_seed",
+          "design_parameters.diagnostic_simulations",
+          "design_parameters.contrast_extraction_policy",
+          "design_parameters.missing_data_policy",
+          "design_parameters.emm_estimation_scale",
+          "design_parameters.emm_weights",
+          "design_parameters.emm_confidence_level"
+        ]
+      },
+      "design_parameters": {
+        "experimental_unit": null,
+        "replicate_structure": null,
+        "block_role": null,
+        "comparison_family": null,
+        "response_roles": null,
+        "cluster_semantics": null,
+        "marginal_mean_grid": null,
+        "technical_replicate_policy": null,
+        "reference_group": null,
+        "diagnostic_seed": null,
+        "diagnostic_simulations": null,
+        "contrast_extraction_policy": null,
+        "missing_data_policy": null,
+        "emm_estimation_scale": null,
+        "emm_weights": null,
+        "emm_confidence_level": null
+      }
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-c6f36fd1ecc8ef71",
+      "canonical_step_ids": [
+        "STAT-03",
+        "STAT-04",
+        "STAT-05",
+        "STAT-06",
+        "STAT-07",
+        "STAT-08",
+        "STAT-09",
+        "STAT-10",
+        "STAT-11",
+        "STAT-12",
+        "STAT-13"
+      ],
+      "evidence_source_ids": [
+        "source-3b091bd8c37fc825"
+      ]
+    },
+    {
+      "operation_id": "opv10-2d54336171df0c0e",
+      "canonical_step_ids": [
+        "STAT-02"
+      ],
+      "evidence_source_ids": [
+        "source-3b091bd8c37fc825"
+      ]
+    },
+    {
+      "operation_id": "opv10-afd5566379c73e18",
+      "canonical_step_ids": [
+        "STAT-01"
+      ],
+      "evidence_source_ids": [
+        "source-3b091bd8c37fc825"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-3b091bd8c37fc825",
+        "repository_id": "case_study1_amino_acids_mh",
+        "repository_revision": "d9cc4ff4c3a4ae5e07c675f2d886859c665d15d0",
+        "relative_path": "scripts/delta_lmm.R",
+        "content_sha256": "a991d3ae64f07f3bd2b665a3194b58abb7af418b8b76191dbf42c59980e8ae7a",
+        "role": "implementation",
+        "evidence": "Lines 119-203: simulate model residuals, extract conditional model coefficients, annotate conditional fixed-effect rows, summarize marginal means with inference, annotate marginal-mean summary rows, combine fixed-effect and emm summaries, construct response-wise tukey emm contrasts, summarize response-wise contrast uncertainty, annotate response-wise contrast inference, coerce response contrast summaries to tables, combine response contrast summaries; Lines 112-117: estimate group marginal means per response; Lines 101-110: fit one gaussian model per response. Static source reading only; no analysis executed."
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "multiresponse-isotope-mixed-model-analysis",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [
+          "Gaussian random-intercept fitting, DHARMa and Tukey inference overlap with isotope-statistical-processing."
+        ],
+        "unmatched_contracts": [
+          "isotope-statistical-processing: Per-response prepared-table and aligned diagnostic bundle interface, confirmed response/cluster roles and marginal-mean grid.",
+          "Skill requires declared design, finite mapped responses, single-project scope and branch/plot-role agreement; current family leaves response roles, cluster semantics and marginal-mean grid unresolved, so containment cannot be demonstrated."
+        ],
+        "evidence_source_ids": [
+          "source-3b091bd8c37fc825"
+        ]
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-a99a33b07c696c13",
+        "operation_ids": [
+          "opv10-afd5566379c73e18"
+        ],
+        "evidence_source_ids": [
+          "source-3b091bd8c37fc825"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Fit one Gaussian model per response. Follow canonical order and do not import adjacent source stages."
+      },
+      {
+        "variant_id": "variant-b296722f2272628c",
+        "operation_ids": [
+          "opv10-2d54336171df0c0e"
+        ],
+        "evidence_source_ids": [
+          "source-3b091bd8c37fc825"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Estimate group marginal means per response. Follow canonical order and do not import adjacent source stages."
+      },
+      {
+        "variant_id": "variant-d073f4cf88bdea59",
+        "operation_ids": [
+          "op-c6f36fd1ecc8ef71"
+        ],
+        "evidence_source_ids": [
+          "source-3b091bd8c37fc825"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Simulate model residuals, Extract conditional model coefficients, Annotate conditional fixed-effect rows, Summarize marginal means with inference, Annotate marginal-mean summary rows, Combine fixed-effect and EMM summaries, Construct response-wise Tukey EMM contrasts, Summarize response-wise contrast uncertainty, Annotate response-wise contrast inference, Coerce response contrast summaries to tables, Combine response contrast summaries. Follow canonical order and do not import adjacent source stages."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

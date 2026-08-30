@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "accepted_usage_id": "accepted_usage_id",
+    "canonical_name": "canonical_name",
+    "lineage_fields": "lineage_fields",
+    "original_usage_id": "original_usage_id",
+    "taxon_id": "taxon_id",
+    "taxon_rank": "taxon_rank",
+    "taxonomic_status": "taxonomic_status"
+  },
+  "input_contract": {
+    "prepared_backbone": {
+      "required_columns": [
+        "taxon_id",
+        "accepted_usage_id",
+        "original_usage_id",
+        "taxonomic_status",
+        "canonical_name",
+        "taxon_rank",
+        "lineage_fields"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "rank_subset": {
+      "required_columns": [
+        "taxon_id",
+        "accepted_usage_id",
+        "original_usage_id",
+        "taxonomic_status",
+        "canonical_name",
+        "taxon_rank",
+        "lineage_fields"
+      ],
+      "unique_key": null
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "rank_column": {
+        "parameter_ref": "validation_parameters.input_preconditions.target_rank"
+      },
+      "target_value": {
+        "parameter_ref": "validation_parameters.input_preconditions.target_value"
+      },
+      "predicate": "selected rank field == target_value"
+    },
+    "PREP-02": {
+      "columns": [
+        "taxon_id",
+        "accepted_usage_id",
+        "original_usage_id",
+        "taxonomic_status",
+        "canonical_name",
+        "taxon_rank"
+      ],
+      "lineage_fields": null,
+      "preserve_authority_linkage": true
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "source_release_identity": null,
+      "target_rank": null,
+      "target_value": null,
+      "input_schema_mapping": null,
+      "taxon_id_uniqueness_policy": null,
+      "authority_linkage_referential_checks": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.prepared_backbone.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "output_contract.rank_subset.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.source_release_identity",
+      "question": "AUTHOR_INPUT_NEEDED: Which release authority identifies the already supplied backbone?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.target_rank",
+      "question": "AUTHOR_INPUT_NEEDED: Which taxonomic rank field should be filtered?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.target_value",
+      "question": "AUTHOR_INPUT_NEEDED: Which taxon value should the selected rank equal?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_schema_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which supplied fields map to the declared backbone roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.taxon_id_uniqueness_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What uniqueness policy is required for taxon identifiers before subsetting?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.authority_linkage_referential_checks",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream referential-integrity policy applies to accepted and original usage identifiers?"
+    },
+    {
+      "path": "parameters_by_step.PREP-02.lineage_fields",
+      "question": "AUTHOR_INPUT_NEEDED: Which ordered lineage columns correspond to the intended kingdom-through-genus range?"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv10-588102714b9ded20",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04",
+        "PREP-05",
+        "PREP-06"
+      ],
+      "evidence_source_ids": [
+        "source-59581b213ba91840"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-59581b213ba91840",
+      "repository_id": "biogeography_monotropastrum3",
+      "repository_revision": "ce7354ead0a8b43c0bb2deb6b7891e022fbcfc3a",
+      "relative_path": "scripts/14_rus_dbrda_latlon_analysis.R",
+      "content_sha256": "dc5153af825eb5d29ca4d48385d241d58d12937d7c3a2a5f398cf4e3621ec01b",
+      "role": "implementation",
+      "evidence": "L190-206: Transpose the supplied network; Calculate the UniFrac array; Select the source distance slice; Align both distance dimensions; Represent the ordered distance; Assemble the aligned data bundle"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "community-gunifrac-metadata-alignment",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Calculate generalized UniFrac at alpha 0.5 and reorder the selected distance to metadata sample order.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-59581b213ba91840"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "community-gunifrac-metadata-alignment",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-939e8a44c1bf333c",
+      "operation_ids": [
+        "opv10-588102714b9ded20"
+      ],
+      "evidence_source_ids": [
+        "source-59581b213ba91840"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to feature_by_sample_counts, phylogenetic_tree, sample_metadata, metadata_flags for Transpose the supplied network, Calculate the UniFrac array, Select the source distance slice, Align both distance dimensions, Represent the ordered distance, Assemble the aligned data bundle. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

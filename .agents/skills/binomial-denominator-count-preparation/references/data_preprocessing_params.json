@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "failure_count": "failure_count",
+    "group_fields": "group_fields",
+    "noninteger_present": "noninteger_present",
+    "percentage": "percentage",
+    "success_count": "success_count",
+    "warning": "warning"
+  },
+  "input_contract": {
+    "percentage_observations": {
+      "required_columns": [
+        "percentage",
+        "group_fields"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "denominator_counts": {
+      "required_columns": [
+        "success_count",
+        "failure_count",
+        "group_fields"
+      ],
+      "unique_key": null
+    },
+    "integrality_audit": {
+      "required_columns": [
+        "noninteger_present",
+        "warning"
+      ],
+      "unique_key": []
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "expression": "success_count = percentage",
+      "denominator_assumption": 100,
+      "measurement_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.denominator_origin_and_validity"
+      }
+    },
+    "PREP-02": {
+      "expression": "failure_count = 100 - success_count",
+      "denominator_assumption": 100,
+      "boundary_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.boundary_count_policy"
+      }
+    },
+    "PREP-03": {
+      "columns": "all character columns",
+      "function": "as.factor",
+      "level_order": null
+    },
+    "PREP-04": {
+      "predicate": "any(abs(success_count - round(success_count)) > tolerance, na.rm = TRUE)",
+      "tolerance": 1e-06,
+      "action": "warning",
+      "noninteger_policy": {
+        "parameter_ref": "validation_parameters.input_preconditions.noninteger_count_policy"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "denominator_origin_and_validity": null,
+      "noninteger_count_policy": null,
+      "boundary_count_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.percentage_observations.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "output_contract.denominator_counts.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.denominator_origin_and_validity",
+      "question": "AUTHOR_INPUT_NEEDED: Does the measurement process justify treating the percentage as a count out of 100?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.noninteger_count_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What action should follow a noninteger-count warning before downstream use?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.boundary_count_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What action is required for success counts outside the assumed denominator range?"
+    },
+    {
+      "path": "parameters_by_step.PREP-03.level_order",
+      "question": "AUTHOR_INPUT_NEEDED: Which category ordering is required for the character-derived factors?"
+    }
+  ]
+}

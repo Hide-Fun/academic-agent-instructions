@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "block": "block",
+    "c_mmol_g": "c_mmol_g",
+    "category": "category",
+    "d13c": "d13c",
+    "d15n": "d15n",
+    "d15n_glu": "d15n_glu",
+    "d15n_phe": "d15n_phe",
+    "data": "data",
+    "n_mmol_g": "n_mmol_g",
+    "response_name": "response_name",
+    "rhs_metadata": "rhs_metadata",
+    "target_category": "target_category",
+    "trophic_position": "trophic_position"
+  },
+  "input_contract": {
+    "category_measurements": {
+      "required_columns": [
+        "category",
+        "block",
+        "d13c",
+        "d15n",
+        "d15n_glu",
+        "d15n_phe",
+        "c_mmol_g",
+        "n_mmol_g",
+        "trophic_position"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "category_response_inputs": {
+      "required_columns": [
+        "target_category",
+        "response_name",
+        "rhs_metadata",
+        "data"
+      ],
+      "unique_key": [
+        "target_category",
+        "response_name"
+      ]
+    },
+    "single_block_categories": {
+      "required_columns": [
+        "category"
+      ],
+      "unique_key": [
+        "category"
+      ]
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03",
+    "PREP-04",
+    "PREP-05",
+    "PREP-06",
+    "PREP-07",
+    "PREP-08",
+    "PREP-09",
+    "PREP-10",
+    "PREP-11"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "values": {
+        "parameter_ref": "validation_parameters.input_preconditions.category_ontology"
+      },
+      "inclusion_confirmation": {
+        "parameter_ref": "validation_parameters.input_preconditions.category_inclusion_policy"
+      }
+    },
+    "PREP-02": {
+      "predicate": "NOT detect(category, exclusion_pattern)",
+      "exclusion_pattern": {
+        "parameter_ref": "validation_parameters.input_preconditions.category_exclusion_rules"
+      }
+    },
+    "PREP-03": {
+      "group_by": [
+        "category"
+      ],
+      "expression": "block_count = length(unique(block))",
+      "block_semantics": {
+        "parameter_ref": "validation_parameters.input_preconditions.block_role_semantics"
+      }
+    },
+    "PREP-04": {
+      "predicate": "block_count == 1"
+    },
+    "PREP-05": {
+      "function": "pull",
+      "column": "category"
+    },
+    "PREP-06": {
+      "function": "expand_grid",
+      "dimensions": [
+        "target_category",
+        "response_name"
+      ],
+      "responses": {
+        "parameter_ref": "validation_parameters.input_preconditions.response_roles"
+      },
+      "data_role": "eligible_measurements"
+    },
+    "PREP-07": {
+      "branch_predicate": "target_category in single_block_categories",
+      "true_value": "category",
+      "false_value": "category"
+    },
+    "PREP-08": {
+      "text_expression": "paste0(response_name, \" ~ \", explanatory_role)",
+      "parser": "as.formula",
+      "consumer_role": {
+        "parameter_ref": "validation_parameters.input_preconditions.symbolic_consumer_policy"
+      }
+    },
+    "PREP-09": {
+      "function": "as.factor",
+      "column": "category",
+      "level_order": null
+    },
+    "PREP-10": {
+      "function": "as.factor",
+      "column": "block",
+      "level_order": null
+    },
+    "PREP-11": {
+      "helper": "filter_data",
+      "arguments": [
+        "prepared table",
+        "target_category"
+      ],
+      "helper_contract": null,
+      "external_consumer_contract": {
+        "parameter_ref": "validation_parameters.input_preconditions.external_analysis_consumer_contract"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "category_ontology": null,
+      "category_inclusion_policy": null,
+      "category_exclusion_rules": null,
+      "block_role_semantics": null,
+      "response_roles": null,
+      "symbolic_consumer_policy": null,
+      "external_analysis_consumer_contract": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.category_measurements.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.category_ontology",
+      "question": "AUTHOR_INPUT_NEEDED: Which ordered category list defines the target roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.category_inclusion_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What inclusion policy justifies those category targets?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.category_exclusion_rules",
+      "question": "AUTHOR_INPUT_NEEDED: Which category exclusion regular expression is required?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.block_role_semantics",
+      "question": "AUTHOR_INPUT_NEEDED: What observational grouping does block represent?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.response_roles",
+      "question": "AUTHOR_INPUT_NEEDED: Which isotope or concentration response fields are required?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.symbolic_consumer_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What downstream consumer is allowed to interpret the symbolic response metadata?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.external_analysis_consumer_contract",
+      "question": "AUTHOR_INPUT_NEEDED: What external analysis-helper contract must be supplied separately before downstream use?"
+    },
+    {
+      "path": "parameters_by_step.PREP-09.level_order",
+      "question": "AUTHOR_INPUT_NEEDED: Which category-factor level order is required in the input bundle?"
+    },
+    {
+      "path": "parameters_by_step.PREP-10.level_order",
+      "question": "AUTHOR_INPUT_NEEDED: Which block-factor level order is required in the input bundle?"
+    },
+    {
+      "path": "parameters_by_step.PREP-11.helper_contract",
+      "question": "AUTHOR_INPUT_NEEDED: What exact input-to-output filtering contract must filter_data satisfy?"
+    }
+  ]
+}

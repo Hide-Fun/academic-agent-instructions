@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sum sequence lengths within each sample"
+  short_description: "Sum sequence lengths within each sample"
+  default_prompt: "Use $demultiplexed-length-total-summary to sum a supplied length field within each sample."

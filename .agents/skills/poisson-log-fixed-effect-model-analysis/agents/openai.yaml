@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fit a fixed-effect Poisson log count model"
+  short_description: "Fit a fixed-effect Poisson log count model"
+  default_prompt: "Use $poisson-log-fixed-effect-model-analysis when validated counts need a preselected fixed-effect Poisson log-link fit."

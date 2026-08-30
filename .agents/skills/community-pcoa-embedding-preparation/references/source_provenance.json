@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-2152d9b8fd3f3d20",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04",
+        "PREP-05",
+        "PREP-06",
+        "PREP-07",
+        "PREP-08",
+        "PREP-09",
+        "PREP-10",
+        "PREP-11",
+        "PREP-12"
+      ],
+      "evidence_source_ids": [
+        "source-38371aa1c34b463e"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-38371aa1c34b463e",
+      "repository_id": "mycorrhizal_association_sceptridium",
+      "repository_revision": "42d04b5dcc716fca2d18cc178fb4b80e12ca4350",
+      "relative_path": "scripts/community_analysis_helpers.R",
+      "content_sha256": "b2eeeed3ce9c2309d10525c6189eceb9609ffdf62c99e8e70b7a4839643aae96",
+      "role": "implementation",
+      "evidence": "L1980-2098: Compute the declared PCoA embedding; Branch on corrected embedding failure; Compute uncorrected diagnostic embedding; Count raw negative eigenvalues; Check corrected eigenvalue fields; Select corrected spectral components; Branch on missing corrected scores; Expose sample identifiers in scores; Attach the distance identity to scores; Expose axis identifiers in eigenvalues; Attach the distance identity to eigenvalues; Summarize spectral diagnostics"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "community-pcoa-embedding-preparation",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Derive Cailliez-corrected PCoA coordinates and retain uncorrected eigenvalue diagnostics.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-38371aa1c34b463e"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "community-pcoa-embedding-preparation",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-bf5119eaa9d30c76",
+      "operation_ids": [
+        "op-2152d9b8fd3f3d20"
+      ],
+      "evidence_source_ids": [
+        "source-38371aa1c34b463e"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to distance_objects for Compute the declared PCoA embedding, Branch on corrected embedding failure, Compute uncorrected diagnostic embedding, Count raw negative eigenvalues, Check corrected eigenvalue fields, Select corrected spectral components, Branch on missing corrected scores, Expose sample identifiers in scores, Attach the distance identity to scores, Expose axis identifiers in eigenvalues, Attach the distance identity to eigenvalues, Summarize spectral diagnostics. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

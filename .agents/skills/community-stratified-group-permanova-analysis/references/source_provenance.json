@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv10-6579bf95a007381a",
+      "canonical_step_ids": [
+        "STAT-01",
+        "STAT-02",
+        "STAT-03"
+      ],
+      "evidence_source_ids": [
+        "source-f3c35571a7e9c2bb"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-f3c35571a7e9c2bb",
+      "repository_id": "mycorrhizal_association_sciaphila",
+      "repository_revision": "0706dc15507922399c0482f20417641e26b65c35",
+      "relative_path": "scripts/06_diversity_ordination.R",
+      "content_sha256": "db5fcbdcd6e6bb5d1ec64010f224e328104e8cf41b8f089fe49d780074b7fa0f",
+      "role": "implementation",
+      "evidence": "Lines 1354-1373: run blocked overall permanova, extract the overall permutation terms, annotate the overall permutation table. Static source reading only; no analysis executed."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "community-stratified-group-permanova-analysis",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "The audited current skill set has no callable contract for: Run an overall group PERMANOVA test with blocked permutations under one explicit design.",
+        "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+      ],
+      "evidence_source_ids": [
+        "source-f3c35571a7e9c2bb"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-5532334ef4a6c9ea",
+      "operation_ids": [
+        "opv10-6579bf95a007381a"
+      ],
+      "evidence_source_ids": [
+        "source-f3c35571a7e9c2bb"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Run blocked overall PERMANOVA, Extract the overall permutation terms, Annotate the overall permutation table. Follow canonical order and do not import adjacent source stages."
+    }
+  ],
+  "parameter_conflicts": []
+}

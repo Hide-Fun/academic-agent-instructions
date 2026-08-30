@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-380c005c13bbb86d",
+      "canonical_step_ids": [
+        "STAT-01"
+      ],
+      "evidence_source_ids": [
+        "source-b4de4ac276fe9741"
+      ]
+    },
+    {
+      "operation_id": "op-5090e66191b79d19",
+      "canonical_step_ids": [
+        "STAT-01"
+      ],
+      "evidence_source_ids": [
+        "source-4a53019ffd073103"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-b4de4ac276fe9741",
+      "repository_id": "dasineura_pollination_of_smilax_insularis",
+      "repository_revision": "5ca214db90081ac89c82ffef8cce0df46752e74d",
+      "relative_path": "scripts/01_pollinator_behavior.R",
+      "content_sha256": "eae12aa140ca10428700535cd12dd27c9495a76a0425363ecb377ddb43b922d2",
+      "role": "implementation",
+      "evidence": "Lines 43-47: fit the declared model. Static source reading only; no analysis executed."
+    },
+    {
+      "source_id": "source-4a53019ffd073103",
+      "repository_id": "dasineura_pollination_of_smilax_insularis",
+      "repository_revision": "5ca214db90081ac89c82ffef8cce0df46752e74d",
+      "relative_path": "scripts/03_bioassay.R",
+      "content_sha256": "5f3ffe9f7c5585708390a7ac1cc57013c4088af5de56433366bb9b92e3117bdc",
+      "role": "implementation",
+      "evidence": "Lines 58-62: fit the declared model. Static source reading only; no analysis executed."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "gamma-log-fixed-effect-model-analysis",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "The audited current skill set has no callable contract for: Fit a preselected fixed-effect Gamma log-link model to a positive response under an explicit design.",
+        "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+      ],
+      "evidence_source_ids": [
+        "source-4a53019ffd073103",
+        "source-b4de4ac276fe9741"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-24f03267067e4362",
+      "operation_ids": [
+        "op-380c005c13bbb86d"
+      ],
+      "evidence_source_ids": [
+        "source-b4de4ac276fe9741"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Equivalent role-normalized Gamma log fixed-effect fit; either source supports the single canonical fit, never two sequential fits."
+    },
+    {
+      "variant_id": "variant-d2d2d9b5a84578d8",
+      "operation_ids": [
+        "op-5090e66191b79d19"
+      ],
+      "evidence_source_ids": [
+        "source-4a53019ffd073103"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Equivalent role-normalized Gamma log fixed-effect fit; either source supports the single canonical fit, never two sequential fits."
+    }
+  ],
+  "parameter_conflicts": []
+}

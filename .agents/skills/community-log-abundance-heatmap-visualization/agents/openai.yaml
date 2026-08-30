@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draw a faceted log-abundance heatmap"
+  short_description: "Draw a faceted log-abundance heatmap"
+  default_prompt: "Use $community-log-abundance-heatmap-visualization to draw a fixed-coordinate tile heatmap of prepared log abundance across feature and stage roles."

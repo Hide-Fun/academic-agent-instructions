@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-c73c163b341e43de",
+      "canonical_step_ids": [
+        "VIZ-01",
+        "VIZ-02",
+        "VIZ-03",
+        "VIZ-04",
+        "VIZ-05",
+        "VIZ-06",
+        "VIZ-07",
+        "VIZ-08",
+        "VIZ-09",
+        "VIZ-10",
+        "VIZ-11",
+        "VIZ-12",
+        "VIZ-13"
+      ],
+      "evidence_source_ids": [
+        "source-913a4aff16fd458c"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-913a4aff16fd458c",
+      "repository_id": "suetsugulab_bait2026",
+      "repository_revision": "8a836b46fbe72a1b598126f1ad5e516c256b396d",
+      "relative_path": "0517_smilax/plot_strata1_insect_timeline.R",
+      "content_sha256": "78892d216d5ec0112a554923663f6e0c4a71079b36d4712dbf017f3e0ff8dabc",
+      "role": "implementation",
+      "evidence": "L34-108: Initialize the event timeline; Draw prepared time bands; Draw eligible interval spans; Draw event start points; Facet the semantic event series; Configure the datetime axis; Configure photo-count point sizes; Configure interval linewidths; Map semantic event-type fills; Order the size and fill guides; Label the timeline; Apply the classic timeline theme; Style timeline strips and legends"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "event-interval-timeline-visualization",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Draw prepared event spans, start points and time bands in series facets.",
+        "The current pair audit found no matching callable intent with these prepared input roles, ordered drawing grammar and output meaning."
+      ],
+      "evidence_source_ids": [
+        "source-913a4aff16fd458c"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "event-interval-timeline-visualization"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-0367c7d07c3547a2",
+      "operation_ids": [
+        "op-c73c163b341e43de"
+      ],
+      "evidence_source_ids": [
+        "source-913a4aff16fd458c"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Use the ordered drawing grammar on event_data, interval_events, time_bands once the applicable author decisions are supplied."
+    }
+  ],
+  "parameter_conflicts": []
+}

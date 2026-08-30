@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "module": "statistics",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "execution_readiness": {
+    "status": "blocked",
+    "blocked_by": [
+      "design_parameters.experimental_unit",
+      "design_parameters.replicate_structure",
+      "design_parameters.block_role",
+      "design_parameters.comparison_family",
+      "design_parameters.base_model_provenance",
+      "design_parameters.alternative_random_structure",
+      "design_parameters.zero_inflation_rationale",
+      "design_parameters.diagnostic_seed",
+      "design_parameters.diagnostic_simulations",
+      "design_parameters.missing_data_policy"
+    ]
+  },
+  "design_parameters": {
+    "experimental_unit": null,
+    "replicate_structure": null,
+    "block_role": null,
+    "comparison_family": null,
+    "base_model_provenance": null,
+    "alternative_random_structure": null,
+    "zero_inflation_rationale": null,
+    "diagnostic_seed": null,
+    "diagnostic_simulations": null,
+    "missing_data_policy": null
+  },
+  "column_roles": {
+    "success": "success",
+    "failure": "failure",
+    "group": "group",
+    "cluster": "cluster",
+    "observation_id": "observation_id"
+  },
+  "input_contract": {
+    "analysis_ready_data": {
+      "role": "analysis_ready_data",
+      "required_columns": [
+        "success",
+        "failure",
+        "group",
+        "cluster",
+        "observation_id"
+      ],
+      "unique_key": [
+        "observation_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "fitted_model": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "zero-inflated binomial glmmTMB model",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "simulated_residuals": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "DHARMa residuals",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "zero_inflation_diagnostic": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "DHARMa zero-inflation diagnostic",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "overdispersion_diagnostic": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "overdispersion diagnostic",
+      "key_semantics": "Nontabular object; no row key applies."
+    }
+  },
+  "step_order": [
+    "STAT-01",
+    "STAT-02",
+    "STAT-03",
+    "STAT-04"
+  ],
+  "parameters_by_step": {
+    "STAT-01": {
+      "engine": "glmmTMB::glmmTMB",
+      "formula": "cbind(success, failure) ~ group + (1 | cluster)",
+      "family": "binomial",
+      "ziformula": "~ 1"
+    },
+    "STAT-02": {
+      "function": "DHARMa::simulateResiduals",
+      "seed_ref": "design_parameters.diagnostic_seed",
+      "simulation_count_ref": "design_parameters.diagnostic_simulations"
+    },
+    "STAT-03": {
+      "function": "DHARMa::testZeroInflation"
+    },
+    "STAT-04": {
+      "function": "performance::check_overdispersion"
+    }
+  },
+  "validation_parameters": {
+    "require_resolved_design": true,
+    "allow_diagnostic_model_selection": false,
+    "allow_implicit_independent_rows": false,
+    "source_defaults_expanded": false
+  },
+  "author_input_needed": [
+    {
+      "path": "design_parameters.experimental_unit",
+      "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+    },
+    {
+      "path": "design_parameters.replicate_structure",
+      "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+    },
+    {
+      "path": "design_parameters.block_role",
+      "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+    },
+    {
+      "path": "design_parameters.comparison_family",
+      "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+    },
+    {
+      "path": "design_parameters.base_model_provenance",
+      "question": "AUTHOR_INPUT_NEEDED: Identify the compatible supplied base model and its design provenance."
+    },
+    {
+      "path": "design_parameters.alternative_random_structure",
+      "question": "AUTHOR_INPUT_NEEDED: Justify the one-intercept random structure of the zero-inflated branch."
+    },
+    {
+      "path": "design_parameters.zero_inflation_rationale",
+      "question": "AUTHOR_INPUT_NEEDED: Justify the intercept-only zero-inflation component independently of diagnostic significance."
+    },
+    {
+      "path": "design_parameters.diagnostic_seed",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the seed for residual simulation."
+    },
+    {
+      "path": "design_parameters.diagnostic_simulations",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the residual simulation count; the source does not explicitly set it."
+    },
+    {
+      "path": "design_parameters.missing_data_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+    }
+  ]
+}

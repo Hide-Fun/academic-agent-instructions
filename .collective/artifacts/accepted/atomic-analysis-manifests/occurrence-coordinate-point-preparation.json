@@ -1,0 +1,268 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "occurrence-coordinate-point-preparation",
+  "description": "Bind occurrence tables, retain nonmissing latitude, derive italic label text and create longitude-latitude points in EPSG 4326. Use when coordinate validity is already established upstream.",
+  "display_name": "Prepare occurrence points from supplied tables",
+  "short_description": "Prepare occurrence points from supplied tables",
+  "default_prompt": "Use $occurrence-coordinate-point-preparation to bind occurrence tables, retain nonmissing latitude, derive italic label text and create longitude-latitude points in EPSG 4326.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Bind occurrence tables, retain nonmissing latitude, derive italic label text and create longitude-latitude points in EPSG 4326. Use when coordinate validity is already established upstream.",
+      "input_contract_text": "Supply occurrence_tables using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Bind occurrence tables",
+          "input": "occurrence_tables",
+          "operation": "Bind supplied tables by rows without inventing duplicate resolution.",
+          "output": "bound_occurrences",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "list_rbind",
+            "duplicate_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.duplicate_record_policy"
+            }
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Remove missing latitudes",
+          "input": "bound_occurrences",
+          "operation": "Keep only rows with nonmissing latitude; the source does not test longitude, ranges or finiteness.",
+          "output": "latitude_complete_occurrences",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "predicate": "NOT is.na(latitude)",
+            "latitude_policy": {
+              "parameter_ref": "validation_parameters.input_preconditions.latitude_missing_policy"
+            }
+          }
+        },
+        {
+          "id": "PREP-03",
+          "title": "Decorate taxon display labels",
+          "input": "latitude_complete_occurrences",
+          "operation": "Surround display_taxon with one asterisk on each side, preserving the original taxon identity.",
+          "output": "labeled_occurrences",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "expression": "display_taxon = str_c(\"*\", display_taxon, \"*\")"
+          }
+        },
+        {
+          "id": "PREP-04",
+          "title": "Construct point geometries",
+          "input": "labeled_occurrences",
+          "operation": "Call st_as_sf with longitude then latitude as the point fields and CRS 4326. No spatial validation is added.",
+          "output": "occurrence_points",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "st_as_sf",
+            "coords": [
+              "longitude",
+              "latitude"
+            ],
+            "crs": 4326,
+            "validity_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.invalid_coordinate_action"
+            }
+          }
+        }
+      ],
+      "output_contract_text": "Return occurrence_points. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Inference, drawing, acquisition, persistence and environment setup are excluded. Do not add source-absent correction, deduplication or missing-value imputation.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "display_taxon": "display_taxon",
+        "geometry": "geometry",
+        "latitude": "latitude",
+        "longitude": "longitude"
+      },
+      "input_contract": {
+        "occurrence_tables": {
+          "required_columns": [
+            "longitude",
+            "latitude",
+            "display_taxon"
+          ],
+          "unique_key": null
+        }
+      },
+      "output_contract": {
+        "occurrence_points": {
+          "required_columns": [
+            "geometry",
+            "display_taxon"
+          ],
+          "unique_key": null
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "longitude_missing_policy": null,
+          "latitude_missing_policy": null,
+          "position_finiteness_policy": null,
+          "longitude_range_policy": null,
+          "latitude_range_policy": null,
+          "invalid_coordinate_action": null,
+          "duplicate_record_policy": null,
+          "output_unique_key": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "input_contract.occurrence_tables.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "output_contract.occurrence_points.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.longitude_missing_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes admissible missing longitudes?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.latitude_missing_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Is removal of missing-latitude rows the intended selection policy?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.position_finiteness_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes finiteness of both position values?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.longitude_range_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which longitude range is admissible?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.latitude_range_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which latitude range is admissible?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.invalid_coordinate_action",
+          "question": "AUTHOR_INPUT_NEEDED: What upstream action is required for invalid position pairs?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.duplicate_record_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What upstream duplicate-occurrence policy is required?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.output_unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which input identity must remain unique after point conversion?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns occurrence_points from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns occurrence_points from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns occurrence_points from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns occurrence_points from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns occurrence_points from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns occurrence_points from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-44a316495a7aaf7c",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04"
+      ],
+      "evidence_source_ids": [
+        "source-cdc2ede8930d1e66"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-cdc2ede8930d1e66",
+        "repository_id": "global_pattern_mhp",
+        "repository_revision": null,
+        "relative_path": "analysis.R",
+        "content_sha256": "3a8d4e61c99b895bc0a744da0a06e1a7549f373dc5284f3c0685fd16f0038300",
+        "role": "implementation",
+        "evidence": "L143-153: Bind occurrence tables; Remove missing latitudes; Decorate taxon display labels; Construct point geometries"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "occurrence-coordinate-point-preparation",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Bind occurrence tables, retain nonmissing latitude, derive italic label text and create longitude-latitude points in EPSG 4326.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-cdc2ede8930d1e66"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "occurrence-coordinate-point-preparation",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-bf0cd7090a99838e",
+        "operation_ids": [
+          "op-44a316495a7aaf7c"
+        ],
+        "evidence_source_ids": [
+          "source-cdc2ede8930d1e66"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to occurrence_tables for Bind occurrence tables, Remove missing latitudes, Decorate taxon display labels, Construct point geometries. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

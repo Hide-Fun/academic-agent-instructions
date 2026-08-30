@@ -1,0 +1,259 @@
+raw_family	source_count	proposed_family	merge_basis	existing_skill_candidate	risk_flags
+abundance-filtering	1	abundance-filtering	identity-preserved		
+abundance-summary	3	abundance-summary	identity-preserved		broad-label-source-review
+accession-filtering	2	accession-filtering	identity-preserved		
+accession-taxid-database-preparation	1	accession-taxid-database-preparation	identity-preserved		
+alignment-trimming	1	alignment-trimming	identity-preserved	rdna-phylogeny	
+alpha-diversity	1	alpha-diversity	identity-preserved		
+amplicon-community-composition	3	amplicon-community-composition	identity-preserved		
+amplicon-community-summary	1	amplicon-community-summary	identity-preserved		
+amplicon-denoising	2	sequence-denoising	lexical-synonym-or-same-workflow		
+amplicon-index-design	1	amplicon-index-design	identity-preserved		
+amplicon-sequence-denoising	1	sequence-denoising	lexical-synonym-or-same-workflow		
+ancestral-state-reconstruction	1	ancestral-state-reconstruction	identity-preserved		
+annotation-summary	1	annotation-summary	identity-preserved		broad-label-source-review
+attribute-filtering	1	attribute-filtering	identity-preserved		
+benchmark-plot	1	benchmark-plot	identity-preserved		broad-label-source-review
+beta-dispersion	1	beta-dispersion	identity-preserved		
+binomial-fruit-set-model	1	binomial-fruit-set-model	identity-preserved		statistical-design-source-review
+binomial-mixed-model-treatment-analysis	1	binomial-mixed-model-treatment-analysis	identity-preserved		statistical-design-source-review
+binomial-response-model	1	binomial-response-model	identity-preserved		statistical-design-source-review
+bioinformatics-pipeline-output-comparison	1	bioinformatics-pipeline-output-comparison	identity-preserved		
+bipartite-network	1	bipartite-network	identity-preserved		
+bipartite-network-plot	1	bipartite-network-plot	identity-preserved		
+blast-hit-filtering	1	blast-hit-filtering	identity-preserved		
+boxplot	2	boxplot	identity-preserved		broad-label-source-review
+bray-curtis-distance	1	bray-curtis-distance	identity-preserved		
+camera-trap-event-summarization	1	camera-trap-event-summarization	identity-preserved		
+candidate-gene-phylogeny	1	candidate-gene-phylogeny	identity-preserved		phylogenetic-design-source-review
+candidate-genome-curation	1	candidate-genome-curation	identity-preserved		
+candidate-map	1	candidate-map	identity-preserved		
+candidate-sequence-phylogeny	1	candidate-sequence-phylogeny	identity-preserved	select-phylogeny-sequences	phylogenetic-design-source-review
+categorical-aggregation	1	categorical-aggregation	identity-preserved		broad-label-source-review
+category-summary-plot	1	category-summary-plot	identity-preserved		broad-label-source-review
+centered-log-ratio-transform	1	centered-log-ratio-transform	identity-preserved		
+chimera-filtering	2	chimera-removal	lexical-synonym-or-same-workflow		
+chimera-output-comparison	1	chimera-output-comparison	identity-preserved		
+chimera-removal	2	chimera-removal	identity-preserved		
+community-composition-plot	2	community-composition-plot	identity-preserved		
+community-composition-summary	2	community-composition-summary	identity-preserved		
+community-distance	2	community-distance	identity-preserved		
+community-table-normalization	1	community-table-normalization	identity-preserved		
+community-table-preprocessing	1	community-table-preprocessing	identity-preserved		
+community-table-statistical-rerun	1	community-table-statistical-rerun	identity-preserved		workflow-scope-source-review
+comparative-group-aggregation	1	comparative-group-aggregation	identity-preserved		
+composition-barplot	1	composition-barplot	identity-preserved		
+conditional-emmeans-comparison	1	conditional-emmeans-comparison	identity-preserved		statistical-design-source-review
+confidence-interval-coverage	1	confidence-interval-coverage	identity-preserved		
+contaminant-removal	2	contamination-filtering	lexical-synonym-or-same-workflow		
+contamination-filtering	3	contamination-filtering	identity-preserved		
+cross-study-dataset-integration	1	cross-study-dataset-integration	identity-preserved		
+data-cleaning	1	data-cleaning	identity-preserved		broad-label-source-review
+data-normalization	1	data-normalization	identity-preserved		broad-label-source-review
+data-reshaping	2	data-reshaping	identity-preserved		broad-label-source-review
+dataset-schema-validation	1	dataset-schema-validation	identity-preserved		
+demultiplexing	1	demultiplexing	identity-preserved		
+differential-abundance-testing	1	differential-abundance-testing	identity-preserved		
+differential-expression-analysis	1	differential-expression-analysis	identity-preserved		
+dispersion-test	1	dispersion-test	identity-preserved		
+distance-based-rda	1	distance-based-rda	identity-preserved		
+distribution-map	1	distribution-map	identity-preserved		
+duration-distribution-plot	1	duration-distribution-plot	identity-preserved		
+effect-plot	1	effect-plot	identity-preserved		
+eligibility-filtering	1	eligibility-filtering	identity-preserved		
+enrichment-factor-calculation	1	enrichment-factor-calculation	identity-preserved		
+environment-vector-fitting	1	environment-vector-fitting	identity-preserved		
+environmental-analogue-screening	1	environmental-analogue-screening	identity-preserved		
+environmental-spatial-filtering	1	environmental-spatial-filtering	identity-preserved		
+environmental-summary	1	environmental-summary	identity-preserved		broad-label-source-review
+estimated-marginal-means	2	estimated-marginal-means	identity-preserved		
+exif-extraction	1	exif-extraction	identity-preserved		
+expression-heatmap	1	expression-heatmap	identity-preserved		
+expression-pca-plot	1	expression-pca-plot	identity-preserved		
+factorial-isotope-model	1	factorial-isotope-model	identity-preserved		statistical-design-source-review
+fasta-export	2	fasta-export	identity-preserved		
+figure-composition	1	figure-composition	identity-preserved		broad-label-source-review
+fruit-and-seed-set-model	1	fruit-and-seed-set-model	identity-preserved		statistical-design-source-review
+functional-guild-annotation	1	functional-guild-annotation	identity-preserved		
+fungal-community-summary	1	fungal-community-summary	identity-preserved		
+fungal-reference-database-curation	4	fungal-reference-database-curation	identity-preserved	unite-taxon-phylogeny	
+gamma-glm	1	gamma-glm	identity-preserved		statistical-design-source-review
+gene-set-enrichment-analysis	1	gene-set-enrichment-analysis	identity-preserved		
+gene-tree-filtering	1	gene-tree-filtering	identity-preserved		
+generalized-linear-mixed-model	2	generalized-linear-mixed-model	identity-preserved		statistical-design-source-review
+generalized-linear-model	3	generalized-linear-model	identity-preserved		statistical-design-source-review
+genome-feature-summary	1	genome-feature-summary	identity-preserved		
+genome-quality-summary	1	genome-quality-summary	identity-preserved		
+group-summary	2	group-summary	identity-preserved		broad-label-source-review
+group-summary-plot	1	group-summary-plot	identity-preserved		broad-label-source-review
+grouped-barplot	1	grouped-barplot	identity-preserved		broad-label-source-review
+grouped-boxplot-jitter	1	grouped-boxplot-jitter	identity-preserved		
+grouped-composition-summary	1	grouped-composition-summary	identity-preserved		broad-label-source-review
+grouped-occurrence-summary	1	grouped-occurrence-summary	identity-preserved		
+grouped-response-plot	1	grouped-response-plot	identity-preserved		
+grouped-summary	3	grouped-summary	identity-preserved		broad-label-source-review
+heatmap	4	heatmap	identity-preserved		broad-label-source-review
+heteroscedastic-regression	1	heteroscedastic-regression	identity-preserved		statistical-design-source-review
+hill-diversity	1	hill-diversity	identity-preserved		
+host-breadth-metrics	1	host-breadth-metrics	identity-preserved		
+host-breadth-summary	1	host-breadth-summary	identity-preserved		
+interactive-map	1	interactive-map	identity-preserved		
+interval-calculation	1	interval-calculation	identity-preserved		broad-label-source-review
+isotope-category-plot	1	isotope-category-plot	identity-preserved		
+isotope-data-processing	4	isotope-data-processing	identity-preserved	isotope-data-processing	
+isotope-delta-plot	3	isotope-delta-plot	identity-preserved	isotope-plot-delta	
+isotope-enrichment	1	isotope-enrichment-calculation	lexical-synonym-or-same-workflow		
+isotope-enrichment-calculation	3	isotope-enrichment-calculation	identity-preserved		
+isotope-epsilon-plot	2	isotope-epsilon-plot	identity-preserved	isotope-plot-epsilon	
+isotope-scatterplot	1	isotope-scatterplot	identity-preserved		
+isotope-signal-plot	1	isotope-signal-plot	identity-preserved		
+isotope-statistical-processing	2	isotope-statistical-processing	identity-preserved	isotope-statistical-processing	atomic-workflow-spans-model-fit-diagnostics-emmeans
+its-region-extraction	2	its-region-extraction	identity-preserved		
+journal-table-data-correction	1	journal-table-data-correction	identity-preserved		
+linear-mixed-model	1	linear-mixed-model	identity-preserved		statistical-design-source-review
+linear-model	4	linear-model	identity-preserved		statistical-design-source-review
+lineplot	1	lineplot	identity-preserved		broad-label-source-review
+loading-plot	1	loading-plot	identity-preserved		
+mantel-test	1	mantel-test	identity-preserved		
+map-rendering	1	map-rendering	identity-preserved		broad-label-source-review
+matrix-construction	1	matrix-construction	identity-preserved		broad-label-source-review
+metabolome-transcriptome-integration	1	metabolome-transcriptome-integration	identity-preserved		
+metabolomic-nmds-ordination	1	nonmetric-multidimensional-scaling	lexical-synonym-or-same-workflow		
+metadata-authority-resolution	1	metadata-authority-resolution	identity-preserved		
+metadata-normalization	4	metadata-normalization	identity-preserved		
+metadata-synchronization	1	metadata-synchronization	identity-preserved		
+metadata-validation	1	metadata-validation	identity-preserved		
+mixed-effects-model	4	mixed-effects-model	identity-preserved		broad-label-source-review
+model-contrast-plot	1	model-contrast-plot	identity-preserved		
+model-diagnostic	4	model-diagnostic	identity-preserved		statistical-design-source-review
+model-selection	1	model-selection	identity-preserved		statistical-design-source-review
+monte-carlo-simulation	1	monte-carlo-simulation	identity-preserved		statistical-design-source-review
+multi-locus-sequence-alignment	1	multi-locus-sequence-alignment	identity-preserved		
+multi-panel-plot	1	multi-panel-plot	identity-preserved		broad-label-source-review
+multi-sheet-analysis-workbook-export	1	multi-sheet-analysis-workbook-export	identity-preserved		
+multi-source-red-list-harmonization	1	multi-source-red-list-harmonization	identity-preserved		
+multiple-comparisons	9	multiple-comparisons	identity-preserved		broad-label-source-review
+multiple-sequence-alignment	5	multiple-sequence-alignment	identity-preserved	rdna-phylogeny	
+nestedness-turnover	1	nestedness-turnover	identity-preserved		
+network-plot	1	network-plot	identity-preserved		
+network-specialization	1	network-specialization	identity-preserved		
+night-shaded-time-series-plot	1	night-shaded-time-series-plot	identity-preserved		
+nmds	3	nonmetric-multidimensional-scaling	lexical-synonym-or-same-workflow		
+nmds-ordination-plot	1	nmds-ordination-plot	identity-preserved		
+nonmetric-multidimensional-scaling	3	nonmetric-multidimensional-scaling	identity-preserved		
+normality-test	1	normality-test	identity-preserved		
+occurrence-cleaning	1	occurrence-cleaning	identity-preserved		
+occurrence-retrieval	1	occurrence-retrieval	identity-preserved		
+ordination-diagnostic	1	ordination-diagnostic	identity-preserved		
+ordination-plot	3	ordination-plot	identity-preserved		broad-label-source-review
+orthogroup-expression-integration	1	orthogroup-expression-integration	identity-preserved		
+orthogroup-summary	1	orthogroup-summary	identity-preserved		
+otu-clustering	3	otu-clustering	identity-preserved		
+otu-composition-summary	1	otu-composition-summary	identity-preserved		
+otu-table-cleaning	1	otu-table-cleaning	identity-preserved		
+otu-to-reference-assignment	1	otu-to-reference-assignment	identity-preserved		
+outlier-filtering	1	outlier-filtering	identity-preserved		
+paper-figure-rendering	1	paper-figure-rendering	identity-preserved		
+pca	2	pca	identity-preserved		
+pcoa	1	pcoa	identity-preserved		
+peak-quality-filtering	1	peak-quality-filtering	identity-preserved		
+permanova	3	permanova	identity-preserved		
+permanova-group-comparison	1	permanova	lexical-synonym-or-same-workflow		
+permutational-multivariate-analysis	2	permanova	lexical-synonym-or-same-workflow		
+phylogenetic-bipartite-network	1	phylogenetic-bipartite-network	identity-preserved		
+phylogenetic-distance	1	phylogenetic-distance	identity-preserved		
+phylogenetic-inference	1	phylogenetic-tree-inference	lexical-synonym-or-same-workflow	rdna-phylogeny	
+phylogenetic-tree-inference	5	phylogenetic-tree-inference	identity-preserved	rdna-phylogeny	
+phylogenetic-tree-visualization	1	phylogeny-plot	lexical-synonym-or-same-workflow	create-sciname-phylogeny	
+phylogenetic-validation	4	phylogenetic-validation	identity-preserved	rdna-phylogeny	
+phylogeny-input-curation	2	phylogeny-input-curation	identity-preserved	select-phylogeny-sequences	
+phylogeny-plot	9	phylogeny-plot	identity-preserved	create-sciname-phylogeny	
+physiological-response-emmeans	1	physiological-response-emmeans	identity-preserved		statistical-design-source-review
+pipeline-summary-plot	1	pipeline-summary-plot	identity-preserved		
+pls-da	1	pls-da	identity-preserved		
+pollination-observation-cleaning	2	pollination-observation-cleaning	identity-preserved		
+pollination-summary-plot	1	pollination-summary-plot	identity-preserved		
+power-estimation	1	power-estimation	identity-preserved		
+proportion-calculation	1	proportion-calculation	identity-preserved		
+quality-control-plot	1	quality-control-plot	identity-preserved		broad-label-source-review
+quality-control-summary	1	quality-control-summary	identity-preserved		broad-label-source-review
+quality-filtering	3	quality-filtering	identity-preserved		
+rarefaction	2	rarefaction	identity-preserved		
+raster-map-plot	1	raster-map-plot	identity-preserved		
+ratio-calculation	1	ratio-calculation	identity-preserved		broad-label-source-review
+raw-summary-plot	1	raw-summary-plot	identity-preserved		broad-label-source-review
+read-count-concordance	1	read-count-concordance	identity-preserved		
+read-count-filtering	1	read-count-filtering	identity-preserved		
+read-quality-assessment	1	read-quality-assessment	identity-preserved		
+read-quality-summary	1	read-quality-summary	identity-preserved		
+read-truncation	1	read-truncation	identity-preserved		
+red-list-source-extraction	1	red-list-source-extraction	identity-preserved		
+reference-database-building	2	reference-database-building	identity-preserved		
+reference-group-aggregation	1	reference-group-aggregation	identity-preserved		
+reference-selection	1	reference-selection	identity-preserved	select-phylogeny-sequences	
+reference-sensitivity-analysis	1	reference-sensitivity-analysis	identity-preserved		
+regression-plot	2	regression-plot	identity-preserved		broad-label-source-review
+residual-diagnostic	1	residual-diagnostic	identity-preserved		
+rnaseq-read-qc-and-quantification	1	rnaseq-read-qc-and-quantification	identity-preserved		atomic-workflow-spans-qc-and-quantification
+rnaseq-result-table-integration	1	rnaseq-result-table-integration	identity-preserved		
+row-filtering	1	row-filtering	identity-preserved		broad-label-source-review
+run-accession-filtering	1	run-accession-filtering	identity-preserved		
+sample-metadata-cleaning	2	sample-metadata-cleaning	identity-preserved		
+sample-sheet-merge	1	sample-sheet-merge	identity-preserved		
+score-plot	1	score-plot	identity-preserved		
+sensitivity-thresholding	1	sensitivity-thresholding	identity-preserved		
+sequence-clustering	3	sequence-clustering	identity-preserved		
+sequence-denoising	3	sequence-denoising	identity-preserved		
+sequence-export	1	sequence-export	identity-preserved		
+sequence-filtering	1	sequence-filtering	identity-preserved		
+sequence-qc-filtering	4	sequence-qc-filtering	identity-preserved		
+sequence-read-archive-metadata-preparation	1	sequence-read-archive-metadata-preparation	identity-preserved		
+sequence-record-ingestion	2	sequence-record-ingestion	identity-preserved		
+sequence-search-calibration	1	sequence-search-calibration	identity-preserved		
+sequence-selection	1	sequence-selection	identity-preserved	select-phylogeny-sequences	
+signal-normalization	1	signal-normalization	identity-preserved		
+simper	1	simper	identity-preserved		
+singleton-replacement	1	singleton-replacement	identity-preserved		
+spatial-coordinate-cleaning	1	spatial-coordinate-cleaning	identity-preserved		
+spatial-difference	1	spatial-difference	identity-preserved		
+spatial-format-conversion	1	spatial-format-conversion	identity-preserved		
+spatial-gpx-cleaning	1	spatial-gpx-cleaning	identity-preserved		
+spatial-intersection	1	spatial-intersection	identity-preserved		
+spatial-overlay	2	spatial-overlay	identity-preserved		
+spatial-sample-map	1	spatial-sample-map	identity-preserved		
+spatial-transformation	1	spatial-transformation	identity-preserved		
+species-tree-inference	1	species-tree-inference	identity-preserved		phylogenetic-design-source-review
+sra-metadata-normalization	1	sra-metadata-normalization	identity-preserved		
+stacked-composition-plot	2	stacked-composition-plot	identity-preserved		
+study-table-join	1	study-table-join	identity-preserved		
+summary-table-generation	2	summary-table-generation	identity-preserved		broad-label-source-review
+supplementary-table-export	1	supplementary-table-export	identity-preserved		
+survey-basemap-plot	1	survey-basemap-plot	identity-preserved		
+table-join	1	table-join	identity-preserved		broad-label-source-review
+table-merge	1	table-merge	identity-preserved		broad-label-source-review
+taxon-filtering	1	taxon-filtering	identity-preserved		
+taxon-name-normalization	1	taxon-name-normalization	identity-preserved		
+taxonomic-annotation	1	taxonomic-annotation	identity-preserved		
+taxonomic-assignment	2	taxonomy-assignment	lexical-synonym-or-same-workflow		
+taxonomic-backbone-preparation	1	taxonomic-backbone-preparation	identity-preserved		
+taxonomy-assignment	2	taxonomy-assignment	identity-preserved		
+taxonomy-assignment-summary	1	taxonomy-assignment-summary	identity-preserved		
+taxonomy-difference-export	1	taxonomy-difference-export	identity-preserved		
+taxonomy-submission-table-export	1	taxonomy-submission-table-export	identity-preserved		
+taxonomy-synonym-normalization	1	taxonomy-synonym-normalization	identity-preserved		
+time-series-normalization	1	time-series-normalization	identity-preserved		
+timeline-plot	1	timeline-plot	identity-preserved		
+track-assignment	1	track-assignment	identity-preserved		
+track-filtering	1	track-filtering	identity-preserved		
+track-map-plot	1	track-map-plot	identity-preserved		
+trait-annotation	1	trait-annotation	identity-preserved		
+transition-model-comparison	1	transition-model-comparison	identity-preserved		statistical-design-source-review
+tree-label-normalization	1	tree-label-normalization	identity-preserved		
+type-one-error-estimation	1	type-one-error-estimation	identity-preserved		
+uncertainty-barplot	1	uncertainty-barplot	identity-preserved		
+upset-plot	1	upset-plot	identity-preserved		
+visitation-network-summary	1	visitation-network-summary	identity-preserved		
+waypoint-species-join	1	waypoint-species-join	identity-preserved		
+welch-test	1	welch-test	identity-preserved		
+workbook-summary	1	workbook-summary	identity-preserved		broad-label-source-review
+zero-replacement	1	zero-replacement	identity-preserved		

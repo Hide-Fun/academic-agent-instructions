@@ -6,11 +6,15 @@
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 27 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 93 |
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
 Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。
+
+個人作成93件の内訳は、既存27件と、解析スクリプトから抽出した原子的解析仕様66件です。新しい66件の用途・モジュール・未確定事項は [`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) にまとめています。元の解析コード・研究データは同梱せず、既存の同位体Skillも置き換えていません。
+
+原子的解析Skillは、準備済みの入力に対する手順MDとパラメータJSONを案内します。全自動で元の解析を再実行するランナーではありません。未確定の列対応・入力条件・研究デザインは `null` と `author_input_needed` に保持し、統計処理は必須条件が解決するまで `blocked` とします。設定値の妥当性や数値結果を、構造検査の成功だけで保証しません。
 
 ## 固定した配布元
 
@@ -64,6 +68,8 @@ Skillファイルの配置は、Skillが呼び出すCLIやAPI認証の導入と�
 - `find-docs`: `npx`（実行時に `ctx7` を呼び出す）
 
 任意依存がなければ検査結果に `runtime-missing-optional` と表示しますが、Skillファイル自体の導入は失敗させません。外部の `curl | sh`、package managerによるglobal install、API key設定は自動実行しません。
+
+原子的解析Skillの導入でも、Rや解析packageの導入、データ取得、解析本体、モデル、図の再生成は実行しません。添付のPython検証スクリプトは仕様の構文・整合性だけを検査します。
 
 Plugin由来Skillを再現する場合は、CodexのPlugin画面または対応する公式管理機構でPluginを導入します。`openai-bundled`、`openai-primary-runtime`、`openai-curated`、personal pluginのcacheパスをlockへ固定したり、そこからSkillだけをコピーしたりしません。
 

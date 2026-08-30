@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-a7984e7503e65285",
+      "canonical_step_ids": [
+        "STAT-02",
+        "STAT-03"
+      ],
+      "evidence_source_ids": [
+        "source-b2680c28a0c2369a"
+      ]
+    },
+    {
+      "operation_id": "opv10-3de3fdf96e94e037",
+      "canonical_step_ids": [
+        "STAT-01"
+      ],
+      "evidence_source_ids": [
+        "source-b2680c28a0c2369a"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-b2680c28a0c2369a",
+      "repository_id": "kawashima_pollination_20251120",
+      "repository_revision": "ff5577a4db9e37191a3fff30b6995a1cf0afa957",
+      "relative_path": "1_seed_set/seedset_and_fate.R",
+      "content_sha256": "05065f291c8ab9862445727949103b49e57bece3ca9fc86dd2e3868db3af131b",
+      "role": "implementation",
+      "evidence": "Lines 194-196: construct all-pairs group contrasts, summarize the group contrasts; Lines 154-160: fit the declared model. Static source reading only; no analysis executed."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "nested-random-intercept-binomial-count-model-analysis",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "The audited current skill set has no callable contract for: Fit a binomial success/failure model with two declared nested or crossed random-intercept roles and compute its bound Tukey contrast.",
+        "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+      ],
+      "evidence_source_ids": [
+        "source-b2680c28a0c2369a"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-46e764ad0ff2db0f",
+      "operation_ids": [
+        "opv10-3de3fdf96e94e037"
+      ],
+      "evidence_source_ids": [
+        "source-b2680c28a0c2369a"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Fit the declared model. Follow canonical order and do not import adjacent source stages."
+    },
+    {
+      "variant_id": "variant-c7f855d415a38f9c",
+      "operation_ids": [
+        "op-a7984e7503e65285"
+      ],
+      "evidence_source_ids": [
+        "source-b2680c28a0c2369a"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Construct all-pairs group contrasts, Summarize the group contrasts. Follow canonical order and do not import adjacent source stages."
+    }
+  ],
+  "parameter_conflicts": []
+}

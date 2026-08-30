@@ -1,0 +1,1203 @@
+{
+  "bundle_hash_recipe": "SHA256(concatenate for every regular file sorted by relative POSIX path: UTF8(path), NUL, raw SHA256(file bytes), LF). Reject all symlinks; include every regular file, no exclusions; no mode/mtime/absolute path.",
+  "explicit_plausible_pairs": [
+    {
+      "citations": [
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:131-155",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:279-334",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:337-354",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:412-469"
+      ],
+      "extension_limit": "A fit-only branch and response mapping would need new API/output semantics; unresolved response_role and experimental design prevent a proven narrow extension.",
+      "family": "amino-acid-isotope-direct-category-model-analysis",
+      "reasons": [
+        "Both concern isotope-group inference, but the candidate requests only one-response fitting.",
+        "A response subset is supported, but candidate response semantics/design are unresolved; fit-only output differs from the full result bundle.",
+        "Candidate explicitly excludes contrast/effect-size helpers; after a successful fit the current runner attempts diagnostics, EMM, Tukey and CLD. Its independent_lm branch is not a fit-only public contract.",
+        "Not evaluated: an earlier gate failed.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-statistical-processing",
+      "statuses": [
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "One-response fit-only callable contract with confirmed response role and independent design."
+    },
+    {
+      "citations": [
+        ".agents/skills/select-phylogeny-sequences/SKILL.md:16-19",
+        ".agents/skills/select-phylogeny-sequences/SKILL.md:21-40",
+        ".agents/skills/select-phylogeny-sequences/scripts/score_candidates.py:31-166"
+      ],
+      "extension_limit": "Named diversity_stratified_sampling would require resolved length/stratum limits and duplicate/order policies plus unchanged-default regression proof; none is established.",
+      "family": "diversity-stratified-outgroup-sampling",
+      "reasons": [
+        "Selecting phylogenetic reference/outgroup sequences is a direct intent overlap.",
+        "Both consume candidate records and return a selected set; source stratum, key, duplicate and eligibility policies are not yet specified.",
+        "Evidence-tier triage and balanced reference guidance do not implement the candidate diversity-stratified eligibility and per-stratum sampling operation.",
+        "Not evaluated: an earlier gate failed.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "select-phylogeny-sequences",
+      "statuses": [
+        "pass",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Configurable diversity-preserving per-stratum selection over supplied eligible records."
+    },
+    {
+      "citations": [
+        ".agents/skills/unite-taxon-phylogeny/SKILL.md:10-24",
+        ".agents/skills/unite-taxon-phylogeny/SKILL.md:54-78"
+      ],
+      "extension_limit": "Changing cardinality/strata and detaching a sampler changes mandatory scope; source limits and policies remain unresolved.",
+      "family": "diversity-stratified-outgroup-sampling",
+      "reasons": [
+        "Outgroup curation overlaps, but the Skill is an end-to-end fungal ITS identification workflow.",
+        "Candidate consumes supplied reference records; Skill starts with query FASTA, taxon, local release and trusted sources and returns a tree workflow.",
+        "Exactly two named outgroups plus ecology/literature selection is not diversity-stratified configurable sampling.",
+        "Not evaluated: an earlier gate failed.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "unite-taxon-phylogeny",
+      "statuses": [
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Diversity-stratified sampling independent of ITS identification and exactly-two named outgroup assumptions."
+    },
+    {
+      "citations": [
+        ".agents/skills/isotope-plot-delta/SKILL.md:3-16",
+        ".agents/skills/isotope-plot-delta/SKILL.md:27-33"
+      ],
+      "extension_limit": "A dynamic_limits branch is only a proposal: data_derived_limit_rule, fixed_vs_dynamic_branch and other branch-affecting inputs are unresolved; no unchanged-default regression proof exists.",
+      "family": "dynamic-limit-isotope-delta-visualization",
+      "reasons": [
+        "Both render bivariate delta isotope scatter with uncertainty and labels.",
+        "Prepared summary/point/label roles overlap, but candidate axis, grouping/reference, uncertainty and label role mappings remain unresolved.",
+        "Scatter layers and singleton concepts overlap; exact uncertainty helper and data-derived limit behavior are not proven equivalent.",
+        "Current Skill requires fixed plot-spec axes and reports unresolved overlap rather than changing specification; candidate explicitly requires dynamic limits with an unresolved fixed-vs-dynamic branch.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-plot-delta",
+      "statuses": [
+        "pass",
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Data-derived limits, exact uncertainty/label helper contract and source-compatible dynamic plot grammar."
+    },
+    {
+      "citations": [
+        ".agents/skills/isotope-plot-epsilon/SKILL.md:3-16",
+        ".agents/skills/isotope-plot-epsilon/SKILL.md:27-33"
+      ],
+      "extension_limit": "A dynamic_limits branch is only a proposal: data_derived_limit_rule, fixed_vs_dynamic_branch and other branch-affecting inputs are unresolved; no unchanged-default regression proof exists.",
+      "family": "dynamic-limit-isotope-epsilon-visualization",
+      "reasons": [
+        "Both render bivariate epsilon isotope scatter with uncertainty and labels.",
+        "Prepared summary/point/label roles overlap, but candidate axis, grouping/reference, uncertainty and label role mappings remain unresolved.",
+        "Scatter layers and singleton concepts overlap; exact uncertainty helper and data-derived limit behavior are not proven equivalent.",
+        "Current Skill requires fixed plot-spec axes and reports unresolved overlap rather than changing specification; candidate explicitly requires dynamic limits with an unresolved fixed-vs-dynamic branch.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-plot-epsilon",
+      "statuses": [
+        "pass",
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Data-derived limits, exact uncertainty/label helper contract and source-compatible dynamic plot grammar."
+    },
+    {
+      "citations": [
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:91-96",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:279-299",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:337-354"
+      ],
+      "extension_limit": "New supplied-model/factorial branch changes model and EMM semantics; comparison_family and design questions remain unresolved.",
+      "family": "factorial-cell-tukey-contrast-analysis",
+      "reasons": [
+        "Tukey isotope-group inference overlaps, but this candidate is a supplied-model contrast stage.",
+        "A supplied factorial/cell model is not the public data/design/label-level interface; internal EMM helper supports only a fixed label grid.",
+        "Current runner rejects interactions/covariates and uses specs ~label with equal weights; factorial all-cell comparison semantics and a contrast-only path are not represented.",
+        "Not evaluated: an earlier gate failed.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-statistical-processing",
+      "statuses": [
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Supplied factorial/cell-label models with explicit all-cell comparison family and contrast-only outputs."
+    },
+    {
+      "citations": [
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:42-97",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:131-155",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:279-334",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:337-381"
+      ],
+      "extension_limit": "An aligned_response_bundle adapter cannot yet be proven backward-compatible because response_roles, cluster_semantics, marginal_mean_grid and design are unresolved.",
+      "family": "multiresponse-isotope-mixed-model-analysis",
+      "reasons": [
+        "Both fit and evaluate isotope mixed models with diagnostics and contrasts.",
+        "Nonempty response subsets are accepted; candidate per-response tables/aligned bundles and unresolved response/cluster roles have not been mapped to the single data frame and label/plot roles.",
+        "Gaussian random-intercept fitting, DHARMa and Tukey overlap, but response-specific grids and diagnostic/contrast contracts are not proven identical to fixed label EMM plus CLD outputs.",
+        "Skill requires declared design, finite mapped responses, single-project scope and branch/plot-role agreement; current family leaves response roles, cluster semantics and marginal-mean grid unresolved, so containment cannot be demonstrated.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-statistical-processing",
+      "statuses": [
+        "pass",
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Per-response prepared-table and aligned diagnostic bundle interface, confirmed response/cluster roles and marginal-mean grid."
+    },
+    {
+      "citations": [
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:279-334",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:337-354",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:412-469"
+      ],
+      "extension_limit": "A supplied_models_tukey branch requires explicit comparison family and model compatibility plus unchanged-default tests; unresolved design prevents extension approval.",
+      "family": "multiresponse-isotope-tukey-contrast-analysis",
+      "reasons": [
+        "Isotope Tukey inference overlaps, but candidate explicitly begins with fitted models.",
+        "Current public API consumes data/design and its internal EMM helper accepts one model, not the declared multi-model contrast aggregation contract.",
+        "Candidate extracts/combines multcomp::glht Tukey summaries from supplied models; current runner refits and emits label EMM, pairwise results and CLD. Equivalence of comparison family and outputs is unproven.",
+        "Not evaluated: an earlier gate failed.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-statistical-processing",
+      "statuses": [
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Supplied fitted-model-set input and glht-compatible combined Tukey summary output."
+    },
+    {
+      "citations": [
+        ".agents/skills/select-phylogeny-sequences/SKILL.md:16-19",
+        ".agents/skills/select-phylogeny-sequences/SKILL.md:29-45",
+        ".agents/skills/select-phylogeny-sequences/scripts/score_candidates.py:31-166"
+      ],
+      "extension_limit": "A normalize_supplied_references branch remains unproven while marker/inclusion/clustering/authority and key/duplicate policies are unresolved.",
+      "family": "phylogeny-reference-record-preparation",
+      "reasons": [
+        "Both prepare/verify phylogenetic reference records before inference.",
+        "Metadata records overlap, but candidate requires normalized sequence records with marker/inclusion/clustering/authority decisions, not only reliability-tier table output.",
+        "Tier scoring and caveat flags do not implement the candidate source-bound record normalization and sequence metadata construction.",
+        "Not evaluated: an earlier gate failed.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "select-phylogeny-sequences",
+      "statuses": [
+        "pass",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Supplied-reference normalization with explicit marker boundaries, clustering and metadata authority."
+    },
+    {
+      "citations": [
+        ".agents/skills/unite-taxon-phylogeny/SKILL.md:10-24",
+        ".agents/skills/unite-taxon-phylogeny/SKILL.md:35-42",
+        ".agents/skills/unite-taxon-phylogeny/SKILL.md:54-87"
+      ],
+      "extension_limit": "Extracting a new standalone preparation API would change invocation scope and remains blocked on source marker/clustering/authority questions.",
+      "family": "phylogeny-reference-record-preparation",
+      "reasons": [
+        "Reference curation overlaps only as one stage of the end-to-end ITS workflow.",
+        "Candidate supplied records do not establish the required query/taxon/UNITE/trusted-source inputs or tree outputs.",
+        "Screening, literature/ecology curation and tree inference do not equal the standalone supplied-record normalization stage.",
+        "Not evaluated: an earlier gate failed.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "unite-taxon-phylogeny",
+      "statuses": [
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Standalone supplied-reference and metadata normalization without query screening/inference."
+    },
+    {
+      "citations": [
+        ".agents/skills/isotope-plot-delta/SKILL.md:3-16",
+        ".agents/skills/isotope-plot-delta/SKILL.md:27-33"
+      ],
+      "extension_limit": "A seasonal_view branch is not proven narrow: selected_season, uncertainty_summary, label_positions and annotation_or_scale_policy remain unresolved. Renaming/filtering alone cannot prove identical rendering.",
+      "family": "seasonal-isotope-delta-visualization",
+      "reasons": [
+        "Both render bivariate carbon-versus-nitrogen delta isotope scatter; season is a view selector, not a univariate geometry.",
+        "Response/uncertainty/group/label roles overlap but selected season, uncertainty summary and label positions are unresolved.",
+        "Source-bound seasonal view uses uncertainty/mean/annotation layers; equivalence to prepared fixed-spec layer grammar is not established.",
+        "Current Skill requires exact fixed axes/theme/nudges; candidate seasonal scale/annotation/uncertainty policy is unresolved, so existing invariants cannot yet be shown to contain it.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-plot-delta",
+      "statuses": [
+        "pass",
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Selected-season prepared view with confirmed uncertainty, scale/order and annotation contracts."
+    },
+    {
+      "citations": [
+        ".agents/skills/isotope-plot-epsilon/SKILL.md:3-16",
+        ".agents/skills/isotope-plot-epsilon/SKILL.md:27-33"
+      ],
+      "extension_limit": "A seasonal_view branch is not proven narrow: selected_season, uncertainty_summary, label_positions and annotation_or_scale_policy remain unresolved. Renaming/filtering alone cannot prove identical rendering.",
+      "family": "seasonal-isotope-epsilon-visualization",
+      "reasons": [
+        "Both render bivariate carbon-versus-nitrogen epsilon isotope scatter; season is a view selector, not a univariate geometry.",
+        "Response/uncertainty/group/label roles overlap but selected season, uncertainty summary and label positions are unresolved.",
+        "Source-bound seasonal view uses uncertainty/mean/annotation layers; equivalence to prepared fixed-spec layer grammar is not established.",
+        "Current Skill requires exact fixed axes/theme/nudges plus reference boxes, filtered labels and last-layer zero lines; candidate seasonal scale/annotation/uncertainty policy is unresolved, so existing invariants cannot yet be shown to contain it.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-plot-epsilon",
+      "statuses": [
+        "pass",
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Selected-season prepared view with confirmed uncertainty, scale/order and annotation contracts."
+    },
+    {
+      "citations": [
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:131-155",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:279-334",
+        ".agents/skills/isotope-statistical-processing/scripts/isotope_statistical_processing.R:337-354"
+      ],
+      "extension_limit": "A welch_audit branch changes inferential method and output contract; intended comparison/design remain unresolved and no regression proof is available.",
+      "family": "two-group-welch-audit",
+      "reasons": [
+        "Both concern group inference on isotope observations, but Welch mean-difference auditing is not the model-runner intent.",
+        "Numeric group observations overlap; Welch CI/test summaries differ from model diagnostic/EMM/CLD bundles.",
+        "Independent lm and label EMM Tukey comparisons do not implement unequal-variance Welch standard error and degrees-of-freedom inference.",
+        "Not evaluated: an earlier gate failed.",
+        "Not evaluated: an earlier gate failed."
+      ],
+      "skill": "isotope-statistical-processing",
+      "statuses": [
+        "partial",
+        "partial",
+        "fail",
+        "not_evaluated_after_prior_fail",
+        "not_evaluated_after_prior_fail"
+      ],
+      "unmatched_contract": "Two-group Welch mean difference, unequal-variance standard error, degrees of freedom and confidence interval."
+    }
+  ],
+  "input_sha256": {
+    "analysis-family-catalog-v11r3-candidate-verification.md": "61ddb7d4f0b70b44fd09c72fa2dce997a9866e77baa1e7a9a991f1c253b93c12",
+    "analysis-family-catalog-v11r3-candidate.tsv": "05806e37fb61f6af0507972b8e704c0df727e1a60abf870185b20db6cc40e561",
+    "analysis-operation-provenance-v11r3-candidate.tsv": "32b590813daf5dd9241335d46a49cdff5ace7b5351a36e44b40482eeae471d1d",
+    "skill-packaging-contract.md": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2"
+  },
+  "row_hash_recipe": "SHA256(UTF8(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(comma,colon))))",
+  "schema": "O055-v11-current-contract-1",
+  "scope_inventory": {
+    "annals-of-botany-submission-check": "journal-specific manuscript submission compliance, not an atomic analysis",
+    "bmc-plant-biology-submission-check": "journal-specific manuscript submission compliance, not an atomic analysis",
+    "cognitive-rhythm-writing": "prose rhythm and cognitive pacing, not data transformation or inference",
+    "collective-orchestrator": "operation orchestration and evidence state, not a scientific analysis operation",
+    "consolidate-csv-outputs": "consolidating homogeneous existing output tables and modifying their producers while preserving values; not source data preparation or a scientific transform",
+    "create-docx-redline-diff": "Word OOXML comparison and tracked-change construction",
+    "create-sciname-phylogeny": "publication tree drawing with scientific tip labels and support filtering; not sequence/reference preparation, taxon-table normalization, or community ordination",
+    "edit-xlsx-preserving-format": "targeted existing Excel workbook editing with format preservation",
+    "isotope-data-processing": "isotope calibration input normalization, explicit autotroph/peloton references, enrichment calculation and descriptive groups; not inference, audits, seasonal plotting or unrelated preparation",
+    "isotope-plot-delta": "prepared single-project bivariate delta isotope scatter with fixed Figure-7 geometry",
+    "isotope-plot-epsilon": "prepared single-project bivariate epsilon isotope scatter with fixed reference-box and zero-line grammar",
+    "isotope-statistical-processing": "design-selected isotope model fitting plus diagnostic, EMM, Tukey and CLD results",
+    "japanese-tech-writing": "Japanese technical prose editing and rhetorical structure",
+    "journal-submission-shared": "internal manuscript-audit and CSV-to-workbook support for journal checks, not general CSV analysis",
+    "manage-academic-agent-instructions": "instruction and Skill distribution installation/rollback",
+    "mycoheterotrophy-manuscript-writer": "scholarly prose drafting in plant-fungal and isotope ecology, not execution of the analyses discussed",
+    "mycorrhiza-submission-check": "journal-specific manuscript submission compliance, not an atomic analysis",
+    "naturalize-japanese-prose": "Japanese prose naturalization while preserving meaning",
+    "new-phytologist-submission-check": "journal-specific manuscript submission compliance, not an atomic analysis",
+    "optimize-map-labels": "visual optimization of existing map point-label coordinates using a supplied map image/PDF; not occurrence-coordinate creation, scalar map rendering, generic repel labels or NMDS labels",
+    "organize-project-artifacts": "organizing/removing redundant project deliverables, not scientific transformation of input data",
+    "paper-summary": "critical paper summarization, not scientific data analysis",
+    "rdna-phylogeny": "rDNA alignment/trimming/tree-inference workflow choice; not supplied reference normalization, diversity sampling, name normalization or community analyses",
+    "select-phylogeny-sequences": "evidence-tiered ingroup/outgroup sequence selection and documented reference records",
+    "unite-taxon-phylogeny": "end-to-end local-UNITE fungal ITS screening, named-reference curation, inference and tree visualization",
+    "word-tracked-editor": "Word tracked edits with protected citation fields",
+    "write-audit-academic-manuscript": "manuscript drafting, traceability and methodological critique; not a callable atomic scientific analysis"
+  },
+  "skills": {
+    "annals-of-botany-submission-check": {
+      "bundle_sha256": "575942b31566391caf45e23c23ac916077a88270a135391bd5d3a2dc1f9dfe97",
+      "citation": ".agents/skills/annals-of-botany-submission-check/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6d88794be453e7ae4f28b5be3a4257cd82c39f73172acec71e6431321f98ab47"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "7c5a7c2ee55d5a793d4c7136f32ee6cd413f65b8b02211c06049711bdd004774"
+        },
+        {
+          "path": "assets/manifest-template.json",
+          "sha256": "1741be964cff23f1dc8e61d4a5734081927bf7d8a9051c1a52763f5bc691c9c8"
+        },
+        {
+          "path": "assets/supplement-schema-template.json",
+          "sha256": "252ea916270912a613fdd4fc504489b0a941972c94b5b3df46ac5de88e356fe1"
+        },
+        {
+          "path": "references/guideline-snapshot-template.json",
+          "sha256": "5dfb1bf4be170d1cfc56566ffb871b9fc4068ceb2892f20d5d662e99dba8ed01"
+        },
+        {
+          "path": "references/official-sources.md",
+          "sha256": "f8013480f46a1755e5b40e1495cb68bc87178c599f4c2facee4703c5d0a5efc9"
+        },
+        {
+          "path": "references/rules.json",
+          "sha256": "da8ef18e8ff768ed69270adf3ee3b07d9cda0a3a0d5ebb994a5680a7791ef34e"
+        }
+      ],
+      "skill_md_sha256": "6d88794be453e7ae4f28b5be3a4257cd82c39f73172acec71e6431321f98ab47",
+      "trigger": "Use when auditing or preparing an Annals of Botany manuscript, structured abstract, cover letter, figures with alt text, Supplementary Information, or initial and revision submission packages against the current official requirements."
+    },
+    "bmc-plant-biology-submission-check": {
+      "bundle_sha256": "a33261cf865f4348a11a9ea7a5b9f998714637904c973f994e94df9549d0b9e1",
+      "citation": ".agents/skills/bmc-plant-biology-submission-check/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "423fae841933c81e711c1e3ebbef8af9adf862a26ad7952e96136ff22f94d87b"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "2a58504731d81c1b8e8cacebcd2fe0a6232bb9579d10568e0f61017a7c9623e9"
+        },
+        {
+          "path": "assets/manifest-template.json",
+          "sha256": "ca6c5a883c2dba77b671847fde7e051a9c4fa440c40bd4bb81e8c9dbec02d59d"
+        },
+        {
+          "path": "assets/supplement-schema-template.json",
+          "sha256": "6b06205168bde717f2b81777e6e427737d8dcf94c94d22d952e22d66a19d6a97"
+        },
+        {
+          "path": "references/guideline-snapshot-template.json",
+          "sha256": "d19784783b16eabda842b76cf1644949436e1538719803a54a43a393fd85703e"
+        },
+        {
+          "path": "references/official-sources.md",
+          "sha256": "f249a3c061fb1c827b7fce72e20c2f2afcc56e9c00cf9b9555dd0eabf3e3b7eb"
+        },
+        {
+          "path": "references/rules.json",
+          "sha256": "11214e2924f33994fcd45c6c0779ba08aea35bff58e8bfdc03112a65b1d97f5c"
+        }
+      ],
+      "skill_md_sha256": "423fae841933c81e711c1e3ebbef8af9adf862a26ad7952e96136ff22f94d87b",
+      "trigger": "Use when auditing or preparing a BMC Plant Biology Research Article, declarations, data availability, tables, figures, or Additional files against the current official BMC and Springer Nature requirements."
+    },
+    "cognitive-rhythm-writing": {
+      "bundle_sha256": "dcc07975788e53b9a2d3036114042c12e7be37024efa7e0ef1ede3d86928f23d",
+      "citation": ".agents/skills/cognitive-rhythm-writing/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "65486e64f33ce2ab03c5db198b1f92e2838e71abfb1a80085d1b405340c11437"
+        }
+      ],
+      "skill_md_sha256": "65486e64f33ce2ab03c5db198b1f92e2838e71abfb1a80085d1b405340c11437",
+      "trigger": "説明的な文章に緩急を設計するための規範。緩急を装飾ではなく認知モードの切替（観察→逡巡→断定→再観察）と未回収の緊張の管理として扱い、文の拍、段落の密度波形、節の入り方、緩みと駄文の判別、執筆後の機械的な点検手順を定める。読み物として読ませたい章・記事・解説文を生成するとき、または「密度はあるが平坦でおもしろくない」文章を診断・修正するときに使用する。"
+    },
+    "collective-orchestrator": {
+      "bundle_sha256": "ff2b95a64bbe86bef1cac27c8cd5ac2caf4f4c077e3303ea49fd9c40034237a9",
+      "citation": ".agents/skills/collective-orchestrator/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "bfd9d71dc69011ecda9242bd1dbbcb2dff175be1a343851fe8a52ed445226325"
+        },
+        {
+          "path": "references/domain-profiles.md",
+          "sha256": "7b50af9f31e4138d9c77b1d242bbdcce7374b5fae1af71a17474d1b292376901"
+        },
+        {
+          "path": "references/evidence-model.md",
+          "sha256": "c531681e1a2df771a286d502f18d2d3129063983acb65f399af37c88d0428830"
+        },
+        {
+          "path": "references/operation-model.md",
+          "sha256": "8727ca6c2cc2d0b81713982d93beb7366f6e3d92e984d1c767a39ebe5065bac6"
+        },
+        {
+          "path": "references/safety-contract.md",
+          "sha256": "70b7d2a061ade3fa7fafc0153ae377994f842dc6524ad94690e2b06ead7acbfd"
+        },
+        {
+          "path": "references/state-schema.md",
+          "sha256": "25b42e8bdc075464757aec5cea921aebd35535da58a1baffbfd2b7d4c8ce8988"
+        },
+        {
+          "path": "scripts/common.py",
+          "sha256": "665d23b335ff9cefaadf98adb2e8f893e0272b3068086ac565a142e8c3510729"
+        },
+        {
+          "path": "scripts/compile_operation.py",
+          "sha256": "ce31758d0b40c05645cbd12c953a0ea4ad48128ecfd7ef326e4de55ca203638b"
+        },
+        {
+          "path": "scripts/export_checkpoint.py",
+          "sha256": "652e8b537bc5e5115072b98af30a770c7f14d94a77b6038d31773b7919e105a1"
+        },
+        {
+          "path": "scripts/import_checkpoint.py",
+          "sha256": "d95dc70ec4be54d50c1949ec16807cc44059297a7316d4364d02476a75fb6522"
+        },
+        {
+          "path": "scripts/init_workspace.py",
+          "sha256": "e77b6dc3e1cc6f22ec7bd14c01f017bb5be93041019a50dc65ef69fd51a7e8dc"
+        },
+        {
+          "path": "scripts/record_runtime.py",
+          "sha256": "a658c0cce7e868437ea925937f1dc3919bdf08dcf96048751a528e9365024c54"
+        },
+        {
+          "path": "scripts/runtime_operation.py",
+          "sha256": "55deb145eae0c248b63a85dbe0a60d730e2223b70de941f88b2f819f8a546986"
+        },
+        {
+          "path": "scripts/runtime_store.py",
+          "sha256": "bcafede31927b742788be4d7feaef2bca3b7ed6f696ee6515bc86b2c0fb2d950"
+        },
+        {
+          "path": "scripts/select_runnable.py",
+          "sha256": "840870952f152d23a57714603769fa4b6c58b03fd8ee9c533ec0125f4cb523cd"
+        },
+        {
+          "path": "scripts/validate_plan.py",
+          "sha256": "081fa24e4d9aeb1821122f90288bb1bfbd11821eeaa76d56bd302bd5092b5e87"
+        },
+        {
+          "path": "scripts/validate_workspace.py",
+          "sha256": "7af1e793cca45f3b9fca2feaf78a2d90ff67652967c4fa488ee331df6e3026dc"
+        },
+        {
+          "path": "tests/test_checkpoint_handoff.py",
+          "sha256": "b4e6247157e5bff725bc3243258f9e922d46c55122f50d8a348bd94d32464b0f"
+        },
+        {
+          "path": "tests/test_init_workspace.py",
+          "sha256": "ee13178763a85c22884ae81b196bac253ebbda93827dd0290a25274a3d622d13"
+        }
+      ],
+      "skill_md_sha256": "bfd9d71dc69011ecda9242bd1dbbcb2dff175be1a343851fe8a52ed445226325",
+      "trigger": "Orchestrate complex Codex work by describing dynamic operations, capability requirements, evidence requirements, verification requirements, and stopping rules instead of assigning fixed agent roles. Use for multi-step, high-uncertainty, parallelizable, adversarial, or long-horizon tasks. Do not use for simple bounded tasks that one agent can complete reliably."
+    },
+    "consolidate-csv-outputs": {
+      "bundle_sha256": "a7951c11b70c244606615b347c217e112a01e500fef5fa1cf9a9227970aea38f",
+      "citation": ".agents/skills/consolidate-csv-outputs/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "38bf6f4ca57e0204d325f8380c98ff2fd5b2d23e52e6aaf9f1af7b8e62528c1e"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "4f5bcf61af1155d0d86345dcd8420737ccb916b704a2efd3a43cf1a132c02751"
+        },
+        {
+          "path": "scripts/compare_csv_consolidation.py",
+          "sha256": "7e1824ce608c7877dc9777757903062595f79193e7d90fe716bf00737a55fbd4"
+        }
+      ],
+      "skill_md_sha256": "38bf6f4ca57e0204d325f8380c98ff2fd5b2d23e52e6aaf9f1af7b8e62528c1e",
+      "trigger": "Inspect user-specified CSV files or output directories, identify homogeneous groups that can be represented as fewer consolidated CSV tables, modify the scripts that produce those CSVs to write consolidated outputs with explicit parameter or condition columns, rerun the outputs, verify that original values are preserved, and commit the changes. Use when a user asks to merge, combine, consolidate, simplify, or reduce multiple CSV analysis outputs, especially when files differ only by parameter, threshold, sample group, model, replicate, taxon, condition, or other metadata that can become columns."
+    },
+    "create-docx-redline-diff": {
+      "bundle_sha256": "76645666f5cad6a37191aa582a3f35686028da38fbe1be6fc3c843859676a27b",
+      "citation": ".agents/skills/create-docx-redline-diff/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "924205a5f5f9b231c4cd1219e81f8365d06c0f7eda439b5f3b4919b087f55a0f"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "da1a8ba85ac435d6c7747aa3f8ee8c95056bbe3d80624b523f12f680bb9ebc35"
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "3630fdf3cc2a68aab9d769ec84d74bb7eb83c6c8e4a78061e759ba37e76152b9"
+        },
+        {
+          "path": "scripts/create_redline_diff.py",
+          "sha256": "592111df60a4d5addf0957296d1cdf10570f61828380fc0698633597987edcc1"
+        }
+      ],
+      "skill_md_sha256": "924205a5f5f9b231c4cd1219e81f8365d06c0f7eda439b5f3b4919b087f55a0f",
+      "trigger": "Compare an original and a revised Microsoft Word `.docx` manuscript, align added or deleted paragraphs, copy the original, and encode differences as granular Word tracked changes. Use for Word diffs, redlines, comparison documents, change-tracked copies with differing paragraph counts, and workflows involving Zotero, EndNote, Mendeley, or Word citation fields. By default, execute immediately with the current Word user name and include citation changes without asking confirmation questions."
+    },
+    "create-sciname-phylogeny": {
+      "bundle_sha256": "dd2bb066112a486444b46315a6d46ca2f6f86cfdfdc703f8a662688ffbf5d752",
+      "citation": ".agents/skills/create-sciname-phylogeny/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8ae51d5c3842e78c8dbb651fc9d13d70be690d4de680ed3bd48fe7eb5265a8e7"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "da177ec440d967e79423f42d53c25c3d8cdd1beae3036dda0fbe51b6d604be5e"
+        },
+        {
+          "path": "references/ggbipartite-sciname-tree.md",
+          "sha256": "73c3f1dd91545dad3259c91436d3cde38242463ac039b08f98ddf2526aaa8d81"
+        },
+        {
+          "path": "scripts/render_sciname_phylogeny.R",
+          "sha256": "87bf51f5d86f6514e5c2bef7d8872e1eb6047e8798b8d35c605f2014a80753c7"
+        }
+      ],
+      "skill_md_sha256": "8ae51d5c3842e78c8dbb651fc9d13d70be690d4de680ed3bd48fe7eb5265a8e7",
+      "trigger": "Create publication-ready phylogenetic tree figures from Newick, IQ-TREE .treefile, or ape::phylo inputs, with scientific-name tip labels, Markdown italics, node support filtering, aligned or unaligned labels, clipping control, lower geom_treescale scale bars, and optional reversed tree panels. Use when Codex needs to plot or adapt R/ggtree/ggbipartite workflows for readable phylogenetic trees with scientific names, mycobiont-style labels, accession suffix cleanup, SH-aLRT/UFBoot support labels, scale bars, or cophylogeny side panels."
+    },
+    "edit-xlsx-preserving-format": {
+      "bundle_sha256": "6a1a5b81eab3f0b11763bccf20849e744be0e869a43e134d55f072021909f615",
+      "citation": ".agents/skills/edit-xlsx-preserving-format/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6ec899668cd0f0fa59eda65ef579e0fc2aea14adff896967b40a7ef8376614f9"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "1098224f1c7ffcd1691074e74977a314d48d5586bb8025ff76d035716bae041f"
+        },
+        {
+          "path": "scripts/audit_xlsx_structure.py",
+          "sha256": "72292019bee188c368476a4544c6b3acaf01cbbbf0c85491e9fecca2cf93b3b0"
+        }
+      ],
+      "skill_md_sha256": "6ec899668cd0f0fa59eda65ef579e0fc2aea14adff896967b40a7ef8376614f9",
+      "trigger": "Edit an existing standalone `.xlsx` workbook when preserving its current formatting, formulas, layout, charts, validation, and package structure is more important than rebuilding it. Use for targeted file-based Excel corrections or additions. Do not use for new workbooks, CSV analysis, live Microsoft Excel sessions, or legacy and macro-enabled formats."
+    },
+    "isotope-data-processing": {
+      "bundle_sha256": "2892e50094de24c4417ac586dfda67bae79f7d738e9564f77185a82b46970905",
+      "citation": ".agents/skills/isotope-data-processing/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1093f12b44882a77870ec03896b7c1b17a43931364bb7ed9750fd23ffe9e1b13"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "3050fbeccb0a4d544909f14f1419682be2cedcba4770c23b7a3738fe4f8c124c"
+        },
+        {
+          "path": "references/input-contract.md",
+          "sha256": "8b47db022b04bdfa4353f94337b527e6e8e6fb977b505cce6a9e583ea01e07d8"
+        },
+        {
+          "path": "references/parameters.json",
+          "sha256": "349975a7f5c7842969c4a1151089eb13afee7143c4936b4ec0efaf73c9853d02"
+        },
+        {
+          "path": "references/workflow.md",
+          "sha256": "4faba19721649880ba2998ad6c750bacbd035b8c690007e7b9438bf1afd6451a"
+        },
+        {
+          "path": "scripts/isotope_data_processing.R",
+          "sha256": "3e206fbb0dfdc04177ca23f19b52a7159a9c444fda75f054898d5d448aa10ce7"
+        }
+      ],
+      "skill_md_sha256": "1093f12b44882a77870ec03896b7c1b17a43931364bb7ed9750fd23ffe9e1b13",
+      "trigger": "Normalize isotope data, assign an explicit autotrophic or peloton reference profile, calculate e13c and e15n within project-by-plot groups, and create descriptive group summaries. Use when preparing isotope data before plotting or modelling; do not use it for file I/O, inferential statistics, or visualization."
+    },
+    "isotope-plot-delta": {
+      "bundle_sha256": "57d9592d1915412564e4928ec8906b7c34fcf2922d1d529fa01d8c3611fef92b",
+      "citation": ".agents/skills/isotope-plot-delta/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6f6348ca3005fdf510cf0f2f8058f70895d7d4469751799d3abf09417b1e5fba"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "bb6f07aa072fa1694368ec642382e2d96919dbfd8e43929ac7b9b674663f3a47"
+        },
+        {
+          "path": "references/input-contract.md",
+          "sha256": "8b20b4984085962da23dddda073188dfe7cd42f6da6c3d3be6c39f091cded466"
+        },
+        {
+          "path": "references/plot-spec.json",
+          "sha256": "c0779b789cd68e8f334b1d3234fdde0e9b5ffb894ff85b8befc7c3142ce7cd41"
+        },
+        {
+          "path": "scripts/isotope_plot_delta.R",
+          "sha256": "0af866331197aad8f1498ba72e7b7fb766f9ed4ba9b85ba4d4dea343fccba53b"
+        }
+      ],
+      "skill_md_sha256": "6f6348ca3005fdf510cf0f2f8058f70895d7d4469751799d3abf09417b1e5fba",
+      "trigger": "Create a fixed single-project δ13C–δ15N isotope plot from already-prepared R data frames. Use when plotting delta isotope group error bars, mean points, singleton points, and direct labels with the Figure 7 axis and theme specification; do not use it to calculate isotope values, aggregate groups, or combine multiple projects."
+    },
+    "isotope-plot-epsilon": {
+      "bundle_sha256": "5e34c65893c99d1993fe5c8f54eab87d1a55b3651f8eb450309b85e1c0c90b23",
+      "citation": ".agents/skills/isotope-plot-epsilon/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ad7abc55bd884a07a6605b6b8d4d8f858655cc4cfffa59a7e0741f8adc8e7a36"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "70855c6c1d73b8a00908539f0acc85ac81fec6d28d6bd0d47d84dd69a818361c"
+        },
+        {
+          "path": "references/input-contract.md",
+          "sha256": "0e37de617aca9a06e43cf7702a5a04954aaa5297a47759d5f1e56ab6aeea949b"
+        },
+        {
+          "path": "references/plot-spec.json",
+          "sha256": "bb2ec4f3fa812bad02030fb021fb372cb494ff5591f2c31ac4d73f876bcff6c8"
+        },
+        {
+          "path": "scripts/isotope_plot_epsilon.R",
+          "sha256": "1035b65f07a8c1bad8f821d761dd12bf22078b98af679ba20a994d2b7be87d32"
+        }
+      ],
+      "skill_md_sha256": "ad7abc55bd884a07a6605b6b8d4d8f858655cc4cfffa59a7e0741f8adc8e7a36",
+      "trigger": "Create a fixed single-project ε13C–ε15N isotope plot from already-prepared R data frames. Use when plotting epsilon reference boxes, target-group error bars and mean points, singleton points, filtered direct labels, and zero reference lines with the Figure 7 axis and theme specification; do not use it to calculate isotope values, aggregate groups, or combine multiple projects."
+    },
+    "isotope-statistical-processing": {
+      "bundle_sha256": "0c7eb6602d8085e8de9c818a82d802fc3362989d64cd75649262a0ff7cf6ebf2",
+      "citation": ".agents/skills/isotope-statistical-processing/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a348ce0aed8983ce484be5d0ca69b6d29633bf648cfc372f646385d9135defb4"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "874f22ac3568e78bfbe808c7531366c3582a912f7ef83a833027117fe7394bee"
+        },
+        {
+          "path": "references/input-contract.md",
+          "sha256": "8e979a8f5ce8d6d2245a72561c2756bfa467f102d50d6a03000bbaea63eb326f"
+        },
+        {
+          "path": "references/parameters.json",
+          "sha256": "67a9ed99e4d77ae103d768649ca2539aa9a56e2e0906a4469647e0536a9aedb6"
+        },
+        {
+          "path": "references/workflow.md",
+          "sha256": "491f7e7f54cfefba324c3f308ca68edacc2326fec12f865be3ebf8314c9e390f"
+        },
+        {
+          "path": "scripts/isotope_statistical_processing.R",
+          "sha256": "0c04872ad5164e6bd62419623802d3777af0df6680b46c6f35b5f8809dfde705"
+        }
+      ],
+      "skill_md_sha256": "a348ce0aed8983ce484be5d0ca69b6d29633bf648cfc372f646385d9135defb4",
+      "trigger": "Fit explicitly design-selected single-project isotope models for d13c, d15n, e13c, and e15n, then produce fit checks, DHARMa diagnostics, estimated marginal means, Tukey comparisons, and compact letter displays. Use for isotope inference after epsilon preparation; do not use it to choose a model automatically, calculate epsilon, compare projects, or draw figures."
+    },
+    "japanese-tech-writing": {
+      "bundle_sha256": "47be3295ae6939ad7b06d65f25da51a228eaa92f48f8b2cb878dca731e44205a",
+      "citation": ".agents/skills/japanese-tech-writing/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8993273c4fee325f8ceef752d2f0c30fda781be41c53a70501ea35157256a107"
+        }
+      ],
+      "skill_md_sha256": "8993273c4fee325f8ceef752d2f0c30fda781be41c53a70501ea35157256a107",
+      "trigger": "日本語の技術文書・書籍原稿の文章規範。整形（一文一行、引用ブロック、脚注、コラム記法）、段落と論証の構成（パラグラフライティング）、論証の厳密さ（ツッコミどころの除去）、読み手の負荷の管理、視点と語り、演出の抑制、LLM っぽい空句の禁止、冗長の排除を定める。日本語で技術書の章、草稿、記事、解説文を書くとき、または推敲・リライトするときに使用する。"
+    },
+    "journal-submission-shared": {
+      "bundle_sha256": "c13e218a661f9204cc83eab016d6fd24a0b4c0c39de9def4e436cfcc352bfbe4",
+      "citation": ".agents/skills/journal-submission-shared/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d0da61d206766ed97b3a0c9a09322cf56710013fbc40c13ebfeabd78dbd1874e"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "eefb883c218cb20d4ba530c23b67867b680c6b08722535975eed259de6b048ff"
+        },
+        {
+          "path": "assets/manifest-template.json",
+          "sha256": "d7321b17e333fdfbf31fdb7f1149f09cc5336c05a085c66bdf7a6f3a84a6d409"
+        },
+        {
+          "path": "assets/supplement-schema-template.json",
+          "sha256": "aaf6aa150ee99b6934c53c3cf793d62dbb6e49a5c6e0d5e9aac9c1cdfa9f9c67"
+        },
+        {
+          "path": "references/common-contract.md",
+          "sha256": "5d9aeb42c57f5ae88ef720a6baef6118cbcce8d45d7579ee516f0629b2684e1c"
+        },
+        {
+          "path": "references/guideline-snapshot-schema.json",
+          "sha256": "20f39b163f67c9baf041879c2572b865a2af46078b55cc5ca7ff3adfe201d1a7"
+        },
+        {
+          "path": "references/manifest-schema.md",
+          "sha256": "ffcac9bba14d21b086b2cea8237a3bafd977e042eaf4c4d52be78e64db27a65e"
+        },
+        {
+          "path": "references/report-schema.md",
+          "sha256": "551d4ef868193c4b8ec76253ba74fc189e0e610c7b313025428283eee6dee25e"
+        },
+        {
+          "path": "references/supplementary-table-guidelines.md",
+          "sha256": "7e1b4b60d1f387dc89ce3e1606cd3ce9c69e61267a29ac016cda2b3757ed82c1"
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "5fd9cc082b07aef0c19574da013fc725ec77bfc4c8cc000684a55f2466b1e709"
+        },
+        {
+          "path": "scripts/journal_submission/__init__.py",
+          "sha256": "0f55ce54c83492d601efac1032f1f2dd2c1ca2afd0d6767625e436d2e205fa6e"
+        },
+        {
+          "path": "scripts/journal_submission/__main__.py",
+          "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+        },
+        {
+          "path": "scripts/journal_submission/checks.py",
+          "sha256": "2f98c37ad87b0c10528715b41964ca85f646b3d438268d9666396bf628a651fe"
+        },
+        {
+          "path": "scripts/journal_submission/cli.py",
+          "sha256": "dd63e938fb55a667d0013166aa74e283a673adfc49fc110f5bfd7452255017c0"
+        },
+        {
+          "path": "scripts/journal_submission/inventory.py",
+          "sha256": "686a3dfac3b73a8ddcb04e40fa8b960bf2bda370f4809ae3e851dc8897c20667"
+        },
+        {
+          "path": "scripts/journal_submission/models.py",
+          "sha256": "1b85a8d14ccd926c41f3d38c16ae6f97405c5b6dc93ba930b74dcb0db5d83683"
+        },
+        {
+          "path": "scripts/journal_submission/parser.py",
+          "sha256": "ee6d21188ddd1708f31e92a82699467b79faa178656d63e16356fe4797bdb15b"
+        },
+        {
+          "path": "scripts/journal_submission/reports.py",
+          "sha256": "fd556b3b1bbb3c1f91b4c6fbae748c749d32f1b5ad74e352fe2ebc08dd5c57ad"
+        },
+        {
+          "path": "scripts/journal_submission/snapshot.py",
+          "sha256": "6ee436ca3c7b1d0f06321d68e4410961b01bd7dd5dd5dbf9f80833d9394892b0"
+        },
+        {
+          "path": "scripts/journal_submission/util.py",
+          "sha256": "fab0c1e113e898df3c348a9a85afffebfd4ad296d87ca02765198c09946efbe3"
+        },
+        {
+          "path": "scripts/journal_submission/workbook.py",
+          "sha256": "485cabbd981ac11e91baac27c65efac451b2a1fbc5d6ad2d9150f3efb7138b44"
+        },
+        {
+          "path": "scripts/journal_submission_check.py",
+          "sha256": "cff78acf16e33f59028b3f5889e964a4e335f4fd9b6e35adf5699670e3b38bd5"
+        }
+      ],
+      "skill_md_sha256": "d0da61d206766ed97b3a0c9a09322cf56710013fbc40c13ebfeabd78dbd1874e",
+      "trigger": "Internal deterministic support for the four journal-specific submission-check skills. Use only when maintaining, testing, or directly invoking the shared manuscript audit and CSV-to-workbook CLI."
+    },
+    "manage-academic-agent-instructions": {
+      "bundle_sha256": "02e9c3eaa9f6e2ef2a7fbd1a973656bcf0f0a472c8948b0c90412f215383a2a7",
+      "citation": ".agents/skills/manage-academic-agent-instructions/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0f2e2d5a167c01312e7fe9381c95514dfe9907296cf00fd2ac218b784a468c64"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "28df631741abacdfce00b203c567d387a43ae3621a4c353e82339e720385486c"
+        },
+        {
+          "path": "references/safety-invariants.md",
+          "sha256": "0026fc8f959ba08c712a65df2c36ba182dccf0f2062910200f9293e2bf8fd660"
+        }
+      ],
+      "skill_md_sha256": "0f2e2d5a167c01312e7fe9381c95514dfe9907296cf00fd2ac218b784a468c64",
+      "trigger": "Install, inspect, validate, update, or roll back this repository's global academic Codex instruction bundle, repository-backed personal Skill links, and commit-locked official or third-party standalone Skills on Windows, macOS, or Linux. Use for global deployment from this distribution repository; do not use for project-specific AGENTS.md edits or Plugin cache copying."
+    },
+    "mycoheterotrophy-manuscript-writer": {
+      "bundle_sha256": "d188ada3d7a2e2c3bd491cd1b83f8085cd80a77bdf0d7054dba350367d0acb6c",
+      "citation": ".agents/skills/mycoheterotrophy-manuscript-writer/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "85cf6ad66da6c0f680f32c4623952452f5bace3486c8378a58987d49ef59159a"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "92891474da3e00581cec062ed806076b08ec9c48cfbb60f7221ea8daa4fb2ce1"
+        },
+        {
+          "path": "references/introduction-patterns.md",
+          "sha256": "bc1ad201e1964f1a12d95b0ce1098d71b43f680bd46a86f47a6fa82fc58967af"
+        },
+        {
+          "path": "references/omics-mechanism-patterns.md",
+          "sha256": "f9f0488f0f1391253a9177f28d0ba09cea571e91159528836998319b963f3f58"
+        },
+        {
+          "path": "references/results-discussion-patterns.md",
+          "sha256": "ee726b7085aa34b6479e8ef2f2f21ec5023e6502b6a230d3fc00eb071d92b7e8"
+        },
+        {
+          "path": "references/revision-checklist.md",
+          "sha256": "0b22456f3ab82d2c628ee2992ec0d08491110e39b04ce072b9c6b340da65cc67"
+        },
+        {
+          "path": "references/style-guide.md",
+          "sha256": "e77b60f3f588aaa4f6545156d04ea1807a618ae8f28b0081f9170fb31e88f3f1"
+        }
+      ],
+      "skill_md_sha256": "85cf6ad66da6c0f680f32c4623952452f5bace3486c8378a58987d49ef59159a",
+      "trigger": "Draft, revise, and critically polish manuscript prose for research on mycoheterotrophic and partially mycoheterotrophic plants, orchid mycorrhiza, orchid seed germination, mycorrhizal fungi, stable isotope ecology, metabarcoding, transcriptomics, metabolomics, omics-based symbiosis mechanisms, subterranean morphology, and plant-fungal interactions. Use when asked to write or improve English or Japanese Abstract, Introduction, Results, Discussion, figure legends, grant-like background, or response text in this domain, especially when adapting rhetorical patterns from example papers without copying source wording."
+    },
+    "mycorrhiza-submission-check": {
+      "bundle_sha256": "2a7b3141c878027fb35340af871122d289fa2a9e782488cfa859000312cc7510",
+      "citation": ".agents/skills/mycorrhiza-submission-check/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2dd66a1737dd865bd861356a97e74b15fc2e39a8bd44f1afacdec5aaa85f0da9"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "3a4a1b11902ffa2e23923c105dfd75e66d6b429a64bdea00527821f710126c67"
+        },
+        {
+          "path": "assets/manifest-template.json",
+          "sha256": "1e7eba64a1149065f9f0f07e357087470d836b7c439fe311d8b799e98a187e19"
+        },
+        {
+          "path": "assets/supplement-schema-template.json",
+          "sha256": "7b64160bd36ef995c71e86bf26f7496144804fa6af86a6215effb7268c283634"
+        },
+        {
+          "path": "references/guideline-snapshot-template.json",
+          "sha256": "0d44d692a97b2d9176edaa74556eb7a735f5a0d314a6aa3f2f8e9d54eb47eb01"
+        },
+        {
+          "path": "references/official-sources.md",
+          "sha256": "235533bb839ab2c75f0105e8500801b7ecbdde79daba7f04a3181bc286b1e4d1"
+        },
+        {
+          "path": "references/rules.json",
+          "sha256": "3206f1c9e5246a9c929eba7a1fddc78a4a8b72d5bdb1ec5df13d53af3091ce61"
+        }
+      ],
+      "skill_md_sha256": "2dd66a1737dd865bd861356a97e74b15fc2e39a8bd44f1afacdec5aaa85f0da9",
+      "trigger": "Use when auditing or preparing a Mycorrhiza manuscript, declarations, editable tables, citations, figures, or electronic supplementary material against the current official Springer and journal requirements."
+    },
+    "naturalize-japanese-prose": {
+      "bundle_sha256": "6428e83e77b2be77f51a2efc4a579d658afc622aa5e45bc9296f80e08d179e2b",
+      "citation": ".agents/skills/naturalize-japanese-prose/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8d117f3272b0d333c3ceeffca478d5d44fc0fda5989d256547e4e2dddf2c0dff"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "03bb79a403fa680eff56250baac628de6b367bb2965e64f3e55e2714516e705c"
+        }
+      ],
+      "skill_md_sha256": "8d117f3272b0d333c3ceeffca478d5d44fc0fda5989d256547e4e2dddf2c0dff",
+      "trigger": "Revise AI-generated or overly polished Japanese prose into more natural, intention-preserving Japanese. Use when the user asks to make Japanese text sound less machine-like, less template-driven, more idiomatic, more human-edited, or closer to a specific writerly voice while preserving meaning, factual claims, citations, author-specific academic habits, and appropriate academic or professional tone."
+    },
+    "new-phytologist-submission-check": {
+      "bundle_sha256": "d1a41f6b783b50b04af6ceb6a3fcaecc17d71605640e4460258fb98dc798ae08",
+      "citation": ".agents/skills/new-phytologist-submission-check/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c8ca9f228387e37074b6b6854ca5e0b98fed86badff4c1cebe7f53a0250b734e"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "73865a32480988c4697cb65e63dbdfaa6cf1393e9bef4582e5e510381cb61c4e"
+        },
+        {
+          "path": "assets/manifest-template.json",
+          "sha256": "2d9f42ba2e43a90b9f7e8fa655bd34e45384db773994288215ad673d588f887e"
+        },
+        {
+          "path": "assets/supplement-schema-template.json",
+          "sha256": "de402dd76b09b894f8f6a41308bcd344facdc8f52f82ac8dedfd5f5d4b6d572a"
+        },
+        {
+          "path": "references/guideline-snapshot-template.json",
+          "sha256": "9b92151c0b3992f3b03e18d83d6f7fcc3fd54730726419714b15984358d25725"
+        },
+        {
+          "path": "references/official-sources.md",
+          "sha256": "9b792fb01a57bc400f733ebc001feafdc9d53ed4e6c5753114232524660386d3"
+        },
+        {
+          "path": "references/rules.json",
+          "sha256": "a9d82e34f5d17669586cc02df911942a316985a89d35003542d13815df917802"
+        }
+      ],
+      "skill_md_sha256": "c8ca9f228387e37074b6b6854ca5e0b98fed86badff4c1cebe7f53a0250b734e",
+      "trigger": "Use when auditing or preparing a New Phytologist manuscript, title page, display-item budget, Summary, references, figures, tables, or Supporting Information against the current official submission requirements, without changing scientific conclusions."
+    },
+    "optimize-map-labels": {
+      "bundle_sha256": "e785ebf579d11efac39b173cd447b65cba726ce4620596d10bf44c1e980d0bd3",
+      "citation": ".agents/skills/optimize-map-labels/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6a92f20aa4e40ef9fbe29cb1293bdd7e7df1ab292f58407503bf36a16c83c3ba"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "373bdc6afb0b8570006fa47b5b35072688483d350f0e18b5eb210c4bc92a320f"
+        }
+      ],
+      "skill_md_sha256": "6a92f20aa4e40ef9fbe29cb1293bdd7e7df1ab292f58407503bf36a16c83c3ba",
+      "trigger": "Optimize map point-label placement and produce a revised coordinate table from a map PDF/image plus CSV/table of point or current label coordinates. Use when the user asks to adjust crowded site/sample labels, add or avoid leader lines, prefer sea-ward/offshore label directions, or prepare a ChatGPT/browser workflow for map-label coordinate optimization."
+    },
+    "organize-project-artifacts": {
+      "bundle_sha256": "1a82a6276c5d2cf438b525874d89f70a5c1161235287c9dbd5d92083ebc1d311",
+      "citation": ".agents/skills/organize-project-artifacts/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8c1356a374318240a275bb1b22877f0ea101185d987828d4a35a7d01e1fa03d9"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "110f54d11ac59f03925c1a19a925ae915ab7677f582a837f717b7f9d1677d6ec"
+        }
+      ],
+      "skill_md_sha256": "8c1356a374318240a275bb1b22877f0ea101185d987828d4a35a7d01e1fa03d9",
+      "trigger": "Organize project analysis outputs, generated artifacts, intermediate files, duplicate or parameter-sweep results, preview files, and temporary scripts into a clear canonical state. Use when a user asks Codex to clean up a project so final deliverables, reproducible inputs, scripts, configs, and metadata remain clear while redundant outputs and safe-to-remove intermediates are consolidated, deleted, committed, and reported."
+    },
+    "paper-summary": {
+      "bundle_sha256": "8698583986b63e2df16982284bb632a3a91552455213ff4d9f9d2dfd6ff698ed",
+      "citation": ".agents/skills/paper-summary/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4e128268b547844174a76df94f6caccac49c595e7fcef4a3bac729147f60f608"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "6f43a595cc65138824cad8dda3da62493db51b1423089135583673060d1670c5"
+        }
+      ],
+      "skill_md_sha256": "4e128268b547844174a76df94f6caccac49c595e7fcef4a3bac729147f60f608",
+      "trigger": "Use when the user wants a research paper, preprint, abstract, DOI, PMID, manuscript draft, or PDF summarized with attention to the research question, methods, main findings, and strength of evidence. Trigger for requests such as summarizing a paper, extracting the takeaways, explaining a study in plain language, comparing multiple papers, or critically reviewing whether the paper's claims are supported by its design and results."
+    },
+    "rdna-phylogeny": {
+      "bundle_sha256": "e80c9bea0f7922c54b0ae478ee638963956d17f730031531a1ce0d909971a9ce",
+      "citation": ".agents/skills/rdna-phylogeny/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "96e9b5f92b5c83f98c0aa274244affccc35b3918263bddc73014fb68463e3c03"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "296ae8957f416dd3b43cc946ec2635f6ce0d07d5c14d062478fb7c5a34c892a6"
+        }
+      ],
+      "skill_md_sha256": "96e9b5f92b5c83f98c0aa274244affccc35b3918263bddc73014fb68463e3c03",
+      "trigger": "Recommend reproducible rDNA phylogenetic tree inference workflows for SSU, ITS, ITS1, 5.8S, ITS2, LSU, D1/D2, and concatenated SSU+ITS+LSU datasets. Use when the user asks how to choose or compare MAFFT L-INS-i, MAFFT E-INS-i, PRANK, ClipKIT, trimAl, and IQ-TREE3 for rDNA alignment, trimming, partitioned concatenation, command examples, sensitivity analyses, Methods text, or Japanese execution reports."
+    },
+    "select-phylogeny-sequences": {
+      "bundle_sha256": "db6de9bb55c3906a3f84e6babc251c9ec7e2b81bb60b7bdcd5fd0c25c2c76358",
+      "citation": ".agents/skills/select-phylogeny-sequences/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d7040b0bdb985bb4467e8454f7276e1699388448170859d9a18ba080ddec0aff"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "84a7243b4abb78d1fdd4ffc90fd734db95215f95f4e462fc66dd9125389c7459"
+        },
+        {
+          "path": "references/selection-rubric.md",
+          "sha256": "37188328fc9dee39540c57c778c5b30f1cb3b674bc81063a7d21fb0a932441fb"
+        },
+        {
+          "path": "scripts/score_candidates.py",
+          "sha256": "36f752394550e24b6d1ab8567b31ab9f47d1ff95541fee5d4cf2d2f92f05072f"
+        }
+      ],
+      "skill_md_sha256": "d7040b0bdb985bb4467e8454f7276e1699388448170859d9a18ba080ddec0aff",
+      "trigger": "Select, verify, tier, and document nucleotide sequence records for phylogenetic inference from user-provided taxa or query sequences. Use when Codex needs to collect candidate GenBank/UNITE/CBS/voucher/host-associated records, run or interpret BLAST-neighbor searches, choose reliable ingroup/outgroup sequences, and produce a defensible sequence-selection table for taxonomy, fungal ITS/LSU/SSU/TEF/RPB phylogenies, or similar molecular systematics work."
+    },
+    "unite-taxon-phylogeny": {
+      "bundle_sha256": "eec12334e418595eb556189748b8b41a602e30b579747654efa4f7a20e1ef59c",
+      "citation": ".agents/skills/unite-taxon-phylogeny/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ad32f7d63c349b34f693ff2681e59c499200fa4d86c5cc2378237a7582bd55f5"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "e8a9f5d801b633c610ea5aa42b53a590525fa05f5bea6d51e16a6c649b5cae9e"
+        },
+        {
+          "path": "references/curation-manifest-schema.md",
+          "sha256": "27bc62082f4fdb0f8239431fbb88364aebc4d485ce47b16dfe3c99b3444d0bb1"
+        },
+        {
+          "path": "references/metadata-schema.md",
+          "sha256": "a2401787b860565074ed668d22293aa5d464f4d8635394e4586b9317c6488875"
+        },
+        {
+          "path": "references/run-manifest-schema.md",
+          "sha256": "e5bb12d2961f5a383cdad67d82bc656f81cc1f519dcb9081358f8fd4a4664682"
+        },
+        {
+          "path": "references/source-priority.md",
+          "sha256": "321274dcfc721d673823257ec255c8e83989f6d4c9c84253ad6284c1ad64a4b8"
+        },
+        {
+          "path": "scripts/build_phylogeny.py",
+          "sha256": "1db704922d56021f372d34254be3c148da67d4deae15d8d5ac295db8f822b892"
+        },
+        {
+          "path": "scripts/focus_plot_tree.R",
+          "sha256": "e706a24170762698b5debabe63f756add8500e4a690c525a035086a2efb17054"
+        },
+        {
+          "path": "scripts/local_unite_taxon_screen.py",
+          "sha256": "559a683293d31d702f3d074742fcf995a44057bde065ee0bdde6fbb6fd5a36fa"
+        }
+      ],
+      "skill_md_sha256": "ad32f7d63c349b34f693ff2681e59c499200fa4d86c5cc2378237a7582bd55f5",
+      "trigger": "Screen whether query fungal ITS sequences may belong to a specified taxon using a local UNITE SH release, BLAST thresholds, literature-backed named references, ecology-aware curation, phylogenetic inference, and ggtree visualization. Use when Codex needs to build a BLAST database from sh_general_release_dynamic FASTA files, recover candidate query sequences with pident above 90 and qcov above 90, add named outgroup pairs, collect SH and non-SH accessions from user literature, retain ErM, EcM, and OrM comparison lineages when relevant, choose MAFFT plus trimAl plus IQ-TREE or PRANK plus IQ-TREE based on sequence count, and render full plus focused trees with species-forward, ecology-tagged labels plus a verified legend."
+    },
+    "word-tracked-editor": {
+      "bundle_sha256": "39ab8deac2c5e9274444af0b95a6f9e9ca21fa745cb65028ec45ea9f0d443d94",
+      "citation": ".agents/skills/word-tracked-editor/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9b258ad71c672006fd939f36dfa3dfc9e0439d10439a856cffb7f73c8d0da808"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "12d651d77703b3df3294bc25d4060de90e04d1a6cecef83dcfd36e7a3b54e248"
+        },
+        {
+          "path": "references/implementation-spec.md",
+          "sha256": "0d1027e163d4593185aac595ff9b5afb51374607e78d3cb41cf2c117c532668b"
+        }
+      ],
+      "skill_md_sha256": "9b258ad71c672006fd939f36dfa3dfc9e0439d10439a856cffb7f73c8d0da808",
+      "trigger": "Edit local Microsoft Word OOXML documents with tracked changes while strictly protecting citation fields. Use when Codex is asked to inspect, revise, comment on, accept, reject, or validate tracked edits in `.docx`, `.docm`, `.dotx`, or `.dotm` files, especially when citation/content-control fields must remain untouched. Do not use for plain Word edits where revision metadata and citation protection do not matter."
+    },
+    "write-audit-academic-manuscript": {
+      "bundle_sha256": "1316fb47e8df7a0ca77d5253a9a9e0be8cc4fa14f181de6d97fc4d5d208c225c",
+      "citation": ".agents/skills/write-audit-academic-manuscript/SKILL.md:3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ca4d6ca17ae2c959b48dbb302727d013472859940a3ab4e50b7328f738b5fb97"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "26fc18d872b338885ec1c13086ea60795a1dbde4117c3f42cd3f6a228267aa6f"
+        },
+        {
+          "path": "references/common-framework.md",
+          "sha256": "eb42a2c946554b32bd8fe65df99ba66d31d81e3dcdb1ad2032e8d822a01b2934"
+        },
+        {
+          "path": "references/discussion.md",
+          "sha256": "aece1484611553f91128603a205191d2a91ff9d52a975c4550f9e18b2a789fd7"
+        },
+        {
+          "path": "references/integration-audit.md",
+          "sha256": "ac7299ba574c20fca5a2e256b48f677040115f54bdd623f5cc9954aa6188a6f4"
+        },
+        {
+          "path": "references/introduction.md",
+          "sha256": "34b0b8c2fb3f65eb35b8245084738c4460297e1c6e7bd30c879899475c487a4c"
+        },
+        {
+          "path": "references/methods.md",
+          "sha256": "774eb548dc3b3223207665f2d85963ed06d4749b474d4920fc42ad13f828f85c"
+        },
+        {
+          "path": "references/quality-gates.md",
+          "sha256": "2595e77850bf3c8fac40913dad2ec52b55f59555bc3c25aa4f6d4d6b3177ecf4"
+        },
+        {
+          "path": "references/results.md",
+          "sha256": "488c608e3d98b08d0a1cebd14b62fdbe996f693da507b3d85c16e5da508ca94e"
+        }
+      ],
+      "skill_md_sha256": "ca4d6ca17ae2c959b48dbb302727d013472859940a3ab4e50b7328f738b5fb97",
+      "trigger": "Design, draft, revise, and critically audit evidence-based academic manuscripts, especially Introduction, Materials and Methods, Results, Discussion, and their cross-section integration. Use when Codex is asked to plan or write an IMRaD paper; revise or review a manuscript section; map research questions, hypotheses, analyses, claims, figures, and evidence; assess methodological or statistical adequacy and reproducibility; verify numerical and terminology consistency; calibrate claim strength, alternatives, and limitations; analyze reference papers without imitation; or perform a whole-manuscript traceability audit. Supports Japanese and English scholarly writing from user-supplied drafts, data, analysis outputs, figures, tables, protocols, and literature."
+    }
+  },
+  "strongest_candidate_adjudication": {
+    "amino-acid-isotope-direct-category-model-analysis": "isotope-statistical-processing",
+    "diversity-stratified-outgroup-sampling": "select-phylogeny-sequences",
+    "dynamic-limit-isotope-delta-visualization": "isotope-plot-delta",
+    "dynamic-limit-isotope-epsilon-visualization": "isotope-plot-epsilon",
+    "factorial-cell-tukey-contrast-analysis": "isotope-statistical-processing",
+    "multiresponse-isotope-mixed-model-analysis": "isotope-statistical-processing",
+    "multiresponse-isotope-tukey-contrast-analysis": "isotope-statistical-processing",
+    "phylogeny-reference-record-preparation": "select-phylogeny-sequences",
+    "seasonal-isotope-delta-visualization": "isotope-plot-delta",
+    "seasonal-isotope-epsilon-visualization": "isotope-plot-epsilon",
+    "two-group-welch-audit": "isotope-statistical-processing"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "module": "statistics",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "execution_readiness": {
+    "status": "blocked",
+    "blocked_by": [
+      "design_parameters.experimental_unit",
+      "design_parameters.replicate_structure",
+      "design_parameters.block_role",
+      "design_parameters.comparison_family",
+      "design_parameters.distance_role",
+      "design_parameters.group_role",
+      "design_parameters.seed",
+      "design_parameters.distance_order_index",
+      "design_parameters.pair_label_mapping",
+      "design_parameters.missing_data_policy"
+    ]
+  },
+  "design_parameters": {
+    "experimental_unit": null,
+    "replicate_structure": null,
+    "block_role": null,
+    "comparison_family": null,
+    "distance_role": null,
+    "group_role": null,
+    "seed": null,
+    "distance_order_index": null,
+    "pair_label_mapping": null,
+    "missing_data_policy": null
+  },
+  "column_roles": {
+    "sample_id": "sample_id",
+    "group": "group",
+    "block": "block"
+  },
+  "input_contract": {
+    "distance_object": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "prepared distance",
+      "key_semantics": "Nontabular object; no row key applies."
+    },
+    "analysis_ready_data": {
+      "role": "analysis_ready_data",
+      "required_columns": [
+        "sample_id",
+        "group",
+        "block"
+      ],
+      "unique_key": [
+        "sample_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "pairwise_permanova_table": {
+      "required_columns": [
+        "distance_id",
+        "group_a",
+        "group_b",
+        "term",
+        "Df",
+        "SumOfSqs",
+        "R2",
+        "F",
+        "p_value",
+        "adjusted_p_value",
+        "permutations",
+        "seed",
+        "permutation_scheme",
+        "adjustment",
+        "comparison_family_id"
+      ],
+      "unique_key": [
+        "distance_id",
+        "comparison_family_id",
+        "group_a",
+        "group_b"
+      ],
+      "source_retention": "Source explicitly selects test columns and BH-adjusted p-values. comparison_family_id is required declared metadata."
+    }
+  },
+  "step_order": [
+    "STAT-01",
+    "STAT-02",
+    "STAT-03",
+    "STAT-04",
+    "STAT-05",
+    "STAT-06",
+    "STAT-07"
+  ],
+  "parameters_by_step": {
+    "STAT-01": {
+      "formula": "seed + distance_order_index + 1000",
+      "base_seed_ref": "design_parameters.seed",
+      "distance_order_index_ref": "design_parameters.distance_order_index"
+    },
+    "STAT-02": {
+      "function": "pairwiseAdonis::pairwise.adonis2",
+      "formula": "distance_object ~ group",
+      "strata": "block",
+      "nperm": 9999
+    },
+    "STAT-03": {
+      "excluded_entry": "parent_call",
+      "row_name_column": "term"
+    },
+    "STAT-04": {
+      "term_filter": "Model"
+    },
+    "STAT-05": {
+      "pair_mapping_ref": "design_parameters.pair_label_mapping"
+    },
+    "STAT-06": {
+      "excluded_entry": "parent_call",
+      "term_filter": "Model",
+      "retained": [
+        "group_a",
+        "group_b",
+        "term",
+        "Df",
+        "SumOfSqs",
+        "R2",
+        "F",
+        "p_value",
+        "permutations",
+        "seed",
+        "permutation_scheme"
+      ],
+      "pair_mapping_ref": "design_parameters.pair_label_mapping"
+    },
+    "STAT-07": {
+      "function": "stats::p.adjust",
+      "method": "BH",
+      "scope": "within_distance_pairwise_permanova",
+      "comparison_family_ref": "design_parameters.comparison_family"
+    }
+  },
+  "validation_parameters": {
+    "require_resolved_design": true,
+    "allow_diagnostic_model_selection": false,
+    "allow_implicit_independent_rows": false,
+    "source_defaults_expanded": false
+  },
+  "author_input_needed": [
+    {
+      "path": "design_parameters.experimental_unit",
+      "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+    },
+    {
+      "path": "design_parameters.replicate_structure",
+      "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+    },
+    {
+      "path": "design_parameters.block_role",
+      "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+    },
+    {
+      "path": "design_parameters.comparison_family",
+      "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+    },
+    {
+      "path": "design_parameters.distance_role",
+      "question": "AUTHOR_INPUT_NEEDED: Identify the supplied distance and its compatible input geometry."
+    },
+    {
+      "path": "design_parameters.group_role",
+      "question": "AUTHOR_INPUT_NEEDED: Identify the grouping predictor used in the supplied metadata."
+    },
+    {
+      "path": "design_parameters.seed",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the random-number seed used by this test."
+    },
+    {
+      "path": "design_parameters.distance_order_index",
+      "question": "AUTHOR_INPUT_NEEDED: Specify this distance identity’s one-based position in the stable distance order."
+    },
+    {
+      "path": "design_parameters.pair_label_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Specify how source pair labels map unambiguously to the two semantic groups."
+    },
+    {
+      "path": "design_parameters.missing_data_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+    }
+  ]
+}

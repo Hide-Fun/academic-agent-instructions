@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inspect structural differences between tables"
+  short_description: "Inspect structural differences between tables"
+  default_prompt: "Use $pipeline-structural-table-comparison to compare the structure and values of two supplied pipeline-stage tables with waldo."

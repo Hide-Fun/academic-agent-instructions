@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draw dynamic-limit isotope epsilon values"
+  short_description: "Draw dynamic-limit isotope epsilon values"
+  default_prompt: "Use $dynamic-limit-isotope-epsilon-visualization to specify the prepared-input drawing steps after resolving the applicable role and branch decisions."

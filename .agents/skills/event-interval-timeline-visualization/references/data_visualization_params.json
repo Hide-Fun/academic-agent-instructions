@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "module": "visualization",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "category": "category",
+    "end_bound": "end_bound",
+    "end_time": "end_time",
+    "event_type": "event_type",
+    "photo_count": "photo_count",
+    "series_id": "series_id",
+    "start_bound": "start_bound",
+    "start_time": "start_time"
+  },
+  "input_contract": {
+    "event_data": {
+      "required_columns": [
+        "start_time",
+        "end_time",
+        "category",
+        "photo_count",
+        "event_type",
+        "series_id"
+      ],
+      "unique_key": null
+    },
+    "interval_events": {
+      "required_columns": [
+        "start_time",
+        "end_time",
+        "category",
+        "photo_count",
+        "series_id"
+      ],
+      "unique_key": null,
+      "prepared_requirement": "Contains only source-eligible events with photo_count > 1; selection is upstream."
+    },
+    "time_bands": {
+      "required_columns": [
+        "start_bound",
+        "end_bound",
+        "series_id"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "drawing_object": {
+      "required_columns": [],
+      "unique_key": [],
+      "type": "plot or composed drawing object"
+    }
+  },
+  "step_order": [
+    "VIZ-01",
+    "VIZ-02",
+    "VIZ-03",
+    "VIZ-04",
+    "VIZ-05",
+    "VIZ-06",
+    "VIZ-07",
+    "VIZ-08",
+    "VIZ-09",
+    "VIZ-10",
+    "VIZ-11",
+    "VIZ-12",
+    "VIZ-13"
+  ],
+  "parameters_by_step": {
+    "VIZ-01": {
+      "function": "ggplot",
+      "arguments": {
+        "data": "event_data"
+      }
+    },
+    "VIZ-02": {
+      "function": "geom_rect",
+      "arguments": {
+        "data": "time_bands",
+        "mapping": {
+          "xmin": "start_bound",
+          "xmax": "end_bound",
+          "ymin": {
+            "r_constant": "-Inf"
+          },
+          "ymax": {
+            "r_constant": "Inf"
+          }
+        },
+        "inherit.aes": false,
+        "fill": "#e9edf2",
+        "alpha": 0.65
+      }
+    },
+    "VIZ-03": {
+      "function": "geom_segment",
+      "arguments": {
+        "data": "interval_events",
+        "mapping": {
+          "x": "start_time",
+          "xend": "end_time",
+          "y": "category",
+          "yend": "category",
+          "linewidth": "photo_count"
+        },
+        "color": "#2a7f83",
+        "alpha": 0.75,
+        "lineend": "round"
+      }
+    },
+    "VIZ-04": {
+      "function": "geom_point",
+      "arguments": {
+        "mapping": {
+          "x": "start_time",
+          "y": "category",
+          "size": "photo_count",
+          "fill": "event_type"
+        },
+        "shape": 21,
+        "color": "#1f2933",
+        "stroke": 0.25,
+        "alpha": 0.9
+      }
+    },
+    "VIZ-05": {
+      "function": "facet_wrap",
+      "arguments": {
+        "facets": "~ series_id",
+        "ncol": 1,
+        "scales": "free"
+      }
+    },
+    "VIZ-06": {
+      "function": "scale_x_datetime",
+      "arguments": {
+        "date_labels": "%m/%d\n%H:%M",
+        "date_breaks": "4 hours",
+        "expand": {
+          "function": "expansion",
+          "arguments": {
+            "mult": [
+              0.01,
+              0.03
+            ]
+          }
+        }
+      }
+    },
+    "VIZ-07": {
+      "function": "scale_size_continuous",
+      "arguments": {
+        "name": "photos per event",
+        "range": [
+          1.4,
+          4.8
+        ],
+        "breaks": [
+          1,
+          2,
+          5,
+          10,
+          20
+        ]
+      }
+    },
+    "VIZ-08": {
+      "function": "scale_linewidth_continuous",
+      "arguments": {
+        "range": [
+          0.8,
+          3.2
+        ],
+        "guide": "none"
+      }
+    },
+    "VIZ-09": {
+      "function": "scale_fill_manual",
+      "arguments": {
+        "name": "event type",
+        "values": {
+          "single_event": "#ffffff",
+          "repeated_event": "#f4a261"
+        }
+      }
+    },
+    "VIZ-10": {
+      "function": "guides",
+      "arguments": {
+        "size": {
+          "function": "guide_legend",
+          "arguments": {
+            "order": 1
+          }
+        },
+        "fill": {
+          "function": "guide_legend",
+          "arguments": {
+            "order": 2,
+            "override.aes": {
+              "size": 3
+            }
+          }
+        }
+      }
+    },
+    "VIZ-11": {
+      "function": "labs",
+      "arguments": {
+        "title": {
+          "author_input_ref": "validation_parameters.author_decisions.title"
+        },
+        "subtitle": {
+          "author_input_ref": "validation_parameters.author_decisions.subtitle"
+        },
+        "x": "Time",
+        "y": null
+      }
+    },
+    "VIZ-12": {
+      "function": "theme_classic",
+      "arguments": {
+        "base_size": 10
+      }
+    },
+    "VIZ-13": {
+      "function": "theme",
+      "arguments": {
+        "strip.background": {
+          "function": "element_rect",
+          "arguments": {
+            "fill": "#f4f6f8",
+            "color": {
+              "r_constant": "NA"
+            }
+          }
+        },
+        "strip.text": {
+          "function": "element_text",
+          "arguments": {
+            "face": "bold",
+            "hjust": 0
+          }
+        },
+        "axis.text.x": {
+          "function": "element_text",
+          "arguments": {
+            "size": 7,
+            "face": "bold"
+          }
+        },
+        "axis.text.y": {
+          "function": "element_text",
+          "arguments": {
+            "size": 8
+          }
+        },
+        "legend.position": "bottom",
+        "plot.title": {
+          "function": "element_text",
+          "arguments": {
+            "face": "bold"
+          }
+        },
+        "plot.subtitle": {
+          "function": "element_text",
+          "arguments": {
+            "size": 9
+          }
+        }
+      }
+    }
+  },
+  "validation_parameters": {
+    "author_decisions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "display_order_policy": null,
+      "annotation_or_scale_policy": null,
+      "time_origin": null,
+      "interval_semantics": null,
+      "grouping_roles": null,
+      "annotation_grammar": null,
+      "timezone": null,
+      "event_type_roles": null,
+      "title": null,
+      "subtitle": null
+    },
+    "nullable_semantics": [
+      "parameters_by_step.VIZ-11.arguments.y"
+    ]
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.event_data.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which fields, if any, uniquely identify one supplied drawing record?"
+    },
+    {
+      "path": "input_contract.interval_events.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which fields, if any, uniquely identify one supplied drawing record?"
+    },
+    {
+      "path": "input_contract.time_bands.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which fields, if any, uniquely identify one supplied drawing record?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which supplied columns provide the semantic drawing roles?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes admissible missing or nonfinite drawing values?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.display_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: What display order is already encoded in the categorical aesthetics?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_or_scale_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Are the source-supported annotations and scales appropriate for these prepared data?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.time_origin",
+      "question": "AUTHOR_INPUT_NEEDED: What time origin do the supplied event and band timestamps use?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.interval_semantics",
+      "question": "AUTHOR_INPUT_NEEDED: What scientific event-continuity rule has already defined the intervals?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.grouping_roles",
+      "question": "AUTHOR_INPUT_NEEDED: What does each supplied series_id represent?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_grammar",
+      "question": "AUTHOR_INPUT_NEEDED: What meaning should the prepared time bands communicate?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.timezone",
+      "question": "AUTHOR_INPUT_NEEDED: Which timezone is already encoded in the supplied timestamps?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.event_type_roles",
+      "question": "AUTHOR_INPUT_NEEDED: Which prepared event-type values are mapped to single_event and repeated_event?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.title",
+      "question": "AUTHOR_INPUT_NEEDED: What semantic title should identify this timeline?"
+    },
+    {
+      "path": "validation_parameters.author_decisions.subtitle",
+      "question": "AUTHOR_INPUT_NEEDED: What supplied subtitle accurately explains the interval and band meanings?"
+    }
+  ]
+}

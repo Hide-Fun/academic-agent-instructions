@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apply an all-value pseudocount CLR transform"
+  short_description: "Apply an all-value pseudocount CLR transform"
+  default_prompt: "Use $compositional-clr-transformation to add half the global minimum positive value to every composition entry, take natural logs and center each row."

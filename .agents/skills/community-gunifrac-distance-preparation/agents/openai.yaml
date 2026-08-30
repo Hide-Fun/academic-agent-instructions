@@ -1,0 +1,4 @@
+interface:
+  display_name: "Align features and calculate UniFrac variants"
+  short_description: "Align features and calculate UniFrac variants"
+  default_prompt: "Use $community-gunifrac-distance-preparation to intersect community features with tree tips, enforce a minimum overlap, and calculate generalized UniFrac at alpha zero and one."

@@ -1,0 +1,203 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "amino-acid-isotope-direct-category-model-analysis",
+  "description": "Fit a one-response two-group linear model under an explicit experimental design; contrast and effect-size helpers are outside this contract. Use when a single prepared isotope response needs a two-group fit without posthoc inference.",
+  "display_name": "Fit a single isotope group linear model",
+  "short_description": "Fit a single isotope group linear model",
+  "default_prompt": "Use $amino-acid-isotope-direct-category-model-analysis when a single prepared isotope response needs a two-group fit without posthoc inference.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "out_of_scope",
+      "reason": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "scope": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "input_contract_text": "No preprocessing input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No preprocessing output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "scope": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "input_contract_text": "No visualization input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No visualization output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Fit a one-response two-group linear model under an explicit experimental design; contrast and effect-size helpers are outside this contract.",
+      "input_contract_text": "Consume only the declared prepared data or supplied model roles. Match response/model/group identities and preserve the declared replication; no project pooling or implicit independent-row assumption is permitted. Supply a stable observation identifier where no natural row key exists; this is record identity only and never an independent experimental unit.",
+      "steps": [
+        {
+          "id": "STAT-01",
+          "title": "Fit the declared model",
+          "input": "analysis_ready_data",
+          "operation": "Fit the specified formula using the declared engine and explicit family/link arguments; do not add covariates, offsets, random effects, or package defaults.",
+          "output": "fitted_model",
+          "parameters": {
+            "engine": "stats::lm",
+            "formula": "response ~ group"
+          },
+          "condition": "The experimental-unit, replication, block and comparison decisions are resolved; response and predictor roles satisfy the formula.",
+          "stop": "Stop for unresolved design, invalid response support, missing role mapping, or a failed fit; do not switch model branches in response to significance or convergence."
+        }
+      ],
+      "output_contract_text": "Return fitted_model. Required result columns distinguish source-retained fields from requested extraction metadata; unavailable inferential columns block the relevant extraction rather than being invented.",
+      "completion_text": "Complete this static specification when each active source stage has coverage. Statistical execution remains blocked until every listed design decision is supplied; successful syntax validation does not establish scientific validity.",
+      "out_of_scope_text": "Diagnostics, effects, EMMs, contrasts and letters are excluded; this contract ends at fitting.",
+      "author_input_needed_text": "Resolve each author-input path exactly once before statistical execution. Do not choose the design from diagnostic p-values, convergence or significance.",
+      "column_roles": {
+        "response": "response",
+        "group": "group",
+        "observation_id": "observation_id"
+      },
+      "input_contract": {
+        "analysis_ready_data": {
+          "role": "analysis_ready_data",
+          "required_columns": [
+            "response",
+            "group",
+            "observation_id"
+          ],
+          "unique_key": [
+            "observation_id"
+          ]
+        }
+      },
+      "output_contract": {
+        "fitted_model": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "lm",
+          "key_semantics": "Nontabular object; no row key applies."
+        }
+      },
+      "validation_parameters": {
+        "require_resolved_design": true,
+        "allow_diagnostic_model_selection": false,
+        "allow_implicit_independent_rows": false,
+        "source_defaults_expanded": false
+      },
+      "author_input_needed": [
+        {
+          "path": "design_parameters.experimental_unit",
+          "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+        },
+        {
+          "path": "design_parameters.replicate_structure",
+          "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+        },
+        {
+          "path": "design_parameters.block_role",
+          "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+        },
+        {
+          "path": "design_parameters.comparison_family",
+          "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+        },
+        {
+          "path": "design_parameters.response_role",
+          "question": "AUTHOR_INPUT_NEEDED: Identify the response represented by the prepared numeric column."
+        },
+        {
+          "path": "design_parameters.missing_data_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+        }
+      ],
+      "execution_readiness": {
+        "status": "blocked",
+        "blocked_by": [
+          "design_parameters.experimental_unit",
+          "design_parameters.replicate_structure",
+          "design_parameters.block_role",
+          "design_parameters.comparison_family",
+          "design_parameters.response_role",
+          "design_parameters.missing_data_policy"
+        ]
+      },
+      "design_parameters": {
+        "experimental_unit": null,
+        "replicate_structure": null,
+        "block_role": null,
+        "comparison_family": null,
+        "response_role": null,
+        "missing_data_policy": null
+      }
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv10-1749a5dc7371b3d5",
+      "canonical_step_ids": [
+        "STAT-01"
+      ],
+      "evidence_source_ids": [
+        "source-96cf7d42217d154d"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-96cf7d42217d154d",
+        "repository_id": "mycoheterotrophic_aminoacid_n_isotope",
+        "repository_revision": "57c0af6d3762fbd2c727095d0bff4608bbf11902",
+        "relative_path": "script/analysis.R",
+        "content_sha256": "3730cc7762f0610e1b1f2b654ab54158bc1a675705b4625359abc6a9041f7f11",
+        "role": "implementation",
+        "evidence": "Lines 210-210: fit the declared model. Static source reading only; no analysis executed."
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "amino-acid-isotope-direct-category-model-analysis",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "isotope-statistical-processing: One-response fit-only callable contract with confirmed response role and independent design.",
+          "Candidate explicitly excludes contrast/effect-size helpers; after a successful fit the current runner attempts diagnostics, EMM, Tukey and CLD. Its independent_lm branch is not a fit-only public contract."
+        ],
+        "evidence_source_ids": [
+          "source-96cf7d42217d154d"
+        ]
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-0830dcb946e31b76",
+        "operation_ids": [
+          "opv10-1749a5dc7371b3d5"
+        ],
+        "evidence_source_ids": [
+          "source-96cf7d42217d154d"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Fit the declared model. Follow canonical order and do not import adjacent source stages."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

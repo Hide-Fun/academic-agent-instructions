@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-647e87db3cfc63b2",
+      "canonical_step_ids": [
+        "STAT-01",
+        "STAT-02"
+      ],
+      "evidence_source_ids": [
+        "source-45c5b38c7256bce3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-45c5b38c7256bce3",
+      "repository_id": "temporal_turnover_of_sceptridium",
+      "repository_revision": "5f80cb6aedffe64c4b6b0792da98a7eb891bb792",
+      "relative_path": "script/02_fungal_community.R",
+      "content_sha256": "8d4e647878819f8a7ad27534c8c0eccd875ad4b02532fc857f089b3aef462b83",
+      "role": "implementation",
+      "evidence": "Lines 594-602: test the first predictor separately, test the second predictor separately. Static source reading only; no analysis executed."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "community-single-predictor-permanova-analysis",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "The audited current skill set has no callable contract for: Run separate single-predictor Bray PERMANOVA tests under one explicit permutation design.",
+        "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+      ],
+      "evidence_source_ids": [
+        "source-45c5b38c7256bce3"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-9388ac8da9eba815",
+      "operation_ids": [
+        "op-647e87db3cfc63b2"
+      ],
+      "evidence_source_ids": [
+        "source-45c5b38c7256bce3"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Test the first predictor separately, Test the second predictor separately. Follow canonical order and do not import adjacent source stages."
+    }
+  ],
+  "parameter_conflicts": []
+}

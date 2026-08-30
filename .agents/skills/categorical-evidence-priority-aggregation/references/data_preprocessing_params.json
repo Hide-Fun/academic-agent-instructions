@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "code": "code"
+  },
+  "input_contract": {
+    "evidence_code_set": {
+      "required_columns": [
+        "code"
+      ],
+      "unique_key": []
+    }
+  },
+  "output_contract": {
+    "aggregate_code": {
+      "required_columns": [
+        "code"
+      ],
+      "unique_key": []
+    }
+  },
+  "step_order": [
+    "PREP-01"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "source_priority": [
+        "D",
+        "?",
+        "1",
+        "M"
+      ],
+      "source_fallback": "1",
+      "dictionary": {
+        "parameter_ref": "validation_parameters.input_preconditions.code_dictionary"
+      },
+      "precedence_confirmation": {
+        "parameter_ref": "validation_parameters.input_preconditions.precedence_semantics"
+      },
+      "empty_input_policy": {
+        "parameter_ref": "validation_parameters.input_preconditions.empty_set_fallback"
+      },
+      "unknown_input_policy": {
+        "parameter_ref": "validation_parameters.input_preconditions.unknown_code_policy"
+      },
+      "mixed_input_policy": {
+        "parameter_ref": "validation_parameters.input_preconditions.mixed_known_unknown_policy"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "code_dictionary": null,
+      "precedence_semantics": null,
+      "empty_set_fallback": null,
+      "unknown_code_policy": null,
+      "mixed_known_unknown_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "validation_parameters.input_preconditions.code_dictionary",
+      "question": "AUTHOR_INPUT_NEEDED: What scientific meaning does each of D, ?, 1 and M encode?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.precedence_semantics",
+      "question": "AUTHOR_INPUT_NEEDED: Does the scientific meaning support the source ordering D before ? before 1 before M?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.empty_set_fallback",
+      "question": "AUTHOR_INPUT_NEEDED: Is code 1 an admissible fallback for an empty set?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.unknown_code_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Is code 1 an admissible fallback when the set contains no recognized code?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.mixed_known_unknown_policy",
+      "question": "AUTHOR_INPUT_NEEDED: May unknown codes be ignored when at least one recognized priority code is present?"
+    }
+  ]
+}

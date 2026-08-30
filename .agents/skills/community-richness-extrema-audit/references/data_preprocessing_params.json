@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "feature_id": "feature_id",
+    "maximum": "maximum",
+    "minimum": "minimum",
+    "presence": "presence",
+    "richness": "richness",
+    "unit_id": "unit_id"
+  },
+  "input_contract": {
+    "binary_feature_records": {
+      "required_columns": [
+        "unit_id",
+        "feature_id",
+        "presence"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "unit_richness": {
+      "required_columns": [
+        "unit_id",
+        "richness"
+      ],
+      "unique_key": [
+        "unit_id"
+      ]
+    },
+    "richness_extrema": {
+      "required_columns": [
+        "minimum",
+        "maximum"
+      ],
+      "unique_key": []
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "group_by": [
+        "unit_id"
+      ],
+      "expression": "richness = sum(presence)",
+      "binary_precondition": null
+    },
+    "PREP-02": {
+      "function": "min",
+      "response": "richness"
+    },
+    "PREP-03": {
+      "function": "max",
+      "response": "richness"
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.binary_feature_records.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "parameters_by_step.PREP-01.binary_precondition",
+      "question": "AUTHOR_INPUT_NEEDED: Are all nonmissing presence values already binary and nonduplicated per unit-feature?"
+    }
+  ]
+}

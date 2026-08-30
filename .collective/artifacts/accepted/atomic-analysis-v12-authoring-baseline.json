@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "operation": "O075",
+  "parent_manifest_semantic_sha256": {
+    "amino-acid-isotope-direct-category-model-analysis": "44ff900cb2dee3c120421f2e9c6bb3db01f549e10cbe87c2f0ba3d94a21ad533",
+    "amplicon-type-feature-abundance-summary": "5380624349bc652714295c467953e5758ce559377adea391b03fa412e1a99f64",
+    "annotated-fungal-otu-assembly": "b0cf5df0d9e5a7a00644b4682e7d2babc624db558aa87b37d403a2155570cb81",
+    "beta-binomial-mixed-count-model-analysis": "d02c83975f15901880a7db6cc7b59148398782a1136d2fad606ae80093c8d9ac",
+    "binomial-count-role-preparation": "72d98a1e7cc0b4bba44162b9e483a797e762f39fcdbcd50b132defefbd8a433a",
+    "binomial-denominator-count-preparation": "eb55dd03e9470c5042f4fdf112eec4da09afe3a639b0809724e4a826dcdf63e4",
+    "binomial-zero-inflation-diagnostic-audit": "dd228b393f7b7469476ada48b7e651e9ea9abcf7de4e62788e8e302ade766863",
+    "bray-group-permutation-analysis": "161975067f438d8458cd49582d1df6af5a4fd6b9e2afede1a2129570e180c5be",
+    "camera-event-interval-outlier-filtering": "c4763c352e82f441dcebb4f456cd6c51125051a85cf6d5e2ad694874130a0d23",
+    "categorical-evidence-priority-aggregation": "3314aa5de19a7439af7f444f4645e759c90bd8206b580c51d17dd22c47cab05b",
+    "community-count-matrix-preparation": "0cab733ffa3a5b9bbbda3de55160b4f3ef3db5c655d7861a858da31149bf1537",
+    "community-feature-label-normalization": "ec075ce88d37e966c200a5426df2a11a944b3cd3b0b05e2e0a258d5a33ee3545",
+    "community-gunifrac-distance-preparation": "78567b63038651f82cb649dac6fb3dddb967ae3a33b658f09e7be3c8790bbe38",
+    "community-gunifrac-metadata-alignment": "6a78dc51d698711d8e288a6acd591b245728065f5c935b9b51e414557ea09596",
+    "community-log-abundance-heatmap-visualization": "6149c7bb76137f63ea45ca23be0098c0fef03a31511ac5bd82c1ae2206c58ee4",
+    "community-pcoa-embedding-preparation": "6c791519d7f81fcdfc89e6c10ec3536cd80791dca6ec71a5597126a6a2f5c9d8",
+    "community-presence-absence-preparation": "97740506b5c68240a491b82550a2ad60e731185156a80ca016c96aba040f49a1",
+    "community-richness-extrema-audit": "5d1bef1beab92cf3980cc789450ac5620eb5488c27fadcb44a66d921e083c12a",
+    "community-single-predictor-permanova-analysis": "a7657685d9fbdd7fbf03e55b1e5f253279def4615af45a1acb119d0186469ae0",
+    "community-stratified-group-permanova-analysis": "04baa7d22134dacdb5203ca5ecebd3a7e5c86b4faf523bbd044037178d20bbd7",
+    "community-stratified-pairwise-permanova-analysis": "aa5fe1bdd2e1b4ef69fc37173df25c82e218e91cb74196c6462f66c961c32eea",
+    "compositional-bray-distance-calculation": "8482bf3202719a02c4128cadb3b1fb14e50ad68a344377b342651309198f3663",
+    "compositional-clr-transformation": "038e07aec460f6e12b617203a53dfc308af3b1e9acc345e92e863666aff8d0ce",
+    "compositional-simper-analysis": "4c949da58729ec01c69efafd042274d9fa2fd63c4ff8ca1e6cf47eff37c2ab48",
+    "count-response-reshape-preparation": "c9dea8c0fbbbd156a193b4194272656f96302ccc47c3e42aec7632c9d9f7dd23",
+    "demultiplexed-length-total-summary": "bd895528d57bd99a48eebaff01554828166c9f0038efd510b5842f2a7eccd439",
+    "direct-category-comparison-preparation": "e36f859862a76da0108deb4dbbc5418f6ebf19c7882d6418ca894c2202a09bb1",
+    "diversity-stratified-outgroup-sampling": "99f58e14023fe91d58eebc8b38b84464ed598c5e2ffaa84e5470ee5c3b5f51b4",
+    "dynamic-limit-isotope-delta-visualization": "7a0890ae4d162a12e80d8c6907de248f39e2a6f179be599274dc68c32587ee77",
+    "dynamic-limit-isotope-epsilon-visualization": "a726618cbf8599f87b1d52ee342665645055842fbda7cd30f94e4c2fdf1e1dac",
+    "embedding-coordinate-metadata-join": "22d4f91a700011766fbf25b40163849b0b270a87c6b3bccfc2631020d9e9a88b",
+    "event-interval-timeline-visualization": "ffe56030ffe6d58d10c278179d266aedc9b07b0f86cc980258d8a45e58aa7e1e",
+    "factorial-cell-tukey-contrast-analysis": "d8a8690126b5bbf58147a5cbc8d9ded0cccc2fd62dddeda628fb886e46210b89",
+    "fixed-effect-binomial-count-model-analysis": "c9879f9342b9d5e4a1580e37c211cde385c86943ab928eb2ceca87929471c64a",
+    "fungal-eligibility-filtering": "f74702311c7089a9085233c695a61087592428f6fdb7e7d22419d597ad33fbe2",
+    "gamma-log-fixed-effect-model-analysis": "e3b6b467754b610eea86f3c160f248f88fdc3206596479a8a77ded972fc50c7d",
+    "gamma-log-random-intercept-model-analysis": "422ab763283126f2f982ff2c1ebd3c12222cfd00da46cdf1b6f99896e24120c8",
+    "grouped-binomial-trial-aggregation": "016d3016fc6cde54fd5979aa2bd02aa4b6bea3f02ffcf07575fbb698c7005a3a",
+    "grouped-rate-mean-sd-visualization": "0996f43946da1560fef51a31b3eff39bfe6a09f2c39b1050c79dc84dee37fc22",
+    "grouped-response-box-jitter-visualization": "16d4c3d477c6802ea3d68e585c94b6572336a92b6bcb12453f806cd027b5965d",
+    "kingdom-abundance-summary": "dac509025e90a691deb698973a3f86a63df82f416c224f80d8649dd31cd2c845",
+    "multiresponse-category-analysis-preparation": "55896c111b857ebc572659be04eb600c87b0386efa7fc6b99e24ffdf144e0c5e",
+    "multiresponse-category-model-preparation": "b374992a6ea0492eec7e455c620ebf5de2912c5924d595234af8d7905ee874a8",
+    "multiresponse-isotope-mixed-model-analysis": "e6c92d562bb6b840ec0492a02dec7c80f11cd150fea5f76577da6ffcac9ca023",
+    "multiresponse-isotope-tukey-contrast-analysis": "50572928a4d7457123cd4a965f024dd76772f8be47e86da91f8ca7de57ce44a6",
+    "multivariate-dispersion-analysis": "51638a85491fc75a8ccf41659fa15a98a9d89e215d32a7ee692f252c2254e4a1",
+    "nested-random-intercept-binomial-count-model-analysis": "64b342435043e232c8fa47344154c1a32def063dc522ef9b9d960e5f1c10292e",
+    "nmds-group-hull-visualization": "f14697eab25805ff892146a43f72256feb8f68ef3c8766dc5ba8818f7fc212ce",
+    "occurrence-coordinate-point-preparation": "a7e8aaeeba76db97bb0a12a64c50f0402a5c8db75d5ee397b68b4aadec376105",
+    "penalized-binomial-mixed-model-sensitivity-analysis": "0b968b8976b603af19503abd5f1212018f7c0c12b38699f06299cb8143d964b9",
+    "phylogeny-reference-record-preparation": "4c389c64a39d0188a48e9b6909fb8ffb31d6614e0c85da4332a1c38af0c06168",
+    "pipeline-count-total-comparison": "4ca75f77c283c7cb7acfb961a2d156d4e096f9316d7d09c5bd0e6c76adaf78be",
+    "pipeline-structural-table-comparison": "da9eb5785dd16109f7262203632d1e30b3a5034a25d844c2c3820d2558380acb",
+    "poisson-log-fixed-effect-model-analysis": "02cf2a098dc52a3e806f0a82187b5e57ae829f8c0543fbc4aeb73e23873c439f",
+    "poisson-mixed-count-model-analysis": "9b31756d6f2b5907c5a8cc56ddec131459a15db625bec95e0932e569bb1df9f2",
+    "pre-experimental-isotope-subset-preparation": "027ccf41abd6ec499e858bd642c1859c5a26c15b68a7be5962996f3b6829c790",
+    "prepared-backbone-rank-subsetting": "e74ae8bd181625ba5547cbdb0461d9732556f81ee9581a5eebceac635e3a0a67",
+    "prepared-umap-coordinate-visualization": "3348055a3e04a5a1ebc2e678dbacbae7b1411da58d58927f0c13f343a815786c",
+    "random-intercept-binomial-count-model-analysis": "dd6061b7d784bef95f869545a56582d591e08051df053e7ec0dba853cd56a075",
+    "rnaseq-pca-score-visualization": "209e681c6f61086ea121695cf612b9e4aa4d3580a2bb01465705490f7ed71190",
+    "seasonal-isotope-delta-visualization": "3a7e614d4da6a411831a8d650ef14ea661a4cc9ed1a89f3d1888dfa52b22d780",
+    "seasonal-isotope-epsilon-visualization": "5b3e7f98737353dc4353f84a1e4d1a15596c0d1a015d5a6f2608749289fd06f0",
+    "transition-scenario-sensitivity-heatmap": "d72a26c0fe1da9f25a368e45789a61f4f8f602657b01624010e25dc677f695c2",
+    "two-group-welch-audit": "bba99ace23ae6b8aeb9cd8e21728b971232aacce1e548ce0e2568578317dfdaa",
+    "two-row-tagged-plot-composition": "ddb362c4da4614fda57cfd0d6930391c338a6ebb48e7997d73f1df04574b8de6",
+    "zero-inflated-binomial-mixed-model-analysis": "5edc04a9c633d23c4618ce1d6bf271c1177495e6d092cdcadb9b637154388662"
+  },
+  "preserved_affected_fields": {
+    "binomial-zero-inflation-diagnostic-audit": {
+      "manifest_schema_version": "1.1",
+      "name": "binomial-zero-inflation-diagnostic-audit",
+      "description": "Diagnose zero inflation in a supplied fitted binomial model and summarize zero-rate classes under declared count and grouping roles. Use when an existing binomial model needs a zero-inflation check and observed zero-rate audit.",
+      "display_name": "Audit zero inflation in a supplied model",
+      "short_description": "Audit zero inflation in a supplied model",
+      "default_prompt": "Use $binomial-zero-inflation-diagnostic-audit when an existing binomial model needs a zero-inflation check and observed zero-rate audit.",
+      "bindings": {
+        "catalog_sha256": "05806e37fb61f6af0507972b8e704c0df727e1a60abf870185b20db6cc40e561",
+        "operation_provenance_sha256": "32b590813daf5dd9241335d46a49cdff5ace7b5351a36e44b40482eeae471d1d",
+        "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+        "verification_sha256": "babc0a0ee7e9128976df482d8af10ac74281a64346de38eb1d5b01092b7f64fe"
+      },
+      "family_decisions": [
+        {
+          "candidate_family_id": "binomial-zero-inflation-diagnostic-audit",
+          "decision": "create_new",
+          "existing_skill": null,
+          "matched_contracts": [],
+          "unmatched_contracts": [
+            "The audited current skill set has no callable contract for: Diagnose zero inflation in a supplied fitted binomial model and summarize zero-rate classes under declared count and grouping roles.",
+            "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+          ],
+          "evidence_source_ids": [
+            "source-b2680c28a0c2369a"
+          ]
+        }
+      ],
+      "source_locators": [
+        {
+          "source_id": "source-b2680c28a0c2369a",
+          "repository_id": "kawashima_pollination_20251120",
+          "repository_revision": "ff5577a4db9e37191a3fff30b6995a1cf0afa957",
+          "relative_path": "1_seed_set/seedset_and_fate.R",
+          "content_sha256": "05065f291c8ab9862445727949103b49e57bece3ca9fc86dd2e3868db3af131b",
+          "role": "implementation"
+        }
+      ]
+    },
+    "poisson-mixed-count-model-analysis": {
+      "manifest_schema_version": "1.1",
+      "name": "poisson-mixed-count-model-analysis",
+      "description": "Fit, diagnose, and contrast a Poisson mixed count model under an explicit experimental design. Use when count outcomes need the declared Poisson random-intercept model with residual and dispersion checks.",
+      "display_name": "Fit Poisson random intercepts and Tukey contrasts",
+      "short_description": "Fit Poisson random intercepts and Tukey contrasts",
+      "default_prompt": "Use $poisson-mixed-count-model-analysis when count outcomes need the declared Poisson random-intercept model with residual and dispersion checks.",
+      "bindings": {
+        "catalog_sha256": "05806e37fb61f6af0507972b8e704c0df727e1a60abf870185b20db6cc40e561",
+        "operation_provenance_sha256": "32b590813daf5dd9241335d46a49cdff5ace7b5351a36e44b40482eeae471d1d",
+        "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+        "verification_sha256": "babc0a0ee7e9128976df482d8af10ac74281a64346de38eb1d5b01092b7f64fe"
+      },
+      "family_decisions": [
+        {
+          "candidate_family_id": "poisson-mixed-count-model-analysis",
+          "decision": "create_new",
+          "existing_skill": null,
+          "matched_contracts": [],
+          "unmatched_contracts": [
+            "The audited current skill set has no callable contract for: Fit, diagnose, and contrast a Poisson mixed count model under an explicit experimental design.",
+            "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+          ],
+          "evidence_source_ids": [
+            "source-ff0a06bb033d152f"
+          ]
+        }
+      ],
+      "source_locators": [
+        {
+          "source_id": "source-ff0a06bb033d152f",
+          "repository_id": "dasineura_pollination_of_smilax_insularis",
+          "repository_revision": "5ca214db90081ac89c82ffef8cce0df46752e74d",
+          "relative_path": "scripts/02_breeding_system.R",
+          "content_sha256": "67d980fcb07c3fc64bbdde3fa6b09ccde58d36cadf4537948b1e130dc5abf51b",
+          "role": "implementation"
+        }
+      ]
+    },
+    "two-group-welch-audit": {
+      "manifest_schema_version": "1.1",
+      "name": "two-group-welch-audit",
+      "description": "Summarize two declared groups and compute a Welch mean-difference audit with confidence interval and test statistics. Use when two preselected independent groups need an unequal-variance mean-difference audit with retained uncertainty.",
+      "display_name": "Audit a declared two-group Welch mean difference",
+      "short_description": "Audit a declared two-group Welch mean difference",
+      "default_prompt": "Use $two-group-welch-audit when two preselected independent groups need an unequal-variance mean-difference audit with retained uncertainty.",
+      "bindings": {
+        "catalog_sha256": "05806e37fb61f6af0507972b8e704c0df727e1a60abf870185b20db6cc40e561",
+        "operation_provenance_sha256": "32b590813daf5dd9241335d46a49cdff5ace7b5351a36e44b40482eeae471d1d",
+        "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+        "verification_sha256": "babc0a0ee7e9128976df482d8af10ac74281a64346de38eb1d5b01092b7f64fe"
+      },
+      "family_decisions": [
+        {
+          "candidate_family_id": "two-group-welch-audit",
+          "decision": "create_new",
+          "existing_skill": null,
+          "matched_contracts": [],
+          "unmatched_contracts": [
+            "isotope-statistical-processing: Two-group Welch mean difference, unequal-variance standard error, degrees of freedom and confidence interval.",
+            "Independent lm and label EMM Tukey comparisons do not implement unequal-variance Welch standard error and degrees-of-freedom inference."
+          ],
+          "evidence_source_ids": [
+            "source-69263b950b35b20d"
+          ]
+        }
+      ],
+      "source_locators": [
+        {
+          "source_id": "source-69263b950b35b20d",
+          "repository_id": "time_course_isotope_of_sceptridium",
+          "repository_revision": "33edd4cefbc6c1ec7ffe643f8c97f0e065674403",
+          "relative_path": "scripts/04_pre_experimental_normality_welch_audit.R",
+          "content_sha256": "26a0c4b19ddd0b1ec412ff61e5d23539d5e4f02b4c16804455b2f0075d1ded33",
+          "role": "implementation"
+        }
+      ]
+    }
+  },
+  "unaffected_statistics_roster_sha256": {
+    "amino-acid-isotope-direct-category-model-analysis": "dc456a03a6a3c247cb7239e149e3982ac74548fb36384ba31e5ea680a927d74d",
+    "beta-binomial-mixed-count-model-analysis": "cc79d08f1e3a4b69801f3c298fbd2b1763ccef04e56d1052a58179ac8ce50f55",
+    "bray-group-permutation-analysis": "8a54bef6a396ebe4c2e1139f707503fec870416d81ba2de7915bea643d89cb43",
+    "community-single-predictor-permanova-analysis": "d02e075c4a6b9475bca688e321e2c9dd1db436c86e2fdc868f466a875fdcd40d",
+    "community-stratified-group-permanova-analysis": "e06cbf5d86c7190fc8e5f60110d1fd76df3668855d5a6f666618b6312baaf161",
+    "community-stratified-pairwise-permanova-analysis": "85a719bffa402ed04aa4e63011d270af98d308298cc71736e8e4606e873b7c6d",
+    "compositional-simper-analysis": "cf304e6df731766ad85e2161a5414d9d74e2a273c43cea1e89d14eb803b5c930",
+    "factorial-cell-tukey-contrast-analysis": "fdfa93ac5bd276aaa6bf31908896ec30ed6260e34f2f28a1883e2af1c02dabdc",
+    "fixed-effect-binomial-count-model-analysis": "1d1d99ae3935c001886135d441fafed3e688a5ef90e823b4bee97bc086a738ac",
+    "gamma-log-fixed-effect-model-analysis": "54e18c165862096a0fae9e3e73095241cc078db326d73154d38caeaf228cba66",
+    "gamma-log-random-intercept-model-analysis": "88c0e12b38a3ed324b23fb6cad6f3c563e392c863355deac9ca3c510c2a28d3c",
+    "multiresponse-isotope-mixed-model-analysis": "31b8a86f6718f8d3b4c7f32f8d01a8bda67f4801864ae0ab97bd2a7092295a7e",
+    "multiresponse-isotope-tukey-contrast-analysis": "f71d5b5e3d223e7746ec6eec5832cb7f675a8b67347d1c7146a857f70abee753",
+    "multivariate-dispersion-analysis": "356f1ed885b6bd30cbf4085ca19a92775bd7cc40235f51150c6d59f2158445f0",
+    "nested-random-intercept-binomial-count-model-analysis": "00b45907e2bc2ec7e7ef5e684691b5f81fdcfc70a1c98f54537a32532cd061b9",
+    "penalized-binomial-mixed-model-sensitivity-analysis": "28cd3d774747891ee045345dfada7e4671ab237c055ee96526880bfd578f3d84",
+    "poisson-log-fixed-effect-model-analysis": "0d3b43944ab34e6dee57225ce0a16888ce70f22611f2b571b7c176920f76526c",
+    "random-intercept-binomial-count-model-analysis": "b5945263d811d03b60ae8ddc31b5bd487d72cb4d4c9e01e23edbeac5a7557a32",
+    "zero-inflated-binomial-mixed-model-analysis": "02b76eef03549743905145e02f8a2e639f5ed7b8ce8a3321dd6f2e8fb2114927"
+  },
+  "parent_question_paths": {
+    "binomial-zero-inflation-diagnostic-audit": {
+      "preprocessing": [],
+      "visualization": [],
+      "statistics": [
+        "design_parameters.experimental_unit",
+        "design_parameters.replicate_structure",
+        "design_parameters.block_role",
+        "design_parameters.comparison_family",
+        "design_parameters.base_model_provenance",
+        "design_parameters.zero_denominator",
+        "design_parameters.group_roles",
+        "design_parameters.diagnostic_seed",
+        "design_parameters.diagnostic_simulations",
+        "design_parameters.missing_data_policy"
+      ]
+    },
+    "poisson-mixed-count-model-analysis": {
+      "preprocessing": [],
+      "visualization": [],
+      "statistics": [
+        "design_parameters.experimental_unit",
+        "design_parameters.replicate_structure",
+        "design_parameters.block_role",
+        "design_parameters.comparison_family",
+        "design_parameters.diagnostic_seed",
+        "design_parameters.diagnostic_simulations",
+        "design_parameters.contrast_adjustment",
+        "design_parameters.contrast_extraction_policy",
+        "design_parameters.cluster_semantics",
+        "design_parameters.count_validity",
+        "design_parameters.offset_or_exposure",
+        "design_parameters.missing_data_policy"
+      ]
+    },
+    "two-group-welch-audit": {
+      "preprocessing": [],
+      "visualization": [],
+      "statistics": [
+        "design_parameters.experimental_unit",
+        "design_parameters.replicate_structure",
+        "design_parameters.block_role",
+        "design_parameters.comparison_family",
+        "design_parameters.confidence_level",
+        "design_parameters.standalone_applicability"
+      ]
+    }
+  },
+  "scope": "Read-only baseline for exact preservation of the other 63 manifests and 19 unaffected statistics roster entries; manifest binding hashes may later be updated only by the accepting coordinator."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assemble counts with fungal annotations"
+  short_description: "Assemble counts with fungal annotations"
+  default_prompt: "Use $annotated-fungal-otu-assembly to aggregate feature counts by biological unit and attach sequence, taxonomy, guild and unit metadata."

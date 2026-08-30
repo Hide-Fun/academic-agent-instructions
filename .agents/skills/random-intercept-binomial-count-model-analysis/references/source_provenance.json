@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-d67ab74ee9a9b868",
+      "canonical_step_ids": [
+        "STAT-01",
+        "STAT-02",
+        "STAT-03",
+        "STAT-07",
+        "STAT-08",
+        "STAT-09",
+        "STAT-10"
+      ],
+      "evidence_source_ids": [
+        "source-29cc404da1867e60"
+      ]
+    },
+    {
+      "operation_id": "op-fc9c5a9a0c2bf935",
+      "canonical_step_ids": [
+        "STAT-01",
+        "STAT-04",
+        "STAT-05",
+        "STAT-06",
+        "STAT-07",
+        "STAT-08",
+        "STAT-09",
+        "STAT-10"
+      ],
+      "evidence_source_ids": [
+        "source-ff0a06bb033d152f"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-ff0a06bb033d152f",
+      "repository_id": "dasineura_pollination_of_smilax_insularis",
+      "repository_revision": "5ca214db90081ac89c82ffef8cce0df46752e74d",
+      "relative_path": "scripts/02_breeding_system.R",
+      "content_sha256": "67d980fcb07c3fc64bbdde3fa6b09ccde58d36cadf4537948b1e130dc5abf51b",
+      "role": "implementation",
+      "evidence": "Lines 97-118: fit the declared model, summarize the fitted model, simulate model residuals, check model overdispersion, construct all-pairs group contrasts, summarize the group contrasts, extract the contrast summary table, derive compact letters from adjusted contrasts. Static source reading only; no analysis executed."
+    },
+    {
+      "source_id": "source-29cc404da1867e60",
+      "repository_id": "pollination_of_Heterosmilax_japonica",
+      "repository_revision": "9fe51d34761175181937cc7bc81ee4a93428786b",
+      "relative_path": "results/fruit_and_seed_set.qmd",
+      "content_sha256": "0164dc0009e8bdc8a58240422716457d96fea0791bb84a5ced8b1bbd4a6f4cb5",
+      "role": "implementation",
+      "evidence": "Lines 121-143: fit the declared model, check overdispersion in the direct-diagnostic branch, inspect the fitted model directly, construct all-pairs group contrasts, summarize the group contrasts, extract the contrast summary table, derive compact letters from adjusted contrasts. Static source reading only; no analysis executed."
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "random-intercept-binomial-count-model-analysis",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "The audited current skill set has no callable contract for: Fit, diagnose, and contrast a binomial success/failure model with one declared random-intercept role.",
+        "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+      ],
+      "evidence_source_ids": [
+        "source-29cc404da1867e60",
+        "source-ff0a06bb033d152f"
+      ]
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-2477fe4e25126e29",
+      "operation_ids": [
+        "op-d67ab74ee9a9b868"
+      ],
+      "evidence_source_ids": [
+        "source-29cc404da1867e60"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Shared fit, contrast and letters are consolidated once; execute this diagnostic sequence only when design_parameters.diagnostic_branch selects direct_model_diagnostic."
+    },
+    {
+      "variant_id": "variant-97b3b25cf4ddda6d",
+      "operation_ids": [
+        "op-fc9c5a9a0c2bf935"
+      ],
+      "evidence_source_ids": [
+        "source-ff0a06bb033d152f"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Shared fit, contrast and letters are consolidated once; execute this diagnostic sequence only when design_parameters.diagnostic_branch selects simulated_residuals."
+    }
+  ],
+  "parameter_conflicts": [
+    {
+      "conflict_id": "applicability-diagnostic-branch",
+      "semantic_parameter": "diagnostic_branch",
+      "observations": [
+        {
+          "source_id": "source-29cc404da1867e60",
+          "value": "Shared fit, contrast and letters are consolidated once; execute this diagnostic sequence only when design_parameters.diagnostic_branch selects direct_model_diagnostic."
+        },
+        {
+          "source_id": "source-ff0a06bb033d152f",
+          "value": "Shared fit, contrast and letters are consolidated once; execute this diagnostic sequence only when design_parameters.diagnostic_branch selects simulated_residuals."
+        }
+      ],
+      "resolution_status": "author_input_required",
+      "resolution_or_author_question": "AUTHOR_INPUT_NEEDED: Select direct_model_diagnostic or simulated_residuals from the intended source workflow."
+    }
+  ]
+}

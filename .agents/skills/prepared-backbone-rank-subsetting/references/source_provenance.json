@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-01995b464aa3e70a",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02"
+      ],
+      "evidence_source_ids": [
+        "source-738c2a08d628b334"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-738c2a08d628b334",
+      "repository_id": "gbif_backbone_taxonomy",
+      "repository_revision": "000f887b9fb5f4817b61c1f5385ef806fbc01887",
+      "relative_path": "prepare_dataset.R",
+      "content_sha256": "027a32fbdc12eb82952a6678ffd61f5b41cd70894a73e79e2acf510cf4387edd",
+      "role": "implementation",
+      "evidence": "L61-71: Filter the selected rank value; Retain identity and lineage roles"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "prepared-backbone-rank-subsetting",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Filter a prepared taxonomy backbone by one rank/value and retain taxon identities, authority links and lineage fields.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-738c2a08d628b334"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "prepared-backbone-rank-subsetting",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-86b57bfe1f125880",
+      "operation_ids": [
+        "op-01995b464aa3e70a"
+      ],
+      "evidence_source_ids": [
+        "source-738c2a08d628b334"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to prepared_backbone for Filter the selected rank value, Retain identity and lineage roles. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

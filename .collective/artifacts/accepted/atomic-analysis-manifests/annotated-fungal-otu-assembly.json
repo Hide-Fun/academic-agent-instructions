@@ -1,0 +1,440 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "annotated-fungal-otu-assembly",
+  "description": "Aggregate feature counts by biological unit and attach sequence, taxonomy, guild and unit metadata. Use when assembling a long annotated community table from supplied count and annotation tables.",
+  "display_name": "Assemble counts with fungal annotations",
+  "short_description": "Assemble counts with fungal annotations",
+  "default_prompt": "Use $annotated-fungal-otu-assembly to aggregate feature counts by biological unit and attach sequence, taxonomy, guild and unit metadata.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Aggregate feature counts by biological unit and attach sequence, taxonomy, guild and unit metadata. Use when assembling a long annotated community table from supplied count and annotation tables.",
+      "input_contract_text": "Supply sample_metadata, wide_counts, sequences, identifications, guild_annotations, unit_metadata using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Join counts to sample metadata",
+          "input": "sample_metadata; wide_counts",
+          "operation": "Left-join the wide count table onto sample metadata. The source infers common-column keys; resolve the intended keys before use.",
+          "output": "sample_counts",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "join": "left",
+            "keys": null,
+            "relationship": null
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Aggregate numeric fields by unit",
+          "input": "sample_counts",
+          "operation": "Group by unit_id and sum every numeric column, including any numeric metadata, exactly as the source numeric-column selection specifies.",
+          "output": "unit_numeric_totals",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "group_by": [
+              "unit_id"
+            ],
+            "selection": "all numeric columns",
+            "statistic": "sum",
+            "missingness_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+            }
+          }
+        },
+        {
+          "id": "PREP-03",
+          "title": "Pivot feature totals to long form",
+          "input": "unit_numeric_totals",
+          "operation": "Pivot only declared feature columns into feature_id and abundance; retain other columns.",
+          "output": "unit_feature_totals",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "feature_columns": null,
+            "names_to": "feature_id",
+            "values_to": "abundance"
+          }
+        },
+        {
+          "id": "PREP-04",
+          "title": "Remove zero-abundance rows",
+          "input": "unit_feature_totals",
+          "operation": "Retain rows satisfying abundance != 0.",
+          "output": "nonzero_unit_features",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "predicate": "abundance != 0"
+          }
+        },
+        {
+          "id": "PREP-05",
+          "title": "Attach sequences",
+          "input": "nonzero_unit_features; sequences",
+          "operation": "Left-join sequences using the supplied shared-field keys.",
+          "output": "counts_with_sequences",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "join": "left",
+            "keys": null,
+            "relationship": null
+          }
+        },
+        {
+          "id": "PREP-06",
+          "title": "Attach taxonomic identifications",
+          "input": "counts_with_sequences; identifications",
+          "operation": "Left-join identifications without silently filling unmatched taxonomy.",
+          "output": "counts_with_taxonomy",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "join": "left",
+            "keys": null,
+            "relationship": null
+          }
+        },
+        {
+          "id": "PREP-07",
+          "title": "Attach guild annotations",
+          "input": "counts_with_taxonomy; guild_annotations",
+          "operation": "Left-join guild records using supplied keys.",
+          "output": "counts_with_guild",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "join": "left",
+            "keys": null,
+            "relationship": null
+          }
+        },
+        {
+          "id": "PREP-08",
+          "title": "Attach unit metadata",
+          "input": "counts_with_guild; unit_metadata",
+          "operation": "Left-join unit metadata by unit_id.",
+          "output": "complete_annotated_counts",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "join": "left",
+            "keys": [
+              "unit_id"
+            ],
+            "relationship": null
+          }
+        },
+        {
+          "id": "PREP-09",
+          "title": "Normalize unit identifiers",
+          "input": "complete_annotated_counts",
+          "operation": "Apply the supplied replacement mapping to all matches in unit_id.",
+          "output": "annotated_counts",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "str_replace_all",
+            "column": "unit_id",
+            "replacement_mapping": null
+          }
+        }
+      ],
+      "output_contract_text": "Return annotated_counts. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Inference, drawing, acquisition, persistence and environment setup are excluded. Do not add source-absent correction, deduplication or missing-value imputation.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "abundance": "abundance",
+        "feature_counts": "feature_counts",
+        "feature_id": "feature_id",
+        "guild": "guild",
+        "metadata": "metadata",
+        "sample_id": "sample_id",
+        "sequence": "sequence",
+        "taxonomy": "taxonomy",
+        "unit_id": "unit_id"
+      },
+      "input_contract": {
+        "sample_metadata": {
+          "required_columns": [
+            "sample_id",
+            "unit_id"
+          ],
+          "unique_key": null
+        },
+        "wide_counts": {
+          "required_columns": [
+            "sample_id",
+            "feature_counts"
+          ],
+          "unique_key": null
+        },
+        "sequences": {
+          "required_columns": [
+            "feature_id",
+            "sequence"
+          ],
+          "unique_key": null
+        },
+        "identifications": {
+          "required_columns": [
+            "feature_id",
+            "taxonomy"
+          ],
+          "unique_key": null
+        },
+        "guild_annotations": {
+          "required_columns": [
+            "feature_id",
+            "guild"
+          ],
+          "unique_key": null
+        },
+        "unit_metadata": {
+          "required_columns": [
+            "unit_id",
+            "metadata"
+          ],
+          "unique_key": null
+        }
+      },
+      "output_contract": {
+        "annotated_counts": {
+          "required_columns": [
+            "unit_id",
+            "feature_id",
+            "abundance",
+            "sequence",
+            "taxonomy",
+            "guild",
+            "metadata"
+          ],
+          "unique_key": null
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "duplicate_or_collision_policy": null,
+          "key_or_order_policy": null,
+          "confirm_join_keys_and_cardinalities": null,
+          "confirm_handling_of_missing_taxonomy_and_guild_annotations": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "input_contract.sample_metadata.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "input_contract.wide_counts.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "input_contract.sequences.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "input_contract.identifications.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "input_contract.guild_annotations.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "input_contract.unit_metadata.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "output_contract.annotated_counts.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+          "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.key_or_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.confirm_join_keys_and_cardinalities",
+          "question": "AUTHOR_INPUT_NEEDED: Are the individually declared join contracts scientifically admissible?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.confirm_handling_of_missing_taxonomy_and_guild_annotations",
+          "question": "AUTHOR_INPUT_NEEDED: May unmatched taxonomy and guild annotations remain missing in the output?"
+        },
+        {
+          "path": "parameters_by_step.PREP-01.keys",
+          "question": "AUTHOR_INPUT_NEEDED: Which shared fields join sample metadata to the wide counts?"
+        },
+        {
+          "path": "parameters_by_step.PREP-01.relationship",
+          "question": "AUTHOR_INPUT_NEEDED: What row relationship is admissible for the sample-to-count join?"
+        },
+        {
+          "path": "parameters_by_step.PREP-03.feature_columns",
+          "question": "AUTHOR_INPUT_NEEDED: Which numeric columns represent features rather than numeric metadata?"
+        },
+        {
+          "path": "parameters_by_step.PREP-05.keys",
+          "question": "AUTHOR_INPUT_NEEDED: Which fields join feature counts to sequences?"
+        },
+        {
+          "path": "parameters_by_step.PREP-05.relationship",
+          "question": "AUTHOR_INPUT_NEEDED: What count-to-sequence join cardinality is permitted?"
+        },
+        {
+          "path": "parameters_by_step.PREP-06.keys",
+          "question": "AUTHOR_INPUT_NEEDED: Which fields join sequences and counts to identifications?"
+        },
+        {
+          "path": "parameters_by_step.PREP-06.relationship",
+          "question": "AUTHOR_INPUT_NEEDED: What identification-join cardinality is permitted?"
+        },
+        {
+          "path": "parameters_by_step.PREP-07.keys",
+          "question": "AUTHOR_INPUT_NEEDED: Which fields join annotated counts to guild records?"
+        },
+        {
+          "path": "parameters_by_step.PREP-07.relationship",
+          "question": "AUTHOR_INPUT_NEEDED: What guild-join cardinality is permitted?"
+        },
+        {
+          "path": "parameters_by_step.PREP-08.relationship",
+          "question": "AUTHOR_INPUT_NEEDED: What row relationship is permitted for the unit metadata join?"
+        },
+        {
+          "path": "parameters_by_step.PREP-09.replacement_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which identifier replacements preserve the intended unit identity?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns annotated_counts from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns annotated_counts from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns annotated_counts from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns annotated_counts from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns annotated_counts from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns annotated_counts from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-bb1d0f141fba24d1",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04",
+        "PREP-05",
+        "PREP-06",
+        "PREP-07",
+        "PREP-08",
+        "PREP-09"
+      ],
+      "evidence_source_ids": [
+        "source-d3a7eaa301d29b0d"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-d3a7eaa301d29b0d",
+        "repository_id": "biogeo_monotropoideae",
+        "repository_revision": "0b3ddca89ce419dfbeead5fe2791117bf72c17a1",
+        "relative_path": "script/preprocess_data.R",
+        "content_sha256": "1d8e22c6b912358c1737a632cd5d7e4024d64eed83f181364260c05f376594f4",
+        "role": "implementation",
+        "evidence": "L48-58: Join counts to sample metadata; Aggregate numeric fields by unit; Pivot feature totals to long form; Remove zero-abundance rows; Attach sequences; Attach taxonomic identifications; Attach guild annotations; Attach unit metadata; Normalize unit identifiers"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "annotated-fungal-otu-assembly",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Aggregate feature counts by biological unit and attach sequence, taxonomy, guild and unit metadata.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-d3a7eaa301d29b0d"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "annotated-fungal-otu-assembly",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-09507d72dc5e61d6",
+        "operation_ids": [
+          "op-bb1d0f141fba24d1"
+        ],
+        "evidence_source_ids": [
+          "source-d3a7eaa301d29b0d"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to sample_metadata, wide_counts, sequences, identifications, guild_annotations, unit_metadata for Join counts to sample metadata, Aggregate numeric fields by unit, Pivot feature totals to long form, Remove zero-abundance rows, Attach sequences, Attach taxonomic identifications, Attach guild annotations, Attach unit metadata, Normalize unit identifiers. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

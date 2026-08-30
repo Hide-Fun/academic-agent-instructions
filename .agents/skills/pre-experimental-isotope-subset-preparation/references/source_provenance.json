@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-8022e4fb79d4f73f",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04",
+        "PREP-05",
+        "PREP-06"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-69263b950b35b20d",
+      "repository_id": "time_course_isotope_of_sceptridium",
+      "repository_revision": "33edd4cefbc6c1ec7ffe643f8c97f0e065674403",
+      "relative_path": "scripts/04_pre_experimental_normality_welch_audit.R",
+      "content_sha256": "26a0c4b19ddd0b1ec412ff61e5d23539d5e4f02b4c16804455b2f0075d1ded33",
+      "role": "implementation",
+      "evidence": "L107-130: Apply the supplied isotope preparation helper; Select the sampling time; Reshape isotope responses; Remove missing isotope responses; Assign comparison display roles; Assign scientific isotope labels"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "pre-experimental-isotope-subset-preparation",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Select a declared sampling time, reshape carbon and nitrogen isotope responses and assign comparison labels.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "pre-experimental-isotope-subset-preparation",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-d0b52523c39b0c05",
+      "operation_ids": [
+        "op-8022e4fb79d4f73f"
+      ],
+      "evidence_source_ids": [
+        "source-69263b950b35b20d"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to isotope_input for Apply the supplied isotope preparation helper, Select the sampling time, Reshape isotope responses, Remove missing isotope responses, Assign comparison display roles, Assign scientific isotope labels. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

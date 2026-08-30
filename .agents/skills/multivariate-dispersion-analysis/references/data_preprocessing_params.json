@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "out_of_scope",
+    "reason": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream."
+  },
+  "column_roles": {},
+  "input_contract": {},
+  "output_contract": {},
+  "step_order": [],
+  "parameters_by_step": {},
+  "validation_parameters": {},
+  "author_input_needed": []
+}

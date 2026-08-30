@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv4-977c6106c44b57f7",
+      "canonical_step_ids": [
+        "VIZ-01",
+        "VIZ-02",
+        "VIZ-03",
+        "VIZ-04",
+        "VIZ-05",
+        "VIZ-06",
+        "VIZ-07"
+      ],
+      "evidence_source_ids": [
+        "source-824b07fec176ff5e"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-824b07fec176ff5e",
+      "repository_id": "mycoheterotrophy_in_calypsoinae",
+      "repository_revision": "4c3fc46ccfaae8cdcff159d267003dfc601e9c51",
+      "relative_path": "scripts/07_asr_transition_model_sensitivity.R",
+      "content_sha256": "215b339ea77414ffc73b33a4bb2991f89bc511ee429a17a11ffce72afc36ca3a",
+      "role": "implementation",
+      "evidence": "L179-204: Initialize scenario probability mapping; Draw bordered probability tiles; Draw prepared estimability labels; Configure the probability fill scale; Attach scenario interpretation labels; Apply the minimal probability theme; Style scenario axes and title position"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "transition-scenario-sensitivity-heatmap",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Draw prepared focal-category probabilities across ordered scenarios with supplied estimability labels.",
+        "The current pair audit found no matching callable intent with these prepared input roles, ordered drawing grammar and output meaning."
+      ],
+      "evidence_source_ids": [
+        "source-824b07fec176ff5e"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "transition-scenario-sensitivity-heatmap"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-802146f28a404a38",
+      "operation_ids": [
+        "opv4-977c6106c44b57f7"
+      ],
+      "evidence_source_ids": [
+        "source-824b07fec176ff5e"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Use the ordered drawing grammar on scenario_probabilities once the applicable author decisions are supplied."
+    }
+  ],
+  "parameter_conflicts": []
+}

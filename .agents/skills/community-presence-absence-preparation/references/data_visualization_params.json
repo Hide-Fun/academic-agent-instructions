@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "module": "visualization",
+  "module_applicability": {
+    "status": "out_of_scope",
+    "reason": "This family returns long_presence from explicit data preparation; drawing is a separate downstream request."
+  },
+  "column_roles": {},
+  "input_contract": {},
+  "output_contract": {},
+  "step_order": [],
+  "parameters_by_step": {},
+  "validation_parameters": {},
+  "author_input_needed": []
+}

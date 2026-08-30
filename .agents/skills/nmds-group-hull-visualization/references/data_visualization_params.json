@@ -1,0 +1,560 @@
+{
+  "schema_version": "1.0",
+  "module": "visualization",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "scores": {
+      "x": null,
+      "y": null,
+      "colour_group": null,
+      "shape_group": null
+    },
+    "polygon_hulls": {
+      "x": null,
+      "y": null,
+      "hull_group": null
+    },
+    "outline_hulls": {
+      "x": null,
+      "y": null,
+      "hull_group": null
+    },
+    "labels": {
+      "label_x": null,
+      "label_y": null,
+      "label_text": null,
+      "label_hjust": null
+    },
+    "leaders": {
+      "leader_x": null,
+      "leader_y": null,
+      "anchor_x": null,
+      "anchor_y": null
+    }
+  },
+  "input_contract": {
+    "roles": {
+      "scores": {
+        "type": "prepared_table",
+        "required_columns": [
+          "x",
+          "y",
+          "colour_group",
+          "shape_group"
+        ],
+        "unique_key": null
+      },
+      "polygon_hulls": {
+        "type": "prepared_table",
+        "required_columns": [
+          "x",
+          "y",
+          "hull_group"
+        ],
+        "unique_key": null
+      },
+      "outline_hulls": {
+        "type": "prepared_table",
+        "required_columns": [
+          "x",
+          "y",
+          "hull_group"
+        ],
+        "unique_key": null
+      },
+      "labels": {
+        "type": "prepared_table",
+        "required_columns": [
+          "label_x",
+          "label_y",
+          "label_text",
+          "label_hjust"
+        ],
+        "unique_key": null
+      },
+      "leaders": {
+        "type": "prepared_table",
+        "required_columns": [
+          "leader_x",
+          "leader_y",
+          "anchor_x",
+          "anchor_y"
+        ],
+        "unique_key": null
+      }
+    }
+  },
+  "output_contract": {
+    "roles": {
+      "plot_object": {
+        "type": "ggplot_object",
+        "required_columns": [],
+        "unique_key": []
+      }
+    }
+  },
+  "step_order": [
+    "VIZ-01",
+    "VIZ-02",
+    "VIZ-03",
+    "VIZ-04",
+    "VIZ-05",
+    "VIZ-06",
+    "VIZ-07",
+    "VIZ-08",
+    "VIZ-09",
+    "VIZ-10",
+    "VIZ-11",
+    "VIZ-12",
+    "VIZ-13",
+    "VIZ-14"
+  ],
+  "parameters_by_step": {
+    "VIZ-01": {
+      "selector": {
+        "author_input_ref": "validation_parameters.author_decisions.selected_drawing_variant"
+      },
+      "allowed_values": [
+        "with_leaders",
+        "without_leaders"
+      ]
+    },
+    "VIZ-02": {
+      "function": "ggplot",
+      "arguments": {
+        "data_role": "scores",
+        "mapping": {
+          "x": "x",
+          "y": "y"
+        }
+      }
+    },
+    "VIZ-03": {
+      "function": "geom_polygon",
+      "arguments": {
+        "data_role": "polygon_hulls",
+        "mapping": {
+          "x": "x",
+          "y": "y",
+          "group": "hull_group"
+        },
+        "fill": "grey92",
+        "alpha": 0.35,
+        "color": {
+          "constant": "NA"
+        },
+        "show.legend": false,
+        "inherit.aes": false
+      }
+    },
+    "VIZ-04": {
+      "function": "geom_path",
+      "arguments": {
+        "data_role": "outline_hulls",
+        "mapping": {
+          "x": "x",
+          "y": "y",
+          "group": "hull_group"
+        },
+        "color": "grey35",
+        "linewidth": 0.45,
+        "inherit.aes": false
+      }
+    },
+    "VIZ-05": {
+      "function": "geom_segment",
+      "arguments": {
+        "data_role": "leaders",
+        "mapping": {
+          "x": "leader_x",
+          "y": "leader_y",
+          "xend": "anchor_x",
+          "yend": "anchor_y"
+        },
+        "color": "black",
+        "linewidth": 0.3,
+        "lineend": "round",
+        "inherit.aes": false
+      }
+    },
+    "VIZ-06": {
+      "function": "geom_point",
+      "arguments": {
+        "mapping": {
+          "color": "colour_group",
+          "shape": "shape_group"
+        },
+        "size": 1.7,
+        "stroke": 0.7
+      }
+    },
+    "VIZ-07": {
+      "function": "geom_marquee",
+      "arguments": {
+        "data_role": "labels",
+        "mapping": {
+          "x": "label_x",
+          "y": "label_y",
+          "label": "label_text",
+          "hjust": "label_hjust"
+        },
+        "colour": "black",
+        "family": {
+          "author_input_ref": "validation_parameters.author_decisions.font_family"
+        },
+        "size": 9,
+        "size.unit": "pt",
+        "show.legend": false,
+        "inherit.aes": false
+      }
+    },
+    "VIZ-08": {
+      "function": "scale_color_manual",
+      "arguments": {
+        "values": {
+          "author_input_ref": "validation_parameters.author_decisions.colour_palette"
+        },
+        "name": {
+          "author_input_ref": "validation_parameters.author_decisions.colour_legend_title"
+        }
+      }
+    },
+    "VIZ-09": {
+      "function": "scale_shape_manual",
+      "arguments": {
+        "values": {
+          "author_input_ref": "validation_parameters.author_decisions.shape_values"
+        },
+        "name": {
+          "author_input_ref": "validation_parameters.author_decisions.shape_legend_title"
+        },
+        "labels": {
+          "author_input_ref": "validation_parameters.author_decisions.shape_label_formatter"
+        }
+      }
+    },
+    "VIZ-10": {
+      "function": "guides",
+      "arguments": {
+        "shape": {
+          "function": "guide_legend",
+          "arguments": {
+            "order": 1,
+            "override.aes": {
+              "color": "black",
+              "size": 2.1
+            },
+            "ncol": 1
+          }
+        },
+        "color": {
+          "function": "guide_legend",
+          "arguments": {
+            "order": 2,
+            "override.aes": {
+              "shape": 16,
+              "size": 2.1
+            },
+            "ncol": 2
+          }
+        }
+      }
+    },
+    "VIZ-11": {
+      "function": "labs",
+      "arguments": {
+        "x": "NMDS1",
+        "y": "NMDS2"
+      }
+    },
+    "VIZ-12": {
+      "function": "coord_equal",
+      "arguments": {
+        "clip": "off"
+      }
+    },
+    "VIZ-13": {
+      "function": "theme_classic",
+      "arguments": {
+        "base_size": 11,
+        "base_family": {
+          "author_input_ref": "validation_parameters.author_decisions.font_family"
+        }
+      }
+    },
+    "VIZ-14": {
+      "function": "theme",
+      "arguments": {
+        "axis.title": {
+          "function": "element_marquee",
+          "arguments": {
+            "family": {
+              "author_input_ref": "validation_parameters.author_decisions.font_family"
+            },
+            "size": 12,
+            "color": "black"
+          }
+        },
+        "axis.text": {
+          "function": "element_marquee",
+          "arguments": {
+            "family": {
+              "author_input_ref": "validation_parameters.author_decisions.font_family"
+            },
+            "size": 10,
+            "color": "black"
+          }
+        },
+        "axis.line": {
+          "function": "element_line",
+          "arguments": {
+            "color": "black",
+            "linewidth": 0.5
+          }
+        },
+        "axis.ticks": {
+          "function": "element_line",
+          "arguments": {
+            "color": "black",
+            "linewidth": 0.4
+          }
+        },
+        "legend.position": "right",
+        "legend.title": {
+          "function": "element_marquee",
+          "arguments": {
+            "family": {
+              "author_input_ref": "validation_parameters.author_decisions.font_family"
+            },
+            "size": 10,
+            "color": "black"
+          }
+        },
+        "legend.text": {
+          "function": "element_marquee",
+          "arguments": {
+            "family": {
+              "author_input_ref": "validation_parameters.author_decisions.font_family"
+            },
+            "size": 9,
+            "color": "black"
+          }
+        },
+        "legend.key.height": {
+          "function": "grid::unit",
+          "arguments": {
+            "positional": [
+              0.35,
+              "lines"
+            ]
+          }
+        },
+        "legend.key.width": {
+          "function": "grid::unit",
+          "arguments": {
+            "positional": [
+              0.6,
+              "lines"
+            ]
+          }
+        },
+        "legend.spacing.y": {
+          "function": "grid::unit",
+          "arguments": {
+            "positional": [
+              0.05,
+              "lines"
+            ]
+          }
+        },
+        "plot.margin": {
+          "function": "margin",
+          "arguments": {
+            "positional": [
+              5.5,
+              5.5,
+              5.5,
+              5.5
+            ]
+          }
+        }
+      }
+    }
+  },
+  "validation_parameters": {
+    "single_analysis_required": true,
+    "input_preconditions_are_source_audits": false,
+    "unresolved_branch_requirements_stop": true,
+    "unexpected_row_omission_requires_confirmation": true,
+    "upstream_rules": {},
+    "author_decisions": {
+      "missing_value_policy": null,
+      "display_order_policy": null,
+      "annotation_or_scale_policy": null,
+      "missing_coordinate_policy": null,
+      "prepared_role_identity": null,
+      "selected_drawing_variant": null,
+      "colour_palette": null,
+      "shape_values": null,
+      "font_family": null,
+      "colour_legend_title": null,
+      "shape_legend_title": null,
+      "shape_label_formatter": null,
+      "hull_input_contract": null,
+      "annotation_overlap_policy": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "column_roles.labels.label_hjust",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_hjust column in the prepared labels object."
+    },
+    {
+      "path": "column_roles.labels.label_text",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_text column in the prepared labels object."
+    },
+    {
+      "path": "column_roles.labels.label_x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_x column in the prepared labels object."
+    },
+    {
+      "path": "column_roles.labels.label_y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the label_y column in the prepared labels object."
+    },
+    {
+      "path": "column_roles.leaders.anchor_x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the anchor_x column in the prepared leaders object."
+    },
+    {
+      "path": "column_roles.leaders.anchor_y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the anchor_y column in the prepared leaders object."
+    },
+    {
+      "path": "column_roles.leaders.leader_x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the leader_x column in the prepared leaders object."
+    },
+    {
+      "path": "column_roles.leaders.leader_y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the leader_y column in the prepared leaders object."
+    },
+    {
+      "path": "column_roles.outline_hulls.hull_group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the hull_group column in the prepared outline_hulls object."
+    },
+    {
+      "path": "column_roles.outline_hulls.x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the x column in the prepared outline_hulls object."
+    },
+    {
+      "path": "column_roles.outline_hulls.y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the y column in the prepared outline_hulls object."
+    },
+    {
+      "path": "column_roles.polygon_hulls.hull_group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the hull_group column in the prepared polygon_hulls object."
+    },
+    {
+      "path": "column_roles.polygon_hulls.x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the x column in the prepared polygon_hulls object."
+    },
+    {
+      "path": "column_roles.polygon_hulls.y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the y column in the prepared polygon_hulls object."
+    },
+    {
+      "path": "column_roles.scores.colour_group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the colour_group column in the prepared scores object."
+    },
+    {
+      "path": "column_roles.scores.shape_group",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the shape_group column in the prepared scores object."
+    },
+    {
+      "path": "column_roles.scores.x",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the x column in the prepared scores object."
+    },
+    {
+      "path": "column_roles.scores.y",
+      "question": "AUTHOR_INPUT_NEEDED: Bind the y column in the prepared scores object."
+    },
+    {
+      "path": "input_contract.roles.labels.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for labels; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "input_contract.roles.leaders.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for leaders; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "input_contract.roles.outline_hulls.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for outline_hulls; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "input_contract.roles.polygon_hulls.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for polygon_hulls; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "input_contract.roles.scores.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the traceable row key or explicit non-keyed policy for scores; do not remove duplicate observations implicitly."
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_or_scale_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Define annotation or scale policy."
+    },
+    {
+      "path": "validation_parameters.author_decisions.annotation_overlap_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Decide how label overlap and clipping are checked without changing coordinates automatically."
+    },
+    {
+      "path": "validation_parameters.author_decisions.colour_legend_title",
+      "question": "AUTHOR_INPUT_NEEDED: Supply the colour-role legend title."
+    },
+    {
+      "path": "validation_parameters.author_decisions.colour_palette",
+      "question": "AUTHOR_INPUT_NEEDED: Supply the semantic colour-group palette."
+    },
+    {
+      "path": "validation_parameters.author_decisions.display_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Define display order policy."
+    },
+    {
+      "path": "validation_parameters.author_decisions.font_family",
+      "question": "AUTHOR_INPUT_NEEDED: Choose the font family for labels and text elements."
+    },
+    {
+      "path": "validation_parameters.author_decisions.hull_input_contract",
+      "question": "AUTHOR_INPUT_NEEDED: Confirm the vertex order and polygon-versus-line membership of the prepared hull objects."
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_coordinate_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Declare the prepared-input policy for missing or non-finite coordinates and any permitted omitted rows."
+    },
+    {
+      "path": "validation_parameters.author_decisions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Define missing value policy."
+    },
+    {
+      "path": "validation_parameters.author_decisions.prepared_role_identity",
+      "question": "AUTHOR_INPUT_NEEDED: Confirm each prepared object represents the declared role for one analysis target."
+    },
+    {
+      "path": "validation_parameters.author_decisions.selected_drawing_variant",
+      "question": "AUTHOR_INPUT_NEEDED: Select with_leaders or without_leaders; never apply both alternatives sequentially."
+    },
+    {
+      "path": "validation_parameters.author_decisions.shape_label_formatter",
+      "question": "AUTHOR_INPUT_NEEDED: Supply an appropriate public shape-label formatter or prepared label specification without copying a contextual helper."
+    },
+    {
+      "path": "validation_parameters.author_decisions.shape_legend_title",
+      "question": "AUTHOR_INPUT_NEEDED: Supply the shape-role legend title."
+    },
+    {
+      "path": "validation_parameters.author_decisions.shape_values",
+      "question": "AUTHOR_INPUT_NEEDED: Supply the semantic shape-group marker mapping."
+    }
+  ]
+}

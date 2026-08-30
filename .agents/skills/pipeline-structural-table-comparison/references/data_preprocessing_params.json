@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "difference": "difference",
+    "record_fields": "record_fields"
+  },
+  "input_contract": {
+    "first_record_table": {
+      "required_columns": [
+        "record_fields"
+      ],
+      "unique_key": null
+    },
+    "second_record_table": {
+      "required_columns": [
+        "record_fields"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "structural_differences": {
+      "required_columns": [
+        "difference"
+      ],
+      "unique_key": []
+    }
+  },
+  "step_order": [
+    "PREP-01"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "function": "waldo::compare",
+      "argument_order": [
+        "first_record_table",
+        "second_record_table"
+      ],
+      "stage_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.comparable_pipeline_stages"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "matching_key": null,
+      "denominator": null,
+      "comparable_pipeline_stages": null,
+      "discordance_tolerance": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.first_record_table.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "input_contract.second_record_table.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.matching_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which record identity should be established upstream before object comparison?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.denominator",
+      "question": "AUTHOR_INPUT_NEEDED: What common record universe makes the table comparison interpretable?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.comparable_pipeline_stages",
+      "question": "AUTHOR_INPUT_NEEDED: Which equivalent processing stages do the supplied objects represent?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.discordance_tolerance",
+      "question": "AUTHOR_INPUT_NEEDED: What scientific discordance tolerance is required beyond the structural comparison?"
+    }
+  ]
+}

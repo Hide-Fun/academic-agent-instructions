@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "feature_counts": "feature_counts",
+    "feature_id": "feature_id",
+    "presence": "presence",
+    "sample_id": "sample_id"
+  },
+  "input_contract": {
+    "wide_community_counts": {
+      "required_columns": [
+        "sample_id",
+        "feature_counts"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "long_presence": {
+      "required_columns": [
+        "sample_id",
+        "feature_id",
+        "presence"
+      ],
+      "unique_key": null
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "feature_columns": null,
+      "names_to": "feature_id",
+      "values_to": "count"
+    },
+    "PREP-02": {
+      "expression": "presence = if_else(count > 0, 1, 0)",
+      "missingness_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+      },
+      "applicability_precondition": {
+        "parameter_ref": "validation_parameters.input_preconditions.confirm_the_experimental_unit_and_presence_absence_branch_applicability"
+      }
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "confirm_the_experimental_unit_and_presence_absence_branch_applicability": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.wide_community_counts.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "output_contract.long_presence.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.confirm_the_experimental_unit_and_presence_absence_branch_applicability",
+      "question": "AUTHOR_INPUT_NEEDED: Is one supplied row per declared sampling unit appropriate for presence/absence conversion?"
+    },
+    {
+      "path": "parameters_by_step.PREP-01.feature_columns",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns contain feature counts for the presence conversion?"
+    }
+  ]
+}

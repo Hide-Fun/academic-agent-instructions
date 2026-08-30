@@ -1,0 +1,280 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "pipeline-count-total-comparison",
+  "description": "Calculate separate total counts for two supplied denoised count tables. Use for side-by-side total inspection after confirming comparable stages and denominators; no numerical concordance test is implemented.",
+  "display_name": "Compare supplied pipeline count totals",
+  "short_description": "Compare supplied pipeline count totals",
+  "default_prompt": "Use $pipeline-count-total-comparison to calculate separate total counts for two supplied denoised count tables.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Calculate separate total counts for two supplied denoised count tables. Use for side-by-side total inspection after confirming comparable stages and denominators; no numerical concordance test is implemented.",
+      "input_contract_text": "Supply first_count_table, second_count_table using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Convert the first count table",
+          "input": "first_count_table",
+          "operation": "Call tibble_to_matrix using the sample_id role. Do not expand the helper internals.",
+          "output": "first_count_matrix",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "helper": "tibble_to_matrix",
+            "row_identifier": "sample_id",
+            "helper_contract": null
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Total the first count matrix",
+          "input": "first_count_matrix",
+          "operation": "Sum every matrix value with no explicit missing-value argument.",
+          "output": "first_total",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "sum",
+            "scope": "all matrix entries",
+            "missingness_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+            }
+          }
+        },
+        {
+          "id": "PREP-03",
+          "title": "Convert the second count table",
+          "input": "second_count_table",
+          "operation": "Call the same tibble_to_matrix helper with its sample_id role.",
+          "output": "second_count_matrix",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "helper": "tibble_to_matrix",
+            "row_identifier": "sample_id",
+            "helper_contract_ref": "parameters_by_step.PREP-01.helper_contract"
+          }
+        },
+        {
+          "id": "PREP-04",
+          "title": "Total the second count matrix",
+          "input": "second_count_matrix",
+          "operation": "Sum every matrix value with no explicit missing-value argument. Output it separately from the first total; the source performs no subtraction or tolerance decision.",
+          "output": "second_total",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "sum",
+            "scope": "all matrix entries",
+            "missingness_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+            }
+          }
+        }
+      ],
+      "output_contract_text": "Return first_total, second_total. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Automatic equality assertions, difference statistics, tolerance testing and stage execution are excluded.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "feature_counts": "feature_counts",
+        "sample_id": "sample_id",
+        "total_count": "total_count"
+      },
+      "input_contract": {
+        "first_count_table": {
+          "required_columns": [
+            "sample_id",
+            "feature_counts"
+          ],
+          "unique_key": null
+        },
+        "second_count_table": {
+          "required_columns": [
+            "sample_id",
+            "feature_counts"
+          ],
+          "unique_key": null
+        }
+      },
+      "output_contract": {
+        "first_total": {
+          "required_columns": [
+            "total_count"
+          ],
+          "unique_key": []
+        },
+        "second_total": {
+          "required_columns": [
+            "total_count"
+          ],
+          "unique_key": []
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "duplicate_or_collision_policy": null,
+          "key_or_order_policy": null,
+          "matching_key": null,
+          "denominator": null,
+          "comparable_pipeline_stages": null,
+          "discordance_tolerance": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "input_contract.first_count_table.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "input_contract.second_count_table.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+          "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.key_or_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.matching_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which sample identity makes the two supplied inputs comparable?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.denominator",
+          "question": "AUTHOR_INPUT_NEEDED: What common count denominator is intended for interpreting both totals?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.comparable_pipeline_stages",
+          "question": "AUTHOR_INPUT_NEEDED: Which equivalent processing stages do the two tables represent?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.discordance_tolerance",
+          "question": "AUTHOR_INPUT_NEEDED: What discordance tolerance would a separate downstream comparison require?"
+        },
+        {
+          "path": "parameters_by_step.PREP-01.helper_contract",
+          "question": "AUTHOR_INPUT_NEEDED: What table-to-matrix helper contract isolates numeric counts and preserves sample identities?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns first_total, second_total from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns first_total, second_total from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns first_total, second_total from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns first_total, second_total from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns first_total, second_total from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns first_total, second_total from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv5-7c1a6d9df258c393",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04"
+      ],
+      "evidence_source_ids": [
+        "source-b25d25b05813f3ec"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-b25d25b05813f3ec",
+        "repository_id": "compare_claident_results",
+        "repository_revision": "98c1e81d710cd3cd948defbb73e38d07360ee849",
+        "relative_path": "analysis.R",
+        "content_sha256": "8b5b1b630556c76182f4e612610e3699eb6c432d8432e3c3d0a2f29c51c38ca0",
+        "role": "implementation",
+        "evidence": "L36-38: Convert the first count table; Total the first count matrix; Convert the second count table; Total the second count matrix"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "pipeline-count-total-comparison",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Calculate separate total counts for two supplied denoised count tables.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-b25d25b05813f3ec"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "pipeline-count-total-comparison",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-1df1d4072c30a714",
+        "operation_ids": [
+          "opv5-7c1a6d9df258c393"
+        ],
+        "evidence_source_ids": [
+          "source-b25d25b05813f3ec"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to first_count_table, second_count_table for Convert the first count table, Total the first count matrix, Convert the second count table, Total the second count matrix. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

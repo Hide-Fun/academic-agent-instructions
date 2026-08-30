@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-4945ee91687f81e8",
+      "canonical_step_ids": [
+        "PREP-01"
+      ],
+      "evidence_source_ids": [
+        "source-c2d70e592bdf120a"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-c2d70e592bdf120a",
+      "repository_id": "vtx_from_amf",
+      "repository_revision": "c9c7c3bc548a60fb0bd7342f216534adbcac7977",
+      "relative_path": "scripts/visualize_long_table.py",
+      "content_sha256": "28b757178ffdc1898061f58b004b58fc2a525d58a061e735000706835a7da06d",
+      "role": "implementation",
+      "evidence": "L167-176: Resolve the priority branch"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "categorical-evidence-priority-aggregation",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Reduce a set of evidence codes to the first supported priority state or its declared fallback.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-c2d70e592bdf120a"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "categorical-evidence-priority-aggregation",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-529b3c66f09d1b81",
+      "operation_ids": [
+        "op-4945ee91687f81e8"
+      ],
+      "evidence_source_ids": [
+        "source-c2d70e592bdf120a"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to evidence_code_set for Resolve the priority branch. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

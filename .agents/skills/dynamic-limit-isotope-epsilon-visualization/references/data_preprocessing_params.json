@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "out_of_scope",
+    "reason": "This family accepts prepared drawing inputs and performs no data preparation."
+  },
+  "column_roles": {},
+  "input_contract": {},
+  "output_contract": {},
+  "step_order": [],
+  "parameters_by_step": {},
+  "validation_parameters": {},
+  "author_input_needed": []
+}

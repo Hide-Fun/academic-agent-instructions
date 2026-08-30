@@ -1,0 +1,434 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "beta-binomial-mixed-count-model-analysis",
+  "description": "Fit, diagnose, and contrast a beta-binomial mixed success/failure model with validated denominator and cluster roles. Use when validated success/failure counts need a beta-binomial random-intercept model and its bound group comparison.",
+  "display_name": "Fit beta-binomial mixed counts and contrasts",
+  "short_description": "Fit beta-binomial mixed counts and contrasts",
+  "default_prompt": "Use $beta-binomial-mixed-count-model-analysis when validated success/failure counts need a beta-binomial random-intercept model and its bound group comparison.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "out_of_scope",
+      "reason": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "scope": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "input_contract_text": "No preprocessing input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No preprocessing output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Accept already prepared semantic data roles; construction, cleaning and transformation of analysis inputs belong upstream.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "scope": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "input_contract_text": "No visualization input is consumed by this family.",
+      "steps": [],
+      "output_contract_text": "No visualization output is produced.",
+      "completion_text": "No operations are required in this module.",
+      "out_of_scope_text": "Return statistical objects and optional annotation data; drawing layers and diagnostic plots are not part of this inference contract.",
+      "author_input_needed_text": "No decisions apply to this excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Fit, diagnose, and contrast a beta-binomial mixed success/failure model with validated denominator and cluster roles.",
+      "input_contract_text": "Consume only the declared prepared data or supplied model roles. Match response/model/group identities and preserve the declared replication; no project pooling or implicit independent-row assumption is permitted. Supply a stable observation identifier where no natural row key exists; this is record identity only and never an independent experimental unit.",
+      "steps": [
+        {
+          "id": "STAT-01",
+          "title": "Fit the declared model",
+          "input": "analysis_ready_data",
+          "operation": "Fit the specified formula using the declared engine and explicit family/link arguments; do not add covariates, offsets, random effects, or package defaults.",
+          "output": "fitted_model",
+          "parameters": {
+            "engine": "glmmTMB::glmmTMB",
+            "formula": "cbind(success, failure) ~ group + (1 | cluster)",
+            "family": "betabinomial"
+          },
+          "condition": "The experimental-unit, replication, block and comparison decisions are resolved; response and predictor roles satisfy the formula.",
+          "stop": "Stop for unresolved design, invalid response support, missing role mapping, or a failed fit; do not switch model branches in response to significance or convergence."
+        },
+        {
+          "id": "STAT-02",
+          "title": "Summarize the fitted model",
+          "input": "fitted_model",
+          "operation": "Call summary on the fitted model and retain the returned model summary without manufacturing unrequested inference columns.",
+          "output": "model_summary",
+          "parameters": {
+            "function": "summary"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if no valid fitted model exists; warnings require interpretation, not automatic branch selection."
+        },
+        {
+          "id": "STAT-03",
+          "title": "Check model overdispersion",
+          "input": "fitted_model",
+          "operation": "Apply performance::check_overdispersion to the supplied fitted model; retain the diagnostic object.",
+          "output": "overdispersion_diagnostic",
+          "parameters": {
+            "function": "performance::check_overdispersion"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if the fitted model is unsupported; a diagnostic p-value never chooses the design or replacement model."
+        },
+        {
+          "id": "STAT-04",
+          "title": "Simulate model residuals",
+          "input": "fitted_model",
+          "operation": "Simulate residuals with DHARMa::simulateResiduals using the author-supplied simulation configuration; retain the residual object without drawing a plot.",
+          "output": "simulated_residuals",
+          "parameters": {
+            "function": "DHARMa::simulateResiduals",
+            "seed_ref": "design_parameters.diagnostic_seed",
+            "simulation_count_ref": "design_parameters.diagnostic_simulations"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if seed, simulation count or fitted-model provenance is unresolved; plot rendering is outside this statistics contract."
+        },
+        {
+          "id": "STAT-05",
+          "title": "Construct all-pairs group contrasts",
+          "input": "fitted_model",
+          "operation": "Construct multcomp::glht contrasts with multcomp::mcp(group = \"Tukey\") for the declared group comparison family; Tukey specifies the contrast matrix, not an assumed summary adjustment.",
+          "output": "contrast_object",
+          "parameters": {
+            "function": "multcomp::glht",
+            "linfct": "multcomp::mcp(group = \"Tukey\")",
+            "comparison_family_ref": "design_parameters.comparison_family"
+          },
+          "condition": "A compatible fitted model and an explicitly declared all-pairs group family are available.",
+          "stop": "Stop for unresolved comparison family, non-estimable contrasts, or a requested conditional/interaction contrast not represented by this group-only model."
+        },
+        {
+          "id": "STAT-06",
+          "title": "Summarize the group contrasts",
+          "input": "contrast_object",
+          "operation": "Summarize the glht object using the author-confirmed adjustment; preserve the summary object without labelling absent intervals or raw p-values as source-retained.",
+          "output": "contrast_summary_object",
+          "parameters": {
+            "function": "summary",
+            "adjustment_ref": "design_parameters.contrast_adjustment",
+            "extraction_policy_ref": "design_parameters.contrast_extraction_policy"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if adjustment or required extraction policy is unresolved, or contrasts are not estimable."
+        },
+        {
+          "id": "STAT-07",
+          "title": "Extract the contrast summary table",
+          "input": "contrast_summary_object",
+          "operation": "Use broom::tidy to extract the source contrast summary; apply the declared extraction policy for required intervals, unadjusted p-values and comparison metadata that the source does not explicitly request.",
+          "output": "contrast_summary",
+          "parameters": {
+            "function": "broom::tidy",
+            "extraction_policy_ref": "design_parameters.contrast_extraction_policy"
+          },
+          "condition": "The declared design is resolved and the required input is present.",
+          "stop": "Stop if requested inference fields are absent or contrast identities are ambiguous; never manufacture unreported values."
+        },
+        {
+          "id": "STAT-08",
+          "title": "Derive compact letters from adjusted contrasts",
+          "input": "contrast_summary with adjusted p-values and an unambiguous group-pair mapping",
+          "operation": "Apply multcompView::multcompLetters to the named adjusted p-values after validating a collision-free semantic group-pair mapping. Shared letters mean nondetection at the stated adjustment and alpha, not equality. This is not an emmGrid CLD call.",
+          "output": "cld_table",
+          "parameters": {
+            "function": "multcompView::multcompLetters",
+            "compare": "<",
+            "threshold": 0.05,
+            "group_pair_mapping_ref": "design_parameters.contrast_label_mapping",
+            "annotation_policy_ref": "design_parameters.letter_annotation_policy",
+            "comparison_family_ref": "design_parameters.comparison_family",
+            "adjustment_ref": "design_parameters.contrast_adjustment",
+            "Letters_ref": "design_parameters.letter_alphabet"
+          },
+          "condition": "Letter annotations are explicitly requested; the comparison family, adjustment and pair mapping are resolved and every contrast is estimable.",
+          "stop": "Block letters when comparison family, correction or annotation policy is unresolved, when contrasts are non-estimable, or when sanitized names collide; never interpret shared letters as equality."
+        }
+      ],
+      "output_contract_text": "Return fitted_model, model_summary, overdispersion_diagnostic, simulated_residuals, contrast_summary, cld_table. Required result columns distinguish source-retained fields from requested extraction metadata; unavailable inferential columns block the relevant extraction rather than being invented. The source retains group letters; alpha, adjustment and family identity are required annotation metadata, not claimed source table columns.",
+      "completion_text": "Complete this static specification when each active source stage has coverage. Statistical execution remains blocked until every listed design decision is supplied; successful syntax validation does not establish scientific validity.",
+      "out_of_scope_text": "Count construction, row filtering, diagnostic plots and EMMs are excluded.",
+      "author_input_needed_text": "Resolve each author-input path exactly once before statistical execution. Do not choose the design from diagnostic p-values, convergence or significance.",
+      "column_roles": {
+        "success": "success",
+        "failure": "failure",
+        "group": "group",
+        "cluster": "cluster",
+        "observation_id": "observation_id"
+      },
+      "input_contract": {
+        "analysis_ready_data": {
+          "role": "analysis_ready_data",
+          "required_columns": [
+            "success",
+            "failure",
+            "group",
+            "cluster",
+            "observation_id"
+          ],
+          "unique_key": [
+            "observation_id"
+          ]
+        }
+      },
+      "output_contract": {
+        "fitted_model": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "glmmTMB beta-binomial",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "model_summary": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "model summary",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "overdispersion_diagnostic": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "overdispersion diagnostic",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "simulated_residuals": {
+          "required_columns": [],
+          "unique_key": [],
+          "object_type": "DHARMa residual object",
+          "key_semantics": "Nontabular object; no row key applies."
+        },
+        "contrast_summary": {
+          "required_columns": [
+            "contrast",
+            "estimate",
+            "std_error",
+            "statistic",
+            "adjusted_p_value"
+          ],
+          "unique_key": [
+            "comparison_family_id",
+            "contrast"
+          ],
+          "requested_columns": [
+            "confidence_low",
+            "confidence_high",
+            "unadjusted_p_value",
+            "adjustment",
+            "comparison_family_id"
+          ],
+          "extraction_policy_ref": "design_parameters.contrast_extraction_policy",
+          "source_retention": "The source summarizes/tidies glht output; it does not explicitly request confidence intervals or raw p-values. Semantic required columns must be mapped and verified before execution."
+        },
+        "cld_table": {
+          "role": "cld_table",
+          "required_columns": [
+            "group",
+            "letters",
+            "alpha",
+            "adjustment",
+            "comparison_family_id"
+          ],
+          "unique_key": [
+            "comparison_family_id",
+            "group"
+          ]
+        }
+      },
+      "validation_parameters": {
+        "require_resolved_design": true,
+        "allow_diagnostic_model_selection": false,
+        "allow_implicit_independent_rows": false,
+        "source_defaults_expanded": false
+      },
+      "author_input_needed": [
+        {
+          "path": "design_parameters.experimental_unit",
+          "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+        },
+        {
+          "path": "design_parameters.replicate_structure",
+          "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+        },
+        {
+          "path": "design_parameters.block_role",
+          "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+        },
+        {
+          "path": "design_parameters.comparison_family",
+          "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+        },
+        {
+          "path": "design_parameters.cluster_semantics",
+          "question": "AUTHOR_INPUT_NEEDED: Define the sampling or grouping role represented by the random-intercept cluster."
+        },
+        {
+          "path": "design_parameters.count_validity",
+          "question": "AUTHOR_INPUT_NEEDED: Specify validation of the success/failure or count roles before fitting."
+        },
+        {
+          "path": "design_parameters.letter_annotation_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Decide whether to produce compact-letter annotations from the adjusted contrast family."
+        },
+        {
+          "path": "design_parameters.diagnostic_seed",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the seed for residual simulation."
+        },
+        {
+          "path": "design_parameters.diagnostic_simulations",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the residual simulation count; the source does not explicitly set it."
+        },
+        {
+          "path": "design_parameters.contrast_adjustment",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the glht summary multiplicity adjustment; the source does not supply an explicit test adjustment argument."
+        },
+        {
+          "path": "design_parameters.contrast_extraction_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Specify how to obtain required contrast intervals and unadjusted p-values not explicitly requested by the source."
+        },
+        {
+          "path": "design_parameters.contrast_label_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Specify a collision-free mapping between contrast names and semantic group pairs."
+        },
+        {
+          "path": "design_parameters.letter_alphabet",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the ordered letter alphabet for the compact-letter display; it is not explicit in the source."
+        },
+        {
+          "path": "design_parameters.missing_data_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+        }
+      ],
+      "execution_readiness": {
+        "status": "blocked",
+        "blocked_by": [
+          "design_parameters.experimental_unit",
+          "design_parameters.replicate_structure",
+          "design_parameters.block_role",
+          "design_parameters.comparison_family",
+          "design_parameters.cluster_semantics",
+          "design_parameters.count_validity",
+          "design_parameters.letter_annotation_policy",
+          "design_parameters.diagnostic_seed",
+          "design_parameters.diagnostic_simulations",
+          "design_parameters.contrast_adjustment",
+          "design_parameters.contrast_extraction_policy",
+          "design_parameters.contrast_label_mapping",
+          "design_parameters.letter_alphabet",
+          "design_parameters.missing_data_policy"
+        ]
+      },
+      "design_parameters": {
+        "experimental_unit": null,
+        "replicate_structure": null,
+        "block_role": null,
+        "comparison_family": null,
+        "cluster_semantics": null,
+        "count_validity": null,
+        "letter_annotation_policy": null,
+        "diagnostic_seed": null,
+        "diagnostic_simulations": null,
+        "contrast_adjustment": null,
+        "contrast_extraction_policy": null,
+        "contrast_label_mapping": null,
+        "letter_alphabet": null,
+        "missing_data_policy": null
+      }
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv10-576b1677c8594939",
+      "canonical_step_ids": [
+        "STAT-01",
+        "STAT-02",
+        "STAT-03",
+        "STAT-04"
+      ],
+      "evidence_source_ids": [
+        "source-f6bf8ec8add67f02"
+      ]
+    },
+    {
+      "operation_id": "opv10-f8795f1c9188e51c",
+      "canonical_step_ids": [
+        "STAT-05",
+        "STAT-06",
+        "STAT-07",
+        "STAT-08"
+      ],
+      "evidence_source_ids": [
+        "source-f6bf8ec8add67f02"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-f6bf8ec8add67f02",
+        "repository_id": "suetsugulab_bait2026",
+        "repository_revision": "8a836b46fbe72a1b598126f1ad5e516c256b396d",
+        "relative_path": "0224_habenaria/analysis.qmd",
+        "content_sha256": "bde3e45b4377e57e61ed2e0220e831e579da535021bf6ce154c598e27b529771",
+        "role": "implementation",
+        "evidence": "Lines 294-303: fit the declared model, summarize the fitted model, check model overdispersion, simulate model residuals; Lines 309-324: construct all-pairs group contrasts, summarize the group contrasts, extract the contrast summary table, derive compact letters from adjusted contrasts. Static source reading only; no analysis executed."
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "beta-binomial-mixed-count-model-analysis",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "The audited current skill set has no callable contract for: Fit, diagnose, and contrast a beta-binomial mixed success/failure model with validated denominator and cluster roles.",
+          "General manuscript/statistics guidance does not supply this input/output and source-operation contract; extending it would introduce a distinct scientific operation."
+        ],
+        "evidence_source_ids": [
+          "source-f6bf8ec8add67f02"
+        ]
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-af34e20a03648465",
+        "operation_ids": [
+          "opv10-576b1677c8594939"
+        ],
+        "evidence_source_ids": [
+          "source-f6bf8ec8add67f02"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Fit the declared model, Summarize the fitted model, Check model overdispersion, Simulate model residuals. Follow canonical order and do not import adjacent source stages."
+      },
+      {
+        "variant_id": "variant-08057b4a479e6d56",
+        "operation_ids": [
+          "opv10-f8795f1c9188e51c"
+        ],
+        "evidence_source_ids": [
+          "source-f6bf8ec8add67f02"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Applicable to the declared input contract after all design decisions are resolved; supports Construct all-pairs group contrasts, Summarize the group contrasts, Extract the contrast summary table, Derive compact letters from adjusted contrasts. Follow canonical order and do not import adjacent source stages."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

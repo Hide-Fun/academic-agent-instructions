@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "module": "preprocessing",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "column_roles": {
+    "category": "category",
+    "comparison_group": "comparison_group",
+    "response_fields": "response_fields"
+  },
+  "input_contract": {
+    "category_observations": {
+      "required_columns": [
+        "category",
+        "response_fields"
+      ],
+      "unique_key": null
+    }
+  },
+  "output_contract": {
+    "direct_comparison_data": {
+      "required_columns": [
+        "category",
+        "comparison_group",
+        "response_fields"
+      ],
+      "unique_key": null
+    }
+  },
+  "step_order": [
+    "PREP-01",
+    "PREP-02",
+    "PREP-03"
+  ],
+  "parameters_by_step": {
+    "PREP-01": {
+      "predicate": "detect(category, inclusion_pattern) AND NOT detect(category, exclusion_pattern)",
+      "inclusion_pattern": null,
+      "exclusion_pattern": null,
+      "policy": {
+        "parameter_ref": "validation_parameters.input_preconditions.group_inclusion_rules"
+      }
+    },
+    "PREP-02": {
+      "ordered_cases": [
+        {
+          "pattern": null,
+          "result": "original category"
+        },
+        {
+          "pattern": null,
+          "result": null
+        }
+      ],
+      "policy": {
+        "parameter_ref": "validation_parameters.input_preconditions.group_collapse_rules"
+      }
+    },
+    "PREP-03": {
+      "function": "as.factor",
+      "column": "comparison_group",
+      "level_order": null
+    }
+  },
+  "validation_parameters": {
+    "input_preconditions": {
+      "input_role_mapping": null,
+      "missing_value_policy": null,
+      "duplicate_or_collision_policy": null,
+      "key_or_order_policy": null,
+      "group_inclusion_rules": null,
+      "group_collapse_rules": null
+    }
+  },
+  "author_input_needed": [
+    {
+      "path": "input_contract.category_observations.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "output_contract.direct_comparison_data.unique_key",
+      "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.input_role_mapping",
+      "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.missing_value_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+      "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.key_or_order_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.group_inclusion_rules",
+      "question": "AUTHOR_INPUT_NEEDED: What scientific inclusion policy justifies the selected category patterns?"
+    },
+    {
+      "path": "validation_parameters.input_preconditions.group_collapse_rules",
+      "question": "AUTHOR_INPUT_NEEDED: What scientific equivalence justifies collapsing the selected categories?"
+    },
+    {
+      "path": "parameters_by_step.PREP-01.inclusion_pattern",
+      "question": "AUTHOR_INPUT_NEEDED: Which category pattern identifies the two included classes?"
+    },
+    {
+      "path": "parameters_by_step.PREP-01.exclusion_pattern",
+      "question": "AUTHOR_INPUT_NEEDED: Which category pattern excludes unwanted observations?"
+    },
+    {
+      "path": "parameters_by_step.PREP-02.ordered_cases.0.pattern",
+      "question": "AUTHOR_INPUT_NEEDED: Which pattern identifies categories whose full label is preserved?"
+    },
+    {
+      "path": "parameters_by_step.PREP-02.ordered_cases.1.pattern",
+      "question": "AUTHOR_INPUT_NEEDED: Which pattern identifies categories collapsed to one label?"
+    },
+    {
+      "path": "parameters_by_step.PREP-02.ordered_cases.1.result",
+      "question": "AUTHOR_INPUT_NEEDED: Which semantic label represents the collapsed class?"
+    },
+    {
+      "path": "parameters_by_step.PREP-03.level_order",
+      "question": "AUTHOR_INPUT_NEEDED: Which comparison-group factor order is intended?"
+    }
+  ]
+}

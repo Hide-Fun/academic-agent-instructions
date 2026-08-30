@@ -1,0 +1,1866 @@
+{
+  "schema_version": "1.0",
+  "families": [
+    {
+      "family": "amplicon-type-feature-abundance-summary",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-6d77900685052a7e"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L170-175; 2 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs abundance_records; outputs type_feature_totals; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Sum abundance within record-type and feature combinations, then exclude a declared record type. Use when preparing type-stratified amplicon abundance summaries."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 6 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "annotated-fungal-otu-assembly",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-bb1d0f141fba24d1"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L48-58; 9 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs sample_metadata, wide_counts, sequences, identifications, guild_annotations, unit_metadata; outputs annotated_counts; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Aggregate feature counts by biological unit and attach sequence, taxonomy, guild and unit metadata. Use when assembling a long annotated community table from supplied count and annotation tables."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 24 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "binomial-count-role-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv10-40fdf81644c318d4"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L146-152; 2 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs count_observations; outputs binomial_counts; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Construct failure counts as denominator minus successes and encode grouping factors. Use before binomial analysis when success and denominator columns already exist."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 10 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "binomial-denominator-count-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv10-48bb55cc5cf93653"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L278-288; 4 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs percentage_observations; outputs denominator_counts, integrality_audit; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Treat a supplied percentage measurement as a success count under an explicitly confirmed denominator and audit approximate integrality. Use only when the measurement process supports that denominator interpretation."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 10 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "camera-event-interval-outlier-filtering",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-502fed2d7abbc31e",
+        "opv5-b7820abddd9010ff"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L271-284, L286-290; 6 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs nested_intervals; outputs interval_tail_candidates, cleaned_events; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Select the last event within each nested interval except the terminal interval of each series, then remove those candidates. Use when interval grouping and within-interval event order have already been established."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 11 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "categorical-evidence-priority-aggregation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-4945ee91687f81e8"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L167-176; 1 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs evidence_code_set; outputs aggregate_code; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Reduce a set of evidence codes to the first supported priority state or its declared fallback. Use when categorical evidence has a confirmed code dictionary and ordered precedence."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 5 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "community-count-matrix-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-04c391e6d9a181ce-a",
+        "op-04c391e6d9a181ce-b"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L583-589, L597-608; 6 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs long_counts; outputs community_counts, community_metadata; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Pivot long community counts into an ordered sample-by-feature table, split metadata, and remove zero-total features. Use before community analyses requiring synchronized count and metadata rows."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 8 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "community-feature-label-normalization",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv5-38d0d2f8637208dd",
+        "opv5-d94cafa8f0556f4d"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L63-66, L68-70; 4 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs identification_labels, community_table; outputs labeled_community_table; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Construct an identifier-to-label replacement map and apply it to community feature columns. Use when an annotation table supplies the intended labels and collision handling has been confirmed."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 10 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "community-gunifrac-distance-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-feb0b8770e3791c9"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L473-484; 6 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs community_matrix, phylogenetic_tree; outputs distance_variants, variant_names; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Intersect community features with tree tips, enforce a minimum overlap, and calculate generalized UniFrac at alpha zero and one. Use for a supplied count matrix and tree whose identifiers are already comparable."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 6 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "community-gunifrac-metadata-alignment",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv10-588102714b9ded20"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L190-206; 6 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs feature_by_sample_counts, phylogenetic_tree, sample_metadata, metadata_flags; outputs aligned_distance, sample_metadata, metadata_flags, feature_by_sample_counts, phylogenetic_tree; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Calculate generalized UniFrac at alpha 0.5 and reorder the selected distance to metadata sample order. Use when the supplied network, tree and metadata are already restricted to one analysis."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 7 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "community-pcoa-embedding-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-2152d9b8fd3f3d20"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L1980-2098; 12 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs distance_objects; outputs pcoa_scores, eigenvalue_table, embedding_diagnostics; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Derive Cailliez-corrected PCoA coordinates and retain uncorrected eigenvalue diagnostics. Use to prepare geometric embeddings from supplied distance objects without hypothesis testing."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 8 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [
+        {
+          "operation_id": "op-2152d9b8fd3f3d20",
+          "source_parameter_path": "coordinate_source",
+          "issue_id": "context-87cb1faf06d3",
+          "author_decision_path": "modules.preprocessing.steps.5.parameters.score_source",
+          "manifest_path": "modules.preprocessing.steps.5.parameters.score_source",
+          "resolution": "The source explicitly selects vectors.cor for the declared correction; this is an embedding score source, not plotting geometry or an unknown context decision."
+        }
+      ],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "community-presence-absence-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-59f4afb4c9e35d5b"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L48-56; 2 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs wide_community_counts; outputs long_presence; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Reshape feature count columns and encode positive counts as presence. Use for binary community preparation when sampling units and handling of invalid counts are established."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 8 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "community-richness-extrema-audit",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv5-ca73ca6d914ba4a1"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L58-59; 3 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs binary_feature_records; outputs unit_richness, richness_extrema; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Sum binary feature presence by unit and report the minimum and maximum richness. Use for an audit of already binary long community records."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 6 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "compositional-bray-distance-calculation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-ec94ee68b286f0f5"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L555-555; 1 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs composition_matrix; outputs bray_distance; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Calculate Bray dissimilarity from a supplied composition matrix. Use after composition identity, sample grain and zero/missing-value admissibility are resolved."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 8 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "compositional-clr-transformation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-065c04bc9aac7fc4"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L267-273; 6 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs composition_data; outputs clr_matrix; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Add half the global minimum positive value to every composition entry, take natural logs and center each row. Use when this specific pseudocount CLR definition is scientifically justified."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 5 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "count-response-reshape-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv10-af1e74ff5eb9bfa6"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L62-74; 4 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs embedded_header_table; outputs long_count_responses; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Promote the first data row to column names, reshape declared count fields and parse integer responses. Use for imported count tables with an embedded header row."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 11 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "demultiplexed-length-total-summary",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-c6e235a9cafb6b8b"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L99-101; 1 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs length_records; outputs sample_length_totals; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Sum a supplied length field within each sample. Use when demultiplexed sequence-length totals, rather than record counts, are required."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 4 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "direct-category-comparison-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv10-fa47fe2db35ca88e"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L195-206; 3 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs category_observations; outputs direct_comparison_data; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Select categories with declared inclusion and exclusion patterns, then collapse one category class into a comparison group. Use before a direct category comparison requiring ordered classification rules."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 14 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "diversity-stratified-outgroup-sampling",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-9115e5f21bb646d3"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L251-350; 11 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs reference_records; outputs selected_records, selection_audit; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Filter reference candidates and select them deterministically across classes and genera using species-first ordering. Use when choosing diversity-preserving outgroups from already supplied records."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 12 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "embedding-coordinate-metadata-join",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv5-2a7338b478285a39"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L212-218; 5 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs embedding_matrix, metadata; outputs annotated_embedding; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Normalize supplied embedding identifiers and left-join metadata. Use after an embedding already exists, without recomputing or drawing it."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 9 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "fungal-eligibility-filtering",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-f07bd093696b538d"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L43-55; 3 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs eligibility_authority, identifications; outputs eligible_identifications; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Select fungal identifications using an eligible-family authority with explicit order-level inclusions. Use when both the authority table and higher-taxon eligibility policy are supplied."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 10 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "grouped-binomial-trial-aggregation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-216e7004f8442058"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L22-28; 2 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs binary_trials; outputs grouped_trials; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Filter a declared control category and aggregate binary outcomes into successes and total trials. Use when each input row is a confirmed trial and the pooling policy is explicit."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 8 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "kingdom-abundance-summary",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv5-784d546480ce25db"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L66-69; 1 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs annotated_abundance; outputs kingdom_totals; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Sum sequence abundance by sampling unit and kingdom. Use for absolute kingdom-level abundance summaries, not relative-abundance normalization."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 7 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": [
+        {
+          "source_field": "confirm_denominator_and_unassigned_kingdom_policy",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions",
+          "resolution": "Separated unassigned-kingdom admission from the denominator interpretation; source computes absolute sums only."
+        }
+      ]
+    },
+    {
+      "family": "multiresponse-category-analysis-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv10-10c805cf238b037e",
+        "opv10-46711ba903482954",
+        "opv10-a3149271851bb2a2",
+        "opv10-e09d73bfd7d7004c"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L37-53, L55-70, L72-82, L84-99; 11 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs category_response_data; outputs response_tables, response_group_counts; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Classify observations into ordered comparison roles, audit the expected category set and prepare nonmissing response-wise tables with group counts. Use before comparing multiple measured responses under one category definition."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 16 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "multiresponse-category-model-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv10-175f7f78c355550d",
+        "opv10-7a18f1d3ded3c816",
+        "opv10-a3a19e186e9e8c98",
+        "opv10-aac0ecd771502b58"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L691-703, L706-709, L712-718, L721-744; 11 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs category_measurements; outputs category_response_inputs, single_block_categories; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Declare category roles, audit block diversity and construct response-by-category input bundles. Use to prepare downstream analysis inputs without executing a model helper."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 15 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [
+        {
+          "operation_id": "opv10-aac0ecd771502b58",
+          "source_parameter_path": "model_helper_contract",
+          "issue_id": "context-1176ae5a1402",
+          "author_decision_path": "modules.preprocessing.validation_parameters.input_preconditions.external_analysis_consumer_contract",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions.external_analysis_consumer_contract",
+          "resolution": "Replaced generic context placeholder with the actual semantic setting at this path; retained uncertainty as a structured question where unresolved."
+        },
+        {
+          "operation_id": "catalog-author-input",
+          "source_parameter_path": "author_input_needed",
+          "field": "formula_role",
+          "source_question": "formula role",
+          "issue_id": "context-2411a3988263",
+          "author_decision_path": "modules.preprocessing.validation_parameters.input_preconditions.symbolic_consumer_policy",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions.symbolic_consumer_policy",
+          "resolution": "Replaced generic context placeholder with the actual semantic setting at this path; retained uncertainty as a structured question where unresolved."
+        }
+      ],
+      "author_field_collisions": [],
+      "author_field_consolidations": [
+        {
+          "source_field": "formula_role",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions.symbolic_consumer_policy",
+          "resolution": "Renamed the same retained decision to its preprocessing input-contract meaning; no decision was dropped."
+        },
+        {
+          "source_field": "external_model_helper_contract",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions.external_analysis_consumer_contract",
+          "resolution": "Renamed the same retained decision to its preprocessing input-contract meaning; no decision was dropped."
+        }
+      ]
+    },
+    {
+      "family": "occurrence-coordinate-point-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-44a316495a7aaf7c"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L143-153; 4 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs occurrence_tables; outputs occurrence_points; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Bind occurrence tables, retain nonmissing latitude, derive italic label text and create longitude-latitude points in EPSG 4326. Use when coordinate validity is already established upstream."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 10 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [
+        {
+          "operation_id": "catalog-author-input",
+          "source_parameter_path": "author_input_needed",
+          "field": "coordinate_finiteness_policy",
+          "source_question": "Define coordinate finiteness policy.",
+          "issue_id": "context-ac4d65c70d85",
+          "author_decision_path": "modules.preprocessing.validation_parameters.input_preconditions.position_finiteness_policy",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions.position_finiteness_policy",
+          "resolution": "Replaced generic context placeholder with the actual semantic setting at this path; retained uncertainty as a structured question where unresolved."
+        }
+      ],
+      "author_field_collisions": [],
+      "author_field_consolidations": [
+        {
+          "source_field": "coordinate_finiteness_policy",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions.position_finiteness_policy",
+          "resolution": "Renamed the same retained decision to its preprocessing input-contract meaning; no decision was dropped."
+        }
+      ]
+    },
+    {
+      "family": "phylogeny-reference-record-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-51de283da7f6f378"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L187-249; 17 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs reference_records, accession_metadata; outputs prepared_reference_records; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Normalize supplied reference headers and metadata into labeled sequence records using one explicit header-format branch. Use before tree-input construction, without retrieval, clustering or inference."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 16 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": [
+        {
+          "source_field": "confirm_marker_boundaries_record_inclusion_clustering_policy_and_metadata_authority",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions",
+          "resolution": "Split the compound question into metadata authority, marker boundary, record inclusion and upstream clustering policy leaves."
+        }
+      ]
+    },
+    {
+      "family": "pipeline-count-total-comparison",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv5-7c1a6d9df258c393"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L36-38; 4 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs first_count_table, second_count_table; outputs first_total, second_total; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Calculate separate total counts for two supplied denoised count tables. Use for side-by-side total inspection after confirming comparable stages and denominators; no numerical concordance test is implemented."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 11 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "pipeline-structural-table-comparison",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "opv4-6b716750d3905340"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L24-24; 1 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs first_record_table, second_record_table; outputs structural_differences; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Compare the structure and values of two supplied pipeline-stage tables with waldo. Use for direct object comparison after stage comparability is established."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 10 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "pre-experimental-isotope-subset-preparation",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-8022e4fb79d4f73f"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L107-130; 6 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs isotope_input; outputs isotope_subset; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Select a declared sampling time, reshape carbon and nitrogen isotope responses and assign comparison labels. Use to prepare a time-restricted isotope audit input without fitting or plotting."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 11 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    },
+    {
+      "family": "prepared-backbone-rank-subsetting",
+      "semantic_acceptance": "accepted",
+      "operation_ids": [
+        "op-01995b464aa3e70a"
+      ],
+      "review_items": [
+        {
+          "code": "semantic-step-ordering",
+          "status": "complete",
+          "evidence_note": "Static source order: L61-71; 2 observable operations."
+        },
+        {
+          "code": "semantic-step-consolidation",
+          "status": "complete",
+          "evidence_note": "Separate selection, transformation, summary and join steps; package/helper internals remain callable boundaries. Repeated richness aggregation is shared by its two scalar extrema where applicable."
+        },
+        {
+          "code": "module-contract-roles",
+          "status": "complete",
+          "evidence_note": "Inputs prepared_backbone; outputs rank_subset; canonical column_roles are explicit."
+        },
+        {
+          "code": "module-contract-unique-keys",
+          "status": "complete",
+          "evidence_note": "Group-derived keys are explicit; other identities remain null decisions or are stated matrix/lookup input preconditions, never claimed as source-enforced audits."
+        },
+        {
+          "code": "trigger-wording",
+          "status": "complete",
+          "evidence_note": "Filter a prepared taxonomy backbone by one rank/value and retain taxon identities, authority links and lineage fields. Use for a rank-restricted taxonomy subset without downloading or rebuilding a backbone."
+        },
+        {
+          "code": "source-parameter-context-normalization",
+          "status": "complete",
+          "evidence_note": "Local groups and labels are semantic roles or null questions; arithmetic, explicit engine arguments and observed order retained. Source paths remain only in portable provenance."
+        },
+        {
+          "code": "structured-author-field-collisions",
+          "status": "complete",
+          "evidence_note": "No original author_field_collisions were present. Repeated input policies use parameter_ref; all original catalog decisions are retained with focused questions. Context placeholders are replaced by addressable semantic leaves."
+        },
+        {
+          "code": "variant-compatibility",
+          "status": "complete",
+          "evidence_note": "All active operation IDs belong to the supplied source-stage contract. Any mutually exclusive header formats are explicitly branched; none are silently applied in sequence."
+        },
+        {
+          "code": "scientific-readiness",
+          "status": "complete",
+          "evidence_note": "Authoring accepted, not execution approval: 9 unresolved input/policy questions remain; no source analysis or inference was executed."
+        }
+      ],
+      "source_context_issues": [
+        {
+          "operation_id": "op-01995b464aa3e70a",
+          "source_parameter_path": "target_value",
+          "issue_id": "context-3c3eb41a6a58",
+          "author_decision_path": "modules.preprocessing.validation_parameters.input_preconditions.target_value",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions.target_value",
+          "resolution": "Replaced generic context placeholder with the actual semantic setting at this path; retained uncertainty as a structured question where unresolved."
+        },
+        {
+          "operation_id": "op-01995b464aa3e70a",
+          "source_parameter_path": "target_rank",
+          "issue_id": "context-e2111cb7b4b8",
+          "author_decision_path": "modules.preprocessing.validation_parameters.input_preconditions.target_rank",
+          "manifest_path": "modules.preprocessing.validation_parameters.input_preconditions.target_rank",
+          "resolution": "Replaced generic context placeholder with the actual semantic setting at this path; retained uncertainty as a structured question where unresolved."
+        }
+      ],
+      "author_field_collisions": [],
+      "author_field_consolidations": []
+    }
+  ]
+}

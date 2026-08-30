@@ -1,0 +1,238 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "community-richness-extrema-audit",
+  "description": "Sum binary feature presence by unit and report the minimum and maximum richness. Use for an audit of already binary long community records.",
+  "display_name": "Summarize observed richness extrema",
+  "short_description": "Summarize observed richness extrema",
+  "default_prompt": "Use $community-richness-extrema-audit to sum binary feature presence by unit and report the minimum and maximum richness.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Sum binary feature presence by unit and report the minimum and maximum richness. Use for an audit of already binary long community records.",
+      "input_contract_text": "Supply binary_feature_records using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Sum feature presence by unit",
+          "input": "binary_feature_records",
+          "operation": "Sum presence within unit_id; no missing-value argument is explicit. The same source aggregate used twice is computed once for both extrema.",
+          "output": "unit_richness",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "group_by": [
+              "unit_id"
+            ],
+            "expression": "richness = sum(presence)",
+            "binary_precondition": null
+          }
+        },
+        {
+          "id": "PREP-02",
+          "title": "Extract minimum richness",
+          "input": "unit_richness",
+          "operation": "Apply min to the richness vector without an explicit missing-value argument.",
+          "output": "minimum_richness",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "min",
+            "response": "richness"
+          }
+        },
+        {
+          "id": "PREP-03",
+          "title": "Extract maximum richness",
+          "input": "unit_richness",
+          "operation": "Apply max to the same richness vector without an explicit missing-value argument.",
+          "output": "maximum_richness",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "max",
+            "response": "richness"
+          }
+        }
+      ],
+      "output_contract_text": "Return unit_richness, richness_extrema. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Inference, drawing, acquisition, persistence and environment setup are excluded. Do not add source-absent correction, deduplication or missing-value imputation.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "feature_id": "feature_id",
+        "maximum": "maximum",
+        "minimum": "minimum",
+        "presence": "presence",
+        "richness": "richness",
+        "unit_id": "unit_id"
+      },
+      "input_contract": {
+        "binary_feature_records": {
+          "required_columns": [
+            "unit_id",
+            "feature_id",
+            "presence"
+          ],
+          "unique_key": null
+        }
+      },
+      "output_contract": {
+        "unit_richness": {
+          "required_columns": [
+            "unit_id",
+            "richness"
+          ],
+          "unique_key": [
+            "unit_id"
+          ]
+        },
+        "richness_extrema": {
+          "required_columns": [
+            "minimum",
+            "maximum"
+          ],
+          "unique_key": []
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "duplicate_or_collision_policy": null,
+          "key_or_order_policy": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "input_contract.binary_feature_records.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which columns, if any, identify one record uniquely in this role?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which input fields supply the declared semantic column roles?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which missing input values are admissible before the explicitly recorded transformations?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.duplicate_or_collision_policy",
+          "question": "AUTHOR_INPUT_NEEDED: How must duplicate records or identifier collisions be handled before this operation?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.key_or_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which input ordering must be preserved when the source does not define an explicit sort?"
+        },
+        {
+          "path": "parameters_by_step.PREP-01.binary_precondition",
+          "question": "AUTHOR_INPUT_NEEDED: Are all nonmissing presence values already binary and nonduplicated per unit-feature?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns unit_richness, richness_extrema from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns unit_richness, richness_extrema from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns unit_richness, richness_extrema from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns unit_richness, richness_extrema from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns unit_richness, richness_extrema from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns unit_richness, richness_extrema from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv5-ca73ca6d914ba4a1",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03"
+      ],
+      "evidence_source_ids": [
+        "source-6c5ec6379937553d"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-6c5ec6379937553d",
+        "repository_id": "temporal_turnover_of_sceptridium",
+        "repository_revision": "5f80cb6aedffe64c4b6b0792da98a7eb891bb792",
+        "relative_path": "script/01_preprocess_data.R",
+        "content_sha256": "421b6ec9bd02f7d4f5fdcd8881ea1eb0c103b9bff7af8980db2c068701eb3241",
+        "role": "implementation",
+        "evidence": "L58-59: Sum feature presence by unit; Extract minimum richness; Extract maximum richness"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "community-richness-extrema-audit",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Sum binary feature presence by unit and report the minimum and maximum richness.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-6c5ec6379937553d"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "community-richness-extrema-audit",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-a1fd514812de1f97",
+        "operation_ids": [
+          "opv5-ca73ca6d914ba4a1"
+        ],
+        "evidence_source_ids": [
+          "source-6c5ec6379937553d"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to binary_feature_records for Sum feature presence by unit, Extract minimum richness, Extract maximum richness. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Derive corrected PCoA scores and diagnostics"
+  short_description: "Derive corrected PCoA scores and diagnostics"
+  default_prompt: "Use $community-pcoa-embedding-preparation to derive Cailliez-corrected PCoA coordinates and retain uncorrected eigenvalue diagnostics."

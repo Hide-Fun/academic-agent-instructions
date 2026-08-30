@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "module": "statistics",
+  "module_applicability": {
+    "status": "applicable",
+    "reason": null
+  },
+  "execution_readiness": {
+    "status": "blocked",
+    "blocked_by": [
+      "design_parameters.experimental_unit",
+      "design_parameters.replicate_structure",
+      "design_parameters.block_role",
+      "design_parameters.comparison_family",
+      "design_parameters.response_role",
+      "design_parameters.positive_response_policy",
+      "design_parameters.missing_data_policy"
+    ]
+  },
+  "design_parameters": {
+    "experimental_unit": null,
+    "replicate_structure": null,
+    "block_role": null,
+    "comparison_family": null,
+    "response_role": null,
+    "positive_response_policy": null,
+    "missing_data_policy": null
+  },
+  "column_roles": {
+    "response": "response",
+    "group": "group",
+    "observation_id": "observation_id"
+  },
+  "input_contract": {
+    "analysis_ready_data": {
+      "role": "analysis_ready_data",
+      "required_columns": [
+        "response",
+        "group",
+        "observation_id"
+      ],
+      "unique_key": [
+        "observation_id"
+      ]
+    }
+  },
+  "output_contract": {
+    "fitted_model": {
+      "required_columns": [],
+      "unique_key": [],
+      "object_type": "Gamma log-link glm",
+      "key_semantics": "Nontabular object; no row key applies."
+    }
+  },
+  "step_order": [
+    "STAT-01"
+  ],
+  "parameters_by_step": {
+    "STAT-01": {
+      "engine": "stats::glm",
+      "formula": "response ~ group",
+      "family": "Gamma",
+      "link": "log"
+    }
+  },
+  "validation_parameters": {
+    "require_resolved_design": true,
+    "allow_diagnostic_model_selection": false,
+    "allow_implicit_independent_rows": false,
+    "source_defaults_expanded": false
+  },
+  "author_input_needed": [
+    {
+      "path": "design_parameters.experimental_unit",
+      "question": "AUTHOR_INPUT_NEEDED: Define the independent experimental unit from the study design."
+    },
+    {
+      "path": "design_parameters.replicate_structure",
+      "question": "AUTHOR_INPUT_NEEDED: Define biological, technical and repeated-measure replication."
+    },
+    {
+      "path": "design_parameters.block_role",
+      "question": "AUTHOR_INPUT_NEEDED: Define the role of blocking in this design, including an explicit no-block decision if appropriate."
+    },
+    {
+      "path": "design_parameters.comparison_family",
+      "question": "AUTHOR_INPUT_NEEDED: Define the intended comparison family and its identity, including an explicit no-comparison decision for a fit-only task."
+    },
+    {
+      "path": "design_parameters.response_role",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the positive continuous response represented by the prepared response column."
+    },
+    {
+      "path": "design_parameters.positive_response_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify upstream handling of zero or negative responses."
+    },
+    {
+      "path": "design_parameters.missing_data_policy",
+      "question": "AUTHOR_INPUT_NEEDED: Specify the upstream missing/nonfinite-data policy applicable to this input contract."
+    }
+  ]
+}

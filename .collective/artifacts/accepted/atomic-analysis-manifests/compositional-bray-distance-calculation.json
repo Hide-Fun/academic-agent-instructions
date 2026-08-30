@@ -1,0 +1,222 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "compositional-bray-distance-calculation",
+  "description": "Calculate Bray dissimilarity from a supplied composition matrix. Use after composition identity, sample grain and zero/missing-value admissibility are resolved.",
+  "display_name": "Calculate Bray dissimilarity from composition",
+  "short_description": "Calculate Bray dissimilarity from composition",
+  "default_prompt": "Use $compositional-bray-distance-calculation to calculate Bray dissimilarity from a supplied composition matrix.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Calculate Bray dissimilarity from a supplied composition matrix. Use after composition identity, sample grain and zero/missing-value admissibility are resolved.",
+      "input_contract_text": "Supply composition_matrix using the semantic roles listed below. Resolve all input_preconditions before execution; unimplemented input safety checks are obligations on the supplied data, not additional transformation steps.",
+      "steps": [
+        {
+          "id": "PREP-01",
+          "title": "Calculate Bray dissimilarity",
+          "input": "composition_matrix",
+          "operation": "Call vegdist with method bray. Do not add transformations, standardization or undocumented engine defaults.",
+          "output": "bray_distance",
+          "condition": "The stated input role is supplied and all referenced author decisions are resolved.",
+          "stop": "Pause before execution if a required role or referenced input precondition remains unresolved; this gate is not an additional source-implemented audit.",
+          "parameters": {
+            "function": "vegdist",
+            "method": "bray",
+            "applicability": {
+              "parameter_ref": "validation_parameters.input_preconditions.bray_distance_applicability"
+            },
+            "zero_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.zero_policy"
+            },
+            "missingness_precondition": {
+              "parameter_ref": "validation_parameters.input_preconditions.missing_value_policy"
+            }
+          }
+        }
+      ],
+      "output_contract_text": "Return bray_distance. Required fields are semantic roles; a null unique_key requires a separate identity decision and does not assert source-enforced uniqueness.",
+      "completion_text": "The ordered transformations produce the declared output roles; preserve explicit source warnings/failure branches. This specification remains execution-blocked wherever an applicable author decision is unresolved.",
+      "out_of_scope_text": "Inference, drawing, acquisition, persistence and environment setup are excluded. Do not add source-absent correction, deduplication or missing-value imputation.",
+      "author_input_needed_text": "Resolve each applicable structured question before execution. Confirm input admissibility independently where the source has no corresponding audit. Do not turn an unresolved policy into a default.",
+      "column_roles": {
+        "distance": "distance",
+        "feature_values": "feature_values",
+        "paired_sample_id": "paired_sample_id",
+        "sample_id": "sample_id"
+      },
+      "input_contract": {
+        "composition_matrix": {
+          "required_columns": [
+            "sample_id",
+            "feature_values"
+          ],
+          "unique_key": [
+            "sample_id"
+          ]
+        }
+      },
+      "output_contract": {
+        "bray_distance": {
+          "required_columns": [
+            "sample_id",
+            "paired_sample_id",
+            "distance"
+          ],
+          "unique_key": [
+            "sample_id",
+            "paired_sample_id"
+          ]
+        }
+      },
+      "validation_parameters": {
+        "input_preconditions": {
+          "composition_identity": null,
+          "sample_grain": null,
+          "feature_grain": null,
+          "nonnegative_value_policy": null,
+          "finite_value_policy": null,
+          "missing_value_policy": null,
+          "zero_policy": null,
+          "bray_distance_applicability": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "validation_parameters.input_preconditions.composition_identity",
+          "question": "AUTHOR_INPUT_NEEDED: What measured composition do the matrix values represent?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.sample_grain",
+          "question": "AUTHOR_INPUT_NEEDED: What observational unit does one matrix row represent?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.feature_grain",
+          "question": "AUTHOR_INPUT_NEEDED: What measured component does one matrix column represent?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.nonnegative_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What is the admissibility policy for negative composition values?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.finite_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What is the admissibility policy for nonfinite composition values?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What missingness policy applies before the source distance call?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.zero_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Are zero values and zero-total samples admissible for the intended Bray calculation?"
+        },
+        {
+          "path": "validation_parameters.input_preconditions.bray_distance_applicability",
+          "question": "AUTHOR_INPUT_NEEDED: Is Bray dissimilarity appropriate for the supplied composition?"
+        }
+      ]
+    },
+    "visualization": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns bray_distance from explicit data preparation; drawing is a separate downstream request.",
+      "scope": "This family returns bray_distance from explicit data preparation; drawing is a separate downstream request.",
+      "input_contract_text": "No drawing input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No drawing output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns bray_distance from explicit data preparation; drawing is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family returns bray_distance from explicit data preparation; statistical inference is a separate downstream request.",
+      "scope": "This family returns bray_distance from explicit data preparation; statistical inference is a separate downstream request.",
+      "input_contract_text": "No statistical inference input contract is defined in this preparation-only family.",
+      "steps": [],
+      "output_contract_text": "No statistical inference output is produced.",
+      "completion_text": "No operations are required for this nonapplicable module.",
+      "out_of_scope_text": "This family returns bray_distance from explicit data preparation; statistical inference is a separate downstream request.",
+      "author_input_needed_text": "No questions: this module is deliberately outside the callable scope.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "op-ec94ee68b286f0f5",
+      "canonical_step_ids": [
+        "PREP-01"
+      ],
+      "evidence_source_ids": [
+        "source-ca0f4b454f0e0af2"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-ca0f4b454f0e0af2",
+        "repository_id": "fatty_acid_of_mycoheterotrophs",
+        "repository_revision": "5fe628fe2734b3957617ac1529550da085e21de8",
+        "relative_path": "scripts/脂肪酸解析_論文用.R",
+        "content_sha256": "6d79c7392a16cbb53179794681ecbb0589da9e47ef79d1cbafb22d19cbb367bf",
+        "role": "implementation",
+        "evidence": "L555-555: Calculate Bray dissimilarity"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "compositional-bray-distance-calculation",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Calculate Bray dissimilarity from a supplied composition matrix.",
+          "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+        ],
+        "evidence_source_ids": [
+          "source-ca0f4b454f0e0af2"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "compositional-bray-distance-calculation",
+          "eligible_candidates": "[]"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-8b46979cdaaedd46",
+        "operation_ids": [
+          "op-ec94ee68b286f0f5"
+        ],
+        "evidence_source_ids": [
+          "source-ca0f4b454f0e0af2"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Apply to composition_matrix for Calculate Bray dissimilarity. These are complementary source stages in the declared order, not competing executions."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

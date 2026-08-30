@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv5-7c1a6d9df258c393",
+      "canonical_step_ids": [
+        "PREP-01",
+        "PREP-02",
+        "PREP-03",
+        "PREP-04"
+      ],
+      "evidence_source_ids": [
+        "source-b25d25b05813f3ec"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-b25d25b05813f3ec",
+      "repository_id": "compare_claident_results",
+      "repository_revision": "98c1e81d710cd3cd948defbb73e38d07360ee849",
+      "relative_path": "analysis.R",
+      "content_sha256": "8b5b1b630556c76182f4e612610e3699eb6c432d8432e3c3d0a2f29c51c38ca0",
+      "role": "implementation",
+      "evidence": "L36-38: Convert the first count table; Total the first count matrix; Convert the second count table; Total the second count matrix"
+    }
+  ],
+  "family_decisions": [
+    {
+      "candidate_family_id": "pipeline-count-total-comparison",
+      "decision": "create_new",
+      "existing_skill": null,
+      "matched_contracts": [],
+      "unmatched_contracts": [
+        "Calculate separate total counts for two supplied denoised count tables.",
+        "The complete current-skill pair audit found no matching callable intent for these input/output roles and ordered operations; shared data subject matter does not establish reuse."
+      ],
+      "evidence_source_ids": [
+        "source-b25d25b05813f3ec"
+      ],
+      "reuse_evidence": {
+        "audit": "existing-skill-reuse-audit-v11.tsv",
+        "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+        "family": "pipeline-count-total-comparison",
+        "eligible_candidates": "[]"
+      }
+    }
+  ],
+  "implementation_variants": [
+    {
+      "variant_id": "variant-1df1d4072c30a714",
+      "operation_ids": [
+        "opv5-7c1a6d9df258c393"
+      ],
+      "evidence_source_ids": [
+        "source-b25d25b05813f3ec"
+      ],
+      "compatibility": "compatible",
+      "applicability": "Apply to first_count_table, second_count_table for Convert the first count table, Total the first count matrix, Convert the second count table, Total the second count matrix. These are complementary source stages in the declared order, not competing executions."
+    }
+  ],
+  "parameter_conflicts": []
+}

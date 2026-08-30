@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "create_new_families": [
+    "amino-acid-isotope-direct-category-model-analysis",
+    "amplicon-type-feature-abundance-summary",
+    "annotated-fungal-otu-assembly",
+    "beta-binomial-mixed-count-model-analysis",
+    "binomial-count-role-preparation",
+    "binomial-denominator-count-preparation",
+    "binomial-zero-inflation-diagnostic-audit",
+    "bray-group-permutation-analysis",
+    "camera-event-interval-outlier-filtering",
+    "categorical-evidence-priority-aggregation",
+    "community-count-matrix-preparation",
+    "community-feature-label-normalization",
+    "community-gunifrac-distance-preparation",
+    "community-gunifrac-metadata-alignment",
+    "community-log-abundance-heatmap-visualization",
+    "community-pcoa-embedding-preparation",
+    "community-presence-absence-preparation",
+    "community-richness-extrema-audit",
+    "community-single-predictor-permanova-analysis",
+    "community-stratified-group-permanova-analysis",
+    "community-stratified-pairwise-permanova-analysis",
+    "compositional-bray-distance-calculation",
+    "compositional-clr-transformation",
+    "compositional-simper-analysis",
+    "count-response-reshape-preparation",
+    "demultiplexed-length-total-summary",
+    "direct-category-comparison-preparation",
+    "diversity-stratified-outgroup-sampling",
+    "dynamic-limit-isotope-delta-visualization",
+    "dynamic-limit-isotope-epsilon-visualization",
+    "embedding-coordinate-metadata-join",
+    "event-interval-timeline-visualization",
+    "factorial-cell-tukey-contrast-analysis",
+    "fixed-effect-binomial-count-model-analysis",
+    "fungal-eligibility-filtering",
+    "gamma-log-fixed-effect-model-analysis",
+    "gamma-log-random-intercept-model-analysis",
+    "grouped-binomial-trial-aggregation",
+    "grouped-rate-mean-sd-visualization",
+    "grouped-response-box-jitter-visualization",
+    "kingdom-abundance-summary",
+    "multiresponse-category-analysis-preparation",
+    "multiresponse-category-model-preparation",
+    "multiresponse-isotope-mixed-model-analysis",
+    "multiresponse-isotope-tukey-contrast-analysis",
+    "multivariate-dispersion-analysis",
+    "nested-random-intercept-binomial-count-model-analysis",
+    "nmds-group-hull-visualization",
+    "occurrence-coordinate-point-preparation",
+    "penalized-binomial-mixed-model-sensitivity-analysis",
+    "phylogeny-reference-record-preparation",
+    "pipeline-count-total-comparison",
+    "pipeline-structural-table-comparison",
+    "poisson-log-fixed-effect-model-analysis",
+    "poisson-mixed-count-model-analysis",
+    "pre-experimental-isotope-subset-preparation",
+    "prepared-backbone-rank-subsetting",
+    "prepared-umap-coordinate-visualization",
+    "random-intercept-binomial-count-model-analysis",
+    "rnaseq-pca-score-visualization",
+    "seasonal-isotope-delta-visualization",
+    "seasonal-isotope-epsilon-visualization",
+    "transition-scenario-sensitivity-heatmap",
+    "two-group-welch-audit",
+    "two-row-tagged-plot-composition",
+    "zero-inflated-binomial-mixed-model-analysis"
+  ],
+  "manifests": [
+    {
+      "family_id": "amino-acid-isotope-direct-category-model-analysis",
+      "manifest": "atomic-analysis-manifests/amino-acid-isotope-direct-category-model-analysis.json"
+    },
+    {
+      "family_id": "amplicon-type-feature-abundance-summary",
+      "manifest": "atomic-analysis-manifests/amplicon-type-feature-abundance-summary.json"
+    },
+    {
+      "family_id": "annotated-fungal-otu-assembly",
+      "manifest": "atomic-analysis-manifests/annotated-fungal-otu-assembly.json"
+    },
+    {
+      "family_id": "beta-binomial-mixed-count-model-analysis",
+      "manifest": "atomic-analysis-manifests/beta-binomial-mixed-count-model-analysis.json"
+    },
+    {
+      "family_id": "binomial-count-role-preparation",
+      "manifest": "atomic-analysis-manifests/binomial-count-role-preparation.json"
+    },
+    {
+      "family_id": "binomial-denominator-count-preparation",
+      "manifest": "atomic-analysis-manifests/binomial-denominator-count-preparation.json"
+    },
+    {
+      "family_id": "binomial-zero-inflation-diagnostic-audit",
+      "manifest": "atomic-analysis-manifests/binomial-zero-inflation-diagnostic-audit.json"
+    },
+    {
+      "family_id": "bray-group-permutation-analysis",
+      "manifest": "atomic-analysis-manifests/bray-group-permutation-analysis.json"
+    },
+    {
+      "family_id": "camera-event-interval-outlier-filtering",
+      "manifest": "atomic-analysis-manifests/camera-event-interval-outlier-filtering.json"
+    },
+    {
+      "family_id": "categorical-evidence-priority-aggregation",
+      "manifest": "atomic-analysis-manifests/categorical-evidence-priority-aggregation.json"
+    },
+    {
+      "family_id": "community-count-matrix-preparation",
+      "manifest": "atomic-analysis-manifests/community-count-matrix-preparation.json"
+    },
+    {
+      "family_id": "community-feature-label-normalization",
+      "manifest": "atomic-analysis-manifests/community-feature-label-normalization.json"
+    },
+    {
+      "family_id": "community-gunifrac-distance-preparation",
+      "manifest": "atomic-analysis-manifests/community-gunifrac-distance-preparation.json"
+    },
+    {
+      "family_id": "community-gunifrac-metadata-alignment",
+      "manifest": "atomic-analysis-manifests/community-gunifrac-metadata-alignment.json"
+    },
+    {
+      "family_id": "community-log-abundance-heatmap-visualization",
+      "manifest": "atomic-analysis-manifests/community-log-abundance-heatmap-visualization.json"
+    },
+    {
+      "family_id": "community-pcoa-embedding-preparation",
+      "manifest": "atomic-analysis-manifests/community-pcoa-embedding-preparation.json"
+    },
+    {
+      "family_id": "community-presence-absence-preparation",
+      "manifest": "atomic-analysis-manifests/community-presence-absence-preparation.json"
+    },
+    {
+      "family_id": "community-richness-extrema-audit",
+      "manifest": "atomic-analysis-manifests/community-richness-extrema-audit.json"
+    },
+    {
+      "family_id": "community-single-predictor-permanova-analysis",
+      "manifest": "atomic-analysis-manifests/community-single-predictor-permanova-analysis.json"
+    },
+    {
+      "family_id": "community-stratified-group-permanova-analysis",
+      "manifest": "atomic-analysis-manifests/community-stratified-group-permanova-analysis.json"
+    },
+    {
+      "family_id": "community-stratified-pairwise-permanova-analysis",
+      "manifest": "atomic-analysis-manifests/community-stratified-pairwise-permanova-analysis.json"
+    },
+    {
+      "family_id": "compositional-bray-distance-calculation",
+      "manifest": "atomic-analysis-manifests/compositional-bray-distance-calculation.json"
+    },
+    {
+      "family_id": "compositional-clr-transformation",
+      "manifest": "atomic-analysis-manifests/compositional-clr-transformation.json"
+    },
+    {
+      "family_id": "compositional-simper-analysis",
+      "manifest": "atomic-analysis-manifests/compositional-simper-analysis.json"
+    },
+    {
+      "family_id": "count-response-reshape-preparation",
+      "manifest": "atomic-analysis-manifests/count-response-reshape-preparation.json"
+    },
+    {
+      "family_id": "demultiplexed-length-total-summary",
+      "manifest": "atomic-analysis-manifests/demultiplexed-length-total-summary.json"
+    },
+    {
+      "family_id": "direct-category-comparison-preparation",
+      "manifest": "atomic-analysis-manifests/direct-category-comparison-preparation.json"
+    },
+    {
+      "family_id": "diversity-stratified-outgroup-sampling",
+      "manifest": "atomic-analysis-manifests/diversity-stratified-outgroup-sampling.json"
+    },
+    {
+      "family_id": "dynamic-limit-isotope-delta-visualization",
+      "manifest": "atomic-analysis-manifests/dynamic-limit-isotope-delta-visualization.json"
+    },
+    {
+      "family_id": "dynamic-limit-isotope-epsilon-visualization",
+      "manifest": "atomic-analysis-manifests/dynamic-limit-isotope-epsilon-visualization.json"
+    },
+    {
+      "family_id": "embedding-coordinate-metadata-join",
+      "manifest": "atomic-analysis-manifests/embedding-coordinate-metadata-join.json"
+    },
+    {
+      "family_id": "event-interval-timeline-visualization",
+      "manifest": "atomic-analysis-manifests/event-interval-timeline-visualization.json"
+    },
+    {
+      "family_id": "factorial-cell-tukey-contrast-analysis",
+      "manifest": "atomic-analysis-manifests/factorial-cell-tukey-contrast-analysis.json"
+    },
+    {
+      "family_id": "fixed-effect-binomial-count-model-analysis",
+      "manifest": "atomic-analysis-manifests/fixed-effect-binomial-count-model-analysis.json"
+    },
+    {
+      "family_id": "fungal-eligibility-filtering",
+      "manifest": "atomic-analysis-manifests/fungal-eligibility-filtering.json"
+    },
+    {
+      "family_id": "gamma-log-fixed-effect-model-analysis",
+      "manifest": "atomic-analysis-manifests/gamma-log-fixed-effect-model-analysis.json"
+    },
+    {
+      "family_id": "gamma-log-random-intercept-model-analysis",
+      "manifest": "atomic-analysis-manifests/gamma-log-random-intercept-model-analysis.json"
+    },
+    {
+      "family_id": "grouped-binomial-trial-aggregation",
+      "manifest": "atomic-analysis-manifests/grouped-binomial-trial-aggregation.json"
+    },
+    {
+      "family_id": "grouped-rate-mean-sd-visualization",
+      "manifest": "atomic-analysis-manifests/grouped-rate-mean-sd-visualization.json"
+    },
+    {
+      "family_id": "grouped-response-box-jitter-visualization",
+      "manifest": "atomic-analysis-manifests/grouped-response-box-jitter-visualization.json"
+    },
+    {
+      "family_id": "kingdom-abundance-summary",
+      "manifest": "atomic-analysis-manifests/kingdom-abundance-summary.json"
+    },
+    {
+      "family_id": "multiresponse-category-analysis-preparation",
+      "manifest": "atomic-analysis-manifests/multiresponse-category-analysis-preparation.json"
+    },
+    {
+      "family_id": "multiresponse-category-model-preparation",
+      "manifest": "atomic-analysis-manifests/multiresponse-category-model-preparation.json"
+    },
+    {
+      "family_id": "multiresponse-isotope-mixed-model-analysis",
+      "manifest": "atomic-analysis-manifests/multiresponse-isotope-mixed-model-analysis.json"
+    },
+    {
+      "family_id": "multiresponse-isotope-tukey-contrast-analysis",
+      "manifest": "atomic-analysis-manifests/multiresponse-isotope-tukey-contrast-analysis.json"
+    },
+    {
+      "family_id": "multivariate-dispersion-analysis",
+      "manifest": "atomic-analysis-manifests/multivariate-dispersion-analysis.json"
+    },
+    {
+      "family_id": "nested-random-intercept-binomial-count-model-analysis",
+      "manifest": "atomic-analysis-manifests/nested-random-intercept-binomial-count-model-analysis.json"
+    },
+    {
+      "family_id": "nmds-group-hull-visualization",
+      "manifest": "atomic-analysis-manifests/nmds-group-hull-visualization.json"
+    },
+    {
+      "family_id": "occurrence-coordinate-point-preparation",
+      "manifest": "atomic-analysis-manifests/occurrence-coordinate-point-preparation.json"
+    },
+    {
+      "family_id": "penalized-binomial-mixed-model-sensitivity-analysis",
+      "manifest": "atomic-analysis-manifests/penalized-binomial-mixed-model-sensitivity-analysis.json"
+    },
+    {
+      "family_id": "phylogeny-reference-record-preparation",
+      "manifest": "atomic-analysis-manifests/phylogeny-reference-record-preparation.json"
+    },
+    {
+      "family_id": "pipeline-count-total-comparison",
+      "manifest": "atomic-analysis-manifests/pipeline-count-total-comparison.json"
+    },
+    {
+      "family_id": "pipeline-structural-table-comparison",
+      "manifest": "atomic-analysis-manifests/pipeline-structural-table-comparison.json"
+    },
+    {
+      "family_id": "poisson-log-fixed-effect-model-analysis",
+      "manifest": "atomic-analysis-manifests/poisson-log-fixed-effect-model-analysis.json"
+    },
+    {
+      "family_id": "poisson-mixed-count-model-analysis",
+      "manifest": "atomic-analysis-manifests/poisson-mixed-count-model-analysis.json"
+    },
+    {
+      "family_id": "pre-experimental-isotope-subset-preparation",
+      "manifest": "atomic-analysis-manifests/pre-experimental-isotope-subset-preparation.json"
+    },
+    {
+      "family_id": "prepared-backbone-rank-subsetting",
+      "manifest": "atomic-analysis-manifests/prepared-backbone-rank-subsetting.json"
+    },
+    {
+      "family_id": "prepared-umap-coordinate-visualization",
+      "manifest": "atomic-analysis-manifests/prepared-umap-coordinate-visualization.json"
+    },
+    {
+      "family_id": "random-intercept-binomial-count-model-analysis",
+      "manifest": "atomic-analysis-manifests/random-intercept-binomial-count-model-analysis.json"
+    },
+    {
+      "family_id": "rnaseq-pca-score-visualization",
+      "manifest": "atomic-analysis-manifests/rnaseq-pca-score-visualization.json"
+    },
+    {
+      "family_id": "seasonal-isotope-delta-visualization",
+      "manifest": "atomic-analysis-manifests/seasonal-isotope-delta-visualization.json"
+    },
+    {
+      "family_id": "seasonal-isotope-epsilon-visualization",
+      "manifest": "atomic-analysis-manifests/seasonal-isotope-epsilon-visualization.json"
+    },
+    {
+      "family_id": "transition-scenario-sensitivity-heatmap",
+      "manifest": "atomic-analysis-manifests/transition-scenario-sensitivity-heatmap.json"
+    },
+    {
+      "family_id": "two-group-welch-audit",
+      "manifest": "atomic-analysis-manifests/two-group-welch-audit.json"
+    },
+    {
+      "family_id": "two-row-tagged-plot-composition",
+      "manifest": "atomic-analysis-manifests/two-row-tagged-plot-composition.json"
+    },
+    {
+      "family_id": "zero-inflated-binomial-mixed-model-analysis",
+      "manifest": "atomic-analysis-manifests/zero-inflated-binomial-mixed-model-analysis.json"
+    }
+  ]
+}

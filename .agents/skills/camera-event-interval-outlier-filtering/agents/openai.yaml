@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remove interval-tail event candidates"
+  short_description: "Remove interval-tail event candidates"
+  default_prompt: "Use $camera-event-interval-outlier-filtering to select the last event within each nested interval except the terminal interval of each series, then remove those candidates."

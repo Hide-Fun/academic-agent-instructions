@@ -1,0 +1,4 @@
+interface:
+  display_name: "Align a UniFrac distance with metadata"
+  short_description: "Align a UniFrac distance with metadata"
+  default_prompt: "Use $community-gunifrac-metadata-alignment to calculate generalized UniFrac at alpha 0.5 and reorder the selected distance to metadata sample order."

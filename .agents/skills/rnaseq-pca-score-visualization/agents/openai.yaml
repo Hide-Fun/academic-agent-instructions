@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draw supplied PCA scores and variance labels"
+  short_description: "Draw supplied PCA scores and variance labels"
+  default_prompt: "Use $rnaseq-pca-score-visualization to draw supplied PC1 and PC2 scores with semantic colour and shape roles."

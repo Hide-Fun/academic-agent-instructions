@@ -1,0 +1,369 @@
+{
+  "manifest_schema_version": "1.1",
+  "bindings": {
+    "catalog_sha256": "57b6a1d40e3fb8196c1af39bcdeea1473ce9f48bc615869d78ebc0a8fb93e3c4",
+    "operation_provenance_sha256": "51ebf74583857912f69d8526fcddcd3c6d280139293bcffca2a5823d3d1bba1f",
+    "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+    "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
+  },
+  "name": "transition-scenario-sensitivity-heatmap",
+  "description": "Draw prepared focal-category probabilities across ordered scenarios with supplied estimability labels. Use for sensitivity displays after probabilities, ordering and tile labels are already prepared.",
+  "display_name": "Draw a prepared scenario probability heatmap",
+  "short_description": "Draw a prepared scenario probability heatmap",
+  "default_prompt": "Use $transition-scenario-sensitivity-heatmap to draw prepared focal-category probabilities across ordered scenarios with supplied estimability labels.",
+  "modules": {
+    "preprocessing": {
+      "applicability": "out_of_scope",
+      "reason": "This family draws supplied prepared roles; data transformation is a separate upstream responsibility.",
+      "scope": "This family draws supplied prepared roles; data transformation is a separate upstream responsibility.",
+      "input_contract_text": "No data transformation input is consumed by this drawing-only module.",
+      "steps": [],
+      "output_contract_text": "No data transformation result is produced.",
+      "completion_text": "No steps are applicable.",
+      "out_of_scope_text": "This family draws supplied prepared roles; data transformation is a separate upstream responsibility.",
+      "author_input_needed_text": "No author decisions apply to this intentionally excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": []
+    },
+    "visualization": {
+      "applicability": "applicable",
+      "reason": null,
+      "scope": "Draw prepared focal-category probabilities across ordered scenarios with supplied estimability labels. Use for sensitivity displays after probabilities, ordering and tile labels are already prepared.",
+      "input_contract_text": "Supply scenario_probabilities. The input is already limited to one analysis; mixed project inputs must be separated upstream. Factors are already ordered, with scenario order reversed upstream. tile_label is already formatted by the source rule: two decimal places for estimable probability and NE otherwise. No factor construction, reversal, numeric formatting, probability calculation or estimability decision occurs here.",
+      "steps": [
+        {
+          "id": "VIZ-01",
+          "title": "Initialize scenario probability mapping",
+          "input": "scenario_probabilities",
+          "operation": "Map prepared focal_category, scenario and probability to x, y and fill.",
+          "output": "scenario_base",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "ggplot2::ggplot",
+            "arguments": {
+              "data": "scenario_probabilities",
+              "mapping": {
+                "x": "focal_category",
+                "y": "scenario",
+                "fill": "probability"
+              }
+            }
+          }
+        },
+        {
+          "id": "VIZ-02",
+          "title": "Draw bordered probability tiles",
+          "input": "scenario_base",
+          "operation": "Draw tiles with white borders of linewidth 0.3.",
+          "output": "probability_tiles",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "ggplot2::geom_tile",
+            "arguments": {
+              "color": "white",
+              "linewidth": 0.3
+            }
+          }
+        },
+        {
+          "id": "VIZ-03",
+          "title": "Draw prepared estimability labels",
+          "input": "probability_tiles",
+          "operation": "Draw supplied tile_label values with size 3.2 and explicit na.rm TRUE.",
+          "output": "labeled_probability_tiles",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "ggplot2::geom_text",
+            "arguments": {
+              "mapping": {
+                "label": "tile_label"
+              },
+              "size": 3.2,
+              "na.rm": true
+            }
+          }
+        },
+        {
+          "id": "VIZ-04",
+          "title": "Configure the probability fill scale",
+          "input": "labeled_probability_tiles",
+          "operation": "Use the source zero-to-one gradient with the explicit missing-value colour and supplied probability legend meaning.",
+          "output": "scaled_probability_plot",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "ggplot2::scale_fill_gradient",
+            "arguments": {
+              "name": {
+                "author_input_ref": "validation_parameters.author_decisions.legend_title"
+              },
+              "limits": [
+                0,
+                1
+              ],
+              "low": "#FFF7EC",
+              "high": "#7F0000",
+              "na.value": "grey85"
+            }
+          }
+        },
+        {
+          "id": "VIZ-05",
+          "title": "Attach scenario interpretation labels",
+          "input": "scaled_probability_plot",
+          "operation": "Use supplied axis labels, title and justified subtitle. Do not assert scientific comparability from a source-local subtitle.",
+          "output": "labeled_scenario_plot",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "ggplot2::labs",
+            "arguments": {
+              "x": {
+                "author_input_ref": "validation_parameters.author_decisions.x_label"
+              },
+              "y": {
+                "author_input_ref": "validation_parameters.author_decisions.y_label"
+              },
+              "title": {
+                "author_input_ref": "validation_parameters.author_decisions.title"
+              },
+              "subtitle": {
+                "author_input_ref": "validation_parameters.author_decisions.subtitle"
+              }
+            }
+          }
+        },
+        {
+          "id": "VIZ-06",
+          "title": "Apply the minimal probability theme",
+          "input": "labeled_scenario_plot",
+          "operation": "Apply theme_minimal with base size ten.",
+          "output": "minimal_scenario_plot",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "ggplot2::theme_minimal",
+            "arguments": {
+              "base_size": 10
+            }
+          }
+        },
+        {
+          "id": "VIZ-07",
+          "title": "Style scenario axes and title position",
+          "input": "minimal_scenario_plot",
+          "operation": "Remove the grid, rotate x labels by 30 degrees with right justification and position the title relative to the complete plot.",
+          "output": "scenario_heatmap",
+          "condition": "Required prepared data roles and applicable author decisions are resolved.",
+          "stop": "Pause if an applicable author decision, prepared-role requirement or finite-value admission policy is unresolved; these are input obligations, not source-implemented validation.",
+          "parameters": {
+            "function": "ggplot2::theme",
+            "arguments": {
+              "panel.grid": {
+                "function": "ggplot2::element_blank",
+                "arguments": {}
+              },
+              "axis.text.x": {
+                "function": "ggplot2::element_text",
+                "arguments": {
+                  "angle": 30,
+                  "hjust": 1
+                }
+              },
+              "plot.title.position": "plot"
+            }
+          }
+        }
+      ],
+      "output_contract_text": "Return one drawing object for the requested source-supported display. The data and scientific results are unchanged.",
+      "completion_text": "The selected layer sequence and explicit arguments match the specification. Check omissions, clipping and label collisions without silently modifying limits, nudges or label policy. Rendering itself was not executed during authoring.",
+      "out_of_scope_text": "Upstream category assignment, filtering, ordering, derived values, fitting, hypothesis tests, persistence and environment setup are excluded. Named drawing-helper internals are not expanded.",
+      "author_input_needed_text": "Resolve each applicable null decision before drawing. Input safety and semantic preparation are preconditions, not extra source-implemented audits. No unobserved package defaults may be supplied.",
+      "column_roles": {
+        "focal_category": "focal_category",
+        "probability": "probability",
+        "scenario": "scenario",
+        "tile_label": "tile_label"
+      },
+      "input_contract": {
+        "scenario_probabilities": {
+          "required_columns": [
+            "focal_category",
+            "scenario",
+            "probability",
+            "tile_label"
+          ],
+          "unique_key": null
+        }
+      },
+      "output_contract": {
+        "drawing_object": {
+          "required_columns": [],
+          "unique_key": [],
+          "type": "plot or composed drawing object"
+        }
+      },
+      "validation_parameters": {
+        "author_decisions": {
+          "input_role_mapping": null,
+          "missing_value_policy": null,
+          "display_order_policy": null,
+          "annotation_or_scale_policy": null,
+          "legend_title": null,
+          "x_label": null,
+          "y_label": null,
+          "title": null,
+          "subtitle": null,
+          "focal_order": null,
+          "scenario_order": null,
+          "estimability_policy": null
+        }
+      },
+      "author_input_needed": [
+        {
+          "path": "input_contract.scenario_probabilities.unique_key",
+          "question": "AUTHOR_INPUT_NEEDED: Which fields, if any, uniquely identify one supplied drawing record?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.input_role_mapping",
+          "question": "AUTHOR_INPUT_NEEDED: Which supplied columns provide the semantic drawing roles?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.missing_value_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What upstream policy establishes admissible missing or nonfinite drawing values?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.display_order_policy",
+          "question": "AUTHOR_INPUT_NEEDED: What display order is already encoded in the categorical aesthetics?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.annotation_or_scale_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Are the source-supported annotations and scales appropriate for these prepared data?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.legend_title",
+          "question": "AUTHOR_INPUT_NEEDED: Which event probability does the fill legend describe?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.x_label",
+          "question": "AUTHOR_INPUT_NEEDED: What semantic label describes the focal categories?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.y_label",
+          "question": "AUTHOR_INPUT_NEEDED: What semantic label describes the scenarios?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.title",
+          "question": "AUTHOR_INPUT_NEEDED: What title identifies the sensitivity question?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.subtitle",
+          "question": "AUTHOR_INPUT_NEEDED: What subtitle is supported by the actual scenario comparability assumptions?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.focal_order",
+          "question": "AUTHOR_INPUT_NEEDED: Which focal-category factor order must be supplied?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.scenario_order",
+          "question": "AUTHOR_INPUT_NEEDED: Which scenario order must be reversed upstream for the display?"
+        },
+        {
+          "path": "validation_parameters.author_decisions.estimability_policy",
+          "question": "AUTHOR_INPUT_NEEDED: Which upstream criterion determines whether a tile is estimable?"
+        }
+      ]
+    },
+    "statistics": {
+      "applicability": "out_of_scope",
+      "reason": "This family draws supplied prepared roles; statistical inference is a separate upstream responsibility.",
+      "scope": "This family draws supplied prepared roles; statistical inference is a separate upstream responsibility.",
+      "input_contract_text": "No statistical inference input is consumed by this drawing-only module.",
+      "steps": [],
+      "output_contract_text": "No statistical inference result is produced.",
+      "completion_text": "No steps are applicable.",
+      "out_of_scope_text": "This family draws supplied prepared roles; statistical inference is a separate upstream responsibility.",
+      "author_input_needed_text": "No author decisions apply to this intentionally excluded module.",
+      "column_roles": {},
+      "input_contract": {},
+      "output_contract": {},
+      "validation_parameters": {},
+      "author_input_needed": [],
+      "execution_readiness": {
+        "status": "not_applicable",
+        "blocked_by": []
+      },
+      "design_parameters": {}
+    }
+  },
+  "operation_step_coverage": [
+    {
+      "operation_id": "opv4-977c6106c44b57f7",
+      "canonical_step_ids": [
+        "VIZ-01",
+        "VIZ-02",
+        "VIZ-03",
+        "VIZ-04",
+        "VIZ-05",
+        "VIZ-06",
+        "VIZ-07"
+      ],
+      "evidence_source_ids": [
+        "source-824b07fec176ff5e"
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "source-824b07fec176ff5e",
+        "repository_id": "mycoheterotrophy_in_calypsoinae",
+        "repository_revision": "4c3fc46ccfaae8cdcff159d267003dfc601e9c51",
+        "relative_path": "scripts/07_asr_transition_model_sensitivity.R",
+        "content_sha256": "215b339ea77414ffc73b33a4bb2991f89bc511ee429a17a11ffce72afc36ca3a",
+        "role": "implementation",
+        "evidence": "L179-204: Initialize scenario probability mapping; Draw bordered probability tiles; Draw prepared estimability labels; Configure the probability fill scale; Attach scenario interpretation labels; Apply the minimal probability theme; Style scenario axes and title position"
+      }
+    ],
+    "family_decisions": [
+      {
+        "candidate_family_id": "transition-scenario-sensitivity-heatmap",
+        "decision": "create_new",
+        "existing_skill": null,
+        "matched_contracts": [],
+        "unmatched_contracts": [
+          "Draw prepared focal-category probabilities across ordered scenarios with supplied estimability labels.",
+          "The current pair audit found no matching callable intent with these prepared input roles, ordered drawing grammar and output meaning."
+        ],
+        "evidence_source_ids": [
+          "source-824b07fec176ff5e"
+        ],
+        "reuse_evidence": {
+          "audit": "existing-skill-reuse-audit-v11.tsv",
+          "pair_matrix": "existing-skill-reuse-pair-matrix-v11.tsv",
+          "family": "transition-scenario-sensitivity-heatmap"
+        }
+      }
+    ],
+    "implementation_variants": [
+      {
+        "variant_id": "variant-802146f28a404a38",
+        "operation_ids": [
+          "opv4-977c6106c44b57f7"
+        ],
+        "evidence_source_ids": [
+          "source-824b07fec176ff5e"
+        ],
+        "compatibility": "compatible",
+        "applicability": "Use the ordered drawing grammar on scenario_probabilities once the applicable author decisions are supplied."
+      }
+    ],
+    "parameter_conflicts": []
+  }
+}

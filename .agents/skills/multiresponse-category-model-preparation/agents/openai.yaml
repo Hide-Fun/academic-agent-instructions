@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare category-by-response input bundles"
+  short_description: "Prepare category-by-response input bundles"
+  default_prompt: "Use $multiresponse-category-model-preparation to declare category roles, audit block diversity and construct response-by-category input bundles."
