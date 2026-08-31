@@ -8,6 +8,7 @@
 | --- | --- |
 | 対象 | GitHub hostとowner/repo。複数repoならそれぞれの用途と操作範囲 |
 | 作業環境 | 各環境のcheckout、実行ツール、読み取り可能な入力、書き込み可能な出力先 |
+| Git同期 | 作業前にpullするremote・branchと、作業後にpushするremote・branchの範囲 |
 | 認証 | 各環境で用意した認証。token・秘密鍵はIssueやGitに保存せず、相互に共有しない |
 | agent識別名 | コメントで使う公開可能な環境・agentの識別名 |
 | ラベル | `in-progress` は作業中、`memo` は結果メモなどの作業対象外。初回に人間が作成するか、agentへ作成を許可する |
@@ -23,11 +24,14 @@
 | 操作 | 確定する範囲 |
 | --- | --- |
 | 読み取り | Issue・コメント・コード・commit・PRの取得、fetch |
+| 作業前同期 | 指定remote・branchからのpullとcheckout更新。既定はfast-forwardのみ |
 | 自律選択 | 候補の範囲、開発・研究の目的、優先度がある場合の扱い |
 | Issue更新 | コメント投稿、関連Issue作成、ラベル付与・解除、close・reopen、必要ならラベル作成 |
 | ローカル作業 | 対象内の編集、scripts実行、検証、成果物作成、branch・worktree作成、commit |
 | 共有 | 通常pushを許可するrepoとbranchの範囲、共有してよい成果物 |
 | PR・統合 | PRを使うか、作成・更新・mergeの許可、mainへの直接pushの可否と条件 |
+
+作業前のpull、変更作業後のcommit・通常pushを一連の必須操作として承認範囲へ含める。fetchはpullによるcheckout更新の代わりにならない。pushの許可や共有先が未確定なら、変更作業を開始しない。Git管理対象に変更がない場合は空commitを作らない。
 
 指定範囲外への公開、force push、履歴改変、元データの削除・上書き、repo設定・認証・実行権限の変更、予算を超える有料計算は、通常の承認に含めない。必要なら対象と操作を別途明示して承認を得る。Issueコメントによってこの範囲を拡大しない。
 
@@ -81,8 +85,11 @@ agent識別名は［公開用識別名］とする。
 Issueの読み取り、コメント投稿、関連Issue作成、既存in-progressラベルの
 付与・解除、新規の結果メモIssueへのmemo付与、作業対象Issueが解決した場合の
 close・必要なreopenを許可する。memo付きIssueは参照のみとし、自動closeしない。
+作業前に［同期元remote・branch］から指定checkoutへpullすること、
 指定作業場所での編集・実行・検証・branch作成・commit、および
-［許可する作業ブランチの範囲］への通常pushを許可する。
+［push先remote・許可する作業ブランチの範囲］への通常pushを許可する。
+各タスクで作業前のpull、変更作業後の検証・commit・pushを必須とする。
+変更がない場合は空commitを作らない。同期・共有に失敗した作業を完了扱いにしない。
 PRは［使用の有無と許可する操作］、mainへの直接pushとmergeは［可否・条件］。
 
 入力は［アクセスしてよいデータ］、出力は［保存先］。
