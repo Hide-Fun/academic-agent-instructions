@@ -3,6 +3,7 @@
 
 # Local installation and test artifacts.
 .install-stage/
+/tmp/
 *.tmp
 
 # BEGIN collective-orchestrator managed ignores
