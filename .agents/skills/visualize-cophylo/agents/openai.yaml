@@ -1,0 +1,4 @@
+interface:
+  display_name: "系統樹と二部ネットワークの可視化"
+  short_description: "ggbipartiteで枝長・ラベル・余白を保って系統樹と二部ネットワークを作図する"
+  default_prompt: "$visualize-cophylo を使って、相互作用行列と系統樹からラベル・余白・枝長尺度を確認した可視化を作成してください。"
