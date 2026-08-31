@@ -24,7 +24,7 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 完了後はagentが `need_final_check` を付け、ユーザーが成果を確認して `pass_check` を付けるまでopenのまま待ちます。次回巡回で最終承認済みIssueを閉じ、`need_final_check` を外して `pass_check` を記録として残します。agentは `pass_check` を付けず、確認待ち・確認済みIssueを再取得しません。ユーザーの有効な `pass_check` があれば `memo`・`manual-check` 付きでもcloseできますが、新たな作業の許可にはなりません。
 
-初回の対話起動では対象repo・操作・探索範囲・予算を提示して承認を求め、以後は有効な継続承認の範囲内で実行します。承認のない無人実行は変更せず終了します。[権限と起動の設定例](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) を人間が確定して使い、GitHub認証やスケジューラーの導入、権限拡大はskillの作業サイクルに含めません。変更案の人間確認は、操作権限や予算の拡大とは別です。
+ユーザーの自律作業の依頼を、通常のpull・worktree作成・入力取得・作業・検証・commit・作業branchへのpush・Issue更新までの一連の依頼として扱います。初回承認や継続承認書、操作ごとの再承認は不要です。前回がIssue作成のみでも、今回実作業を依頼されていれば再承認待ちに戻しません。今回の明示的な制限と、影響の大きい変更・最終確認の手順は維持します。[セットアップと自律実行の設定例](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) は任意の設定整理に使います。認証・定期起動の導入や実際のアクセス制御は別に扱い、OS・sandboxの権限制約を回避しません。
 
 `collective-manuscript-writing` は、`collective-orchestrator` を実行基盤とする論文執筆・推敲Skillです。文献調査3件、独立レビュー3件、文体評価1件を既定とし、初稿作成・編集にはhighの思考強度を使います。モデル、思考強度、評価件数、反復上限はJSON manifestで設定します。Python標準ライブラリのヘルパーが入力版、採択票、修正範囲、再検討履歴、停止状態を検査します。モデル呼出し自体はCodexが担当し、科学的な正しさや文章品質を多数決・構造検査だけで保証しません。
 
