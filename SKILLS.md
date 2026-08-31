@@ -20,7 +20,9 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 `github-issue-collaboration` は、固定担当や厳密なロックを設けず、共有Issueから1回につき原則1件を自律的に進めます。作業前のpullと、変更作業後の検証・commit・pushを必須とします。候補がない回はrepo全体を読み取りで調査し、既存Issueとの重複を確認して根拠のある課題を提案・作成します。探索の回は提案・作成までとし、既定の新規Issue上限は1件です。
 
-`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。研究の対象・方法・結論、共有仕様、原本の保全、権限・公開・共有環境、資源上限に影響する変更は人間へ確認します。`memo`・`manual-check` 付きIssueを取得・自動closeせず、agentは `manual-check` を解除しません。人間の承認コメントとラベル解除を確認してから、承認範囲内の作業を進めます。
+`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。研究の対象・方法・結論、共有仕様、原本の保全、権限・公開・共有環境、資源上限に影響する変更は人間へ確認します。`memo`・`manual-check` 付きIssueを作業として取得せず、agentは `manual-check` を解除しません。人間の承認コメントとラベル解除を確認してから、承認範囲内の作業を進めます。
+
+完了後はagentが `need_final_check` を付け、ユーザーが成果を確認して `pass_check` を付けるまでopenのまま待ちます。次回巡回で最終承認済みIssueを閉じ、`need_final_check` を外して `pass_check` を記録として残します。agentは `pass_check` を付けず、確認待ち・確認済みIssueを再取得しません。ユーザーの有効な `pass_check` があれば `memo`・`manual-check` 付きでもcloseできますが、新たな作業の許可にはなりません。
 
 初回の対話起動では対象repo・操作・探索範囲・予算を提示して承認を求め、以後は有効な継続承認の範囲内で実行します。承認のない無人実行は変更せず終了します。[権限と起動の設定例](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) を人間が確定して使い、GitHub認証やスケジューラーの導入、権限拡大はskillの作業サイクルに含めません。変更案の人間確認は、操作権限や予算の拡大とは別です。
 

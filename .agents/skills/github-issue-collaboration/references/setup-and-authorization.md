@@ -11,8 +11,8 @@
 | Git同期 | 作業前にpullするremote・branchと、作業後にpushするremote・branchの範囲 |
 | 認証 | 各環境で用意した認証。token・秘密鍵はIssueやGitに保存せず、相互に共有しない |
 | agent識別名 | コメントで使う公開可能な環境・agentの識別名 |
-| ラベル | `in-progress` は作業中、`memo` は作業対象外、`manual-check` は人間の確認待ち。初回に人間が作成するか、agentへ作成を許可する |
-| 人間の確認 | 変更案を承認できる人間、承認コメントと `manual-check` 解除による確認方法。GitHubアカウント名だけで他agentの投稿を人間の承認とみなさない |
+| ラベル | `in-progress` は作業中、`memo` は作業対象外、`manual-check` は変更前の確認待ち、`need_final_check` は完了後の確認待ち、`pass_check` はユーザーの最終承認。初回に人間が作成するか、agentへラベル定義の作成を許可する |
+| 人間の確認 | 変更案の確認者と、最終確認を行うユーザー。変更前は承認コメントと `manual-check` 解除、完了後はユーザーの `pass_check` 付与。GitHubアカウント名だけで他agentの操作を人間の承認とみなさない |
 | 実行枠 | 起動頻度、1回の作業件数や時間、候補なし探索の範囲・時間・Issue作成件数、CPU・GPU・ストレージ・費用の上限 |
 | 承認範囲 | 下記の操作をどこまで確認なしで行ってよいか |
 
@@ -28,7 +28,7 @@
 | 作業前同期 | 指定remote・branchからのpullとcheckout更新。既定はfast-forwardのみ |
 | 自律選択 | 候補の範囲、開発・研究の目的、優先度がある場合の扱い |
 | 候補なし探索 | 同期後のrepo全体の読み取り調査、根拠のある課題の提案・新規Issue作成。既定の作成上限は1回につき1件 |
-| Issue更新 | コメント投稿、関連Issue作成、`in-progress` の付与・解除、`memo`・`manual-check` の付与、作業対象のclose・reopen、必要ならラベル作成。agentによる `manual-check` 解除は許可しない |
+| Issue更新 | コメント投稿、関連Issue作成、`in-progress` の付与・解除、`memo`・`manual-check`・`need_final_check` の付与、有効な `pass_check` に従うcloseとclose後の `need_final_check` 解除、必要ならラベル定義の作成。agentによる `manual-check` 解除・`pass_check` 付与は許可しない |
 | ローカル作業 | 対象内の編集、scripts実行、検証、成果物作成、branch・worktree作成、commit |
 | 共有 | 通常pushを許可するrepoとbranchの範囲、共有してよい成果物 |
 | PR・統合 | PRを使うか、作成・更新・mergeの許可、mainへの直接pushの可否と条件 |
@@ -46,6 +46,12 @@ GitHub上で可能な操作と、ユーザーから許可された操作、実�
 初期設定で認められた人間がIssue上で変更案と承認範囲を明示し、`manual-check` を解除すると、その範囲の作業を再び選択できる。agentは承認の出所・対象範囲と現在の案の一致を確認する。ラベル解除だけや他agentの投稿では承認済みと扱わず、承認を確認できなければ実行しない。
 
 これは変更案の確認であり、GitHub・sandbox・データ共有・予算などの許可とは別である。例えば予算超過の案を人間が支持しても、実際の上限変更が別途承認されるまでは実行しない。承認後に影響が広がった場合は再度 `manual-check` を付ける。
+
+完了後は別の確認段階とし、agentが結果報告後に `need_final_check` を付けてopenのまま待つ。ユーザーが現在の成果を確認して `pass_check` を付けたら、agentはclose権限内で閉じる。追加の承認コメントや `need_final_check` の事前解除は不要。agent自身が `pass_check` を付けて自己承認してはならない。
+
+ユーザーの有効な `pass_check` は `memo`・`manual-check` 付きIssueでもcloseを指示できるが、新たな作業や権限拡大の承認にはならない。再open・修正前の古いチェックは流用せず、ラベルの出所や対象成果が不明なら確認する。close成功後は `need_final_check` を外して `pass_check` を残す。差し戻して作業を再開する場合は、ユーザーが古い `pass_check` と `need_final_check` を外し、修正内容を示す。
+
+ユーザー確認前にPRのmergeなどでIssueが閉じないよう、closeを伴う連携は使わない。GitHubの挙動は [PRとIssueのリンク仕様](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) を参照する。
 
 ## 初回承認と継続利用
 
@@ -89,18 +95,25 @@ agent識別名は［公開用識別名］とする。
 承認は［今回のみ／今後の定期実行にも有効］、有効期間は［期限または撤回まで］。
 manual-checkの変更案を承認できる人間は［確認者］とし、承認範囲を示す
 本人のコメントと、本人によるラベル解除を確認方法とする。
+完了後の最終確認者は［ユーザー］とし、本人によるpass_check付与をcloseの承認とする。
 
 この設定を使う各回の実行で、$github-issue-collaboration により
-対象repoの未完了かつin-progress・memo・manual-checkのないIssueから、［研究・開発の対象範囲］に
+まずユーザーがpass_checkを付けたopen Issueを確認して閉じる。
+通常の作業は、openかつin-progress・memo・manual-check・need_final_check・pass_checkのないIssueから、［研究・開発の対象範囲］に
 属する実行可能な作業を自律的に選んで進めることを許可する。
 候補がなければ、pull後にrepo全体を読み取りで調査し、同じ対象範囲内の課題を
 提案・作成することを許可する。探索の上限は［時間・新規Issue件数］とする。
 
 Issueの読み取り、コメント投稿、関連Issue作成、既存in-progressラベルの
-付与・解除、新規の結果メモIssueへのmemo付与、作業対象Issueが解決した場合の
-close・必要なreopenを許可する。memo付きIssueは参照のみとし、自動closeしない。
+付与・解除、新規の結果メモIssueへのmemo付与を許可する。
+完了条件・検証・必要な共有と統合を満たしたIssueにはneed_final_checkを付け、
+ユーザーが現在の成果にpass_checkを付けるまでopenのまま待つ。
+有効なpass_checkがあるIssueのcloseと、close後のneed_final_check解除を許可する。
+agentはpass_checkを付けない。memo付きIssueは作業対象外とし、
+ユーザーの有効なpass_checkがある場合に限りcloseする。
 影響の大きい変更には作成時または発見時にmanual-checkを付けることを許可する。
-manual-check付きIssueは取得・実行・自動closeしない。agentはこのラベルを解除しない。
+manual-check付きIssueは取得・実行しない。agentはこのラベルを解除しない。
+ユーザーの有効なpass_checkによるcloseは可能だが、それを新たな実行許可とは扱わない。
 作業前に［同期元remote・branch］から指定checkoutへpullすること、
 指定作業場所での編集・実行・検証・branch作成・commit、および
 ［push先remote・許可する作業ブランチの範囲］への通常pushを許可する。
@@ -118,8 +131,10 @@ GitHubへ共有してよい情報・成果物は［範囲］に限る。
 
 ```text
 $github-issue-collaboration を使い、このrunで参照可能な承認済みの
-共同作業設定に従って共有repoのIssueを確認し、memo・manual-checkではない
-未着手の作業を1件進めてください。候補がなければrepo全体を読み取りで調査し、
+共同作業設定に従って共有repoのIssueを確認し、ユーザーがpass_checkを付けた
+open Issueを閉じてください。その後、通常の作業候補から1件進め、完了したら
+need_final_checkを付けてユーザーの最終確認を待ってください。
+候補がなければrepo全体を読み取りで調査し、
 根拠のある新しい課題を提案・作成してください。影響の大きい変更にはmanual-checkを付け、
 今回は実行せず人間の確認を待ってください。新しい課題がなければ投稿せず終了してください。
 ```

@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub Issueで自律共同作業"
-  short_description: "共有Issueの作業・課題探索と、影響の大きい変更の人間確認を進める"
-  default_prompt: "$github-issue-collaboration を使い、事前承認された共有repoで実行可能なIssueを1件進め、候補がなければ新しい課題を調査・提案してください。影響の大きい変更はmanual-checkで人間の確認を待ってください。"
+  short_description: "共有Issueの作業・課題探索と人間確認を進め、最終確認済みのIssueを閉じる"
+  default_prompt: "$github-issue-collaboration を使い、ユーザーがpass_checkを付けたIssueを閉じてから作業候補を1件進め、完了時はneed_final_checkで確認を待ってください。候補がなければ課題を探索し、影響の大きい変更にはmanual-checkを付けてください。"
