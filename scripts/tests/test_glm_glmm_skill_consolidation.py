@@ -69,7 +69,10 @@ class GlmGlmmConsolidationTests(unittest.TestCase):
         self.assertTrue((REPLACEMENT / "SKILL.md").is_file())
         self.assertTrue(any((REPLACEMENT / "scripts").glob("*.R")))
         self.assertTrue((SKILLS / "isotope-statistical-processing/SKILL.md").is_file())
-        self.assertEqual(len(list(SKILLS.glob("*/SKILL.md"))), 74)
+        discovered = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
+        active = read_json(ROOT / "scripts/atomic-analysis-active-index.json")
+        self.assertTrue({row["family_id"] for row in active["families"]} <= discovered)
+        self.assertFalse(discovered & (RETIRED | EARLIER_RETIREMENTS))
 
     def test_migration_preserves_full_provenance_and_input_hashes(self) -> None:
         migration = read_json(REPLACEMENT / "references/migration-provenance.json")
