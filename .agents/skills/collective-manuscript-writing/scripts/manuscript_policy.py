@@ -127,8 +127,8 @@ def complete_reports(reports, expected, input_hash):
     return result
 
 
-def decide(round_data, manuscript, evidence, reports, groups, additional=None, facts=None, history=()):
-    """Count original independent findings; matching cannot manufacture votes."""
+def prepare_candidates(round_data, manuscript, evidence, reports, groups, history=(), resolution=None):
+    """Preserve related findings without equating their quotations or remedies."""
     expected = round_data["slots"]
     main_ids = expected["review_manuscript"]
     style_ids = expected["assess_prose_flow"]
@@ -146,10 +146,19 @@ def decide(round_data, manuscript, evidence, reports, groups, additional=None, f
             require(manuscript.count(finding["target"]) == 1, "Target must identify one exact manuscript span")
             refs = finding.get("evidence_ids", [])
             require(isinstance(refs, list) and all(ref in evidence for ref in refs), "Unknown evidence ID")
+            if "proposed_change" in finding:
+                require(isinstance(finding["proposed_change"], str) and finding["proposed_change"].strip(),
+                        "proposed_change must be nonempty text when supplied")
             findings[key] = finding
     require(isinstance(groups, list), "groups must be a list")
+    policies = {}
+    request_hash = digest({"input_hash": round_data["input_hash"], "reports": reports, "groups": groups})
+    if resolution is not None:
+        original = prepare_candidates(round_data, manuscript, evidence, reports, groups, history)
+        groups, policies = resolved_groups(original, groups, resolution)
     used, issue_ids, candidates = set(), set(), []
     for group in groups:
+        keys(group, {"issue_id", "members", "problem", "ambiguity"}, "finding group")
         issue_id = identifier(group.get("issue_id"))
         require(issue_id not in issue_ids, "Duplicate issue ID")
         issue_ids.add(issue_id)
@@ -159,23 +168,130 @@ def decide(round_data, manuscript, evidence, reports, groups, additional=None, f
         used.update(members)
         items = [findings[pair] for pair in members]
         first = items[0]
-        require(all((f["kind"], f["criterion"], f["target"]) ==
-                    (first["kind"], first["criterion"], first["target"]) for f in items),
-                "Cannot combine different kinds, criteria or targets into one vote")
+        targets = sorted({f["target"] for f in items})
+        kinds = sorted({f["kind"] for f in items})
+        criteria = sorted({f["criterion"] for f in items})
+        proposals = sorted({f["proposed_change"] for f in items if f.get("proposed_change")})
+        reasons = []
+        for values, label in ((targets, "different quoted spans"), (kinds, "different finding kinds"),
+                              (criteria, "different review criteria"), (proposals, "different proposed changes")):
+            if len(values) > 1:
+                reasons.append(label)
+        for field in ("problem", "ambiguity"):
+            if field in group:
+                require(isinstance(group[field], str) and group[field].strip(), f"Empty group {field}")
+        if group.get("ambiguity"):
+            reasons.append(group["ambiguity"])
         refs = sorted({ref for f in items for ref in f.get("evidence_ids", [])})
-        context = digest({"target": first["target"], "evidence": {r: evidence[r] for r in refs}})
+        # Keep old single-target histories readable; multiple quotes are order-independent.
+        scope = {"target": targets[0]} if len(targets) == 1 else {"targets": targets}
+        context = digest({**scope, "evidence": {r: evidence[r] for r in refs}})
         old = [h for h in history if h["issue_id"] == issue_id]
         # Even changed model settings or unrelated prose do not reopen an issue.
         blocked = any(h["context_hash"] == context for h in old)
-        candidates.append({"issue_id": issue_id, "kind": first["kind"], "criterion": first["criterion"],
-                           "target": first["target"], "problem": first["problem"], "evidence_ids": refs,
+        policy = policies.get(issue_id)
+        if policy and policy["action"] != "defer":
+            require(len(kinds) == 1, "Split factual and editorial findings; user agreement cannot replace source checks")
+            validate_targets(manuscript, policy["edit_targets"])
+        status = ("HISTORY_BLOCKED" if blocked else "USER_DEFERRED" if policy and policy["action"] == "defer"
+                  else "NEEDS_USER_DECISION" if reasons and not policy else "CANDIDATE")
+        candidate = {"issue_id": issue_id, "kind": kinds[0] if len(kinds) == 1 else "mixed",
+                           "criterion": criteria[0] if len(criteria) == 1 else "mixed", "criteria": criteria,
+                           "targets": targets, "problem": group.get("problem", first["problem"]), "evidence_ids": refs,
                            "context_hash": context, "history_blocked": blocked,
                            "members": [list(p) for p in members],
+                           "original_findings": [{"operation_id": p[0], "finding": copy.deepcopy(findings[p])} for p in members],
+                           "ambiguity_reasons": reasons, "status": status,
                            "main_support": len({p[0] for p in members if p[0] in main_ids}),
-                           "source": "main" if any(p[0] in main_ids for p in members) else "style"})
+                           "source": "main" if any(p[0] in main_ids for p in members) else "style"}
+        candidate["edit_targets"] = (policy["edit_targets"] if policy and policy["action"] != "defer"
+                                     else targets if len(targets) == 1 and not reasons else [])
+        if len(candidate["edit_targets"]) == 1:
+            candidate["target"] = candidate["edit_targets"][0]  # Legacy single-patch readers.
+        if policy:
+            candidate["user_policy"] = copy.deepcopy(policy)
+        if blocked:
+            prior = next(h for h in reversed(old) if h["context_hash"] == context)
+            prior_policy = prior.get("user_policy", prior.get("prior_user_policy"))
+            if prior_policy:
+                candidate["prior_user_policy"] = copy.deepcopy(prior_policy)
+        candidates.append(candidate)
     require(used == set(findings), "Every original finding must appear in exactly one group")
+    return {"schema_version": 1, "input_hash": round_data["input_hash"], "request_hash": request_hash,
+            "issues": candidates,
+            "needs_user_decision": [c["issue_id"] for c in candidates if c["status"] == "NEEDS_USER_DECISION"]}
+
+
+def validate_targets(manuscript, targets):
+    require(isinstance(targets, list) and targets and
+            all(isinstance(t, str) and t.strip() and manuscript.count(t) == 1 for t in targets),
+            "Confirmed edit targets must be nonempty, unique exact manuscript spans")
+    intervals = sorted((manuscript.index(t), manuscript.index(t) + len(t)) for t in targets)
+    require(all(a[1] <= b[0] for a, b in zip(intervals, intervals[1:])),
+            "Confirmed edit targets must not overlap")
+
+
+def resolved_groups(prepared, groups, resolution):
+    """A recorded user decision partitions originals; it never creates a ballot."""
+    require(resolution.get("input_hash") == prepared["input_hash"] and
+            resolution.get("request_hash") == prepared["request_hash"], "Confirmation targets another request or input")
+    confirmation = resolution.get("confirmation", {})
+    require(confirmation.get("confirmed") is True, "Wait for the user's explicit confirmation")
+    for field in ("user_response", "source_ref"):
+        require(isinstance(confirmation.get(field), str) and confirmation[field].strip(),
+                f"Confirmation needs the actual user's {field}")
+    answers = resolution.get("resolutions")
+    require(isinstance(answers, list), "resolutions must be a list")
+    ids = [a.get("issue_id") for a in answers]
+    require(len(ids) == len(set(ids)) and set(ids) == set(prepared["needs_user_decision"]),
+            "Confirm every pending issue exactly once, and no other issues")
+    indexed = {a["issue_id"]: a for a in answers}
+    output, policies = [], {}
+    for group in groups:
+        key = group["issue_id"]
+        if key not in indexed:
+            output.append(group)
+            continue
+        answer = indexed[key]
+        keys(answer, {"issue_id", "action", "reason", "groups"}, "resolution")
+        action = answer.get("action")
+        require(action in {"merge", "split", "defer"}, "Choose merge, split or defer")
+        require(isinstance(answer.get("reason"), str) and answer["reason"].strip(), "Record the chosen policy reason")
+        if action == "defer":
+            require(not answer.get("groups"), "Deferred issues cannot contain edit groups")
+            output.append(group)
+            policies[key] = {"action": action, "reason": answer["reason"]}
+            continue
+        children = answer.get("groups", [])
+        require(isinstance(children, list) and (len(children) == 1 if action == "merge" else len(children) >= 2),
+                "Merge needs one group; split needs at least two")
+        require(action != "merge" or children[0].get("issue_id") == key, "A merged issue keeps its stable ID")
+        original_members = {tuple(p) for p in group["members"]}
+        partition = []
+        for child in children:
+            keys(child, {"issue_id", "members", "problem", "edit_targets", "edit_instruction"}, "confirmed group")
+            child_id = identifier(child.get("issue_id"))
+            require(child_id not in policies, "Duplicate confirmed issue ID")
+            for field in ("problem", "edit_instruction"):
+                require(isinstance(child.get(field), str) and child[field].strip(), f"Confirmed group needs {field}")
+            partition += [tuple(p) for p in child.get("members", [])]
+            output.append({f: child[f] for f in ("issue_id", "members", "problem")})
+            policies[child_id] = {"action": action, "parent_issue_id": key, "reason": answer["reason"],
+                                  "edit_targets": child.get("edit_targets"), "edit_instruction": child["edit_instruction"]}
+        require(len(partition) == len(set(partition)) and set(partition) == original_members,
+                "User resolution must partition the original members without adding, dropping or reusing findings")
+    return output, policies
+
+
+def decide(round_data, manuscript, evidence, reports, groups, additional=None, facts=None, history=(), resolution=None):
+    """Count support for the confirmed problem, never votes for a particular remedy."""
+    prepared = prepare_candidates(round_data, manuscript, evidence, reports, groups, history, resolution)
+    require(not prepared["needs_user_decision"], "Use grilling and confirm the pending issues before voting")
+    candidates = prepared["issues"]
+    expected = round_data["slots"]
+    main_ids = expected["review_manuscript"]
     extra_candidates = {c["issue_id"] for c in candidates if c["source"] == "style"
-                        and c["kind"] == "editorial" and not c["history_blocked"]}
+                        and c["kind"] == "editorial" and c["status"] == "CANDIDATE"}
     panels = {}
     if extra_candidates:
         require("assess_additional_candidates" in expected, "Plan the one additional panel first")
@@ -187,7 +303,7 @@ def decide(round_data, manuscript, evidence, reports, groups, additional=None, f
                         and item["reason"].strip(), "Each ballot needs a boolean and a concrete reason")
     else:
         require(not additional, "Unexpected additional panel")
-    fact_candidates = {c["issue_id"] for c in candidates if c["kind"] == "fact" and not c["history_blocked"]}
+    fact_candidates = {c["issue_id"] for c in candidates if c["kind"] == "fact" and c["status"] == "CANDIDATE"}
     fact_results = {}
     if fact_candidates:
         require("verify_sources" in expected, "Plan source verification first")
@@ -198,8 +314,8 @@ def decide(round_data, manuscript, evidence, reports, groups, additional=None, f
         require(not facts, "Unexpected source check")
     for candidate in candidates:
         candidate["support"] = candidate.pop("main_support")
-        if candidate["history_blocked"]:
-            status = "HISTORY_BLOCKED"
+        if candidate["status"] in {"HISTORY_BLOCKED", "USER_DEFERRED"}:
+            status = candidate["status"]
         elif candidate["kind"] == "fact":
             check = fact_results[candidate["issue_id"]]
             require(check.get("outcome") in {"verified", "rejected", "unresolved"}, "Invalid source-check outcome")
@@ -223,21 +339,26 @@ def decide(round_data, manuscript, evidence, reports, groups, additional=None, f
 
 
 def apply_patches(manuscript, decision, patches, history=()):
+    require(not decision.get("needs_user_decision"), "Wait for user confirmation before editing")
     require(not decision["unresolved"], "Resolve factual uncertainty before applying this batch")
     accepted = {i["issue_id"]: i for i in decision["issues"] if i["status"] == "ACCEPTED"}
     require(accepted, "No accepted edits")
-    require(isinstance(patches, list) and len(patches) == len(accepted), "Exactly one patch per accepted issue is required")
+    allowed = {(key, target) for key, item in accepted.items()
+               for target in item.get("edit_targets", [item.get("target")])}
+    require(isinstance(patches, list) and len(patches) == len(allowed), "Exactly one patch per accepted edit target is required")
     seen, intervals = set(), []
     for patch in patches:
         key = patch.get("issue_id")
-        require(key in accepted and key not in seen, "Unauthorized or duplicate patch")
-        seen.add(key)
         old, new = patch.get("old"), patch.get("new")
-        require(old == accepted[key]["target"] and manuscript.count(old) == 1,
+        require(isinstance(old, str) and (key, old) in allowed and (key, old) not in seen,
+                "Unauthorized or duplicate patch")
+        seen.add((key, old))
+        require(manuscript.count(old) == 1,
                 "Patch must stay within its accepted exact target")
         require(isinstance(new, str) and old != new, "Patch must make a real textual change")
         for prior in history:
-            if prior["issue_id"] == key and prior.get("before") == new:
+            previous = prior.get("patches", [prior])
+            if prior["issue_id"] == key and any(p.get("before") == new for p in previous):
                 require(prior.get("evidence_hash") != accepted[key].get("evidence_hash"),
                         "Do not undo an accepted edit without new relevant evidence")
         start = manuscript.index(old)
@@ -253,11 +374,15 @@ def apply_patches(manuscript, decision, patches, history=()):
 
 
 def completion(decision, cycle, max_cycles, verified):
+    if decision.get("needs_user_decision"):
+        return "WAITING_FOR_USER"
     if decision["unresolved"]:
         return "INFORMATION_MISSING"
     if decision["accepted"]:
         require(verified is True, "Accepted edits require independent verification")
+        if any(i["status"] == "USER_DEFERRED" for i in decision["issues"]):
+            return "STALLED"
         return "LIMIT_REACHED" if cycle >= max_cycles else "CONTINUE"
-    if any(i["status"] == "HISTORY_BLOCKED" for i in decision["issues"]):
+    if any(i["status"] in {"HISTORY_BLOCKED", "USER_DEFERRED"} for i in decision["issues"]):
         return "STALLED"
     return "CONVERGED"

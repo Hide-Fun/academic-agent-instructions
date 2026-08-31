@@ -19,11 +19,17 @@ flowchart TD
     R --> M[Match concrete issues and retain original votes]
     P --> M
     M --> H[Apply decision history and detect relevant changes]
-    H --> E[Editorial problems: strict majority decision]
-    H --> N{Eligible new style-only proposal?}
+    H --> K{Issue identity or edit policy ambiguous?}
+    K -->|Yes| U[Grilling: show original spans and alternatives]
+    U --> WAIT[WAITING_FOR_USER: preserve round and electorate]
+    WAIT -->|Explicit confirmation| RES[Merge, split or defer; record user policy]
+    K -->|No| SET[Settled issue identities and edit targets]
+    RES --> SET
+    SET --> E[Editorial problems: strict majority decision]
+    SET --> N{Eligible new style-only proposal?}
     N -->|Yes: at most once per proposal| X[Fresh panel of three: neutral target, no prior reasoning or votes]
     X --> E
-    H --> Q{Factual support needs checking?}
+    SET --> Q{Factual support needs checking?}
     Q -->|Yes| C[Targeted source check: one operation]
     C --> T[Evidence-grounded factual decision]
     E --> G[Approved scoped change set]
@@ -52,6 +58,7 @@ The editable manifest is the source of truth for operation models, reasoning eff
 | Manuscript review | 3, independent | gpt-5.6-sol | medium |
 | Prose-flow assessment | 1 | gpt-5.6-sol | medium |
 | Issue matching | 1 | gpt-5.6-sol | medium |
+| Grilling when ambiguous | Root/user conversation; no additional vote | Current Root model | Current Root setting |
 | Additional style panel | 3, independent; conditional | gpt-5.6-sol | medium |
 | Source check | 1; conditional | gpt-5.6-sol | medium |
 | Editing | 1 | gpt-5.6-sol | high |
@@ -73,6 +80,7 @@ Preserve:
 - Issue records, precise matching rationale, originating report references, explicit votes, panel membership, and denominator.
 - Accepted, rejected, deferred, and unresolved issue histories, including why any previously rejected issue was reopened.
 - The single-use status of each additional style panel, including its neutral target and independently counted result.
+- Clarification requests, actual user responses and confirmed grouping/editing policies tied to their input and request hashes.
 - Authorized edit sets, actual edits, before/after hashes, verification results, resource limits, and terminal status.
 
 Each cycle creates new immutable operations and artifacts. Derived indexes and summaries may be rebuilt, but must not replace the original evidence. Corrections to a completed report are new, linked records. Keep proposed changes separate from applied changes and rejected proposals separate from unresolved factual defects.
@@ -83,7 +91,7 @@ Each cycle creates new immutable operations and artifacts. Derived indexes and s
 2. **Fresh contexts:** manuscript reviewers receive the whole criteria set without other reports, votes, reasoning, or identities. Prior-cycle decisions remain available to coordination and issue matching, not as prompts steering the independent reviewers.
 3. **No permanent roles:** each operation has a bounded contract, explicit outputs, and fresh instance identifiers. Reuse artifacts, not epistemic personas.
 4. **Evidence before factual conclusions:** source checks assess underlying sources. A majority cannot establish a fact, and duplicate references cannot inflate the evidence base.
-5. **Traceable majority:** editorial support must concern the same concrete problem. Root, issue matching, prose-flow assessment, editing, and verification do not add votes. The optional panel has a separate denominator and can run only once for an eligible new style-only proposal.
+5. **Traceable majority:** editorial support must concern the same concrete problem. Root, issue matching, prose-flow assessment, user confirmation, editing, and verification do not add votes. Related findings retain their individual spans and suggestions; neither a majority nor the first report chooses the remedy. The optional panel has a separate denominator and can run only once for an eligible new style-only proposal.
 6. **History without loops:** rejected issues remain closed unless relevant content or evidence changes. Reopening records that change; accepted alternatives are not repeatedly undone on stylistic preference alone.
 7. **Bounded editing:** editing touches only the approved scope. Verification checks the applied issues and new errors; whole-draft reconsideration belongs to the next independent review cycle.
 8. **Least authority:** contracts specify allowed reads, writes, tools, output paths, and prohibited actions. Configuration does not grant filesystem, network, model, or delegation privileges absent from the active environment. No operation uses another instance or path to bypass a denial.

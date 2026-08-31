@@ -1,6 +1,6 @@
 ---
 name: collective-manuscript-writing
-description: Write and iteratively revise academic manuscripts using independent literature surveys, majority-gated editorial review, expert-facing prose assessment, and durable decision history. Use for manuscript-scale drafting or revision with subagents, not isolated proofreading or literature search alone.
+description: Write and iteratively revise academic manuscripts using independent literature surveys, majority-gated editorial review, expert-facing prose assessment, grilling-assisted user decisions for ambiguous findings, and durable decision history. Use for manuscript-scale drafting or revision with subagents, not isolated proofreading or literature search alone.
 ---
 
 # Collective Manuscript Writing
@@ -85,25 +85,33 @@ run simultaneously.
    start directly at round 1.
 3. Plan `review`: three independent whole-manuscript assessments, one prose-flow
    assessment, then matching of their original findings. Empty findings are
-   valid. Match only the same concrete problem and target; preserve stable issue
-   IDs across rounds even when suggestions are paraphrased or reversed.
-4. The style operation has no privileged vote. For genuinely new style-only
+   valid. Group related findings without rewriting their individual quotations or
+   proposed changes. Preserve stable issue IDs across rounds even when suggestions
+   are paraphrased or reversed. Shared subject matter is not sufficient agreement.
+4. Run `prepare-decision` before conditional panels. Different quotations,
+   proposed changes or criteria, or a matcher-declared ambiguity, produce
+   WAITING_FOR_USER. Read [references/grilling.md](references/grilling.md) and use
+   the installed `grilling` skill to settle issue identity and editing policy.
+   Preserve originals; record the actual response and explicit confirmation with
+   `confirm`. Never create consent or treat a user choice as another vote. Resume
+   this same round, without re-reviewing or consuming an edit attempt.
+5. The style operation has no privileged vote. For genuinely new style-only
    candidates, plan one `additional` panel. Supply only neutral issue IDs,
    problem statements, targets and the fixed manuscript, not proposer reasoning
    or prior votes. Do not re-panel a rejected main-review finding. If a factual
    discrepancy is found, plan `facts` to inspect sources; agreement never makes
    a scientific claim true. Return uncertainty as unresolved.
-5. Root assembles original results and matching into an assessment bundle.
+6. Root assembles original results and matching into an assessment bundle.
    `decide` validates the complete electorate, original finding membership,
    version identity and history before counting a strict majority. It persists
    the decision once. It does not promote collective scientific claims to
    VERIFIED; source verification must satisfy that separate evidence contract.
-6. If settled edits were accepted, plan `edit`. Its high-effort operator produces
-   only old/new patches for accepted targets. `apply` checks exact scope and
-   overlap and creates a new artifact. Plan `verify` with a fresh operator to
+7. If settled edits were accepted, plan `edit`. Its high-effort operator produces
+   only old/new patches for confirmed edit targets, following the chosen policy.
+   `apply` checks exact scope and overlap and creates a new artifact. Plan `verify` with a fresh operator to
    check resolution and regressions, including unwanted caveat additions.
    Do not let this verification reopen the whole manuscript review.
-7. `close` records the outcome. If CONTINUE, freeze the verified edited artifact
+8. `close` records the outcome. If CONTINUE, freeze the verified edited artifact
    as a new round and evaluate the entire draft again. Change manifest settings
    only at this boundary. Reuse source work unless relevant claims or evidence
    changed. Preserve a rejected issue unless its target or relevant evidence
@@ -111,7 +119,9 @@ run simultaneously.
 
 CONVERGED means all required work completed with no new accepted changes.
 STALLED, LIMIT_REACHED and INFORMATION_MISSING are incomplete outcomes, not
-success. A required unavailable source or failed operation must not disappear
+success. WAITING_FOR_USER is a resumable pause, never convergence or missing
+scientific evidence. A user deferral remains visible as USER_DEFERRED and prevents
+convergence. A required unavailable source or failed operation must not disappear
 from the electorate. Use a concrete stop reason and the core diagnosis protocol;
 never create a new run ID just to reset a budget or retry a rejected proposal.
 

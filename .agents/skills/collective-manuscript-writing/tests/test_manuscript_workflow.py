@@ -12,7 +12,7 @@ import unittest
 SKILL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SKILL / "scripts"))
 from manuscript_policy import (apply_patches, check_dispatch, completion, decide,
-                               digest, resolve_manifest)
+                               digest, prepare_candidates, resolve_manifest)
 
 
 class PolicyTests(unittest.TestCase):
@@ -167,6 +167,136 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(completion(decision, 1, 3, True), "CONTINUE")
         self.assertEqual(completion(decision, 3, 3, True), "LIMIT_REACHED")
 
+    def ambiguous(self):
+        groups = self.bundle((0, 1))
+        self.reports[0]["findings"][0]["proposed_change"] = "Name the measured result."
+        self.reports[1]["findings"][0].update(target=self.text, proposed_change="Rewrite both sentences.")
+        prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
+        return groups, prepared
+
+    def confirmation(self, prepared, groups):
+        return {"input_hash": "frozen", "request_hash": prepared["request_hash"],
+                "confirmation": {"confirmed": True, "source_ref": "test-user-message-1",
+                                 "user_response": "Same issue; change these two sentences to specify the result."},
+                "resolutions": [{"issue_id": "I1", "action": "merge", "reason": "One unspecified contribution",
+                    "groups": [{"issue_id": "I1", "members": groups[0]["members"],
+                                "problem": "Contribution is not stated", "edit_instruction": "Specify the result without generic emphasis.",
+                                "edit_targets": ["The result is important.", "A second sentence."]}]}]}
+
+    def test_distinct_quotes_and_remedies_are_preserved_pending_confirmation(self):
+        groups, prepared = self.ambiguous()
+        self.assertEqual(prepared["needs_user_decision"], ["I1"])
+        self.assertEqual(completion(prepared, 1, 3, False), "WAITING_FOR_USER")
+        originals = prepared["issues"][0]["original_findings"]
+        self.assertEqual([f["finding"] for f in originals], [r["findings"][0] for r in self.reports[:2]])
+        self.assertEqual(prepared["issues"][0]["edit_targets"], [])
+        with self.assertRaises(ValueError):
+            self.decide(groups)
+        with self.assertRaises(ValueError):
+            apply_patches(self.text, prepared, [])
+        # Equal quotations do not erase conflicting remedies.
+        self.reports[1]["findings"][0]["target"] = self.reports[0]["findings"][0]["target"]
+        pending = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
+        self.assertEqual(pending["needs_user_decision"], ["I1"])
+
+    def test_confirmed_scope_and_multiple_patches_do_not_choose_first_remedy(self):
+        groups, prepared = self.ambiguous()
+        decision = self.decide(groups, resolution=self.confirmation(prepared, groups))
+        issue = decision["issues"][0]
+        self.assertEqual((issue["support"], issue["threshold"]), (2, 2))
+        patches = [{"issue_id": "I1", "old": "The result is important.", "new": "The response increased."},
+                   {"issue_id": "I1", "old": "A second sentence.", "new": "The effect was consistent."}]
+        self.assertEqual(apply_patches(self.text, decision, patches), "The response increased. The effect was consistent.")
+        for bad in (patches[:1], patches + patches[:1], [{"issue_id": "I1", "old": self.text, "new": "Rewrite"}]):
+            with self.assertRaises(ValueError):
+                apply_patches(self.text, decision, bad)
+        history = [{"issue_id": "I1", "patches": [{"before": "The effect was consistent.", "after": "A second sentence."}]}]
+        with self.assertRaises(ValueError):
+            apply_patches(self.text, decision, patches, history)
+
+    def test_user_split_cannot_inherit_the_parent_majority(self):
+        groups, prepared = self.ambiguous()
+        resolution = self.confirmation(prepared, groups)
+        answer = resolution["resolutions"][0]
+        child = answer["groups"][0]
+        answer.update(action="split", groups=[{**child, "issue_id": "I1a", "members": [groups[0]["members"][0]]},
+                                              {**child, "issue_id": "I1b", "members": [groups[0]["members"][1]]}])
+        decision = self.decide(groups, resolution=resolution)
+        self.assertEqual(decision["accepted"], [])
+        self.assertEqual([i["support"] for i in decision["issues"]], [1, 1])
+        answer["groups"][1]["members"] = answer["groups"][0]["members"]
+        with self.assertRaises(ValueError):
+            self.decide(groups, resolution=resolution)
+
+    def test_user_confirmation_does_not_verify_facts_or_add_votes(self):
+        groups, prepared = self.ambiguous()
+        # Two findings from one main reviewer plus style still produce one main vote.
+        second = self.reports[1]["findings"].pop()
+        second["id"] = "F2"
+        self.reports[0]["findings"].append(second)
+        groups[0]["members"][1] = ["R1", "F2"]
+        self.reports[3]["findings"] = [copy.deepcopy(second)]
+        groups[0]["members"].append(["S1", "F2"])
+        prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
+        decision = self.decide(groups, resolution=self.confirmation(prepared, groups))
+        self.assertEqual(decision["issues"][0]["support"], 1)
+        self.assertEqual(decision["accepted"], [])
+        for report in self.reports:
+            for f in report["findings"]:
+                f["kind"] = "fact"
+        prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
+        with self.assertRaisesRegex(ValueError, "source verification"):
+            self.decide(groups, resolution=self.confirmation(prepared, groups))
+        self.round["slots"]["verify_sources"] = ["V1"]
+        facts = [{"operation_id": "V1", "input_hash": "frozen", "status": "complete",
+                  "decisions": {"I1": {"outcome": "unresolved", "reason": "Source unavailable"}}}]
+        self.assertEqual(self.decide(groups, resolution=self.confirmation(prepared, groups), facts=facts)["unresolved"], ["I1"])
+
+    def test_confirmation_requires_bound_request_explicit_answer_and_valid_scope(self):
+        groups, prepared = self.ambiguous()
+        valid = self.confirmation(prepared, groups)
+        bad = []
+        item = copy.deepcopy(valid); item["confirmation"]["confirmed"] = False; bad.append(item)
+        item = copy.deepcopy(valid); item["confirmation"]["user_response"] = ""; bad.append(item)
+        item = copy.deepcopy(valid); item["request_hash"] = "stale"; bad.append(item)
+        item = copy.deepcopy(valid); item["resolutions"] = []; bad.append(item)
+        item = copy.deepcopy(valid); item["resolutions"][0]["groups"][0]["edit_targets"] = ["not present"]; bad.append(item)
+        item = copy.deepcopy(valid); item["resolutions"][0]["groups"][0]["edit_targets"] = [self.text, "A second sentence."]; bad.append(item)
+        for value in bad:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.decide(groups, resolution=value)
+
+    def test_confirmed_history_does_not_repeat_questions_for_quote_order_or_new_remedy(self):
+        groups, prepared = self.ambiguous()
+        decision = self.decide(groups, resolution=self.confirmation(prepared, groups))
+        groups[0]["members"].reverse()
+        self.reports[0]["findings"][0]["proposed_change"] = "Another remedy is not new evidence."
+        self.text += " Unrelated text."
+        current = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups, decision["issues"])
+        self.assertEqual(current["needs_user_decision"], [])
+        self.assertEqual(current["issues"][0]["status"], "HISTORY_BLOCKED")
+        self.assertEqual(current["issues"][0]["prior_user_policy"], decision["issues"][0]["user_policy"])
+        repeated = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups, current["issues"])
+        self.assertEqual(repeated["issues"][0]["prior_user_policy"], decision["issues"][0]["user_policy"])
+        self.evidence["E1"]["sha256"] = "changed"
+        self.assertEqual(prepare_candidates(self.round, self.text, self.evidence, self.reports, groups, decision["issues"])["needs_user_decision"], ["I1"])
+
+    def test_explicit_semantic_ambiguity_and_user_deferral_do_not_claim_convergence(self):
+        groups = self.bundle((0, 1))
+        groups[0]["ambiguity"] = "The same quotation may identify two different problems."
+        prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
+        resolution = self.confirmation(prepared, groups)
+        resolution["resolutions"] = [{"issue_id": "I1", "action": "defer", "reason": "Author will revisit the argument."}]
+        decision = self.decide(groups, resolution=resolution)
+        self.assertEqual(decision["issues"][0]["status"], "USER_DEFERRED")
+        self.assertEqual(completion(decision, 1, 3, False), "STALLED")
+        # Completing a different accepted edit must not discard the deferred issue.
+        decision["accepted"] = ["I2"]
+        decision["issues"].append({"issue_id": "I2", "status": "ACCEPTED"})
+        with self.assertRaises(ValueError):
+            completion(decision, 1, 3, False)
+        self.assertEqual(completion(decision, 1, 3, True), "STALLED")
+
 
 class CliTests(unittest.TestCase):
     def setUp(self):
@@ -270,6 +400,84 @@ class CliTests(unittest.TestCase):
         second = self.freeze()
         self.assertNotEqual(second["input_hash"], frozen["input_hash"])
         self.assertTrue(second["round"].endswith("round-002"))
+
+
+    def pending_fixture(self):
+        self.manuscript.write_text("The result is important. A second sentence.")
+        frozen = self.freeze()
+        ops = self.cli("plan", "--run-id", "paper", "--phase", "review")["operations"]
+        self.finish(ops)
+        bundle = self.reports(ops, frozen["input_hash"], support=True)
+        bundle["reports"][1]["findings"][0]["target"] = "A second sentence."
+        path = self.put("bundle.json", bundle)
+        pending = self.cli("prepare-decision", "--run-id", "paper", "--bundle", path)
+        resolution = {"input_hash": frozen["input_hash"], "request_hash": pending["request_hash"],
+                      "confirmation": {"confirmed": True, "user_response": "Treat as one issue and revise both sentences.",
+                                       "source_ref": "synthetic-user-message-1"},
+                      "resolutions": [{"issue_id": "I1", "action": "merge", "reason": "Same missing contribution",
+                        "groups": [{"issue_id": "I1", "members": bundle["groups"][0]["members"], "problem": "Missing contribution",
+                                    "edit_targets": ["The result is important.", "A second sentence."],
+                                    "edit_instruction": "Specify the measured result and its consistency."}]}]}
+        return frozen, path, pending, resolution
+
+    def test_pending_grilling_can_resume_same_round_after_portable_restore(self):
+        frozen, bundle, pending, resolution = self.pending_fixture()
+        rd = self.project / frozen["round"]
+        self.assertEqual(pending["status"], "WAITING_FOR_USER")
+        self.assertFalse((rd / "decision.json").exists())
+        original_bytes = (rd / "assessment-base.json").read_bytes()
+        self.assertEqual(self.cli("decide", "--run-id", "paper", "--bundle", bundle)["status"], "WAITING_FOR_USER")
+        self.assertEqual(self.cli("close", "--run-id", "paper")["status"], "WAITING_FOR_USER")
+        for phase in ("edit", "additional", "facts"):
+            self.cli("plan", "--run-id", "paper", "--phase", phase, ok=False)
+        self.freeze_expect_failure()
+        answer = self.put("answer.json", resolution)
+        restored = self.base / "resumed"
+        shutil.copytree(self.project, restored, ignore=shutil.ignore_patterns("runtime"))
+        self.project = restored
+        result = subprocess.run([sys.executable, "-B", str(self.core / "scripts/init_workspace.py"),
+                                 "--root", str(restored), "--goal", "Restore pending interview"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        confirmed = self.cli("confirm", "--run-id", "paper", "--resolution", answer)
+        self.assertEqual(confirmed["status"], "READY_FOR_DECISION")
+        self.cli("confirm", "--run-id", "paper", "--resolution", answer, ok=False)
+        decision = self.cli("decide", "--run-id", "paper", "--bundle", bundle)
+        self.assertEqual(decision["accepted"], ["I1"])
+        self.assertEqual((restored / frozen["round"] / "assessment-base.json").read_bytes(), original_bytes)
+        edit = self.cli("plan", "--run-id", "paper", "--phase", "edit")["operations"]
+        contract = self.cli("contract", "--operation", edit[0]["id"])
+        self.assertEqual(len(contract["decision"]["issues"][0]["edit_targets"]), 2)
+        self.finish(edit)
+        patches = self.put("patches.json", [{"issue_id": "I1", "old": "The result is important.", "new": "The response increased."},
+                                            {"issue_id": "I1", "old": "A second sentence.", "new": "The effect was consistent."}])
+        applied = self.cli("apply", "--run-id", "paper", "--patches", patches)
+        verify = self.cli("plan", "--run-id", "paper", "--phase", "verify")["operations"]
+        self.finish(verify)
+        report = self.put("verification.json", {"operation_id": verify[0]["id"], "input_hash": frozen["input_hash"],
+            "artifact_sha256": applied["sha256"], "status": "complete", "accepted_issues_resolved": True, "no_new_errors": True})
+        self.assertEqual(self.cli("close", "--run-id", "paper", "--verification", report)["status"], "CONTINUE")
+        state = json.loads((restored / frozen["round"]).parent.joinpath("state.json").read_text())
+        self.assertEqual(len(state["rounds"]), 1)
+        self.assertEqual(len(state["history"][0]["patches"]), 2)
+
+    def test_unconfirmed_stale_or_changed_originals_cannot_resume(self):
+        frozen, bundle, pending, resolution = self.pending_fixture()
+        resolution["confirmation"]["confirmed"] = False
+        self.cli("confirm", "--run-id", "paper", "--resolution", self.put("answer.json", resolution), ok=False)
+        self.assertFalse((self.project / frozen["round"] / "user-confirmation.json").exists())
+        resolution["confirmation"]["confirmed"] = True
+        resolution["request_hash"] = "wrong"
+        self.cli("confirm", "--run-id", "paper", "--resolution", self.put("answer.json", resolution), ok=False)
+        altered = json.loads(bundle.read_text())
+        altered["reports"][0]["findings"][0]["problem"] = "Silently replaced problem"
+        self.cli("decide", "--run-id", "paper", "--bundle", self.put("changed.json", altered), ok=False)
+        resolution["request_hash"] = pending["request_hash"]
+        self.cli("confirm", "--run-id", "paper", "--resolution", self.put("answer.json", resolution))
+        self.cli("decide", "--run-id", "paper", "--bundle", bundle)
+        edit = self.cli("plan", "--run-id", "paper", "--phase", "edit")["operations"]
+        (self.project / frozen["round"] / "user-confirmation.json").write_text("{}")
+        self.cli("contract", "--operation", edit[0]["id"], ok=False)
+        self.cli("apply", "--run-id", "paper", "--patches", self.put("patches.json", []), ok=False)
 
     def test_freeze_rejects_inflight_changes_and_frozen_input_mutation(self):
         frozen = self.freeze()

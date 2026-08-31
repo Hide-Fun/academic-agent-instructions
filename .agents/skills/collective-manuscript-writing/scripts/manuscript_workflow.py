@@ -17,7 +17,7 @@ import sys
 import tempfile
 
 from manuscript_policy import (KINDS, apply_patches, check_dispatch, completion,
-                               decide, digest, identifier, require,
+                               decide, digest, identifier, prepare_candidates, require,
                                resolve_manifest, suggested_profile, text_hash)
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -36,10 +36,10 @@ OBJECTIVES = {
     "draft_manuscript": "Write the initial expert-facing manuscript. Include zero self-evident explanations, boilerplate hedges or anticipatory disclaimers. Encode evidential limits in the claims themselves.",
     "review_manuscript": "Independently assess the fixed manuscript on story, claim-evidence alignment, and pacing. Return concrete findings or an empty list. Do not invent improvement quotas or rewrite the manuscript.",
     "assess_prose_flow": "Read as a domain expert without the author's reasoning. Identify concrete flow, rhythm, redundancy or inference-distance problems. Do not rewrite or add cautions.",
-    "match_findings": "Map original findings to stable issue IDs. Preserve every original finding and its provenance. Merge only the same substantive problem; do not create support. Reuse history IDs for paraphrased or reversed suggestions.",
+    "match_findings": "Map original findings to stable issue IDs. Preserve every original finding and its provenance. Merge only the same substantive problem; do not create support. Reuse history IDs for paraphrased or reversed suggestions. Preserve distinct quotations and proposed changes; flag uncertain equivalence or conflicting remedies for grilling instead of silently choosing one.",
     "assess_additional_candidates": "Independently judge each new style-only candidate once from its neutral problem statement, target and manuscript. Do not see proposer identity, reasoning, prior votes or other assessments.",
     "verify_sources": "Resolve each factual discrepancy from original evidence. Return verified, rejected or unresolved and inspectable evidence IDs; votes are not verification.",
-    "apply_accepted_edits": "Produce exactly one minimal old/new patch per accepted issue. Stay inside the accepted target. Do not add unrequested caveats, explanations or rewrites.",
+    "apply_accepted_edits": "Produce exactly one minimal old/new patch per confirmed edit target. Follow the recorded user edit instruction, if present; votes support fixing the issue, not every proposed remedy. Do not add unrequested caveats, explanations or rewrites.",
     "verify_edits": "Independently check that accepted issues were resolved, no unauthorized changes or new errors were introduced, and no boilerplate hedges were added. Do not start a general review.",
 }
 
@@ -114,7 +114,9 @@ def active(args):
         require(text_hash(inside(args.root, ref).read_text(encoding="utf-8")) == sha,
                 f"Frozen input changed: {ref}")
     require(record["input_hash"] == digest(record["input_files"]), "Input identity is inconsistent")
-    for filename, key in (("decision.json", "decision_hash"), ("assessment-bundle.json", "assessment_hash")):
+    for filename, key in (("decision.json", "decision_hash"), ("assessment-bundle.json", "assessment_hash"),
+                          ("assessment-base.json", "assessment_base_hash"), ("clarification.json", "clarification_hash"),
+                          ("user-confirmation.json", "confirmation_hash")):
         if key in record:
             require(digest(load(rd / filename)) == record[key], f"Frozen {filename} changed")
     return base, state, rd, record
@@ -174,6 +176,8 @@ def plan(args):
     _, state, rd, record = active(args)
     require(state["rounds"][-1]["status"] == "OPEN", "Round is closed")
     phase = args.phase
+    require(record.get("adjudication_status") != "WAITING_FOR_USER",
+            "Use grilling and confirm the pending issues before planning dependent work")
     attempt = 1
     if phase in {"edit", "verify"}:
         attempt = len(record["edit_attempts"]) + (phase == "edit")
@@ -277,6 +281,11 @@ def contract(args):
     op["writing_policy"] = (rd / "writing-policy.md").read_text(encoding="utf-8")
     op["payload_contracts"] = (SKILL / "references/contracts.md").read_text(encoding="utf-8")
     kind = packet["kind"]
+    if kind in {"apply_accepted_edits", "verify_edits"}:
+        args.run_id = packet["run_id"]
+        _, state, current_rd, record = active(args)
+        require(current_rd == rd and state["rounds"][-1]["status"] == "OPEN", "Edit contract belongs to an inactive round")
+        require(record.get("adjudication_status") != "WAITING_FOR_USER", "Wait for user confirmation")
     op["context_boundary"] = "Read only the frozen input packet and explicitly attached task inputs. Do not browse other reviewers' outputs or the run history."
     if kind == "match_findings":
         op["context_boundary"] = "Read original assessments and prior issue history. Preserve source findings and stable IDs; do not create votes."
@@ -298,27 +307,82 @@ def require_done(args, ids):
     require(all(statuses.get(op) == "DONE" for op in ids), "Required operations are not DONE")
 
 
-def adjudicate(args):
+def prepare_decision(args):
+    """Freeze originals before grilling or any conditional assessment panel."""
     _, state, rd, record = active(args)
     require(state["rounds"][-1]["status"] == "OPEN", "Round is closed")
     require(not (rd / "decision.json").exists(), "Decision already frozen; no repeated voting")
     bundle = load(args.bundle)
-    report_kinds = ["review_manuscript", "assess_prose_flow", "match_findings"]
+    original = {"reports": bundle["reports"], "groups": bundle["groups"]}
+    required = ["review_manuscript", "assess_prose_flow", "match_findings"]
+    require(all(k in record["slots"] for k in required), "Missing operation plan")
+    require_done(args, [op for k in required for op in record["slots"][k]])
+    if "assessment_base_hash" in record:
+        require(digest(original) == record["assessment_base_hash"], "Original reports and matching are frozen; do not rewrite them")
+    resolution = load(rd / "user-confirmation.json") if "confirmation_hash" in record else None
+    prepared = prepare_candidates(record, (rd / "manuscript.md").read_text(encoding="utf-8"),
+                                  load(rd / "evidence.json"), original["reports"], original["groups"],
+                                  state["history"], resolution)
+    if "assessment_base_hash" not in record:
+        save(rd / "assessment-base.json", original)
+        record["assessment_base_hash"] = digest(original)
+    if prepared["needs_user_decision"]:
+        if "clarification_hash" not in record:
+            save(rd / "clarification.json", prepared)
+            record["clarification_hash"] = digest(prepared)
+        record["adjudication_status"] = "WAITING_FOR_USER"
+    else:
+        record["adjudication_status"] = "READY_FOR_DECISION"
+    save(rd / "round.json", record, replace=True)
+    core(args, "export_checkpoint.py")
+    return {"status": record["adjudication_status"], **prepared}
+
+
+def confirm(args):
+    _, state, rd, record = active(args)
+    require(state["rounds"][-1]["status"] == "OPEN", "Round is closed")
+    require(record.get("adjudication_status") == "WAITING_FOR_USER", "No pending user decision")
+    require("confirmation_hash" not in record and not (rd / "decision.json").exists(), "Confirmation already frozen")
+    resolution = load(args.resolution)
+    original = load(rd / "assessment-base.json")
+    prepared = prepare_candidates(record, (rd / "manuscript.md").read_text(encoding="utf-8"),
+                                  load(rd / "evidence.json"), original["reports"], original["groups"],
+                                  state["history"], resolution)
+    require(not prepared["needs_user_decision"], "The user has not settled every pending issue")
+    save(rd / "user-confirmation.json", resolution)
+    record["confirmation_hash"] = digest(resolution)
+    record["adjudication_status"] = "READY_FOR_DECISION"
+    save(rd / "round.json", record, replace=True)
+    core(args, "export_checkpoint.py")
+    return {"status": "READY_FOR_DECISION", **prepared}
+
+
+def adjudicate(args):
+    prepared = prepare_decision(args)
+    if prepared["needs_user_decision"]:
+        return prepared
+    _, state, rd, record = active(args)
+    bundle = load(args.bundle)
+    report_kinds = []
     if bundle.get("additional"):
         report_kinds.append("assess_additional_candidates")
     if bundle.get("facts"):
         report_kinds.append("verify_sources")
     require(all(k in record["slots"] for k in report_kinds), "Missing operation plan")
     require_done(args, [op for k in report_kinds for op in record["slots"][k]])
-    result = decide(record, (rd / "manuscript.md").read_text(encoding="utf-8"), load(rd / "evidence.json"),
-                    bundle["reports"], bundle["groups"], bundle.get("additional"), bundle.get("facts"), state["history"])
+    resolution = load(rd / "user-confirmation.json") if "confirmation_hash" in record else None
+    evidence = load(rd / "evidence.json")
+    result = decide(record, (rd / "manuscript.md").read_text(encoding="utf-8"), evidence,
+                    bundle["reports"], bundle["groups"], bundle.get("additional"), bundle.get("facts"), state["history"], resolution)
     for issue in result["issues"]:
-        evidence = load(rd / "evidence.json")
         issue["evidence_hash"] = digest({key: evidence[key] for key in issue["evidence_ids"]})
+    if resolution is not None:
+        result["confirmation_hash"] = record["confirmation_hash"]
     save(rd / "assessment-bundle.json", bundle)
     save(rd / "decision.json", result)
     record["assessment_hash"] = digest(bundle)
     record["decision_hash"] = digest(result)
+    record["adjudication_status"] = "DECIDED"
     save(rd / "round.json", record, replace=True)
     core(args, "export_checkpoint.py")
     return result
@@ -354,6 +418,8 @@ def close(args):
         require(args.reason and args.reason.strip(), "Stopping requires a concrete reason")
         status = args.stop
         save(rd / "stop.json", {"status": status, "reason": args.reason})
+    elif record.get("adjudication_status") == "WAITING_FOR_USER":
+        return {"status": "WAITING_FOR_USER", "round": state["active"]}
     elif record["cycle"] == 0:
         require("draft_manuscript" in record["slots"], "Preparation not planned")
         require_done(args, [op for slots in record["slots"].values() for op in slots])
@@ -387,12 +453,17 @@ def close(args):
         else:
             status = completion(decision, record["cycle"], load(rd / "manifest.json")["limits"]["max_cycles"], False)
         patches = load(rd / f"patches-{len(record['edit_attempts']):03d}.json") if verified else []
-        patch_map = {p["issue_id"]: p for p in patches}
+        patch_map = {}
+        for patch in patches:
+            patch_map.setdefault(patch["issue_id"], []).append({"before": patch["old"], "after": patch["new"]})
         for issue in decision["issues"]:
             item = {**issue, "cycle": record["cycle"]}
+            if "confirmation_hash" in decision:
+                item["confirmation_hash"] = decision["confirmation_hash"]
             if issue["issue_id"] in patch_map:
-                patch = patch_map[issue["issue_id"]]
-                item.update(before=patch["old"], after=patch["new"])
+                item["patches"] = patch_map[issue["issue_id"]]
+                if len(item["patches"]) == 1:
+                    item.update(item["patches"][0])
             state["history"].append(item)
     state["rounds"][-1]["status"] = status
     save(base / "state.json", state, replace=True)
@@ -422,6 +493,12 @@ def main():
     p.add_argument("--actual-model")
     p.add_argument("--actual-effort")
     p.add_argument("--actual-profile")
+    p = sub.add_parser("prepare-decision")
+    p.add_argument("--run-id", required=True)
+    p.add_argument("--bundle", required=True)
+    p = sub.add_parser("confirm")
+    p.add_argument("--run-id", required=True)
+    p.add_argument("--resolution", required=True)
     p = sub.add_parser("decide")
     p.add_argument("--run-id", required=True)
     p.add_argument("--bundle", required=True)
@@ -436,7 +513,7 @@ def main():
     args = parser.parse_args()
     args.root = args.root.resolve()
     # Input paths in a project command follow --root, not the caller's cwd.
-    for name in ("manifest", "manuscript", "evidence", "bundle", "patches", "verification"):
+    for name in ("manifest", "manuscript", "evidence", "bundle", "patches", "verification", "resolution"):
         if getattr(args, name, None):
             path = Path(getattr(args, name))
             if not path.is_absolute():
@@ -454,6 +531,7 @@ def main():
                 core(args, "init_workspace.py", "--goal", args.goal)
             with lock(args.root, args.run_id):
                 result = {"freeze": freeze, "plan": plan, "decide": adjudicate,
+                          "prepare-decision": prepare_decision, "confirm": confirm,
                           "apply": apply, "close": close}[args.command](args)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, KeyError, TypeError, OSError) as exc:
