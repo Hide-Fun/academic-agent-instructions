@@ -102,7 +102,7 @@ python3 scripts/manage-locked-skills.py rollback \
 $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 ```
 
-リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様46件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill75件が通常のセットアップ対象です。名前を別の導入リストへ追加する必要はありません。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
+リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様46件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill76件が通常のセットアップ対象です。名前を別の導入リストへ追加する必要はありません。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
 
 OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。
 リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。

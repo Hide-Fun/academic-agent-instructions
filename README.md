@@ -6,9 +6,11 @@
 
 グローバルAGENTS、Rテンプレート、hookの詳細はstandalone HTMLの [`MANUAL.html`](MANUAL.html)、現在のSkill配布構成は [`SKILLS.md`](SKILLS.md) で確認できます。
 
-解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行46 Skill一覧を参照してください。初回66件のうち同位体統計3件は [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) へ、GLM・GLMM関連15件は [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) へ統合し、季節別同位体作図2件は配布対象から削除しました。個人作成Skillは計75件です。
+解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行46 Skill一覧を参照してください。初回66件のうち同位体統計3件は [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) へ、GLM・GLMM関連15件は [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) へ統合し、季節別同位体作図2件は配布対象から削除しました。個人作成Skillは計76件です。
 
 `glm-glmm-modeling` は、モデル構成の推奨とユーザー確認、適合結果・DHARMa診断を踏まえた改訂、承認済みモデルのemmeans比較・RDS／CSV保存を3段階で進めます。確認なしにモデルの選択や改訂を確定しません。
+
+[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) は、共有Issueから各agentが未着手の開発・研究タスクを選び、`in-progress` ラベルとcommitで引き継ぐ手順です。初回起動時に操作範囲の承認を求め、継続承認があればその範囲では再確認せず進めます。認証や定期実行の設定は別途人間が行います。
 
 ## 特徴
 

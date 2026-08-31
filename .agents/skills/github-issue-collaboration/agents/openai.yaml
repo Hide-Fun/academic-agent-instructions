@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Issueで自律共同作業"
+  short_description: "共有Issueから未着手の仕事を拾い、ラベルとcommitで引き継ぐ"
+  default_prompt: "$github-issue-collaboration を使い、事前承認された共有repoのIssueを確認して、実行可能な未着手タスクを1件進めてください。"
