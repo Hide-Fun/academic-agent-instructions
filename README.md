@@ -95,6 +95,8 @@ native Windowsでは `scripts/setup-skills.ps1` の同名モードを使いま�
 
 このリポジトリを Codex で開くと、`manage-academic-agent-instructions` skill を利用できます。skill は native Windows、WSL、macOS、Linux を区別し、グローバル指示または個人作成 Skill リンクに対する `inspect`、`dry-run`、`install`、`validate`、`rollback` の適切な操作と対象パスを確認します。
 
+個人Skillのグローバル導入は、依頼された名前だけを `--skill`（PowerShellは `-Skill`）で指定するのが既定です。コピーは作らず、同じ正本への既存リンクはそのまま維持します。正本を更新した場合も再導入は不要です。対象指定を省略する全件操作は、全件導入を依頼された場合に使います。
+
 Codex に導入または更新を任せる場合は、[`prompts/install-or-update-global-instructions.md`](prompts/install-or-update-global-instructions.md) を開き、次の一文を送れば、skill の選択から検査までを開始できます。
 
 ```text
@@ -103,7 +105,7 @@ prompts/install-or-update-global-instructions.md を読み、書かれている�
 
 実際にファイルを変更する直前には、解決された `CODEX_HOME` を示して Codex が承認を求めます。
 
-`install` と `rollback` は既存ファイルを変更するため、実行直前に利用者の明示的な許可が必要です。初回導入など、リポジトリローカル skill をまだ利用できない場合は、上記の OS 別スクリプトを直接使用できます。
+`install` と `rollback` には利用者の明示的な依頼または承認が必要です。同じ対象・操作がすでに依頼されていれば、実行環境上の承認を除き、確認を繰り返しません。初回導入など、リポジトリローカル skill をまだ利用できない場合は、上記の OS 別スクリプトを直接使用できます。
 
 ## 研究用 R テンプレート
 

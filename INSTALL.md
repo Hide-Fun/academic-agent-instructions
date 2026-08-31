@@ -102,36 +102,40 @@ python3 scripts/manage-locked-skills.py rollback \
 $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 ```
 
-リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様46件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill77件が通常のセットアップ対象です。名前を別の導入リストへ追加する必要はありません。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
+リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様46件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill77件を検出します。名前を別の導入リストへ追加する必要はありません。通常は依頼されたSkillだけを指定し、全件導入を依頼された場合だけ名前指定を省略します。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
 
 OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。
 リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。
 checkoutを移動または削除した場合、リンクは無効になるため、新しい場所から再導入してください。
 
-macOS、Linux、WSLでは次を実行します。
+macOS、Linux、WSLでは `--skill` で対象を限定します。複数なら `--skill name1 --skill name2` と繰り返します。
 
 ```sh
-bash scripts/manage-personal-skills.sh inspect
-bash scripts/manage-personal-skills.sh dry-run
-bash scripts/manage-personal-skills.sh install
-bash scripts/manage-personal-skills.sh validate
+bash scripts/manage-personal-skills.sh inspect --codex-home /absolute/codex-home --skill collective-manuscript-writing
+bash scripts/manage-personal-skills.sh dry-run --codex-home /absolute/codex-home --skill collective-manuscript-writing
+bash scripts/manage-personal-skills.sh install --codex-home /absolute/codex-home --skill collective-manuscript-writing
+bash scripts/manage-personal-skills.sh validate --codex-home /absolute/codex-home --skill collective-manuscript-writing
 ```
 
 native Windowsでは同じモードをPowerShell版へ渡します。
 ディレクトリのシンボリックリンクを作成できる権限またはDeveloper Modeが必要です。
 
 ```powershell
-& .\scripts\manage-personal-skills.ps1 -Mode Inspect
-& .\scripts\manage-personal-skills.ps1 -Mode DryRun
-& .\scripts\manage-personal-skills.ps1 -Mode Install
-& .\scripts\manage-personal-skills.ps1 -Mode Validate
+& .\scripts\manage-personal-skills.ps1 -Mode Inspect -CodexHome "C:\absolute\codex-home" -Skill collective-manuscript-writing
+& .\scripts\manage-personal-skills.ps1 -Mode DryRun -CodexHome "C:\absolute\codex-home" -Skill collective-manuscript-writing
+& .\scripts\manage-personal-skills.ps1 -Mode Install -CodexHome "C:\absolute\codex-home" -Skill collective-manuscript-writing
+& .\scripts\manage-personal-skills.ps1 -Mode Validate -CodexHome "C:\absolute\codex-home" -Skill collective-manuscript-writing
 ```
+
+PowerShellで複数選ぶ場合は `-Skill name1,name2` とします。指定は実在する正本のディレクトリ名に限り、パスやワイルドカードは受け付けません。重複指定は1件として扱い、不明な名前は変更前に拒否します。名前指定を省略する従来の全件操作も維持しています。単独導入のために全件用の `setup-skills` を実行する必要はありません。
+
+既存リンクが同じ正本を参照していれば、検証だけで完了できます。再度 `install` してもリンクは作り直さず、退避も発生しません。正本の更新もリンク経由で反映されるため、再コピーや再導入は不要です。
 
 `install` は、同名の既存ファイル、ディレクトリ、別のリンクを直接上書きしません。
 それらを `$CODEX_HOME/backups/personal-skills/<timestamp>/existing/` へ退避し、管理対象名をmanifestへ記録してからリンクを作成します。
 配置に失敗した場合は、それまでに移動した既存パスを同じ処理内で復元します。
 
-明示した退避先へ戻す場合だけ `rollback` を使います。
+明示した退避先へ戻す場合だけ `rollback` を使います。復元範囲は退避先のmanifestで決まるため、`--skill` / `-Skill` は併用できません。
 現在の対象が期待するリポジトリSkillへのリンクから変更されている場合、ロールバックは停止します。
 
 ```sh

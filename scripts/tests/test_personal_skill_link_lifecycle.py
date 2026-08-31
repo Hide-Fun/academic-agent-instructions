@@ -58,6 +58,108 @@ def source_digest() -> str:
 
 @unittest.skipUnless(shutil.which("bash"), "Bash is required for this installer")
 class PersonalSkillLinkLifecycleTests(unittest.TestCase):
+    def run_scoped(self, fixture_home: Path, mode: str, *extra: str,
+                   success: bool = True) -> str:
+        result = subprocess.run(
+            ["bash", str(INSTALLER), mode, "--codex-home", str(fixture_home), *extra],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=60, check=False,
+        )
+        if success:
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(result.stderr, "")
+        else:
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout + result.stderr
+
+    def test_selected_skills_preserve_unselected_paths_and_restore_conflict(self) -> None:
+        names = sorted(path.parent.name for path in SOURCE_ROOT.glob("*/SKILL.md"))
+        new_name, conflict_name, kept_name, unrelated_name, absent_name = names[:5]
+        selected = {new_name, conflict_name, kept_name}
+        # Repetition must not produce repeated operations or backup entries.
+        args = tuple(value for name in (*sorted(selected), new_name) for value in ("--skill", name))
+        with tempfile.TemporaryDirectory(prefix="personal-skill-subset-") as raw_tmp:
+            fixture_home = Path(raw_tmp).resolve() / "isolated-codex-home"
+            target = fixture_home / "skills"
+            target.mkdir(parents=True)
+            conflict = target / conflict_name
+            conflict.mkdir()
+            (conflict / "SKILL.md").write_bytes(b"original local content\r\n")
+            unrelated = target / unrelated_name
+            unrelated.write_bytes(b"unrelated file\x00\xff")
+            kept = target / kept_name
+            kept.symlink_to(os.path.relpath(SOURCE_ROOT / kept_name, target), target_is_directory=True)
+            kept_identity = (kept.lstat().st_dev, kept.lstat().st_ino)
+            before = snapshot(target)
+            for mode in ("inspect", "dry-run"):
+                output = self.run_scoped(fixture_home, mode, *args)
+                rows = [line.split("\t") for line in output.splitlines() if "\t" in line]
+                self.assertEqual(len(rows), len(selected))
+                self.assertEqual({row[1] for row in rows}, selected)
+                self.assertEqual(snapshot(target), before)
+                self.assertFalse((fixture_home / "backups").exists())
+
+            output = self.run_scoped(fixture_home, "install", *args)
+            fields = dict(line.split("=", 1) for line in output.splitlines() if "=" in line)
+            self.assertEqual(fields["linked"], "2")
+            backup = Path(fields["backup"])
+            for filename, expected in (
+                ("managed.txt", {new_name, conflict_name}),
+                ("replaced.txt", {conflict_name}),
+                ("created.txt", {new_name}),
+                ("linked.txt", {new_name, conflict_name}),
+            ):
+                recorded = (backup / filename).read_text().splitlines()
+                self.assertEqual(len(recorded), len(expected))
+                self.assertEqual(set(recorded), expected)
+            for name in selected:
+                self.assertTrue((target / name).is_symlink())
+                self.assertEqual((target / name).resolve(), SOURCE_ROOT / name)
+            self.assertEqual(unrelated.read_bytes(), b"unrelated file\x00\xff")
+            self.assertFalse((target / absent_name).exists())
+            self.assertEqual((kept.lstat().st_dev, kept.lstat().st_ino), kept_identity)
+            self.assertIn("validated=3", self.run_scoped(fixture_home, "validate", *args))
+            self.run_scoped(fixture_home, "validate", success=False)
+            installed_home = snapshot(fixture_home)
+            self.assertIn("already_linked=3", self.run_scoped(fixture_home, "install", *args))
+            self.assertEqual(snapshot(fixture_home), installed_home)
+
+            self.run_scoped(fixture_home, "rollback", "--backup", str(backup),
+                            "--skill", new_name, success=False)
+            self.assertEqual(snapshot(fixture_home), installed_home)
+            self.run_scoped(fixture_home, "rollback", "--backup", str(backup))
+            self.assertEqual(snapshot(target), before)
+            self.assertEqual((kept.lstat().st_dev, kept.lstat().st_ino), kept_identity)
+
+    def test_correct_single_link_needs_no_new_backup_or_other_skills(self) -> None:
+        name = "collective-manuscript-writing"
+        with tempfile.TemporaryDirectory(prefix="personal-skill-noop-") as raw_tmp:
+            fixture_home = Path(raw_tmp).resolve() / "isolated-codex-home"
+            target = fixture_home / "skills"
+            target.mkdir(parents=True)
+            link = target / name
+            link.symlink_to(SOURCE_ROOT / name, target_is_directory=True)
+            before = snapshot(fixture_home)
+            identity = (link.lstat().st_dev, link.lstat().st_ino)
+            self.assertIn("already_linked=1", self.run_scoped(fixture_home, "install", "--skill", name))
+            self.assertIn("validated=1", self.run_scoped(fixture_home, "validate", "--skill", name))
+            self.assertEqual(snapshot(fixture_home), before)
+            self.assertEqual((link.lstat().st_dev, link.lstat().st_ino), identity)
+            self.assertFalse((fixture_home / "backups").exists())
+
+    def test_bad_selection_fails_before_creating_the_target(self) -> None:
+        valid = "collective-manuscript-writing"
+        invalid = ("", "../" + valid, "*", "Collective-manuscript-writing", "unknown-test-skill", "bad\nname")
+        with tempfile.TemporaryDirectory(prefix="personal-skill-invalid-") as raw_tmp:
+            fixture_home = Path(raw_tmp).resolve() / "isolated-codex-home"
+            for mode in ("inspect", "dry-run", "install", "validate"):
+                for name in invalid:
+                    with self.subTest(mode=mode, name=name):
+                        self.run_scoped(fixture_home, mode, "--skill", valid,
+                                        "--skill", name, success=False)
+                        self.assertFalse(fixture_home.exists())
+            self.run_scoped(fixture_home, "install", "--skill", success=False)
+            self.assertFalse(fixture_home.exists())
+
     def test_all_discovered_skills_install_validate_and_rollback(self) -> None:
         before_source = source_digest()
         self.addCleanup(lambda: self.assertEqual(source_digest(), before_source))

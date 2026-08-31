@@ -6,7 +6,10 @@ param(
 
     [string]$CodexHome,
 
-    [string]$Backup
+    [string]$Backup,
+
+    # Exact names only; omitted means the complete repository skill set.
+    [string[]]$Skill
 )
 
 $ErrorActionPreference = "Stop"
@@ -53,6 +56,9 @@ if ($Mode -ne "Rollback" -and $Backup) {
 }
 if ($Mode -eq "Rollback" -and -not $Backup) {
     Stop-Management "-Backup is required for Rollback"
+}
+if ($Mode -eq "Rollback" -and $PSBoundParameters.ContainsKey("Skill")) {
+    Stop-Management "-Skill is not valid with Rollback; the backup defines its scope"
 }
 
 if (-not $CodexHome) {
@@ -106,16 +112,30 @@ if ($sourceReparsePoint) {
     Stop-Management "repository skills must not contain symbolic links or junctions: $($sourceReparsePoint.FullName)"
 }
 
-$Skills = Get-ChildItem -LiteralPath $SourceRoot -Directory -Force |
+$Skills = @(Get-ChildItem -LiteralPath $SourceRoot -Directory -Force |
     Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md") -PathType Leaf } |
-    Sort-Object Name
+    Sort-Object Name)
 if ($Skills.Count -eq 0) {
     Stop-Management "no skills found under $SourceRoot"
 }
-foreach ($skill in $Skills) {
-    if ($skill.Name -notmatch '^[a-z0-9-]+$') {
-        Stop-Management "invalid skill directory name: $($skill.Name)"
+foreach ($sourceSkill in $Skills) {
+    if ($sourceSkill.Name -cnotmatch '^[a-z0-9-]+$') {
+        Stop-Management "invalid skill directory name: $($sourceSkill.Name)"
     }
+}
+if ($PSBoundParameters.ContainsKey("Skill")) {
+    if ($null -eq $Skill -or $Skill.Count -eq 0) {
+        Stop-Management "-Skill requires at least one exact skill name"
+    }
+    foreach ($name in $Skill) {
+        if (-not $name -or $name -cnotmatch '^[a-z0-9-]+$') {
+            Stop-Management "invalid selected skill name: $name"
+        }
+        if ($Skills.Name -cnotcontains $name) {
+            Stop-Management "unknown repository skill: $name"
+        }
+    }
+    $Skills = @($Skills | Where-Object { $Skill -ccontains $_.Name })
 }
 
 $SkillsTarget = Join-Path $CodexHome "skills"
@@ -125,27 +145,27 @@ if ($Mode -eq "Inspect" -or $Mode -eq "DryRun") {
     "source_root=$SourceRoot"
     "codex_home=$CodexHome"
     "skills_target=$SkillsTarget"
-    foreach ($skill in $Skills) {
-        $target = Join-Path $SkillsTarget $skill.Name
+    foreach ($sourceSkill in $Skills) {
+        $target = Join-Path $SkillsTarget $sourceSkill.Name
         $targetItem = Get-ExistingItem -Path $target
-        if (Test-ExpectedLink -Target $target -Source $skill.FullName) {
-            if ($Mode -eq "Inspect") { "linked`t$($skill.Name)`t$($skill.FullName)" } else { "keep`t$($skill.Name)" }
+        if (Test-ExpectedLink -Target $target -Source $sourceSkill.FullName) {
+            if ($Mode -eq "Inspect") { "linked`t$($sourceSkill.Name)`t$($sourceSkill.FullName)" } else { "keep`t$($sourceSkill.Name)" }
         }
         elseif ($targetItem) {
             if ($Mode -eq "Inspect") {
                 if ($targetItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
-                    "different-link`t$($skill.Name)`t$target"
+                    "different-link`t$($sourceSkill.Name)`t$target"
                 }
                 else {
-                    "existing-path`t$($skill.Name)`t$target"
+                    "existing-path`t$($sourceSkill.Name)`t$target"
                 }
             }
             else {
-                "backup-and-link`t$($skill.Name)"
+                "backup-and-link`t$($sourceSkill.Name)"
             }
         }
         else {
-            if ($Mode -eq "Inspect") { "missing`t$($skill.Name)`t$target" } else { "link`t$($skill.Name)" }
+            if ($Mode -eq "Inspect") { "missing`t$($sourceSkill.Name)`t$target" } else { "link`t$($sourceSkill.Name)" }
         }
     }
     exit 0
@@ -153,13 +173,13 @@ if ($Mode -eq "Inspect" -or $Mode -eq "DryRun") {
 
 if ($Mode -eq "Validate") {
     $failures = 0
-    foreach ($skill in $Skills) {
-        $target = Join-Path $SkillsTarget $skill.Name
-        if (Test-ExpectedLink -Target $target -Source $skill.FullName) {
-            "ok`t$($skill.Name)"
+    foreach ($sourceSkill in $Skills) {
+        $target = Join-Path $SkillsTarget $sourceSkill.Name
+        if (Test-ExpectedLink -Target $target -Source $sourceSkill.FullName) {
+            "ok`t$($sourceSkill.Name)"
         }
         else {
-            [Console]::Error.WriteLine("invalid`t$($skill.Name)")
+            [Console]::Error.WriteLine("invalid`t$($sourceSkill.Name)")
             $failures++
         }
     }
@@ -262,8 +282,8 @@ foreach ($manifestPath in @($managedPath, $replacedPath, $createdPath, $linkedPa
 
 $started = [System.Collections.Generic.List[string]]::new()
 try {
-    foreach ($skill in $changes) {
-        $name = $skill.Name
+    foreach ($sourceSkill in $changes) {
+        $name = $sourceSkill.Name
         $target = Join-Path $SkillsTarget $name
         Add-Content -LiteralPath $managedPath -Value $name -Encoding UTF8
         $started.Add($name)
@@ -274,7 +294,7 @@ try {
         else {
             Add-Content -LiteralPath $createdPath -Value $name -Encoding UTF8
         }
-        New-Item -ItemType SymbolicLink -Path $target -Target $skill.FullName | Out-Null
+        New-Item -ItemType SymbolicLink -Path $target -Target $sourceSkill.FullName | Out-Null
         Add-Content -LiteralPath $linkedPath -Value $name -Encoding UTF8
     }
 }

@@ -37,6 +37,8 @@ For an installed bundle, also validate that installation metadata has one non-em
 ## Personal Skill links
 
 - Treat `.agents/skills/*/SKILL.md` as the managed personal Skill set. Do not infer personal ownership from arbitrary entries already present in `CODEX_HOME/skills`.
+- Select only the requested names by default (`--skill` / `-Skill`). Omission selects the complete set and is appropriate only for a full-set request. Inspect, dry-run, install, and validate must use the same selection; rollback must use the recorded backup transaction without a new selection.
+- Keep a link that already resolves to its repository source unchanged. Source edits are visible through that link; do not copy, relink, or create a backup for a no-op. Missing names need only a link, not a copied Skill tree.
 - Require each managed Skill directory and its contents to be real repository objects, not symbolic links, junctions, or other reparse points.
 - The global representation is intentionally a directory link from `CODEX_HOME/skills/<name>` to the matching repository directory. This exception does not apply to the installed instruction bundle.
 - Before replacing any existing global Skill path, move that exact path into a unique timestamped backup under `CODEX_HOME/backups/personal-skills/`.

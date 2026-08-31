@@ -9,19 +9,21 @@ SOURCE_ROOT=$REPO_ROOT/.agents/skills
 
 usage() {
   printf '%s\n' \
-    "Usage: $PROGRAM_NAME MODE [--codex-home PATH] [--backup PATH]" \
+    "Usage: $PROGRAM_NAME MODE [--codex-home PATH] [--skill NAME ...] [--backup PATH]" \
     '' \
     'Manage links from CODEX_HOME/skills to this repository.' \
     '' \
     'Modes:' \
-    '  inspect    Report each repository skill and its global link state.' \
-    '  dry-run    Report changes required to link every repository skill.' \
+    '  inspect    Report selected skills and their global link states.' \
+    '  dry-run    Report changes required to link selected skills.' \
     '  install    Back up conflicts and create repository-backed links.' \
-    '  validate   Require every repository skill to have the expected link.' \
+    '  validate   Require selected skills to have the expected links.' \
     '  rollback   Restore an explicitly selected install backup.' \
     '' \
     'Options:' \
     '  --codex-home PATH  Override CODEX_HOME for this invocation.' \
+    '  --skill NAME       Select an exact skill name; repeat for multiple skills.' \
+    '                     Omit only for the complete repository skill set.' \
     '  --backup PATH      Backup directory to restore; required for rollback.' \
     '  -h, --help         Show this help.'
 }
@@ -52,6 +54,7 @@ esac
 
 codex_home_arg=''
 backup_arg=''
+selected_names=''
 while (($# > 0)); do
   case "$1" in
     --codex-home)
@@ -62,6 +65,14 @@ while (($# > 0)); do
     --backup)
       (($# >= 2)) || fail '--backup requires a value'
       backup_arg=$2
+      shift 2
+      ;;
+    --skill)
+      (($# >= 2)) || fail '--skill requires a value'
+      case "$2" in
+        ''|*[!a-z0-9-]*) fail "invalid selected skill name: $2" ;;
+      esac
+      selected_names=${selected_names}${2}$'\n'
       shift 2
       ;;
     -h|--help)
@@ -79,6 +90,9 @@ if [[ "$mode" != rollback && -n "$backup_arg" ]]; then
 fi
 if [[ "$mode" == rollback && -z "$backup_arg" ]]; then
   fail '--backup is required for rollback'
+fi
+if [[ "$mode" == rollback && -n "$selected_names" ]]; then
+  fail '--skill is not valid with rollback; the backup defines its scope'
 fi
 
 if [[ -n "$codex_home_arg" ]]; then
@@ -136,6 +150,13 @@ for source in "$SOURCE_ROOT"/*; do
   skill_names=${skill_names}${name}$'\n'
 done
 [[ -n "$skill_names" ]] || fail "no skills found under $SOURCE_ROOT"
+if [[ -n "$selected_names" ]]; then
+  while IFS= read -r name; do
+    [[ -n "$name" ]] || continue
+    [[ -d "$SOURCE_ROOT/$name" && -f "$SOURCE_ROOT/$name/SKILL.md" ]] || fail "unknown repository skill: $name"
+  done <<< "$selected_names"
+  skill_names=$(printf '%s' "$selected_names" | LC_ALL=C sort -u)$'\n'
+fi
 
 skills_target=$codex_home/skills
 backup_parent=$codex_home/backups/personal-skills
