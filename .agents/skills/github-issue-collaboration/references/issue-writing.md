@@ -1,16 +1,18 @@
 # Concise GitHub issues
 
-Write a concise GitHub issue from the information provided and facts actually verified in the authorized workflow. Optimize for information density, not completeness. Use the requested language; preserve exact technical identifiers.
+Write a concise GitHub issue from the information provided and facts actually verified in the authorized workflow. Optimize for information density, not completeness. Use Japanese by default for the title, body, and section headings. Follow an explicit language requirement from the user or repository when present; English source material alone does not change the default. Preserve exact technical identifiers and quoted source text.
 
 ## Structure
 
-Use only the sections that are actually needed. The preferred structure is:
+Use only the sections that are actually needed. The preferred Japanese structure is:
 
-- `## Problem`: State the problem in 1–3 sentences.
-- `## Expected behavior`: State the desired outcome in 1–2 sentences.
-- `## Acceptance criteria`: Use a short Markdown checklist (`- [ ]`) of concrete, testable conditions, usually 2–5 items.
+- `## 問題` (`Problem`): State the problem in 1–3 sentences.
+- `## 期待する結果` (`Expected behavior`): State the desired outcome in 1–2 sentences.
+- `## 完了条件` (`Acceptance criteria`): Use a short Markdown checklist (`- [ ]`) of concrete, testable conditions, usually 2–5 items.
 
-Add `Reproduction`, `Relevant files`, or `Notes` only if they contain information necessary to implement the issue. These are optional sections, not a template to fill. Do not create empty or low-value sections.
+Use the corresponding headings in the explicitly requested language when it is not Japanese.
+
+Add `再現手順` (`Reproduction`), `関連ファイル` (`Relevant files`), or `補足` (`Notes`) only if they contain information necessary to implement the issue. These are optional sections, not a template to fill. Do not create empty or low-value sections.
 
 ## Writing rules
 
@@ -30,7 +32,7 @@ Before returning or posting, remove repeated facts, unnecessary sections, unrequ
 
 ## manual-check and memo
 
-For `manual-check`, retain only the affected behavior or scope and verification conditions needed for the human's decision. Put this information once in the relevant section, using `Notes` only when needed. Do not append a generic risk assessment or the skill's full review policy to every issue. Acceptance criteria describe observable outcomes; they do not prescribe an unrequested implementation.
+For `manual-check`, retain only the affected behavior or scope and verification conditions needed for the human's decision. Put this information once in the relevant section, using `補足` (`Notes`) only when needed. Do not append a generic risk assessment or the skill's full review policy to every issue. Acceptance criteria describe observable outcomes; they do not prescribe an unrequested implementation.
 
 For `memo`, keep the actual result or reference information. Do not invent a problem, expected behavior, or task checklist just to match the preferred structure. Labels remain GitHub metadata, not extra prose explaining the workflow.
 
