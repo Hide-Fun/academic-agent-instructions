@@ -12,7 +12,7 @@
 
 `glm-glmm-modeling` は、モデル構成の推奨とユーザー確認、適合結果・DHARMa診断を踏まえた改訂、承認済みモデルのemmeans比較・RDS／CSV保存を3段階で進めます。確認なしにモデルの選択や改訂を確定しません。
 
-[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) は、共有Issueから各agentが未着手の開発・研究タスクを選び、`in-progress` ラベルとcommitで引き継ぐ手順です。初回起動時に操作範囲の承認を求め、継続承認があればその範囲では再確認せず進めます。認証や定期実行の設定は別途人間が行います。
+[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) は、共有Issueから各agentが未着手の開発・研究タスクを選び、作業前のpullと作業後のcommit・pushで引き継ぐ手順です。候補がなければrepo全体を読み取りで調査して課題を提案・作成します。`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。初回起動時に操作範囲の承認を求め、継続承認があればその範囲では再確認せず進めます。認証や定期実行の設定は別途人間が行います。
 
 ## 特徴
 

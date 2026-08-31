@@ -18,7 +18,11 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 原子的解析Skillは、準備済みの入力に対する手順MDとパラメータJSONを案内します。全自動で元の解析を再実行するランナーではありません。未確定の列対応・入力条件・研究デザインは `null` と `author_input_needed` に保持し、統計処理は必須条件が解決するまで `blocked` とします。設定値の妥当性や数値結果を、構造検査の成功だけで保証しません。
 
-`github-issue-collaboration` は、固定担当や厳密なロックを設けず、共有Issueから1回につき原則1件を自律的に進めます。`in-progress` は作業中、`memo` は結果メモなどの作業対象外を示し、`memo` は参照しても取得・自動closeしません。初回の対話起動では対象repo・操作・予算を提示して承認を求め、以後は有効な継続承認の範囲内で実行します。承認のない無人実行は変更せず終了します。[権限と起動の設定例](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) を人間が確定して使い、GitHub認証やスケジューラーの導入、権限拡大はskillの作業サイクルに含めません。
+`github-issue-collaboration` は、固定担当や厳密なロックを設けず、共有Issueから1回につき原則1件を自律的に進めます。作業前のpullと、変更作業後の検証・commit・pushを必須とします。候補がない回はrepo全体を読み取りで調査し、既存Issueとの重複を確認して根拠のある課題を提案・作成します。探索の回は提案・作成までとし、既定の新規Issue上限は1件です。
+
+`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。研究の対象・方法・結論、共有仕様、原本の保全、権限・公開・共有環境、資源上限に影響する変更は人間へ確認します。`memo`・`manual-check` 付きIssueを取得・自動closeせず、agentは `manual-check` を解除しません。人間の承認コメントとラベル解除を確認してから、承認範囲内の作業を進めます。
+
+初回の対話起動では対象repo・操作・探索範囲・予算を提示して承認を求め、以後は有効な継続承認の範囲内で実行します。承認のない無人実行は変更せず終了します。[権限と起動の設定例](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) を人間が確定して使い、GitHub認証やスケジューラーの導入、権限拡大はskillの作業サイクルに含めません。変更案の人間確認は、操作権限や予算の拡大とは別です。
 
 `collective-manuscript-writing` は、`collective-orchestrator` を実行基盤とする論文執筆・推敲Skillです。文献調査3件、独立レビュー3件、文体評価1件を既定とし、初稿作成・編集にはhighの思考強度を使います。モデル、思考強度、評価件数、反復上限はJSON manifestで設定します。Python標準ライブラリのヘルパーが入力版、採択票、修正範囲、再検討履歴、停止状態を検査します。モデル呼出し自体はCodexが担当し、科学的な正しさや文章品質を多数決・構造検査だけで保証しません。
 
