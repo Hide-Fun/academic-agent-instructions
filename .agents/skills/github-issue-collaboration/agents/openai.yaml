@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub Issueで自律共同作業"
-  short_description: "共有Issueの作業・課題探索と人間確認を進め、最終確認済みのIssueを閉じる"
-  default_prompt: "$github-issue-collaboration を使い、通常サイクルは操作ごとの承認なしで進め、Issueやコメント・報告は日本語を既定として、ユーザーがpass_checkを付けたIssueを閉じてから作業候補を1件進め、完了時はneed_final_checkで確認を待ってください。候補がなければ課題を探索し、影響の大きい変更にはmanual-checkを付けてください。"
+  short_description: "初回認証・rulesを確認し、共有Issueの作業と人間確認を安全に進める"
+  default_prompt: "$github-issue-collaboration を使ってください。対象repoで初回なら認証・権限・project-local rules・Git管理外のproject内一時領域を確認し、必要なセットアップは一度だけ承認を求めて再起動待ちにしてください。セットアップ済みなら通常サイクルを操作ごとの承認なしで進め、pass_check付きIssueを閉じてから候補を1件進め、完了時はneed_final_check、影響の大きい変更はmanual-checkで待ってください。"

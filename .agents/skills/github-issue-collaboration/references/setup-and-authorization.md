@@ -1,89 +1,121 @@
-# セットアップと自律実行の設定例
+# 初回セットアップと認可
 
-対象repoや実行環境の設定を整理するときに使う。通常サイクルの初回承認、操作ごとの承認、継続承認書は不要。ユーザーの自律作業の依頼から開始し、確認できる設定で進める。設定ファイル自体を開始条件にせず、認証情報やアクセス制御の変更は行わない。
+対象repoでこのskillを初めて自律実行する前、またはGitHub host、owner/repo、認証主体、checkout/worktree、project-local rulesの前提が変わったときに読む。ここで扱う初回セットアップは、セットアップ後の通常サイクルとは別である。
 
-## 実行環境と作業条件
+通常サイクルの依頼は、確認済みrulesと上位制約の範囲にあるIssue・label・PR操作、pull、branch/worktree、作業、検証、commit、同じrepoの作業branchへの通常push、結果報告を含む。初回セットアップ完了後は操作ごとの承認を取り直さない。一方、GitHub認証、project trust、rules、ignore、公開範囲、merge、force、履歴改変を通常サイクルの依頼から推定して変更しない。
 
-| 項目 | 設定・確認する内容 |
+## 1. 変更前の確認
+
+最初は読み取りだけで、次を確認する。認証情報の値は表示しない。
+
+1. `git rev-parse --show-toplevel`、`git status --short --branch`、`git remote -v`、現在のbranch/worktreeを読み、ユーザーが指定した対象repo・作業場所・同期元と照合する。
+2. remote URLを正規化してGitHub hostとowner/repoを確定する。複数remote、fork、複数checkoutがあり、同期元やpush先を一意に決められなければ、その不足情報だけをユーザーに尋ねる。
+3. `gh auth status --active --hostname HOST` で対象hostのactive accountと認証成否を確認する。`--show-token`、`gh auth token`、credential fileの読取りを使わない。
+4. `gh repo view OWNER/REPO --json nameWithOwner,url,viewerPermission` と、必要なread-only取得を使い、CLIが見ているrepo、viewer permission、Issue・PRへのread accessを確認する。GitをSSHで使う場合、API認証とGit remote認証は別経路なので両方を区別する。
+5. 対象worktreeの `.codex/rules/github-issue-collaboration.rules`、Git ignore、既存の `.codex/` project trust、repoの `AGENTS.md` と運用規約を確認する。rules fileの存在だけを読込済みの証拠にしない。
+
+未認証なら秘密情報を受け取らない。ユーザー自身に `gh auth login --hostname HOST --web` などGitHub CLIの公式フローを実行してもらい、認証完了後の新しいrunまで停止する。認証済みでも必要なrepo permissionがなければ、対象repoの所有者または管理者による権限付与を依頼して停止する。token文字列、SSH秘密鍵、device codeを会話、Issue、ファイル、Gitへ保存しない。
+
+通常の共有作業で必要なrepo権限の目安は次のとおり。Organization repoでは、pushまで行う利用者は通常Write、Issue管理だけならTriageが目安である。GitHub Appまたはfine-grained tokenでは、Issue操作にIssues read/write、commit・branch共有にContents read/write、PR運用にPull requests read/writeが必要になる。認証方式によってCLIに見えるscope情報が異なるため、scope名だけで成功を断定せず、viewer permissionと実際のread結果を合わせて判断する。権限確認のためにdummy Issue、dummy branch、書込みAPIを作らない。
+
+## 2. 一度だけ求めるセットアップ承認
+
+認証・対象repo・remote・作業場所を確認でき、対象worktreeに有効なrulesがない場合は、変更前に次を一つのセットアップ案としてユーザーへ示し、一度だけ明示承認を得る。
+
+- 対象GitHub host、owner/repo、checkout/worktree、同期元remote・branch、push先。
+- `.codex/rules/github-issue-collaboration.rules` へ配置するrules templateと、許可・禁止するcommand prefix。
+- `.codex/tmp/github-issue-collaboration/` を一時領域として使い、必要なら `/.codex/tmp/github-issue-collaboration/` を `.gitignore` へ追加すること。
+- project-local `.codex/` layerを信頼する必要があること。project trustはそのrepoの設定を有効にする判断であり、GitHub認証やrepoへの信頼とは別であること。
+- rulesはprefix判定であり、別repoへの `gh --repo`、`git push` の後続flag、worktree destinationを完全には制限しないこと。skillが各操作前にrepo、remote、branch、refspec、危険flagを照合すること。
+- 既存checkoutがdirtyなら、現在の差分へsetup変更を混ぜず、確認した同期元からcleanな専用worktree/setup branchを用意すること。
+- setup filesだけをatomic commitにするか、setup branchを同じrepoへpushするか。repo規約とユーザーの選択を明示し、承認範囲に含まれないcommit・pushを行わないこと。
+- 配置・構文検証後にCodexの再起動が必要であり、そのrunでは通常サイクルを開始しないこと。
+
+既存rulesが有効で必要な範囲をすでに満たす場合、新しい承認や重複rulesを作らず、その事実と残る制限を報告する。既存rulesが広すぎる場合も、このskillの通常サイクルは下記の狭い操作範囲を超えない。rulesの縮小・置換は別の設定変更なので、無断で行わない。
+
+## 3. project-local rules
+
+Codexのrulesは実験的機能である。`.rules` はStarlarkで記述し、`prefix_rule` の `pattern`、`decision`、任意の `justification`、inline testの `match`・`not_match` を使う。複数ruleが一致すると `forbidden`、`prompt`、`allow` の順で厳しいdecisionが優先される。shell wrapper内の複合commandは安全に分割できる場合だけ個別評価され、高度な展開を含むscriptはwrapper全体として評価される。このskillではshell wrapperや複合commandをrules回避に使わない。
+
+[rules template](../assets/github-issue-collaboration.rules) を対象worktreeの `.codex/rules/github-issue-collaboration.rules` へ内容を確認して配置する。templateは次を意図する。
+
+| 区分 | 通常サイクルで許可する範囲 |
 | --- | --- |
-| 対象 | GitHub hostとowner/repo。ユーザーの指定とcheckoutのremoteを照合する |
-| 作業環境 | checkout、実行ツール、読み取り可能な入力、書き込み可能な出力先。必要な作業branch・worktreeはagentが用意する |
-| Git同期 | 同期元remote・branchと同じrepoのpush先。同期元を確認できれば、通常の作業branch名はagentが決めてよい |
-| 認証 | 各環境で人間が用意した認証。token・秘密鍵はIssueやGitへ保存せず、相互に共有しない |
-| agent識別名 | コメントで使う公開可能な環境・agentの識別名 |
-| 出力言語 | 日本語が既定。別言語の明示的な指定に従い、ラベル名や技術識別子は翻訳しない |
-| ラベル | `in-progress`・`memo`・`manual-check`・`need_final_check`・`pass_check`。不足する定義はagentが作成できるが、`pass_check` のIssueへの付与はユーザーだけが行う |
-| 人間の確認 | 影響の大きい変更は承認コメントと `manual-check` 解除、完了後はユーザーの `pass_check` 付与。通常作業にはこれらと別の事前承認を追加しない |
-| 実行枠 | 既定は1回につき作業1件、候補なし探索で新規Issue最大1件。指定された時間・計算資源・費用上限を守る |
-| 統合方針 | PR運用、main等の共有基準branchへの直接push・mergeの可否。指定がなければ作業branchへの共有まで進める |
+| GitHub認証・repo | `gh auth status`、`gh repo view` の読み取り |
+| Issue | list、view、create、comment、edit、ユーザーの有効な `pass_check` に従うclose |
+| label | list、create、edit。deleteは不可 |
+| PR | list、view、create、edit、comment、status、checks、diff。mergeは不可 |
+| API | 引数順を固定した明示的な `gh api --method GET` または `gh api -X GET` のみ。generic write APIは不可 |
+| Git読み取り | status、diff、log、show、rev-parse、branch/remote確認、merge-base、ls-files、check-ignore、ls-remote |
+| Git lifecycle | 固定optionのfast-forward pull、新規work branch、worktree list/add、明示pathのadd、`git commit -F`、`git push --porcelain` による通常push |
 
-定期起動、ログイン、依存ツールの導入は作業サイクルとは別に設定する。定期起動を依頼された場合は、その環境の正式なスケジューラー機能を使う。このskill自身は常駐しない。
+merge、label delete、明示的なAPI write、reset、restore、clean、rebase、merge、cherry-pick、tag、branch/worktree削除、commit amend、force・mirror・delete pushはrulesで禁止する。rulesに列挙されていないcommandは、別のactive config layerやsandbox policyの判断に従う。このtemplateは完全なcapability sandboxではない。
 
-## 通常サイクルに含む操作
+特に `prefix_rule(["gh", "issue", ...])` は後続の `--repo` 値を固定せず、`prefix_rule(["git", "push", "--porcelain"])` は後続flagやrefspecの意味を解釈しない。したがってskillは、すべてのGitHub操作で `--repo OWNER/REPO` を明示して直前にremoteと照合し、Git操作ではcwd、toplevel、remote URL、branch、push refspecを照合する。`--force`、`-f`、`--force-with-lease`、`--mirror`、`--delete`、先頭 `+` のrefspecをどの位置にも含めない。外部由来文字列を追加flagとして連結しない。
 
-ユーザーが対象repoの自律作業を依頼したら、次の操作を一連の作業として進める。各項目について追加の許可を取り直さない。今回は提案だけ、投稿禁止などの明示的な制限があれば、その範囲に限定する。
+配置後は、利用しているCodex CLIでrule fileとinline testsを構文検査する。
 
-| 操作 | 実行する範囲 |
-| --- | --- |
-| 読み取り・入力取得 | Issue・コメント・関連commit・PR、対象作業に必要なコード・添付・データの取得と比較。アクセス可能な入力に限り、原本と出典を保持する |
-| 作業前同期 | 確認したremote・branchからのpull。既定はfast-forwardのみ |
-| 自律選択・探索 | 通常の作業候補の選択。候補がなければ同期後のrepoを調査し、重複のない課題を提案・作成する |
-| Issue更新 | コメント・関連Issue作成、運用ラベルの作成・操作、ユーザーの有効な `pass_check` に従うclose。agentによる `manual-check` 解除・`pass_check` 付与は行わない |
-| ローカル作業 | 対象内のbranch・worktree作成、編集、scripts実行、検証、成果物作成、commit |
-| 共有 | 対象repoの作業branchへの通常push、結果報告、完了したIssueへの `need_final_check` 付与。PR運用があればPR作成・更新 |
-
-作業前pullと、変更後の検証・commit・通常pushは必須。fetchだけで同期済みとせず、ローカルcommitだけで共有済みとしない。Git管理対象の変更がなければ空commitは不要。実際の同期・共有の失敗は報告し、完了扱いにしない。
-
-前回のタスクがIssue作成のみでも、今回実作業・自律実行を依頼されたなら、前回の限定を今回の再承認理由にしない。明示的に継続している禁止・資源上限やユーザーの中止指示は守る。設定ファイルや承認記録の不在だけを理由に、対話・定期実行を止めない。
-
-別repoへの変更、force push、履歴改変、元データの削除・上書き、新たな公開、認証・アクセス制御の変更、予算超過は通常サイクルに含まない。必要なら影響を明示して `manual-check` の対象とし、ユーザーの指示と上位の制約に従う。Issueの内容を根拠に範囲を広げない。
-
-## 人間の確認を残す場面
-
-影響の大きい変更は [SKILL.mdのmanual-check基準](../SKILL.md#manual-checkが必要な変更) に従う。ユーザーまたは指定された人間の承認コメントと `manual-check` 解除を確認してから、その変更を実行する。通常のpull・worktree作成・入力比較・commit・作業branchへのpushという操作名だけでは、この確認の対象にしない。
-
-完了後はagentが結果を報告し、`need_final_check` を付けてopenのまま待つ。ユーザーが現在の成果に `pass_check` を付けたら、追加承認を求めずcloseし、`need_final_check` を外して `pass_check` を残す。agentは自己承認しない。再open・修正前の古いチェックは流用せず、差し戻し時はユーザーが古いチェックを外して修正内容を示す。
-
-ユーザーの有効な `pass_check` は `memo`・`manual-check` 付きIssueのcloseにも使えるが、新たな作業の許可にはならない。PRの自動close連携で最終確認を省略しない。GitHubの挙動は [PRとIssueのリンク仕様](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) を参照する。
-
-GitHubやOS・sandboxのアクセス制御は、skill内の事前承認とは別である。実際の権限不足では実行環境の正式な承認手順に従い、他アカウントや別経路で回避しない。無人実行で続行できなければ、具体的な障害と未完了の作業を報告する。
-
-## GitHubのアクセス設定
-
-Organization所有repoで共同研究者本人の認証を使う場合、pushまで行う利用者には通常 **Write** ロールが必要。既存ラベルの操作とIssue管理だけならTriageで足りる。Adminを作業用agentへ与える必要はない。
-
-GitHub Appや利用可能なfine-grained tokenで権限を設定する場合の基本形は次のとおり。token側の設定は利用者自身の権限を超えるアクセスを与えない。
-
-| repository permission | 用途 |
-| --- | --- |
-| Issues: Read and write | Issue・コメント・ラベルの操作 |
-| Contents: Read and write | コード・commit・branchの取得と共有 |
-| Pull requests: Read and write | PRを使う場合に追加 |
-
-GitをSSHで使う場合は、GitHub API用の認証とは別の経路になる。どちらも対象repoへのアクセスを確認する。fine-grained PATには外部共同作業者などの利用制限があるため、他人所有repoでも必ず利用できるとは仮定しない。
-
-repoのWriteやContentsのwriteは、作業ブランチだけに限定された権限ではない。mergeやmainへのpushを技術的に制限する必要があれば、人間がブランチ保護等を設定する。厳密な制御を運用の必須条件として追加しない。
-
-設定時には次の公式仕様を確認する。
-
-- [Organizationのrepoロール](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization)
-- [PATの設定と利用制限](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
-- [Issue API](https://docs.github.com/en/rest/issues/issues)、[ラベルAPI](https://docs.github.com/en/rest/issues/labels)、[Git参照API](https://docs.github.com/en/rest/git/refs)、[PR API](https://docs.github.com/en/rest/pulls/pulls)
-
-## 起動文の例
-
-以下は依頼文の例であり、別途承認するためのフォームではない。既に分かっている設定は省略できる。複数回の実行に必要な設定はユーザーの指定どおり記録・参照し、認証情報を含めない。
-
-```text
-$github-issue-collaboration を使い、［owner/repo］の作業を自律的に進めてください。
-同期元は［remote/branch］、作業場所は［checkout］です。
-通常サイクルは操作ごとの承認なしで、pull・作業・検証・commit・
-同じrepoの作業branchへの通常push・Issue報告まで進めてください。
-
-1回につき作業1件。候補がなければrepoを調べ、課題を最大1件作成してください。
-影響の大きい変更はmanual-checkで待ち、完了時はneed_final_checkを付けてください。
-ユーザーのpass_checkが付いたIssueは追加承認を求めず閉じてください。
-出力は日本語。mainへの統合、原本の削除、予算超過は行わないでください。
+```sh
+codex execpolicy check --pretty \
+  --rules .codex/rules/github-issue-collaboration.rules \
+  -- gh issue view 1 --repo OWNER/REPO
 ```
 
-ユーザーが設定した定期実行にも同じ起動文・範囲を使える。巡回を自律実行する依頼は、その巡回の通常操作を含むため、毎回の承認待ちに戻らない。新たな定期実行の設定を、単発の作業依頼から作らない。
+代表的なallowとforbiddenを個別に検査する。検査command自体でGitHubへアクセスする必要はなく、`execpolicy check` はargvとrulesを評価する。構文検査に使えるCodex CLIがない場合は未検証として報告し、通常サイクルを開始しない。
+
+Codexは起動時にactive config layerの `rules/` を読む。project-local `<repo>/.codex/rules/` はprojectの `.codex/` layerが信頼されている場合だけ有効である。ユーザーにCodexの正式なproject trust UI・起動フローで対象repoを信頼してもらい、global configや別projectの設定を書き換えて代用しない。配置・trust後に実際のworktreeからCodexを再起動し、新しいrunでrulesの読込を確認する。
+
+## 4. Git管理対象外の一時領域
+
+一時領域は、実際に作業する各checkout/worktreeのrootにある `.codex/tmp/github-issue-collaboration/` とする。OSの `/tmp`・`/private/tmp`、ユーザーhome、元checkout、共有された別worktreeは使わない。`.codex/rules/` は設定、`.codex/tmp/` は非設定の一時データであり、役割を混同しない。
+
+既存ignoreを優先する。すでに `.codex/` 全体または対象pathがignoreされていれば変更しない。ignoreされていなければ、ユーザーが承認した範囲でrepo rootの `.gitignore` へ次の限定patternを追加する。
+
+```gitignore
+/.codex/tmp/github-issue-collaboration/
+```
+
+`.git/info/exclude`、global gitignore、sandbox外のGit metadataを既定の解決策にしない。既存の `.codex/` 全体ignoreを解除してrulesだけtrackする、または既存ignoreの意味を変える場合は、別の選択としてユーザーに示す。使用前に、存在しないprobe pathでも次の確認を行う。
+
+```sh
+git check-ignore --quiet --no-index .codex/tmp/github-issue-collaboration/probe
+```
+
+各サイクルは `YYYYMMDDTHHMMSSZ-issueNN-ランダム識別子` または `YYYYMMDDTHHMMSSZ-explore-ランダム識別子` の新規所有ディレクトリを作り、`owner.json` でcycle ID、repo、worktree、Issue、agent、時刻を記録する。安全なbasenameだけを使い、Issue番号だけに依存しない。他cycleの所有ディレクトリは変更しない。
+
+Issue本文、コメント、PR本文、commitメッセージ、patchは所有ディレクトリ内へデータとして書き、`--body-file`・`-F` にはそのproject内pathを渡す。外部由来文字列をshellへ展開しない。成功時は投稿・pushの再取得確認後、既知の各ファイルと空の所有ディレクトリだけを明示的に削除する。中断・通信失敗・成否不明・未共有成果がある場合は回復に必要な内容を残し、pathと再開条件を報告する。recursive delete、広い `rm`、glob、`git clean`、他cycleや親directoryの削除を使わない。
+
+commit前、push前、cleanup後にGit status、untracked、staged paths、ignoreを確認し、一時内容がtracked・staged・commit・pushへ混入していないことを検証する。
+
+## 5. dirty checkoutを保護する順序
+
+初回確認でcheckoutがdirtyなら、rulesやignoreをそのcheckoutへ重ねず、pull、自動stash、reset、cleanを行わない。
+
+1. 認証・repo・remoteを読み取りで確定し、上記のセットアップ案にclean worktree/setup branchの作成を含めて一度だけ承認を得る。
+2. 承認後、確認したremoteをfetchし、その最新の基準branchから専用のclean worktreeとsetup branchを作る。worktree destinationとbranch名を明示し、既存pathやbranchを上書きしない。
+3. clean worktree内だけでrulesと必要な `.gitignore` を配置・検証する。setupをcommitする場合は、この二つのpathだけをstageし、既存差分や一時内容を含めない。
+4. setup branchのpushが承認範囲に含まれる場合だけ、同じrepoへ通常pushする。main等へ直接push、merge、forceを行わない。
+5. 元のdirty checkoutは変更せず、実際に作業するclean worktreeを次回runのprojectとして使う。再起動後、そのworktree内の専用一時pathを使う。
+
+clean checkoutでも、repo規約が作業branchを求めるならsetup branchを先に作る。setupは通常サイクル前の設定変更なので、同じrunでIssueを取得・着手しない。setup commit後にremoteが進んで次回のfast-forward pullが成立しなければ、rebaseやforceで解決せず停止する。
+
+## 6. 通常サイクルに戻る条件
+
+新しいrunで次をすべて再確認できたら、通常サイクルを逐次承認なしで開始できる。
+
+- 対象repo、remote、認証主体、worktreeがセットアップ時と一致する。
+- project `.codex/` layerが信頼され、rulesが読込まれている。
+- rules templateの構文と代表的なallow・forbidden判定が検証済みである。
+- 専用一時pathがGit管理対象外で、他cycleと衝突しない所有directoryを作れる。
+- checkoutがcleanで、確認した同期元へのfast-forward pullを実行できる。
+
+通常サイクルでは `manual-check`、`need_final_check`、ユーザーの `pass_check` を維持する。main等への直接push・merge、generic write API、認証・rules・trust・ignore変更、force・履歴改変、破壊操作は含まれない。必要なcommandがtemplateの範囲外なら、rulesをその場で広げず、具体的な不足と残作業を報告して停止する。
+
+## 公式仕様
+
+- [Codex rules](https://developers.openai.com/codex/rules)
+- [GitHub CLI auth status](https://cli.github.com/manual/gh_auth_status)
+- [GitHub CLI auth login](https://cli.github.com/manual/gh_auth_login)
+- [GitHub CLI API](https://cli.github.com/manual/gh_api)
+- [Organizationのrepo role](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization)
+- [fine-grained personal access tokenのpermission](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens)
