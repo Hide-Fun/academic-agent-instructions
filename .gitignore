@@ -5,6 +5,7 @@
 .install-stage/
 /tmp/
 *.tmp
+/.codex/tmp/github-issue-collaboration/
 
 # BEGIN collective-orchestrator managed ignores
 !.collective/
