@@ -5,14 +5,14 @@ preserves each tree's input branch-length units, not necessarily the same
 millimetres per unit across the two panels. Use a scale bar on each side.
 
 Load `ggplot2`, `ggtree`, and `ggbipartite`; source the skill's
-`scripts/cophylo_helpers.R`. The following recipe expects `interaction_matrix`,
+`scripts/ggbipartite_helpers.R`. The following recipe expects `interaction_matrix`,
 `row_tree`, and `column_tree` (both trees present). It creates `figure` and keeps
 the component plots for overlays. The explicit binarization is essential:
 raw `interaction_type = "binary"` changes link geometry but does not itself
 convert weights to 0/1.
 
 ```r
-validate_cophylo_matrix(
+validate_bipartite_matrix(
   interaction_matrix, row_tree, column_tree
 )
 for (tree in list(row_tree, column_tree)) {
@@ -30,8 +30,8 @@ gap_mm <- 3
 binary_matrix <- (interaction_matrix > 0) * 1L
 row_base <- ggtree(row_tree)
 column_base <- ggtree(column_tree)
-row_positions <- get_cophylo_tip_positions(row_base, rownames(binary_matrix))
-column_positions <- get_cophylo_tip_positions(
+row_positions <- get_bipartite_tip_positions(row_base, rownames(binary_matrix))
+column_positions <- get_bipartite_tip_positions(
   column_base, colnames(binary_matrix)
 )
 binary_data <- to_longer(binary_matrix, .rowname = "row") |>
@@ -77,12 +77,16 @@ network_plot <- network_plot +
 
 row_margin <- margin(t = 5.5, b = 5.5, l = 15)
 row_margin[2] <- grid::unit(
-  measure_cophylo_labels_mm(row_positions$label, label_family, tip_text_size),
+  measure_bipartite_labels_mm(
+    row_positions$label,
+    label_family,
+    tip_text_size
+  ),
   "mm"
 )
 column_margin <- margin(t = 5.5, b = 5.5, r = 15)
 column_margin[4] <- grid::unit(
-  measure_cophylo_labels_mm(
+  measure_bipartite_labels_mm(
     column_positions$label, label_family, tip_text_size
   ),
   "mm"

@@ -27,8 +27,9 @@
   do not imply strong negative effects are weak simply because points are small.
   Handle zero significant nodes and constant effect values explicitly rather
   than building scales from an empty `range()`.
-- Preserve both trees' gap settings when adding node points and legends.
-  Collect only compatible guides. Recheck panel heights after guide changes.
+- Preserve both trees' physical inward margins and connector gaps when adding
+  node points and legends. Collect only compatible guides. Recheck panel
+  heights after guide changes.
 
 ## Output and regression checks
 

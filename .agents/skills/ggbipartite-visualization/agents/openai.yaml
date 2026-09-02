@@ -1,0 +1,4 @@
+interface:
+  display_name: "ggbipartite二部ネットワーク可視化"
+  short_description: "編集可能な二部ネットワークと系統樹パネルを手動構成する"
+  default_prompt: "$ggbipartite-visualization を使って、相互作用データから各レイヤーとパネルを直接編集できる二部ネットワーク図を作成してください。"
