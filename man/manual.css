@@ -15,8 +15,9 @@ body.quarto-light {
   --manual-shadow: 0 16px 36px rgba(22, 34, 53, 0.06);
   --manual-content-top: #ffffff;
   --manual-content-bottom: #f6faff;
-  --manual-code-bg: #252b33;
-  --manual-code-border: #c8d3e1;
+  --manual-code-bg: #eaf0f6;
+  --manual-code-border: #b7c5d4;
+  --manual-code-text: #102a43;
   --manual-inline-code-bg: #e8eef6;
   --manual-inline-code-border: #c9d7e6;
   --manual-inline-code-text: #0f2d4a;
@@ -39,9 +40,10 @@ body.quarto-dark {
   --manual-content-bottom: #17222e;
   --manual-code-bg: #0f1b28;
   --manual-code-border: #3a5269;
-  --manual-inline-code-bg: #213142;
-  --manual-inline-code-border: #36506a;
-  --manual-inline-code-text: #eef6ff;
+  --manual-code-text: #eef6ff;
+  --manual-inline-code-bg: #2a4056;
+  --manual-inline-code-border: #587691;
+  --manual-inline-code-text: #ffffff;
   --manual-table-head: #1d2b3a;
   --manual-table-even: #182330;
 }
@@ -336,12 +338,36 @@ div.sourceCode {
   border-radius: 0.8rem;
 }
 
+pre:not(.sourceCode) {
+  padding: 1rem;
+  color: var(--manual-code-text);
+  background: var(--manual-code-bg);
+  border: 1px solid var(--manual-code-border);
+  border-radius: 0.8rem;
+}
+
+pre:not(.sourceCode) > code {
+  color: inherit;
+  background: transparent;
+}
+
+pre.sourceCode > code {
+  color: var(--manual-code-text);
+  background: transparent;
+}
+
 :not(pre) > code {
   padding: 0.15em 0.35em;
   color: var(--manual-inline-code-text);
   background: var(--manual-inline-code-bg);
   border: 1px solid var(--manual-inline-code-border);
   border-radius: 0.25rem;
+}
+
+body.quarto-dark :not(pre) > code {
+  color: var(--manual-inline-code-text) !important;
+  background: var(--manual-inline-code-bg) !important;
+  border-color: var(--manual-inline-code-border) !important;
 }
 
 a {

@@ -1,6 +1,6 @@
 project:
   type: book
-  output-dir: _book
+  output-dir: ../_book
 
 book:
   title: "研究用Codex指示セット"

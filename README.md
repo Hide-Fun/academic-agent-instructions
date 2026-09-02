@@ -4,7 +4,7 @@
 
 すべてのプロジェクトに共通する学術的な判断基準を、軽量なグローバル指示として提供します。R、tidyverse、Quarto、Air、ggplot2 に固有の規則は研究用 R プロジェクトテンプレートへ分離しているため、必要な環境でだけ有効化できます。
 
-グローバルAGENTS、Rテンプレート、hookの詳細はQuarto Bookの [`_book/index.html`](_book/index.html)、現在のSkill配布構成は [`SKILLS.md`](SKILLS.md) で確認できます。Bookの正本は [`index.qmd`](index.qmd)、[`basics.qmd`](basics.qmd)、[`repository.qmd`](repository.qmd) です。
+グローバルAGENTS、Rテンプレート、hookの詳細はQuarto Bookの [`_book/index.html`](_book/index.html)、現在のSkill配布構成は [`SKILLS.md`](SKILLS.md) で確認できます。Bookの正本と表示資材は [`man/`](man/) にあります。
 
 解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行46 Skill一覧を参照してください。初回66件のうち同位体統計3件は [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) へ、GLM・GLMM関連15件は [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) へ統合し、季節別同位体作図2件は配布対象から削除しました。個人作成Skillは計77件です。
 
@@ -36,9 +36,7 @@
 | [`skills.lock.json`](skills.lock.json) | 公式・第三者 standalone Skill の配布元、commit、内容ハッシュ |
 | [`SKILLS.md`](SKILLS.md) | Skillの分類、配布元、セットアップ、安全境界 |
 | [`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) | 原子的解析Skillの用途、入力契約、未確定条件、静的検証の限界 |
-| [`index.qmd`](index.qmd) | Quarto Bookの入口 |
-| [`basics.qmd`](basics.qmd) | Codex指示セットの基礎知識 |
-| [`repository.qmd`](repository.qmd) | 本リポジトリの目的、仕様、導入 |
+| [`man/`](man/) | Quarto Bookの正本、構成、テーマ、表示資材 |
 | [`scripts/`](scripts/) | 配布物の検査、導入、検証、退避、ロールバックを行う OS 別スクリプト |
 | [`INSTALL.md`](INSTALL.md) | 導入条件、OS 別手順、ロールバックの詳細 |
 
@@ -128,7 +126,7 @@ R 固有の規則はグローバル導入に含まれません。必要なプロ
 マニュアルを変更した場合は、Quarto Bookを再生成します。
 
 ```sh
-quarto render
+quarto render man
 ```
 
 グローバル配線または詳細文書を変更した場合は、次を実行します。

@@ -1,7 +1,7 @@
 # このBookについて {.unnumbered}
 
 ::: {.section-intro}
-このBookは、Codexの指示を設計するための基礎知識と、`academic-agent-instructions` の目的、仕様、導入方法を分けて説明します。
+このマニュアルは、Codexの指示を設計するための基礎知識と、`academic-agent-instructions` の目的、仕様、導入方法を分けて説明します。
 :::
 
 :::: {.manual-grid}

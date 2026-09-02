@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-3f54ae512b37b4223d886ccac25a00b8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f0500ec3630f269869457fb4585c9b8c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-af2e1180a23440eece6f8e1f7564a3e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f0500ec3630f269869457fb4585c9b8c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f99bd5a22aa290af5642bc25c5e2b1d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -378,7 +378,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="section-intro">
-<p><code>academic-agent-instructions</code> は、学術作業に共通する判断基準と、必要な場面だけで使う専門的な指示を分離して配布するリポジトリです。 グローバル指示を小さく保ち、R固有の規則や個別作業の手順を適切な配布単位へ限定します。</p>
+<p><code>academic-agent-instructions</code> は、学術作業に共通する判断基準と、必要な場面だけで使う専門的な指示を分けて配布するリポジトリです。 グローバル指示を小さく保ち、R固有の規則や個別作業の手順を適切な配布単位へ限定します。</p>
 </div>
 <section id="overview" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">2.1</span> 目的と配布単位</h2>
@@ -388,7 +388,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="グローバルagents" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="グローバルagents">グローバルAGENTS</h3>
 <p>日本語出力、批判的検討、安全な変更、基本的な研究作法を定めます。</p>
-<p><a href="global/AGENTS.md.in" class="manual-path">global/AGENTS.md.in</a></p>
+<p><a href="../global/AGENTS.md.in" class="manual-path">global/AGENTS.md.in</a></p>
 </section>
 </div>
 <div class="manual-card">
@@ -396,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="詳細文書" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="詳細文書">詳細文書</h3>
 <p>文献、解析、執筆、図表、Gitなどの詳細を、該当タスクでだけ参照します。</p>
-<p><a href="global/docs/README.md" class="manual-path">global/docs/README.md</a></p>
+<p><a href="../global/docs/README.md" class="manual-path">global/docs/README.md</a></p>
 </section>
 </div>
 <div class="manual-card">
@@ -404,7 +404,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="個人作成skill" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="個人作成skill">個人作成Skill</h3>
 <p>導入管理、文書編集、学術執筆、系統解析、投稿前監査などの手順を提供します。</p>
-<p><a href=".agents/skills/" class="manual-path">.agents/skills/</a></p>
+<p><a href="../.agents/skills/" class="manual-path">.agents/skills/</a></p>
 </section>
 </div>
 <div class="manual-card">
@@ -412,7 +412,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="overview-research-r" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="overview-research-r">research-r</h3>
 <p>R、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめます。</p>
-<p><a href="templates/research-r/README.md" class="manual-path">templates/research-r/</a></p>
+<p><a href="../templates/research-r/README.md" class="manual-path">templates/research-r/</a></p>
 </section>
 </div>
 </div>
@@ -441,13 +441,15 @@ Skillと詳細文書を選ぶ
 ├── AGENTS.md               # この配布リポジトリを保守する指示
 ├── INSTALL.md              # 導入仕様
 ├── README.md               # 概要
-├── index.qmd               # Bookの入口
-├── basics.qmd              # 基礎知識の章
-├── repository.qmd          # 本リポジトリ固有の章
-├── manual-light.scss       # ライトテーマのQuarto変数
-├── manual-dark.scss        # ダークテーマのQuarto変数
-├── manual.css              # 共通レイアウトと表示調整
-├── manual-favicon.svg      # マニュアル用favicon
+├── man/                    # Quarto Bookの正本と表示資材
+│   ├── index.qmd           # Bookの入口
+│   ├── basics.qmd          # 基礎知識の章
+│   ├── repository.qmd      # 本リポジトリ固有の章
+│   ├── _quarto.yml         # Book構成
+│   ├── manual-light.scss   # ライトテーマのQuarto変数
+│   ├── manual-dark.scss    # ダークテーマのQuarto変数
+│   ├── manual.css          # 共通レイアウトと表示調整
+│   └── manual-favicon.svg  # マニュアル用favicon
 └── _book/                  # Quartoで生成する閲覧用Book</code></pre>
 </section>
 </section>
@@ -513,14 +515,14 @@ Skillと詳細文書を選ぶ
 </section>
 <section id="global-spec" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="global-spec"><span class="header-section-number">2.3</span> グローバル指示の仕様</h2>
-<p>グローバル指示の正本は <a href="global/AGENTS.md.in">global/AGENTS.md.in</a> です。 全プロジェクトに共通する次の方針だけを置き、生成後のグローバルAGENTSを8 KiB以下に保ちます。</p>
+<p>グローバル指示の正本は <a href="../global/AGENTS.md.in">global/AGENTS.md.in</a> です。 全プロジェクトに共通する次の方針だけを置き、生成後のグローバルAGENTSを8 KiB以下に保ちます。</p>
 <ul>
 <li>主張を論理、方法、再現性、代替説明から検討する。</li>
 <li>読み取り、診断、変更を区別し、依頼範囲を不必要に広げない。</li>
 <li>学術的な根拠、解析、執筆、図表の詳細は必要時にだけ読む。</li>
 <li>R固有の規則や個別研究の条件をグローバル指示へ混ぜない。</li>
 </ul>
-<p><a href="global/docs/README.md">global/docs/README.md</a> は詳細文書の入口です。 学術的姿勢、意思決定、安全、再現性、解析ワークフロー、研究根拠、Git、科学執筆、色、図表、instruction wiringを分類し、作業に直接関係する文書だけを選べるようにしています。</p>
+<p><a href="../global/docs/README.md">global/docs/README.md</a> は詳細文書の入口です。 学術的姿勢、意思決定、安全、再現性、解析ワークフロー、研究根拠、Git、科学執筆、色、図表、instruction wiringを分類し、作業に直接関係する文書だけを選べるようにしています。</p>
 </section>
 <section id="skills" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="skills"><span class="header-section-number">2.4</span> Skillの配布と利用</h2>
@@ -539,27 +541,27 @@ Skillと詳細文書を選ぶ
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh validate</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="manual-grid">
 <section id="manage-academic-agent-instructions" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="manage-academic-agent-instructions"><a href=".agents/skills/manage-academic-agent-instructions/SKILL.md">manage-academic-agent-instructions</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="manage-academic-agent-instructions"><a href="../.agents/skills/manage-academic-agent-instructions/SKILL.md">manage-academic-agent-instructions</a></h3>
 <p>OSと導入先を判定し、inspect、dry-run、install、validate、rollbackを安全に案内します。</p>
 </section>
 <section id="edit-xlsx-preserving-format" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="edit-xlsx-preserving-format"><a href=".agents/skills/edit-xlsx-preserving-format/SKILL.md">edit-xlsx-preserving-format</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="edit-xlsx-preserving-format"><a href="../.agents/skills/edit-xlsx-preserving-format/SKILL.md">edit-xlsx-preserving-format</a></h3>
 <p>既存XLSXの書式と構造を保ちながら、指定セルや範囲を局所編集し、変更を監査します。</p>
 </section>
 <section id="create-docx-redline-diff" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="create-docx-redline-diff"><a href=".agents/skills/create-docx-redline-diff/SKILL.md">create-docx-redline-diff</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="create-docx-redline-diff"><a href="../.agents/skills/create-docx-redline-diff/SKILL.md">create-docx-redline-diff</a></h3>
 <p>2つのWord原稿を比較し、細粒度の変更履歴を含むDOCXを作成します。</p>
 </section>
 <section id="投稿前監査skills" class="level3 unnumbered manual-card">
 <h3 class="unnumbered anchored" data-anchor-id="投稿前監査skills">投稿前監査Skills</h3>
-<p><a href=".agents/skills/new-phytologist-submission-check/SKILL.md">New Phytologist</a>、<a href=".agents/skills/mycorrhiza-submission-check/SKILL.md">Mycorrhiza</a>、<a href=".agents/skills/annals-of-botany-submission-check/SKILL.md">Annals of Botany</a>、<a href=".agents/skills/bmc-plant-biology-submission-check/SKILL.md">BMC Plant Biology</a>の原稿と投稿パッケージを誌別に監査します。</p>
+<p><a href="../.agents/skills/new-phytologist-submission-check/SKILL.md">New Phytologist</a>、<a href="../.agents/skills/mycorrhiza-submission-check/SKILL.md">Mycorrhiza</a>、<a href="../.agents/skills/annals-of-botany-submission-check/SKILL.md">Annals of Botany</a>、<a href="../.agents/skills/bmc-plant-biology-submission-check/SKILL.md">BMC Plant Biology</a>の原稿と投稿パッケージを誌別に監査します。</p>
 </section>
 <section id="解析用skill一覧" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="解析用skill一覧"><a href="ATOMIC_ANALYSIS_SKILLS.md">解析用Skill一覧</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="解析用skill一覧"><a href="../ATOMIC_ANALYSIS_SKILLS.md">解析用Skill一覧</a></h3>
 <p>解析スクリプトから抽出した再利用可能な手順仕様、入力契約、未確定条件、静的検証の限界を確認できます。</p>
 </section>
 <section id="skill配布構成" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="skill配布構成"><a href="SKILLS.md">Skill配布構成</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="skill配布構成"><a href="../SKILLS.md">Skill配布構成</a></h3>
 <p>個人作成Skill、公式または第三者のstandalone Skill、Plugin由来Skillの配布元と安全境界を確認できます。</p>
 </section>
 </div>
@@ -601,7 +603,7 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check-figure-output.R <span class="at">--all</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check-figure-output.R <span class="at">--staged</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>完全な配置手順とチェック項目は <a href="templates/research-r/README.md">research-r README</a> を正本としてください。</p>
+<p>完全な配置手順とチェック項目は <a href="../templates/research-r/README.md">research-r README</a> を正本としてください。</p>
 </section>
 </section>
 <section id="hooks" class="level2" data-number="2.6">
@@ -611,19 +613,19 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </div>
 <div class="manual-grid">
 <section id="pre-commit" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="pre-commit"><a href="templates/research-r/hooks/pre-commit">pre-commit</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="pre-commit"><a href="../templates/research-r/hooks/pre-commit">pre-commit</a></h3>
 <p>staged PDFと同名SVGの状態を調べ、SVG差分のないPDFをunstageします。 作業ファイルは削除しません。</p>
 </section>
 <section id="figure-output.r" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="figure-output.r"><a href="templates/research-r/scripts/figure-output.R">figure-output.R</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="figure-output.r"><a href="../templates/research-r/scripts/figure-output.R">figure-output.R</a></h3>
 <p>同じplotを <code>cairo_pdf</code> と <code>svglite</code> で同寸法出力します。 対象はPDFとSVGだけです。</p>
 </section>
 <section id="check-figure-output.r" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="check-figure-output.r"><a href="templates/research-r/scripts/check-figure-output.R">check-figure-output.R</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="check-figure-output.r"><a href="../templates/research-r/scripts/check-figure-output.R">check-figure-output.R</a></h3>
 <p><code>ggsave()</code> や直接device呼び出しなど、統一経路を回避するコードを構文的に検出します。</p>
 </section>
 <section id="hook-installer" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="hook-installer"><a href="templates/research-r/scripts/install-pdf-svg-hook.sh">hook installer</a></h3>
+<h3 class="unnumbered anchored" data-anchor-id="hook-installer"><a href="../templates/research-r/scripts/install-pdf-svg-hook.sh">hook installer</a></h3>
 <p>既存pre-commitや <code>core.hooksPath</code> を検出した場合に停止し、無断上書きを防ぎます。</p>
 </section>
 </div>
@@ -675,7 +677,7 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/install-pdf-svg-hook.sh</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--get</span> core.hooksPath</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>詳しい仕様は <a href="templates/research-r/docs/instruction/git-pdf-svg-hook.md">git-pdf-svg-hook.md</a> を参照してください。</p>
+<p>詳しい仕様は <a href="../templates/research-r/docs/instruction/git-pdf-svg-hook.md">git-pdf-svg-hook.md</a> を参照してください。</p>
 </section>
 </section>
 <section id="quickstart" class="level2" data-number="2.7">
@@ -711,7 +713,7 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </section>
 <section id="codexに導入を任せる" class="level3" data-number="2.7.3">
 <h3 data-number="2.7.3" class="anchored" data-anchor-id="codexに導入を任せる"><span class="header-section-number">2.7.3</span> Codexに導入を任せる</h3>
-<p>このリポジトリをCodexで開き、用意済みの<a href="prompts/install-or-update-global-instructions.md">導入、更新プロンプト</a>を参照させます。 Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の <code>CODEX_HOME</code> を示して承認を求めます。</p>
+<p>このリポジトリをCodexで開き、用意済みの<a href="../prompts/install-or-update-global-instructions.md">導入、更新プロンプト</a>を参照させます。 Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の <code>CODEX_HOME</code> を示して承認を求めます。</p>
 <pre class="text"><code>prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。</code></pre>
 </section>
 </section>
@@ -758,7 +760,7 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </table>
 <div class="sourceCode" id="cb10"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh validate</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh rollback</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>installとrollbackは利用者の状態を変更します。 Codexに実行させる場合は、対象パスと操作内容を確認してから明示的に許可してください。 backupの場所、カスタム <code>CODEX_HOME</code>、OS別の完全な手順は <a href="INSTALL.md">INSTALL.md</a> にあります。</p>
+<p>installとrollbackは利用者の状態を変更します。 Codexに実行させる場合は、対象パスと操作内容を確認してから明示的に許可してください。 backupの場所、カスタム <code>CODEX_HOME</code>、OS別の完全な手順は <a href="../INSTALL.md">INSTALL.md</a> にあります。</p>
 </section>
 <section id="maintenance" class="level2" data-number="2.9">
 <h2 data-number="2.9" class="anchored" data-anchor-id="maintenance"><span class="header-section-number">2.9</span> リポジトリを変更するときの確認</h2>
@@ -795,11 +797,11 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </tr>
 <tr class="odd">
 <td>Quarto Book</td>
-<td><code>quarto render</code>、章間リンク、相対リンク、レスポンシブ表示</td>
+<td><code>quarto render man</code>、章間リンク、相対リンク、レスポンシブ表示</td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb11"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render man</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/check-global-distribution.sh</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
