@@ -1,0 +1,20 @@
+project:
+  type: default
+  render:
+    - MANUAL.qmd
+
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-title: 目次
+    toc-depth: 2
+    theme:
+      light: [cosmo, manual-light.scss]
+      dark: [darkly, manual-dark.scss]
+    css: manual.css
+    code-copy: hover
+    code-overflow: wrap
+    anchor-sections: true
+    smooth-scroll: true
+    embed-resources: true

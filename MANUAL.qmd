@@ -1,0 +1,519 @@
+---
+title: "研究用Codex指示セットの導入と使い方"
+subtitle: >-
+  リポジトリ全体の役割、AGENTS.mdによる指示、Skillの選び方、
+  研究用Rテンプレート、Git hook、検証とロールバックを一冊にまとめた使用マニュアルです。
+  Quartoで生成し、単体ファイルとしてオフラインでも閲覧できます。
+lang: ja
+title-block-banner: true
+page-layout: article
+---
+
+::: {.manual-links}
+[導入を始める](#quickstart){.btn .btn-primary}
+[READMEを見る](README.md){.btn .btn-outline-secondary}
+[導入詳細を見る](INSTALL.md){.btn .btn-outline-secondary}
+:::
+
+<span class="manual-kicker">01 Overview</span>
+
+## 全体像 {#overview}
+
+このリポジトリは、全プロジェクトに共通する学術的判断基準と、必要な場面だけで使う専門的な指示を分離して配布します。グローバル指示を小さく保ち、R固有の規則や個別作業の手順を適切な場所へ限定する設計です。
+{.section-intro}
+
+:::: {.manual-grid}
+::: {.manual-card}
+<span class="manual-tag">常時適用</span>
+
+### グローバルAGENTS
+
+日本語出力、批判的検討、安全な変更、基本的な研究作法を定めます。
+
+[global/AGENTS.md.in](global/AGENTS.md.in){.manual-path}
+:::
+
+::: {.manual-card}
+<span class="manual-tag">条件付き参照</span>
+
+### 詳細文書
+
+文献、解析、執筆、図表、Gitなどの詳細を、該当タスクでだけ参照します。
+
+[global/docs/README.md](global/docs/README.md){.manual-path}
+:::
+
+::: {.manual-card}
+<span class="manual-tag">作業別</span>
+
+### Skills {#overview-skills}
+
+個人作成Skillの正本です。導入管理、文書編集、学術執筆、系統解析、投稿前監査などの手順を提供します。
+
+[.agents/skills/](.agents/skills/){.manual-path}
+:::
+
+::: {.manual-card}
+<span class="manual-tag">Rプロジェクト限定</span>
+
+### research-r {#overview-research-r}
+
+R、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめます。
+
+[templates/research-r/](templates/research-r/README.md){.manual-path}
+:::
+::::
+
+<div class="manual-flow" aria-label="指示が適用される流れ">
+  <div>Codex run開始</div>
+  <div>AGENTSを読む</div>
+  <div>Skillと詳細文書を選ぶ</div>
+  <div>実行して検証する</div>
+</div>
+
+### 主要ディレクトリ
+
+```text
+academic-agent-instructions/
+├── global/                 # グローバル指示の正本と詳細文書
+├── templates/research-r/   # Rプロジェクト用テンプレートとhook
+├── prompts/                # Codexへ渡す定型プロンプト
+├── .agents/skills/         # 個人作成Skillの正本
+├── scripts/                # 導入、検証、ロールバック
+├── AGENTS.md               # この配布リポジトリを保守する指示
+├── INSTALL.md              # 導入仕様
+├── README.md               # 概要
+├── MANUAL.qmd              # このマニュアルの正本
+├── manual-light.scss       # ライトテーマのQuarto変数
+├── manual-dark.scss        # ダークテーマのQuarto変数
+├── manual.css              # 共通レイアウトと表示調整
+└── MANUAL.html             # Quartoで生成した閲覧用ファイル
+```
+
+<span class="manual-kicker">02 Foundations</span>
+
+## AGENTS、Skills、hookの役割 {#components}
+
+三つの仕組みはCodexの作業を支えますが、働く時点と実行主体が異なります。AGENTSは持続的な判断基準、Skillは作業別の手順、hookはGitイベントで動く実行ファイルです。
+{.section-intro}
+
+:::: {.manual-grid}
+::: {.manual-card}
+<span class="manual-tag">持続的な指示</span>
+
+### AGENTS.md
+
+Codexが作業時に読み、回答方針、変更範囲、検証方法などの判断へ反映するMarkdown文書です。グローバル指示にプロジェクト固有の指示が追加され、作業場所に近いAGENTSほど具体的な規則を担います。
+:::
+
+::: {.manual-card}
+<span class="manual-tag">必要時に読み込む</span>
+
+### Skill
+
+特定作業の判断基準と手順を `SKILL.md` にまとめたパッケージです。Codexは依頼との一致または明示的な `$skill-name` 指定によってSkillを選び、必要な参考資料やスクリプトだけを使います。
+:::
+
+::: {.manual-card}
+<span class="manual-tag">Gitが実行</span>
+
+### hook
+
+commitなどのGitイベントに応じてGit自身が実行するプログラムです。Codexへの説明文ではなく、検査の失敗でcommitを止めたり、staging areaを調整したりできます。
+:::
+
+::: {.manual-card}
+<span class="manual-tag">依頼のひな型</span>
+
+### prompt
+
+ユーザーがCodexへ渡す依頼を再利用するための文書です。promptは適切なSkillを明示できますが、それ自体が権限を追加したりGitイベントで自動実行されたりすることはありません。
+:::
+::::
+
+| 仕組み | 読む、実行する主体 | 有効になる時点 | 単体では行わないこと |
+|---|---|---|---|
+| AGENTS.md | Codex | run開始時と作業場所の指示解決時 | コマンド実行、権限付与 |
+| Skill | Codex | 依頼に適用された時 | ユーザー承認の代替 |
+| hook | Git | pre-commitなどの対応イベント発生時 | Codexの判断規則の変更 |
+| prompt | ユーザーがCodexへ渡す | 会話へ送信した時 | 未送信の状態での自動開始 |
+
+### 導入例のプロジェクトアーキテクチャ
+
+<div class="manual-architecture" role="figure" aria-describedby="architecture-caption">
+  <div class="architecture-scope">
+    <strong>配布元リポジトリ</strong>
+    <div class="architecture-node">
+      <strong>グローバル配布物</strong>
+      <code>global/AGENTS.md.in</code><br>
+      <code>global/docs/</code>
+    </div>
+    <div class="architecture-node">
+      <strong>導入の制御</strong>
+      <code>prompts/</code><br>
+      <code>manage-academic-agent-instructions</code><br>
+      <code>scripts/manage-global.*</code>
+    </div>
+    <div class="architecture-node optional">
+      <strong>Skillと任意資材</strong>
+      <code>.agents/skills/</code><br>
+      <code>templates/research-r/</code>
+    </div>
+  </div>
+  <div class="architecture-transfer" aria-label="導入方法">
+    <span>管理スクリプトで導入</span>
+    <span>正本へのリンクまたは個別配置</span>
+  </div>
+  <div class="architecture-scope">
+    <strong>利用環境</strong>
+    <div class="architecture-node">
+      <strong>グローバル指示</strong>
+      <code>$CODEX_HOME/AGENTS.md</code><br>
+      <code>$CODEX_HOME/academic-agent-instructions/</code>
+    </div>
+    <div class="architecture-node optional">
+      <strong>個人作成Skillのリンク</strong>
+      <code>$CODEX_HOME/skills/&lt;skill-name&gt;</code>
+    </div>
+    <div class="architecture-node optional">
+      <strong>研究プロジェクト固有</strong>
+      <code>project/AGENTS.md</code><br>
+      <code>project/.agents/skills/</code><br>
+      <code>project/.git/hooks/pre-commit</code>
+    </div>
+  </div>
+  <p class="architecture-caption" id="architecture-caption">新しいCodex runでは、グローバルAGENTS、プロジェクトAGENTS、該当Skillがそれぞれの境界から解決されます。</p>
+</div>
+
+::: {.callout-warning title="グローバル導入の境界"}
+`manage-global` が導入するのはグローバルAGENTSと詳細文書です。個人作成Skillは `manage-personal-skills` でリンクし、研究用RテンプレートとGit hookは対象プロジェクトへ別に配置します。
+:::
+
+<span class="manual-kicker">03 Quick start</span>
+
+## グローバル指示を導入する {#quickstart}
+
+最初に導入先を検査し、dry runで変更予定を確認してから導入します。導入元のcommitを記録するため、dry runとinstallの前にはこのリポジトリをcleanにしてください。
+{.section-intro}
+
+::: {.callout-warning title="先に確認"}
+未commitの編集がある場合は、commitするか別の安全な場所へ退避します。既存ファイルを無断で上書きする導入経路はありません。
+:::
+
+### macOS、Linux、WSL
+
+```sh
+bash scripts/manage-global.sh inspect
+bash scripts/manage-global.sh dry-run
+bash scripts/manage-global.sh install
+```
+
+### Native Windows
+
+```powershell
+& .\scripts\manage-global.ps1 -Mode Inspect
+& .\scripts\manage-global.ps1 -Mode DryRun
+& .\scripts\manage-global.ps1 -Mode Install
+```
+
+既定の導入先は `$CODEX_HOME`、未設定時は `~/.codex` です。WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。導入後は新しいCodex runを開始してください。
+
+### Codexに導入を任せる
+
+このリポジトリをCodexで開き、用意済みの[導入・更新プロンプト](prompts/install-or-update-global-instructions.md)を参照させます。Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の `CODEX_HOME` を示して承認を求めます。
+
+```text
+prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。
+```
+
+<span class="manual-kicker">04 Instructions</span>
+
+## AGENTS.mdは何をするか {#agents}
+
+AGENTS.mdは、Codexが作業前に読む持続的な指示です。グローバル指示は共通方針を、プロジェクト側のAGENTS.mdはその場所に固有の規則を追加します。
+{.section-intro}
+
+| 層 | 役割 | このリポジトリでの例 |
+|---|---|---|
+| グローバル | 全作業に共通する判断、安全、出力方針 | [global/AGENTS.md.in](global/AGENTS.md.in) |
+| プロジェクト | 特定リポジトリや技術環境の規則 | [AGENTS.md](AGENTS.md)、[research-r/AGENTS.md](templates/research-r/AGENTS.md) |
+| タスク | 特定作業の手順、検証、成果物 | [.agents/skills/](.agents/skills/) |
+| 今回の依頼 | ユーザーが明示した目的と制約 | 会話中の依頼 |
+
+### グローバル指示の方針
+
+- 主張を論理、方法、再現性、代替説明から検討する。
+- 読み取り、診断、変更を区別し、依頼範囲を不必要に広げない。
+- 学術的な根拠、解析、執筆、図表の詳細は必要時にだけ読む。
+- 生成後のグローバルAGENTSを8 KiB以下に保つ。
+
+### 詳細文書の入口
+
+[global/docs/README.md](global/docs/README.md) がルーターです。学術的姿勢、意思決定、安全、再現性、解析ワークフロー、研究根拠、Git、科学執筆、色、図表、instruction wiringを分類しています。すべてを毎回読むのではなく、作業に直接関係する文書だけを選びます。
+
+<span class="manual-kicker">05 Skills</span>
+
+## Skillsの選び方と使い方 {#skills}
+
+Skillは、特定作業の入口、禁止事項、実行手順、検証方法をまとめた再利用可能な指示です。ユーザーがSkill名を指定した場合、Codexはその `SKILL.md` を読み、記載された手順に従います。
+{.section-intro}
+
+::: {.callout-warning title="グローバル導入とは別です"}
+`manage-global` が導入するのはグローバルAGENTSと詳細文書です。個人作成Skillは `.agents/skills/` を正本とし、`manage-personal-skills` が `$CODEX_HOME/skills` から正本へのリンクを管理します。公式・第三者standalone Skillは `skills.lock.json` に固定し、別の管理経路で配置します。
+:::
+
+個別の個人作成Skillは名前を明示して確認、導入します。名前を省略する全件操作は、全件導入を意図するときだけ使います。
+
+```sh
+bash scripts/manage-personal-skills.sh inspect --skill <skill-name>
+bash scripts/manage-personal-skills.sh dry-run --skill <skill-name>
+bash scripts/manage-personal-skills.sh install --skill <skill-name>
+bash scripts/manage-personal-skills.sh validate --skill <skill-name>
+```
+
+個人作成Skillのリンクと、commit固定した公式・第三者standalone Skillをまとめて確認する場合は統合スクリプトを使います。
+
+```sh
+bash scripts/setup-skills.sh inspect
+bash scripts/setup-skills.sh dry-run
+bash scripts/setup-skills.sh install
+bash scripts/setup-skills.sh validate
+```
+
+:::: {.manual-grid}
+::: {.manual-card}
+### [manage-academic-agent-instructions](.agents/skills/manage-academic-agent-instructions/SKILL.md)
+
+OSと導入先を判定し、inspect、dry-run、install、validate、rollbackを安全に案内します。
+:::
+
+::: {.manual-card}
+### [edit-xlsx-preserving-format](.agents/skills/edit-xlsx-preserving-format/SKILL.md)
+
+既存XLSXの書式と構造を保ちながら、指定セルや範囲を局所編集し、変更を監査します。
+:::
+
+::: {.manual-card}
+### [create-docx-redline-diff](.agents/skills/create-docx-redline-diff/SKILL.md)
+
+2つのWord原稿を比較し、細粒度の変更履歴を含むDOCXを作成します。
+:::
+
+::: {.manual-card}
+### 投稿前監査Skills
+
+[New Phytologist](.agents/skills/new-phytologist-submission-check/SKILL.md)、[Mycorrhiza](.agents/skills/mycorrhiza-submission-check/SKILL.md)、[Annals of Botany](.agents/skills/annals-of-botany-submission-check/SKILL.md)、[BMC Plant Biology](.agents/skills/bmc-plant-biology-submission-check/SKILL.md)の原稿と投稿パッケージを誌別に監査します。
+:::
+
+::: {.manual-card}
+### [解析用Skill一覧](ATOMIC_ANALYSIS_SKILLS.md)
+
+解析スクリプトから抽出した再利用可能な手順仕様、入力契約、未確定条件、静的検証の限界を確認できます。
+:::
+
+::: {.manual-card}
+### [Skill配布構成](SKILLS.md)
+
+個人作成Skill、公式・第三者standalone Skill、Plugin由来Skillの配布元と安全境界を確認できます。
+:::
+::::
+
+### 依頼例
+
+```text
+$edit-xlsx-preserving-format を使って、book.xlsx の Sheet1!D12 を更新して。
+
+$create-docx-redline-diff で original.docx と revised.docx を比較して。
+
+$new-phytologist-submission-check で投稿パッケージを監査して。
+```
+
+Skillを使うときも、対象ファイル、期待する変更、出力先を明示すると誤解が減ります。XLSX編集では計算式、結合セル、条件付き書式、マクロの有無も伝えると安全です。
+
+<span class="manual-kicker">06 Research R</span>
+
+## 研究用Rテンプレート {#research-r}
+
+R固有の規則はグローバル指示へ混ぜず、必要なRプロジェクトにだけ配置します。既存のAGENTS.md、設定、hookを上書きしないよう、導入先を先に確認してください。
+{.section-intro}
+
+:::: {.manual-grid}
+::: {.manual-card}
+### コード
+
+tidyverseの書き方、Airによる整形、再現可能な入出力、解析スクリプトの構造を定めます。
+:::
+
+::: {.manual-card}
+### レポート
+
+Quarto、表、文献、実行環境、結果の記述をプロジェクトローカル文書へ分離します。
+:::
+
+::: {.manual-card}
+### 作図
+
+PDFとSVGを併記し、同一寸法と明示的なgraphics deviceで保存する補助関数を提供します。
+:::
+
+::: {.manual-card}
+### Git
+
+同名SVGに差分がないPDFだけをcommit対象から外す、任意のpre-commit hookを提供します。
+:::
+::::
+
+### 導入後の代表的な確認
+
+```sh
+air format . --check
+Rscript scripts/check-figure-output.R --all
+Rscript scripts/check-figure-output.R --staged
+git status --short
+```
+
+完全な配置手順とチェック項目は [research-r README](templates/research-r/README.md) を正本としてください。
+
+<span class="manual-kicker">07 Hooks</span>
+
+## hookと作図補助の役割 {#hooks}
+
+hookはGit commit直前の選別を担当し、作図補助関数は出力形式とdeviceを固定します。役割を分けることで、作図時の一貫性とGit差分の整理を両立します。
+{.section-intro}
+
+:::: {.manual-grid}
+::: {.manual-card}
+### [pre-commit](templates/research-r/hooks/pre-commit)
+
+staged PDFと同名SVGの状態を調べ、SVG差分のないPDFをunstageします。作業ファイルは削除しません。
+:::
+
+::: {.manual-card}
+### [figure-output.R](templates/research-r/scripts/figure-output.R)
+
+同じplotを `cairo_pdf` と `svglite` で同寸法出力します。対象はPDFとSVGだけです。
+:::
+
+::: {.manual-card}
+### [check-figure-output.R](templates/research-r/scripts/check-figure-output.R)
+
+`ggsave()` や直接device呼び出しなど、統一経路を回避するコードを構文的に検出します。
+:::
+
+::: {.manual-card}
+### [hook installer](templates/research-r/scripts/install-pdf-svg-hook.sh)
+
+既存pre-commitや `core.hooksPath` を検出した場合に停止し、無断上書きを防ぎます。
+:::
+::::
+
+| staged状態 | hookの動作 |
+|---|---|
+| PDFと同名SVGの両方に差分がある | PDFをstagedのまま維持する |
+| PDFだけに差分があり、同名SVGは追跡済みで差分がない | PDFだけをunstageする |
+| PDFに同名SVGがない | PDFを変更しない |
+| SVGが未追跡である | 自動判断せず、PDFを変更しない |
+
+::: {.callout-warning title="視覚的一致の検査ではありません"}
+hookはGit差分の有無を見ます。PDFとSVGが視覚的に同じ内容か、フォントが正しいか、図として妥当かは別途確認してください。
+:::
+
+### hookを有効化する
+
+```sh
+bash scripts/install-pdf-svg-hook.sh
+git config --get core.hooksPath
+git status --short
+```
+
+詳しい仕様は [git-pdf-svg-hook.md](templates/research-r/docs/instruction/git-pdf-svg-hook.md) を参照してください。
+
+<span class="manual-kicker">08 Safety</span>
+
+## 導入、検証、ロールバック {#safety}
+
+管理スクリプトは、検査、変更予定の表示、導入、検証、復元を分離します。symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では安全側に停止します。
+{.section-intro}
+
+| 操作 | ファイル変更 | 用途 |
+|---|---|---|
+| `inspect` | なし | 環境、導入先、既存ファイルの確認 |
+| `dry-run` | なし | 実際の導入で何が起きるか確認 |
+| `install` | あり | 退避を作り、グローバル指示と文書を導入 |
+| `validate` | なし | 導入物、サイズ、参照、manifestを確認 |
+| `rollback` | あり | 対応するbackupから導入前の状態へ復元 |
+
+```sh
+bash scripts/manage-global.sh validate
+bash scripts/manage-global.sh rollback
+```
+
+installとrollbackは利用者の状態を変更します。Codexに実行させる場合は、対象パスと操作内容を確認してから明示的に許可してください。backupの場所、カスタム `CODEX_HOME`、OS別の完全な手順は [INSTALL.md](INSTALL.md) にあります。
+
+<span class="manual-kicker">09 Maintenance</span>
+
+## リポジトリを変更するときの確認 {#maintenance}
+
+変更した境界に応じて検査を選びます。既存の利用者差分は混ぜず、意味的に原子的な単位でcommitします。
+{.section-intro}
+
+| 変更対象 | 最低限の確認 |
+|---|---|
+| グローバルAGENTS、global/docs | `scripts/check-global-distribution.sh` |
+| 研究用Rテンプレート | `templates/research-r/README.md` の検査一式 |
+| 導入スクリプト | Bash版とPowerShell版のインターフェース、仮のCODEX_HOMEで導入と復元 |
+| Skill | `SKILL.md` の整合性、付属スクリプトのテスト、代表的な入力と異常系 |
+| Quartoマニュアル | `quarto render MANUAL.qmd`、単体HTML、相対リンク、印刷表示 |
+
+```sh
+quarto render MANUAL.qmd
+bash scripts/check-global-distribution.sh
+git diff --check
+git status --short
+```
+
+完了報告には、変更内容、実行した検証、残る制約、新しいCodex runで確認すべき項目を含めます。commitメッセージは作業手順ではなく、変更が必要だった理由を短く表します。
+
+<span class="manual-kicker">10 Troubleshooting</span>
+
+## よくある停止理由 {#troubleshooting}
+
+<details>
+<summary>dry-runやinstallがdirty worktreeで停止する</summary>
+
+配布元commitを正確に記録するための停止です。対象差分を確認し、必要なものだけcommitしてから再実行します。未追跡ファイルも確認してください。
+</details>
+
+<details>
+<summary>別プロジェクトでSkillが見つからない</summary>
+
+`scripts/manage-personal-skills.*` の `inspect` と `validate` でリンクを確認します。checkoutを移動した場合は新しい場所から再導入し、新しいCodex runを開始します。
+</details>
+
+<details>
+<summary>hook installerが既存pre-commitを理由に停止する</summary>
+
+上書き事故を防ぐ正常な挙動です。既存hookの責務を確認し、必要なら内容を手動で統合します。自動的に置き換えないでください。
+</details>
+
+<details>
+<summary>check-figure-output.Rが直接保存を検出する</summary>
+
+PDFとSVGの統一出力を回避する呼び出しが存在します。通常は `figure-output.R` の補助関数へ寄せます。構文的な検査なので、動的呼び出しや視覚品質までは保証しません。
+</details>
+
+<details>
+<summary>Excel編集Skillの監査がstatus 1になる</summary>
+
+書式、数式、結合セル、定義名など、許可していない差分が検出された可能性があります。成果物を採用せず、監査結果から差分範囲を特定してください。
+</details>
+
+<details>
+<summary>導入した指示が現在の会話に反映されない</summary>
+
+instruction chainはrun開始時に読み込まれます。validateを通した後、新しいCodex runを開始して確認してください。
+</details>
+
+::: {.manual-footer}
+このマニュアルは利用者向けの案内です。挙動の正本は各AGENTS.md、SKILL.md、README、導入スクリプトにあります。
+:::
