@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1&nbsp; Codex指示セットの基礎知識 – 研究用Codex指示セット</title>
+<title>1&nbsp; Codexを使うための基礎知識 – 研究用Codex指示セット</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -251,7 +251,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basics.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codex指示セットの基礎知識</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basics.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -288,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basics.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codex指示セットの基礎知識</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -307,10 +307,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#components" id="toc-components" class="nav-link active" data-scroll-target="#components"><span class="header-section-number">1.1</span> AGENTS、Skill、hook、promptの違い</a></li>
-  <li><a href="#agents" id="toc-agents" class="nav-link" data-scroll-target="#agents"><span class="header-section-number">1.2</span> AGENTS.mdの適用範囲</a></li>
-  <li><a href="#skill-basics" id="toc-skill-basics" class="nav-link" data-scroll-target="#skill-basics"><span class="header-section-number">1.3</span> Skillの選択と依頼の書き方</a></li>
-  <li><a href="#hook-prompt-basics" id="toc-hook-prompt-basics" class="nav-link" data-scroll-target="#hook-prompt-basics"><span class="header-section-number">1.4</span> hookとpromptの境界</a></li>
+  <li><a href="#codex-capabilities" id="toc-codex-capabilities" class="nav-link active" data-scroll-target="#codex-capabilities"><span class="header-section-number">1.1</span> Codexで何ができるか</a></li>
+  <li><a href="#product-differences" id="toc-product-differences" class="nav-link" data-scroll-target="#product-differences"><span class="header-section-number">1.2</span> Codex、ChatGPT、ChatGPT Workの違い</a></li>
+  <li><a href="#project-management" id="toc-project-management" class="nav-link" data-scroll-target="#project-management"><span class="header-section-number">1.3</span> プロジェクト単位で管理する理由</a></li>
+  <li><a href="#skill-operations" id="toc-skill-operations" class="nav-link" data-scroll-target="#skill-operations"><span class="header-section-number">1.4</span> Skillをどう運用するか</a></li>
+  <li><a href="#remote-ssh" id="toc-remote-ssh" class="nav-link" data-scroll-target="#remote-ssh"><span class="header-section-number">1.5</span> SSH接続でリモート実行する理由</a></li>
+  <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components"><span class="header-section-number">1.6</span> AGENTS.md、Skill、hook、promptの役割</a></li>
   </ul>
 </nav>
     </div>
@@ -320,7 +322,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="foundations" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codex指示セットの基礎知識</span></span></h1>
+<h1 class="title"><span id="foundations" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span></h1>
 </div>
 
 
@@ -338,40 +340,218 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="section-intro">
-<p>Codexの作業を制御する仕組みには、持続的な判断基準、作業別の手順、Gitイベントで動く検査、再利用する依頼文が含まれます。 それぞれを別の仕組みとして捉えると、指示を書く場所と実行される条件を判断しやすくなります。</p>
+<p>Codex、ChatGPT、ChatGPT Workは、得意な作業と扱う作業環境が異なります。 プロジェクト、Skill、SSH接続を組み合わせると、長期の作業履歴、再利用できる手順、作業対象の境界を管理できます。</p>
 </div>
-<section id="components" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="components"><span class="header-section-number">1.1</span> AGENTS、Skill、hook、promptの違い</h2>
+<section id="codex-capabilities" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="codex-capabilities"><span class="header-section-number">1.1</span> Codexで何ができるか</h2>
+<p>Codexは、リポジトリや作業フォルダを調査し、ファイルを編集し、コマンドを実行して結果を検証するエージェントです。 コード生成だけでなく、既存実装の読解、原因調査、テスト、レビュー、文書やデータ成果物の作成まで、一連の作業を同じタスクで進められます。</p>
 <div class="manual-grid">
 <div class="manual-card">
-<p><span class="manual-tag">持続的な指示</span></p>
-<section id="agents.md" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="agents.md">AGENTS.md</h3>
-<p><strong>AGENTS.md</strong>は、Codexが作業時に読み、回答方針、変更範囲、検証方法などの判断へ反映するMarkdown文書です。 グローバル指示にプロジェクト固有の指示が追加され、作業場所に近いAGENTSほど具体的な規則を担います。</p>
+<p><span class="manual-tag">理解する</span></p>
+<section id="調査と説明" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="調査と説明">調査と説明</h3>
+<p>リポジトリの構成、処理の流れ、依存関係、差分、ログを読み、根拠となるファイルや実行結果とともに説明します。</p>
 </section>
 </div>
 <div class="manual-card">
-<p><span class="manual-tag">必要時に読み込む</span></p>
-<section id="skill" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="skill">Skill</h3>
-<p><strong>Skill</strong>は、特定作業の判断基準と手順を <code>SKILL.md</code> にまとめたパッケージです。 Codexは依頼との一致または明示的な <code>$skill-name</code> 指定によってSkillを選び、必要な参考資料やスクリプトを使います。</p>
+<p><span class="manual-tag">変更する</span></p>
+<section id="実装と編集" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="実装と編集">実装と編集</h3>
+<p>機能追加、不具合修正、リファクタリング、設定変更、文書編集を行い、既存の規約やユーザーの差分を保ちながら成果物を更新します。</p>
 </section>
 </div>
 <div class="manual-card">
-<p><span class="manual-tag">Gitが実行</span></p>
-<section id="hook" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="hook">hook</h3>
-<p><strong>hook</strong>は、commitなどのGitイベントに応じてGit自身が実行するプログラムです。 Codexへの説明文ではなく、検査の失敗でcommitを止めたり、staging areaを調整したりできます。</p>
+<p><span class="manual-tag">確かめる</span></p>
+<section id="実行と検証" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="実行と検証">実行と検証</h3>
+<p>テスト、lint、build、レポート生成、ブラウザ確認などを実行し、変更と直接対応する証拠を集めます。</p>
 </section>
 </div>
 <div class="manual-card">
-<p><span class="manual-tag">依頼のひな型</span></p>
-<section id="prompt" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="prompt">prompt</h3>
-<p><strong>prompt</strong>は、ユーザーがCodexへ渡す依頼を再利用するための文書です。 適切なSkillを明示できますが、それ自体が権限を追加したり、未送信の状態で作業を開始したりすることはありません。</p>
+<p><span class="manual-tag">続ける</span></p>
+<section id="長時間作業" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="長時間作業">長時間作業</h3>
+<p>独立したタスクを並行して進め、途中経過、差分、承認待ちをタスク単位で保持できます。</p>
 </section>
 </div>
 </div>
+<p>Codexが操作できる範囲は、開いたプロジェクト、OSの権限、sandbox、ネットワーク設定、ユーザーの承認で決まります。 外部公開、削除、権限昇格などの影響が大きい操作まで自動的に許可されるわけではありません。</p>
+<div class="callout callout-style-default callout-note callout-titled" title="依頼は成果と検証条件で書く">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+依頼は成果と検証条件で書く
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>「この関数を直す」だけでなく、期待する状態、変更してよい範囲、保持するもの、完了時に通す検証を伝えると、Codexは実装から確認までを一つの作業として扱えます。</p>
+</div>
+</div>
+</section>
+<section id="product-differences" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="product-differences"><span class="header-section-number">1.2</span> Codex、ChatGPT、ChatGPT Workの違い</h2>
+<p>ChatGPTには短い対話を中心とするChatと、複数工程の成果物作成を担うWorkがあります。 Codexは、リポジトリ、ローカルフォルダ、terminal、開発ツールを使う技術作業に重点を置いた別の作業画面です。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>製品、モード</th>
+<th>主な用途</th>
+<th>主な作業対象</th>
+<th>履歴のまとまり</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT（Chat）</td>
+<td>質問、検索、相談、発想、短い作成</td>
+<td>会話、添付資料、利用を許可したツール</td>
+<td>ChatGPTの会話、プロジェクト</td>
+</tr>
+<tr class="even">
+<td>ChatGPT Work</td>
+<td>調査、分析、文書、表計算、スライド、レポートなどの複数工程の作業</td>
+<td>プロジェクト資料、クラウド上の情報、許可されたローカルファイルやアプリ</td>
+<td>ChatGPTの会話、プロジェクト</td>
+</tr>
+<tr class="odd">
+<td>Codex</td>
+<td>コードの作成と修正、テスト、コマンド実行、レビュー、リポジトリを使う技術作業</td>
+<td>ローカルまたはリモートのフォルダ、Gitリポジトリ、terminal、開発ツール</td>
+<td>Codexのプロジェクト、タスク</td>
+</tr>
+</tbody>
+</table>
+<p>ChatGPT Workは、完成した文書や分析結果などを作る知識作業に向きます。 Codexは、ファイルを直接変更し、コマンドの実行結果やGit差分を検証する作業に向きます。 同じ調査でも、資料を集めて報告書にするならWork、解析コードと再現手順までリポジトリへ残すならCodexが自然です。</p>
+<p>Codexの履歴はChatGPTの履歴とは別に管理されます。 利用できる機能、ローカルファイルへの接続、クラウド同期は、契約プラン、workspaceの設定、利用するクライアントによって異なります。 現行の位置づけは<a href="https://help.openai.com/en/articles/20001275">ChatGPT Work and Codex</a>で確認できます。</p>
+</section>
+<section id="project-management" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="project-management"><span class="header-section-number">1.3</span> プロジェクト単位で管理する理由</h2>
+<p>プロジェクト単位の管理には、<strong>履歴とコンテキストを再利用すること</strong>と、<strong>作業対象を必要な範囲へ限定すること</strong>という二つの役割があります。 前者は回答の一貫性を高め、後者は誤って無関係なファイルを読む、変更する危険を減らします。</p>
+<section id="履歴とコンテキストを保持する" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="履歴とコンテキストを保持する"><span class="header-section-number">1.3.1</span> 履歴とコンテキストを保持する</h3>
+<p>Codexでは、タスクをプロジェクトへまとめることで、対象リポジトリ、実行環境、過去のタスクを対応づけられます。 同じプロジェクトで調査、実装、修正を続けると、作業の経緯とGit上の状態を追いやすくなります。</p>
+<p>ChatGPTとChatGPT Workでは、プロジェクトに会話、ファイル、プロジェクト指示を集められます。 プロジェクト専用メモリを選ぶと、同じプロジェクト内の会話を参照しつつ、別プロジェクトや通常の会話を参照しないコンテキスト境界を作れます。 この挙動と利用条件は<a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a>に整理されています。</p>
+</section>
+<section id="不要なディレクトリへのアクセスを制限する" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="不要なディレクトリへのアクセスを制限する"><span class="header-section-number">1.3.2</span> 不要なディレクトリへのアクセスを制限する</h3>
+<p>Codexでリポジトリのルートをプロジェクトとして開くと、作業対象とするフォルダを明示できます。 Codexのsandboxと承認設定を併用すれば、そのフォルダや作業branchの外側への書き込み、ネットワーク利用、権限を要するコマンドを制限できます。 ホームディレクトリや複数の研究を含む親ディレクトリではなく、実際に変更する一つのリポジトリを選ぶと境界が明確になります。</p>
+<p>一方、ChatGPTのプロジェクト専用メモリが制限するのは会話で参照するコンテキストです。 これはOS上のファイルアクセス制御ではありません。 ChatGPT Workへローカルフォルダやアプリの利用を許可する場合は、プロジェクトのメモリ設定とは別に、選択したフォルダとアプリの権限を確認する必要があります。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>境界</th>
+<th>制限する対象</th>
+<th>設定例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>会話の境界</td>
+<td>他の会話やプロジェクトから持ち込むコンテキスト</td>
+<td>ChatGPTのプロジェクト専用メモリ</td>
+</tr>
+<tr class="even">
+<td>作業場所の境界</td>
+<td>Codexが主な対象とするリポジトリやフォルダ</td>
+<td>一つのリポジトリをCodexプロジェクトとして登録</td>
+</tr>
+<tr class="odd">
+<td>実行権限の境界</td>
+<td>読み書き、コマンド、ネットワーク、権限昇格</td>
+<td>OS権限、sandbox、承認規則</td>
+</tr>
+<tr class="even">
+<td>リモート環境の境界</td>
+<td>接続先で利用できるデータ、計算資源、認証情報</td>
+<td>SSHユーザー、接続先のOS権限、接続先のプロジェクト設定</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled" title="プロジェクト名だけではアクセスを制限できません">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+プロジェクト名だけではアクセスを制限できません
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>アクセス範囲は、実際に開いたフォルダ、OS権限、sandbox、承認設定で決まります。 プロジェクトへ名前を付けることや、会話を同じ一覧へまとめることだけでは、ファイルシステムの境界になりません。</p>
+</div>
+</div>
+</section>
+</section>
+<section id="skill-operations" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="skill-operations"><span class="header-section-number">1.4</span> Skillをどう運用するか</h2>
+<p>繰り返し使う作業手順は、会話へ毎回書き直すよりもSkillとして管理できます。 <strong>Skill</strong>は、作業の判断基準と手順を記した <code>SKILL.md</code> に、必要な参考資料、スクリプト、ひな型を組み合わせたパッケージです。</p>
+<p>Codexは、ユーザーがSkill名を指定した場合、または依頼内容がSkillの用途と一致した場合にSkillを選びます。 選択後は <code>SKILL.md</code> を読み、対象と入力を確認し、手順を実行してから、Skillが定める方法で結果を検証します。</p>
+<div class="manual-flow" aria-label="Skillを使う流れ">
+<div>
+依頼とSkillを照合
+</div>
+<div>
+SKILL.mdを読む
+</div>
+<div>
+入力と範囲を確認
+</div>
+<div>
+実行して検証
+</div>
+</div>
+<p>Skillの配置は再利用する範囲に合わせます。</p>
+<ul>
+<li><strong>個人用Skill</strong>：複数のプロジェクトで使う個人の作業手順を置きます。</li>
+<li><strong>プロジェクト用Skill</strong>：特定リポジトリのデータ構造、コマンド、成果物に依存する手順を置きます。</li>
+<li><strong>共有Skill</strong>：チームで同じ手順と検証条件を使う場合に、リポジトリへ含めて版管理します。</li>
+</ul>
+<p>Skillを安定して運用するには、対象作業、必要な入力、変更可能な範囲、出力、検証、停止条件を <code>SKILL.md</code> に明記します。 付属スクリプトや依存パッケージを変えた場合はSkillと同じ版で管理し、代表的な入力と異常系を再検証します。</p>
+<pre class="text"><code>$skill-name を使って、対象ファイルを期待する状態へ変更してください。
+出力先は output/ とし、既存の書式を保持してください。
+変更後にSkillで定めた検証を実行してください。</code></pre>
+<p>Skillは手順を再利用する仕組みであり、権限を追加する仕組みではありません。 削除、外部公開、権限昇格などに承認が必要なら、Skillを指定しても同じ承認が必要です。</p>
+</section>
+<section id="remote-ssh" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="remote-ssh"><span class="header-section-number">1.5</span> SSH接続でリモート実行する理由</h2>
+<p>CodexはSSH設定に登録されたリモートホストへ接続し、接続先のフォルダをプロジェクトとして扱えます。 ローカル端末へ環境を複製せず、研究室のserver、GPU machine、組織のdevboxなどで調査、編集、実行を続けられます。</p>
+<div class="manual-grid">
+<section id="計算資源" class="level3 unnumbered manual-card">
+<h3 class="unnumbered anchored" data-anchor-id="計算資源">計算資源</h3>
+<p>CPU、GPU、memory、保存領域を備えた接続先で、build、解析、長時間のtestを実行できます。</p>
+</section>
+<section id="環境の再現性" class="level3 unnumbered manual-card">
+<h3 class="unnumbered anchored" data-anchor-id="環境の再現性">環境の再現性</h3>
+<p>承認済みの依存関係、container、scheduler、OS設定を接続先で共有し、端末ごとの差を減らせます。</p>
+</section>
+<section id="データの所在" class="level3 unnumbered manual-card">
+<h3 class="unnumbered anchored" data-anchor-id="データの所在">データの所在</h3>
+<p>大容量データや認証情報を接続先に置いたまま処理し、作業のためだけにローカルへ複製する必要を減らせます。</p>
+</section>
+<section id="作業の継続" class="level3 unnumbered manual-card">
+<h3 class="unnumbered anchored" data-anchor-id="作業の継続">作業の継続</h3>
+<p>接続先で動くタスクをdesktopや対応するmobile clientから確認し、承認や追加指示を送れます。</p>
+</section>
+</div>
+<p>SSH接続そのものは、Codexのアクセスを安全な範囲へ自動的に狭めません。 実際の境界は、SSHユーザーの権限、接続先で開いたプロジェクト、sandbox、接続先の秘密情報管理で決まります。 管理者権限のあるユーザーを避け、対象リポジトリを直接開き、接続先にもプロジェクト固有の指示を置く構成が扱いやすくなります。</p>
+<p>Remote SSHの現行仕様は<a href="https://openai.com/index/work-with-codex-from-anywhere/">Work with Codex from anywhere</a>で確認できます。</p>
+</section>
+<section id="components" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="components"><span class="header-section-number">1.6</span> AGENTS.md、Skill、hook、promptの役割</h2>
+<p>Codexへ渡す規則と、Gitが実行する検査は分けて管理します。 常時適用する判断基準をSkillへ詰め込まず、作業別の手順だけを必要なときに読み込むと、指示の競合と不要なコンテキストを減らせます。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -384,89 +564,37 @@ ul.task-list li input[type="checkbox"] {
 <th>仕組み</th>
 <th>読む、実行する主体</th>
 <th>有効になる時点</th>
-<th>単体では行わないこと</th>
+<th>主な役割</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>AGENTS.md</td>
+<td><strong>AGENTS.md</strong></td>
 <td>Codex</td>
 <td>run開始時と作業場所の指示解決時</td>
-<td>コマンド実行、権限付与</td>
+<td>回答方針、変更範囲、検証方法などの持続的な規則</td>
 </tr>
 <tr class="even">
-<td>Skill</td>
+<td><strong>Skill</strong></td>
 <td>Codex</td>
 <td>依頼に適用された時</td>
-<td>ユーザー承認の代替</td>
+<td>特定作業の入力、手順、出力、検証</td>
 </tr>
 <tr class="odd">
-<td>hook</td>
+<td><strong>hook</strong></td>
 <td>Git</td>
 <td>対応するGitイベントの発生時</td>
-<td>Codexの判断規則の変更</td>
+<td>commit前検査などの機械的な処理</td>
 </tr>
 <tr class="even">
-<td>prompt</td>
+<td><strong>prompt</strong></td>
 <td>ユーザーがCodexへ渡す</td>
 <td>会話へ送信した時</td>
-<td>未送信の状態での自動開始</td>
+<td>目的と条件を揃えた依頼文の再利用</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="agents" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="agents"><span class="header-section-number">1.2</span> AGENTS.mdの適用範囲</h2>
-<div class="section-intro">
-<p>AGENTS.mdは配置された範囲に持続的な規則を与えます。 共通方針を上位へ、技術環境やディレクトリに固有の規則を下位へ置くと、広い規則へ局所的な条件を追加できます。</p>
-</div>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>層</th>
-<th>適用範囲</th>
-<th>主な内容</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>グローバル</td>
-<td>Codexを使う作業全体</td>
-<td>言語、判断、安全、出力の共通方針</td>
-</tr>
-<tr class="even">
-<td>プロジェクト</td>
-<td>特定のリポジトリ</td>
-<td>技術構成、検証、成果物、運用規則</td>
-</tr>
-<tr class="odd">
-<td>下位ディレクトリ</td>
-<td>特定の作業領域</td>
-<td>その領域だけに必要な追加規則</td>
-</tr>
-<tr class="even">
-<td>今回の依頼</td>
-<td>現在の作業</td>
-<td>目的、対象、期待する変更、制約</td>
-</tr>
-</tbody>
-</table>
-<p>run開始時には、利用環境と作業場所に対応するinstruction chainが構築されます。 作業中にAGENTS.mdを変更しても現在のrunへ自動的に再読込されるとは限らないため、配線の確認は新しいrunで行います。</p>
-</section>
-<section id="skill-basics" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="skill-basics"><span class="header-section-number">1.3</span> Skillの選択と依頼の書き方</h2>
-<div class="section-intro">
-<p>Skillは、対象作業にだけ必要な手順を読み込むための単位です。 常時適用する方針をAGENTS.mdへ置き、入力契約、実行順序、検証方法を伴う作業手順をSkillへ分けます。</p>
-</div>
-<p>ユーザーがSkill名を指定した場合、Codexは対応する <code>SKILL.md</code> を読み、その手順を現在の依頼へ適用します。 Skill名を指定しない場合でも、依頼内容がSkillの用途と明確に一致すればCodexが選択します。</p>
-<pre class="text"><code>$skill-name を使って、対象ファイルを期待する状態へ変更してください。
-出力先は output/ とし、変更後に指定の検証を実行してください。</code></pre>
-<p>対象、期待する結果、出力先、保持すべき書式や構造を依頼に含めると、Skillの判断範囲が明確になります。 Skillは作業手順を提供しますが、ユーザー承認や実行環境の権限を置き換えるものではありません。</p>
-</section>
-<section id="hook-prompt-basics" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="hook-prompt-basics"><span class="header-section-number">1.4</span> hookとpromptの境界</h2>
-<p>hookはCodexが読んで判断する文書ではなく、Gitが決められたイベントで実行するプログラムです。 そのため、必ず機械的に検査したい条件はhookに適し、状況に応じた判断基準はAGENTS.mdまたはSkillに適します。</p>
-<p>promptは依頼文を再利用する仕組みです。 作業の目的や適用するSkillを揃える用途には向きますが、promptファイルを保存しただけでは実行されません。</p>
+<p>AGENTS.mdは、グローバル、プロジェクト、下位ディレクトリの順に、作業場所へ近い規則を具体化できます。 作業中にAGENTS.mdを変更しても現在のrunへ自動的に再読込されるとは限らないため、指示の反映は新しいrunで確認します。</p>
 <div class="callout callout-style-default callout-note callout-titled" title="役割を分ける基準">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -477,7 +605,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Codexの判断を揃えるならAGENTS.md、作業別の手順を渡すならSkill、Gitイベントで機械的に検査するならhook、依頼文を再利用するならpromptを使います。</p>
+<p>Codexの判断を揃えるならAGENTS.md、作業別の手順を再利用するならSkill、Gitイベントで機械的に検査するならhook、依頼文を再利用するならpromptを使います。</p>
 </div>
 </div>
 

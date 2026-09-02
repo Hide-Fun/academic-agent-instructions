@@ -1,7 +1,7 @@
 # このBookについて {.unnumbered}
 
 ::: {.section-intro}
-このマニュアルは、Codexの指示を設計するための基礎知識と、`academic-agent-instructions` の目的、仕様、導入方法を分けて説明します。
+このマニュアルは、Codex、ChatGPT Work、プロジェクト、Skill、SSHの基礎知識と、`academic-agent-instructions` の目的、仕様、導入方法を分けて説明します。
 :::
 
 :::: {.manual-grid}
@@ -10,7 +10,7 @@
 
 ## 基礎知識
 
-AGENTS.md、Skill、hook、promptの役割と適用範囲を、特定のリポジトリに依存しない形で整理します。
+Codexでできること、ChatGPTとWorkとの違い、プロジェクト管理、Skill、SSH接続を、特定のリポジトリに依存しない形で整理します。
 
 [基礎知識を読む](basics.qmd){.btn .btn-outline-primary}
 :::

@@ -14,7 +14,7 @@
     "href": "index.html#基礎知識",
     "title": "研究用Codex指示セット",
     "section": "基礎知識",
-    "text": "基礎知識\nAGENTS.md、Skill、hook、promptの役割と適用範囲を、特定のリポジトリに依存しない形で整理します。\n基礎知識を読む",
+    "text": "基礎知識\nCodexでできること、ChatGPTとWorkとの違い、プロジェクト管理、Skill、SSH接続を、特定のリポジトリに依存しない形で整理します。\n基礎知識を読む",
     "crumbs": [
       "このBookについて"
     ]
@@ -32,51 +32,71 @@
   {
     "objectID": "basics.html",
     "href": "basics.html",
-    "title": "1  Codex指示セットの基礎知識",
+    "title": "1  Codexを使うための基礎知識",
     "section": "",
-    "text": "1.1 AGENTS、Skill、hook、promptの違い",
+    "text": "1.1 Codexで何ができるか\nCodexは、リポジトリや作業フォルダを調査し、ファイルを編集し、コマンドを実行して結果を検証するエージェントです。 コード生成だけでなく、既存実装の読解、原因調査、テスト、レビュー、文書やデータ成果物の作成まで、一連の作業を同じタスクで進められます。\nCodexが操作できる範囲は、開いたプロジェクト、OSの権限、sandbox、ネットワーク設定、ユーザーの承認で決まります。 外部公開、削除、権限昇格などの影響が大きい操作まで自動的に許可されるわけではありません。",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codex指示セットの基礎知識</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+    ]
+  },
+  {
+    "objectID": "basics.html#codex-capabilities",
+    "href": "basics.html#codex-capabilities",
+    "title": "1  Codexを使うための基礎知識",
+    "section": "",
+    "text": "理解する\n\n調査と説明\nリポジトリの構成、処理の流れ、依存関係、差分、ログを読み、根拠となるファイルや実行結果とともに説明します。\n\n\n\n変更する\n\n実装と編集\n機能追加、不具合修正、リファクタリング、設定変更、文書編集を行い、既存の規約やユーザーの差分を保ちながら成果物を更新します。\n\n\n\n確かめる\n\n実行と検証\nテスト、lint、build、レポート生成、ブラウザ確認などを実行し、変更と直接対応する証拠を集めます。\n\n\n\n続ける\n\n長時間作業\n独立したタスクを並行して進め、途中経過、差分、承認待ちをタスク単位で保持できます。\n\n\n\n\n\n\n\n\n\n\n依頼は成果と検証条件で書く\n\n\n\n「この関数を直す」だけでなく、期待する状態、変更してよい範囲、保持するもの、完了時に通す検証を伝えると、Codexは実装から確認までを一つの作業として扱えます。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+    ]
+  },
+  {
+    "objectID": "basics.html#product-differences",
+    "href": "basics.html#product-differences",
+    "title": "1  Codexを使うための基礎知識",
+    "section": "1.2 Codex、ChatGPT、ChatGPT Workの違い",
+    "text": "1.2 Codex、ChatGPT、ChatGPT Workの違い\nChatGPTには短い対話を中心とするChatと、複数工程の成果物作成を担うWorkがあります。 Codexは、リポジトリ、ローカルフォルダ、terminal、開発ツールを使う技術作業に重点を置いた別の作業画面です。\n\n\n\n\n\n\n\n\n\n製品、モード\n主な用途\n主な作業対象\n履歴のまとまり\n\n\n\n\nChatGPT（Chat）\n質問、検索、相談、発想、短い作成\n会話、添付資料、利用を許可したツール\nChatGPTの会話、プロジェクト\n\n\nChatGPT Work\n調査、分析、文書、表計算、スライド、レポートなどの複数工程の作業\nプロジェクト資料、クラウド上の情報、許可されたローカルファイルやアプリ\nChatGPTの会話、プロジェクト\n\n\nCodex\nコードの作成と修正、テスト、コマンド実行、レビュー、リポジトリを使う技術作業\nローカルまたはリモートのフォルダ、Gitリポジトリ、terminal、開発ツール\nCodexのプロジェクト、タスク\n\n\n\nChatGPT Workは、完成した文書や分析結果などを作る知識作業に向きます。 Codexは、ファイルを直接変更し、コマンドの実行結果やGit差分を検証する作業に向きます。 同じ調査でも、資料を集めて報告書にするならWork、解析コードと再現手順までリポジトリへ残すならCodexが自然です。\nCodexの履歴はChatGPTの履歴とは別に管理されます。 利用できる機能、ローカルファイルへの接続、クラウド同期は、契約プラン、workspaceの設定、利用するクライアントによって異なります。 現行の位置づけはChatGPT Work and Codexで確認できます。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+    ]
+  },
+  {
+    "objectID": "basics.html#project-management",
+    "href": "basics.html#project-management",
+    "title": "1  Codexを使うための基礎知識",
+    "section": "1.3 プロジェクト単位で管理する理由",
+    "text": "1.3 プロジェクト単位で管理する理由\nプロジェクト単位の管理には、履歴とコンテキストを再利用することと、作業対象を必要な範囲へ限定することという二つの役割があります。 前者は回答の一貫性を高め、後者は誤って無関係なファイルを読む、変更する危険を減らします。\n\n1.3.1 履歴とコンテキストを保持する\nCodexでは、タスクをプロジェクトへまとめることで、対象リポジトリ、実行環境、過去のタスクを対応づけられます。 同じプロジェクトで調査、実装、修正を続けると、作業の経緯とGit上の状態を追いやすくなります。\nChatGPTとChatGPT Workでは、プロジェクトに会話、ファイル、プロジェクト指示を集められます。 プロジェクト専用メモリを選ぶと、同じプロジェクト内の会話を参照しつつ、別プロジェクトや通常の会話を参照しないコンテキスト境界を作れます。 この挙動と利用条件はProjects in ChatGPTに整理されています。\n\n\n1.3.2 不要なディレクトリへのアクセスを制限する\nCodexでリポジトリのルートをプロジェクトとして開くと、作業対象とするフォルダを明示できます。 Codexのsandboxと承認設定を併用すれば、そのフォルダや作業branchの外側への書き込み、ネットワーク利用、権限を要するコマンドを制限できます。 ホームディレクトリや複数の研究を含む親ディレクトリではなく、実際に変更する一つのリポジトリを選ぶと境界が明確になります。\n一方、ChatGPTのプロジェクト専用メモリが制限するのは会話で参照するコンテキストです。 これはOS上のファイルアクセス制御ではありません。 ChatGPT Workへローカルフォルダやアプリの利用を許可する場合は、プロジェクトのメモリ設定とは別に、選択したフォルダとアプリの権限を確認する必要があります。\n\n\n\n\n\n\n\n\n境界\n制限する対象\n設定例\n\n\n\n\n会話の境界\n他の会話やプロジェクトから持ち込むコンテキスト\nChatGPTのプロジェクト専用メモリ\n\n\n作業場所の境界\nCodexが主な対象とするリポジトリやフォルダ\n一つのリポジトリをCodexプロジェクトとして登録\n\n\n実行権限の境界\n読み書き、コマンド、ネットワーク、権限昇格\nOS権限、sandbox、承認規則\n\n\nリモート環境の境界\n接続先で利用できるデータ、計算資源、認証情報\nSSHユーザー、接続先のOS権限、接続先のプロジェクト設定\n\n\n\n\n\n\n\n\n\nプロジェクト名だけではアクセスを制限できません\n\n\n\nアクセス範囲は、実際に開いたフォルダ、OS権限、sandbox、承認設定で決まります。 プロジェクトへ名前を付けることや、会話を同じ一覧へまとめることだけでは、ファイルシステムの境界になりません。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+    ]
+  },
+  {
+    "objectID": "basics.html#skill-operations",
+    "href": "basics.html#skill-operations",
+    "title": "1  Codexを使うための基礎知識",
+    "section": "1.4 Skillをどう運用するか",
+    "text": "1.4 Skillをどう運用するか\n繰り返し使う作業手順は、会話へ毎回書き直すよりもSkillとして管理できます。 Skillは、作業の判断基準と手順を記した SKILL.md に、必要な参考資料、スクリプト、ひな型を組み合わせたパッケージです。\nCodexは、ユーザーがSkill名を指定した場合、または依頼内容がSkillの用途と一致した場合にSkillを選びます。 選択後は SKILL.md を読み、対象と入力を確認し、手順を実行してから、Skillが定める方法で結果を検証します。\n\n\n依頼とSkillを照合\n\n\nSKILL.mdを読む\n\n\n入力と範囲を確認\n\n\n実行して検証\n\n\nSkillの配置は再利用する範囲に合わせます。\n\n個人用Skill：複数のプロジェクトで使う個人の作業手順を置きます。\nプロジェクト用Skill：特定リポジトリのデータ構造、コマンド、成果物に依存する手順を置きます。\n共有Skill：チームで同じ手順と検証条件を使う場合に、リポジトリへ含めて版管理します。\n\nSkillを安定して運用するには、対象作業、必要な入力、変更可能な範囲、出力、検証、停止条件を SKILL.md に明記します。 付属スクリプトや依存パッケージを変えた場合はSkillと同じ版で管理し、代表的な入力と異常系を再検証します。\n$skill-name を使って、対象ファイルを期待する状態へ変更してください。\n出力先は output/ とし、既存の書式を保持してください。\n変更後にSkillで定めた検証を実行してください。\nSkillは手順を再利用する仕組みであり、権限を追加する仕組みではありません。 削除、外部公開、権限昇格などに承認が必要なら、Skillを指定しても同じ承認が必要です。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+    ]
+  },
+  {
+    "objectID": "basics.html#remote-ssh",
+    "href": "basics.html#remote-ssh",
+    "title": "1  Codexを使うための基礎知識",
+    "section": "1.5 SSH接続でリモート実行する理由",
+    "text": "1.5 SSH接続でリモート実行する理由\nCodexはSSH設定に登録されたリモートホストへ接続し、接続先のフォルダをプロジェクトとして扱えます。 ローカル端末へ環境を複製せず、研究室のserver、GPU machine、組織のdevboxなどで調査、編集、実行を続けられます。\n\n\n計算資源\nCPU、GPU、memory、保存領域を備えた接続先で、build、解析、長時間のtestを実行できます。\n\n\n環境の再現性\n承認済みの依存関係、container、scheduler、OS設定を接続先で共有し、端末ごとの差を減らせます。\n\n\nデータの所在\n大容量データや認証情報を接続先に置いたまま処理し、作業のためだけにローカルへ複製する必要を減らせます。\n\n\n作業の継続\n接続先で動くタスクをdesktopや対応するmobile clientから確認し、承認や追加指示を送れます。\n\n\nSSH接続そのものは、Codexのアクセスを安全な範囲へ自動的に狭めません。 実際の境界は、SSHユーザーの権限、接続先で開いたプロジェクト、sandbox、接続先の秘密情報管理で決まります。 管理者権限のあるユーザーを避け、対象リポジトリを直接開き、接続先にもプロジェクト固有の指示を置く構成が扱いやすくなります。\nRemote SSHの現行仕様はWork with Codex from anywhereで確認できます。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
     ]
   },
   {
     "objectID": "basics.html#components",
     "href": "basics.html#components",
-    "title": "1  Codex指示セットの基礎知識",
-    "section": "",
-    "text": "持続的な指示\n\nAGENTS.md\nAGENTS.mdは、Codexが作業時に読み、回答方針、変更範囲、検証方法などの判断へ反映するMarkdown文書です。 グローバル指示にプロジェクト固有の指示が追加され、作業場所に近いAGENTSほど具体的な規則を担います。\n\n\n\n必要時に読み込む\n\nSkill\nSkillは、特定作業の判断基準と手順を SKILL.md にまとめたパッケージです。 Codexは依頼との一致または明示的な $skill-name 指定によってSkillを選び、必要な参考資料やスクリプトを使います。\n\n\n\nGitが実行\n\nhook\nhookは、commitなどのGitイベントに応じてGit自身が実行するプログラムです。 Codexへの説明文ではなく、検査の失敗でcommitを止めたり、staging areaを調整したりできます。\n\n\n\n依頼のひな型\n\nprompt\npromptは、ユーザーがCodexへ渡す依頼を再利用するための文書です。 適切なSkillを明示できますが、それ自体が権限を追加したり、未送信の状態で作業を開始したりすることはありません。\n\n\n\n\n\n\n\n\n\n\n\n\n仕組み\n読む、実行する主体\n有効になる時点\n単体では行わないこと\n\n\n\n\nAGENTS.md\nCodex\nrun開始時と作業場所の指示解決時\nコマンド実行、権限付与\n\n\nSkill\nCodex\n依頼に適用された時\nユーザー承認の代替\n\n\nhook\nGit\n対応するGitイベントの発生時\nCodexの判断規則の変更\n\n\nprompt\nユーザーがCodexへ渡す\n会話へ送信した時\n未送信の状態での自動開始",
+    "title": "1  Codexを使うための基礎知識",
+    "section": "1.6 AGENTS.md、Skill、hook、promptの役割",
+    "text": "1.6 AGENTS.md、Skill、hook、promptの役割\nCodexへ渡す規則と、Gitが実行する検査は分けて管理します。 常時適用する判断基準をSkillへ詰め込まず、作業別の手順だけを必要なときに読み込むと、指示の競合と不要なコンテキストを減らせます。\n\n\n\n\n\n\n\n\n\n仕組み\n読む、実行する主体\n有効になる時点\n主な役割\n\n\n\n\nAGENTS.md\nCodex\nrun開始時と作業場所の指示解決時\n回答方針、変更範囲、検証方法などの持続的な規則\n\n\nSkill\nCodex\n依頼に適用された時\n特定作業の入力、手順、出力、検証\n\n\nhook\nGit\n対応するGitイベントの発生時\ncommit前検査などの機械的な処理\n\n\nprompt\nユーザーがCodexへ渡す\n会話へ送信した時\n目的と条件を揃えた依頼文の再利用\n\n\n\nAGENTS.mdは、グローバル、プロジェクト、下位ディレクトリの順に、作業場所へ近い規則を具体化できます。 作業中にAGENTS.mdを変更しても現在のrunへ自動的に再読込されるとは限らないため、指示の反映は新しいrunで確認します。\n\n\n\n\n\n\n役割を分ける基準\n\n\n\nCodexの判断を揃えるならAGENTS.md、作業別の手順を再利用するならSkill、Gitイベントで機械的に検査するならhook、依頼文を再利用するならpromptを使います。",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codex指示セットの基礎知識</span>"
-    ]
-  },
-  {
-    "objectID": "basics.html#agents",
-    "href": "basics.html#agents",
-    "title": "1  Codex指示セットの基礎知識",
-    "section": "1.2 AGENTS.mdの適用範囲",
-    "text": "1.2 AGENTS.mdの適用範囲\n\nAGENTS.mdは配置された範囲に持続的な規則を与えます。 共通方針を上位へ、技術環境やディレクトリに固有の規則を下位へ置くと、広い規則へ局所的な条件を追加できます。\n\n\n\n\n層\n適用範囲\n主な内容\n\n\n\n\nグローバル\nCodexを使う作業全体\n言語、判断、安全、出力の共通方針\n\n\nプロジェクト\n特定のリポジトリ\n技術構成、検証、成果物、運用規則\n\n\n下位ディレクトリ\n特定の作業領域\nその領域だけに必要な追加規則\n\n\n今回の依頼\n現在の作業\n目的、対象、期待する変更、制約\n\n\n\nrun開始時には、利用環境と作業場所に対応するinstruction chainが構築されます。 作業中にAGENTS.mdを変更しても現在のrunへ自動的に再読込されるとは限らないため、配線の確認は新しいrunで行います。",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codex指示セットの基礎知識</span>"
-    ]
-  },
-  {
-    "objectID": "basics.html#skill-basics",
-    "href": "basics.html#skill-basics",
-    "title": "1  Codex指示セットの基礎知識",
-    "section": "1.3 Skillの選択と依頼の書き方",
-    "text": "1.3 Skillの選択と依頼の書き方\n\nSkillは、対象作業にだけ必要な手順を読み込むための単位です。 常時適用する方針をAGENTS.mdへ置き、入力契約、実行順序、検証方法を伴う作業手順をSkillへ分けます。\n\nユーザーがSkill名を指定した場合、Codexは対応する SKILL.md を読み、その手順を現在の依頼へ適用します。 Skill名を指定しない場合でも、依頼内容がSkillの用途と明確に一致すればCodexが選択します。\n$skill-name を使って、対象ファイルを期待する状態へ変更してください。\n出力先は output/ とし、変更後に指定の検証を実行してください。\n対象、期待する結果、出力先、保持すべき書式や構造を依頼に含めると、Skillの判断範囲が明確になります。 Skillは作業手順を提供しますが、ユーザー承認や実行環境の権限を置き換えるものではありません。",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codex指示セットの基礎知識</span>"
-    ]
-  },
-  {
-    "objectID": "basics.html#hook-prompt-basics",
-    "href": "basics.html#hook-prompt-basics",
-    "title": "1  Codex指示セットの基礎知識",
-    "section": "1.4 hookとpromptの境界",
-    "text": "1.4 hookとpromptの境界\nhookはCodexが読んで判断する文書ではなく、Gitが決められたイベントで実行するプログラムです。 そのため、必ず機械的に検査したい条件はhookに適し、状況に応じた判断基準はAGENTS.mdまたはSkillに適します。\npromptは依頼文を再利用する仕組みです。 作業の目的や適用するSkillを揃える用途には向きますが、promptファイルを保存しただけでは実行されません。\n\n\n\n\n\n\n役割を分ける基準\n\n\n\nCodexの判断を揃えるならAGENTS.md、作業別の手順を渡すならSkill、Gitイベントで機械的に検査するならhook、依頼文を再利用するならpromptを使います。",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codex指示セットの基礎知識</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
     ]
   },
   {
@@ -94,7 +114,7 @@
     "href": "repository.html#overview",
     "title": "2  本リポジトリの目的、仕様、導入",
     "section": "",
-    "text": "常時適用\n\nグローバルAGENTS\n日本語出力、批判的検討、安全な変更、基本的な研究作法を定めます。\nglobal/AGENTS.md.in\n\n\n\n条件付き参照\n\n詳細文書\n文献、解析、執筆、図表、Gitなどの詳細を、該当タスクでだけ参照します。\nglobal/docs/README.md\n\n\n\n作業別\n\n個人作成Skill\n導入管理、文書編集、学術執筆、系統解析、投稿前監査などの手順を提供します。\n.agents/skills/\n\n\n\nRプロジェクト限定\n\nresearch-r\nR、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめます。\ntemplates/research-r/\n\n\n\n\n\nCodex run開始\n\n\nAGENTSを読む\n\n\nSkillと詳細文書を選ぶ\n\n\n実行して検証する\n\n\n\n2.1.1 主要ディレクトリ\nacademic-agent-instructions/\n├── global/                 # グローバル指示の正本と詳細文書\n├── templates/research-r/   # Rプロジェクト用テンプレートとhook\n├── prompts/                # Codexへ渡す定型プロンプト\n├── .agents/skills/         # 個人作成Skillの正本\n├── scripts/                # 導入、検証、ロールバック\n├── AGENTS.md               # この配布リポジトリを保守する指示\n├── INSTALL.md              # 導入仕様\n├── README.md               # 概要\n├── man/                    # Quarto Bookの正本と表示資材\n│   ├── index.qmd           # Bookの入口\n│   ├── basics.qmd          # 基礎知識の章\n│   ├── repository.qmd      # 本リポジトリ固有の章\n│   ├── _quarto.yml         # Book構成\n│   ├── manual-light.scss   # ライトテーマのQuarto変数\n│   ├── manual-dark.scss    # ダークテーマのQuarto変数\n│   ├── manual.css          # 共通レイアウトと表示調整\n│   └── manual-favicon.svg  # マニュアル用favicon\n└── _book/                  # Quartoで生成する閲覧用Book",
+    "text": "常時適用\n\nグローバルAGENTS\n日本語出力、批判的検討、安全な変更、基本的な研究作法を定めます。\nglobal/AGENTS.md.in\n\n\n\n条件付き参照\n\n詳細文書\n文献、解析、執筆、図表、Gitなどの詳細を、該当タスクでだけ参照します。\nglobal/docs/README.md\n\n\n\n作業別\n\n個人作成Skill\n導入管理、文書編集、学術執筆、系統解析、投稿前監査などの手順を提供します。\n.agents/skills/\n\n\n\nRプロジェクト限定\n\nresearch-r\nR、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめます。\ntemplates/research-r/\n\n\n\n\n\nCodex run開始\n\n\nAGENTSを読む\n\n\nSkillと詳細文書を選ぶ\n\n\n実行して検証する\n\n\n\n2.1.1 Codexプロジェクトとの対応\nこのリポジトリはCodexやChatGPT Workのプロジェクトを自動作成しません。 利用者が研究リポジトリを一つのプロジェクトとして登録し、必要な指示とSkillをその環境へ配置するための配布物です。\n\n\n\n\n\n\n\n\n基礎章の概念\nこのリポジトリが提供するもの\n利用者が設定するもの\n\n\n\n\n作業場所の境界\nプロジェクト用AGENTSと研究用Rテンプレート\nCodexで開くリポジトリのルート、sandbox、承認規則\n\n\n履歴とコンテキスト\n一貫した判断基準と再利用可能な手順\nCodexまたはChatGPT Workのプロジェクト分け、プロジェクト専用メモリ\n\n\nSkillの運用\n個人作成Skillの正本、固定した外部Skill、導入と検証のスクリプト\n利用するSkillの選択、入力、変更範囲、実行承認\n\n\nSSH経由の作業\n接続先にも導入できるグローバル指示とプロジェクト資材\nSSH接続、接続先のOS権限、接続先ごとの導入と検証\n\n\n\n\n\n2.1.2 主要ディレクトリ\nacademic-agent-instructions/\n├── global/                 # グローバル指示の正本と詳細文書\n├── templates/research-r/   # Rプロジェクト用テンプレートとhook\n├── prompts/                # Codexへ渡す定型プロンプト\n├── .agents/skills/         # 個人作成Skillの正本\n├── scripts/                # 導入、検証、ロールバック\n├── AGENTS.md               # この配布リポジトリを保守する指示\n├── INSTALL.md              # 導入仕様\n├── README.md               # 概要\n├── man/                    # Quarto Bookの正本と表示資材\n│   ├── index.qmd           # Bookの入口\n│   ├── basics.qmd          # 基礎知識の章\n│   ├── repository.qmd      # 本リポジトリ固有の章\n│   ├── _quarto.yml         # Book構成\n│   ├── manual-light.scss   # ライトテーマのQuarto変数\n│   ├── manual-dark.scss    # ダークテーマのQuarto変数\n│   ├── manual.css          # 共通レイアウトと表示調整\n│   └── manual-favicon.svg  # マニュアル用favicon\n└── _book/                  # Quartoで生成する閲覧用Book",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
     ]
@@ -154,7 +174,7 @@
     "href": "repository.html#quickstart",
     "title": "2  本リポジトリの目的、仕様、導入",
     "section": "2.7 グローバル指示を導入する",
-    "text": "2.7 グローバル指示を導入する\n\n導入先を検査し、dry runで変更予定を確認してから導入します。 導入元のcommitを記録するため、dry runとinstallの前にはこのリポジトリをcleanにしてください。\n\n\n\n\n\n\n\n先に確認\n\n\n\n未commitの編集がある場合は、commitするか別の安全な場所へ退避します。 既存ファイルを無断で上書きする導入経路はありません。\n\n\n\n2.7.1 macOS、Linux、WSL\nbash scripts/manage-global.sh inspect\nbash scripts/manage-global.sh dry-run\nbash scripts/manage-global.sh install\n\n\n2.7.2 Native Windows\n& .\\scripts\\manage-global.ps1 -Mode Inspect\n& .\\scripts\\manage-global.ps1 -Mode DryRun\n& .\\scripts\\manage-global.ps1 -Mode Install\n既定の導入先は $CODEX_HOME、未設定時は ~/.codex です。 WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。 導入後は新しいCodex runを開始してください。\n\n\n2.7.3 Codexに導入を任せる\nこのリポジトリをCodexで開き、用意済みの導入、更新プロンプトを参照させます。 Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の CODEX_HOME を示して承認を求めます。\nprompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。",
+    "text": "2.7 グローバル指示を導入する\n\n導入先を検査し、dry runで変更予定を確認してから導入します。 導入元のcommitを記録するため、dry runとinstallの前にはこのリポジトリをcleanにしてください。\n\n\n\n\n\n\n\n先に確認\n\n\n\n未commitの編集がある場合は、commitするか別の安全な場所へ退避します。 既存ファイルを無断で上書きする導入経路はありません。\n\n\n\n2.7.1 macOS、Linux、WSL\nbash scripts/manage-global.sh inspect\nbash scripts/manage-global.sh dry-run\nbash scripts/manage-global.sh install\n\n\n2.7.2 Native Windows\n& .\\scripts\\manage-global.ps1 -Mode Inspect\n& .\\scripts\\manage-global.ps1 -Mode DryRun\n& .\\scripts\\manage-global.ps1 -Mode Install\n既定の導入先は $CODEX_HOME、未設定時は ~/.codex です。 WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。 導入後は新しいCodex runを開始してください。\n\n\n2.7.3 SSH接続先へ導入する\nRemote SSHで動くCodexは接続先のファイル、コマンド、環境を使います。 そのため、ローカル端末へ導入したグローバル指示や個人作成Skillが、接続先でも自動的に利用できるとは限りません。\n接続先でこのリポジトリを取得し、接続先の CODEX_HOME を確認してから、同じinspect、dry-run、install、validateの順に導入します。 研究プロジェクト固有のAGENTS.mdとSkillは、接続先の対象リポジトリへ配置します。 ローカルと接続先を別の実行環境として検証することで、意図しないユーザーやディレクトリへの導入を避けられます。\n\n\n2.7.4 Codexに導入を任せる\nこのリポジトリをCodexで開き、用意済みの導入、更新プロンプトを参照させます。 Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の CODEX_HOME を示して承認を求めます。\nprompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
     ]

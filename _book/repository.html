@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codex指示セットの基礎知識</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -430,8 +430,48 @@ Skillと詳細文書を選ぶ
 実行して検証する
 </div>
 </div>
-<section id="主要ディレクトリ" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="主要ディレクトリ"><span class="header-section-number">2.1.1</span> 主要ディレクトリ</h3>
+<section id="codexプロジェクトとの対応" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="codexプロジェクトとの対応"><span class="header-section-number">2.1.1</span> Codexプロジェクトとの対応</h3>
+<p>このリポジトリはCodexやChatGPT Workのプロジェクトを自動作成しません。 利用者が研究リポジトリを一つのプロジェクトとして登録し、必要な指示とSkillをその環境へ配置するための配布物です。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>基礎章の概念</th>
+<th>このリポジトリが提供するもの</th>
+<th>利用者が設定するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>作業場所の境界</td>
+<td>プロジェクト用AGENTSと研究用Rテンプレート</td>
+<td>Codexで開くリポジトリのルート、sandbox、承認規則</td>
+</tr>
+<tr class="even">
+<td>履歴とコンテキスト</td>
+<td>一貫した判断基準と再利用可能な手順</td>
+<td>CodexまたはChatGPT Workのプロジェクト分け、プロジェクト専用メモリ</td>
+</tr>
+<tr class="odd">
+<td>Skillの運用</td>
+<td>個人作成Skillの正本、固定した外部Skill、導入と検証のスクリプト</td>
+<td>利用するSkillの選択、入力、変更範囲、実行承認</td>
+</tr>
+<tr class="even">
+<td>SSH経由の作業</td>
+<td>接続先にも導入できるグローバル指示とプロジェクト資材</td>
+<td>SSH接続、接続先のOS権限、接続先ごとの導入と検証</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="主要ディレクトリ" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="主要ディレクトリ"><span class="header-section-number">2.1.2</span> 主要ディレクトリ</h3>
 <pre class="text"><code>academic-agent-instructions/
 ├── global/                 # グローバル指示の正本と詳細文書
 ├── templates/research-r/   # Rプロジェクト用テンプレートとhook
@@ -711,8 +751,13 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Install</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>既定の導入先は <code>$CODEX_HOME</code>、未設定時は <code>~/.codex</code> です。 WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。 導入後は新しいCodex runを開始してください。</p>
 </section>
-<section id="codexに導入を任せる" class="level3" data-number="2.7.3">
-<h3 data-number="2.7.3" class="anchored" data-anchor-id="codexに導入を任せる"><span class="header-section-number">2.7.3</span> Codexに導入を任せる</h3>
+<section id="ssh接続先へ導入する" class="level3" data-number="2.7.3">
+<h3 data-number="2.7.3" class="anchored" data-anchor-id="ssh接続先へ導入する"><span class="header-section-number">2.7.3</span> SSH接続先へ導入する</h3>
+<p>Remote SSHで動くCodexは接続先のファイル、コマンド、環境を使います。 そのため、ローカル端末へ導入したグローバル指示や個人作成Skillが、接続先でも自動的に利用できるとは限りません。</p>
+<p>接続先でこのリポジトリを取得し、接続先の <code>CODEX_HOME</code> を確認してから、同じinspect、dry-run、install、validateの順に導入します。 研究プロジェクト固有のAGENTS.mdとSkillは、接続先の対象リポジトリへ配置します。 ローカルと接続先を別の実行環境として検証することで、意図しないユーザーやディレクトリへの導入を避けられます。</p>
+</section>
+<section id="codexに導入を任せる" class="level3" data-number="2.7.4">
+<h3 data-number="2.7.4" class="anchored" data-anchor-id="codexに導入を任せる"><span class="header-section-number">2.7.4</span> Codexに導入を任せる</h3>
 <p>このリポジトリをCodexで開き、用意済みの<a href="../prompts/install-or-update-global-instructions.md">導入、更新プロンプト</a>を参照させます。 Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の <code>CODEX_HOME</code> を示して承認を求めます。</p>
 <pre class="text"><code>prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。</code></pre>
 </section>
@@ -1267,8 +1312,8 @@ instruction chainはrun開始時に読み込まれます。 validateを通した
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./basics.html" class="pagination-link" aria-label="Codex指示セットの基礎知識">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codex指示セットの基礎知識</span></span>
+      <a href="./basics.html" class="pagination-link" aria-label="Codexを使うための基礎知識">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
