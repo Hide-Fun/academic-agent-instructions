@@ -1,0 +1,102 @@
+# Skill 配布設計
+
+このリポジトリは、個人作成 Skill の正本に加え、OpenAI 公式カタログと第三者リポジトリから導入する standalone Skill の再現可能な構成を管理します。
+
+「セットアップ済み」とは、次の3種類をそれぞれの正しい方法で利用可能にした状態を指します。
+
+| 分類 | 管理方法 | 対象数 |
+| --- | --- | ---: |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 77 |
+| 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
+| Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
+
+Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。
+
+個人作成77件の内訳は、従来の27件（同位体統計Skillを更新）、現行の原子的解析仕様46件、[`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) 1件、[`ggbipartite-visualization`](.agents/skills/ggbipartite-visualization/SKILL.md) 1件、[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) 1件、[`collective-manuscript-writing`](.agents/skills/collective-manuscript-writing/SKILL.md) 1件です。初回66件のうち同位体統計3件を `isotope-statistical-processing` へ、GLM・GLMM関連15件を `glm-glmm-modeling` へ統合し、季節別同位体作図2件は配布対象から削除しました。現行一覧は [`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md)、統合内容は [同位体統計の移行記録](.agents/skills/isotope-statistical-processing/references/migration.md) と [GLM・GLMMの移行記録](.agents/skills/glm-glmm-modeling/references/migration.md) を参照してください。元の研究データは同梱していません。
+
+同位体統計SkillはLMを初期候補として確認を求めるLM/LMMの統合プロセスです。GLM・GLMM Skillは `formula`・`family`・`link` の推奨案をユーザーと確定して基礎モデルを適合し、`summary(mod)` とDHARMa診断を示します。その後、過分散、`dispformula`、`ziformula`、priorを再確認して改訂し、モデルの明示的な承認後だけemmeans比較（Tukeyを既定候補）とモデルRDS・tidy CSV・emmeans CSV保存へ進みます。旧仕様の構造検査は、新しい統合実装の数値的な互換性を保証しません。
+
+原子的解析Skillは、準備済みの入力に対する手順MDとパラメータJSONを案内します。全自動で元の解析を再実行するランナーではありません。未確定の列対応・入力条件・研究デザインは `null` と `author_input_needed` に保持し、統計処理は必須条件が解決するまで `blocked` とします。設定値の妥当性や数値結果を、構造検査の成功だけで保証しません。
+
+`github-issue-collaboration` は、固定担当や厳密なロックを設けず、共有Issueから1回につき原則1件を自律的に進めます。Issueのタイトル・本文・見出し、コメントや報告は日本語を既定とし、明示的な言語指定を優先します。ラベル名や技術識別子は変更しません。作業前のpullと、変更作業後の検証・commit・pushを必須とします。候補がない回はrepo全体を読み取りで調査し、既存Issueとの重複を確認して根拠のある課題を提案・作成します。探索の回は提案・作成までとし、既定の新規Issue上限は1件です。
+
+`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。研究の対象・方法・結論、共有仕様、原本の保全、権限・公開・共有環境、資源上限に影響する変更は人間へ確認します。`memo`・`manual-check` 付きIssueを作業として取得せず、agentは `manual-check` を解除しません。人間の承認コメントとラベル解除を確認してから、承認範囲内の作業を進めます。
+
+完了後はagentが `need_final_check` を付け、ユーザーが成果を確認して `pass_check` を付けるまでopenのまま待ちます。次回巡回で最終承認済みIssueを閉じ、`need_final_check` を外して `pass_check` を記録として残します。agentは `pass_check` を付けず、確認待ち・確認済みIssueを再取得しません。ユーザーの有効な `pass_check` があれば `memo`・`manual-check` 付きでもcloseできますが、新たな作業の許可にはなりません。
+
+対象repoでの初回自律実行前にGitHub CLI認証・必要権限、checkoutとremote、project-local rulesとtrust、Git管理外のproject内一時領域を確認します。rulesやignoreがなければ、許可範囲と残る制限を示してセットアップ全体に一度だけ承認を求め、配置・構文検証後の再起動まで通常サイクルを開始しません。[初回セットアップと認可](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) にはrules template、dirty checkoutを保護する順序、同時cycleが衝突しない一時領域とcleanupを定義しています。セットアップ後は、通常のpull・worktree作成・入力取得・作業・検証・commit・作業branchへのpush・Issue更新を一連の依頼として操作ごとの再承認なしで進めます。影響の大きい変更・最終確認、認証・trust・sandboxの制約は維持します。
+
+`collective-manuscript-writing` は、`collective-orchestrator` を実行基盤とする論文執筆・推敲Skillです。文献調査3件、独立レビュー3件、文体評価1件を既定とし、初稿作成・編集にはhighの思考強度を使います。モデル、思考強度、評価件数、反復上限はJSON manifestで設定します。Python標準ライブラリのヘルパーが入力版、採択票、修正範囲、再検討履歴、停止状態を検査します。モデル呼出し自体はCodexが担当し、科学的な正しさや文章品質を多数決・構造検査だけで保証しません。
+
+## 固定した配布元
+
+`skills.lock.json` はbranch名ではなく完全な40桁commit SHAを保持します。各Skillには `sha256-tree-v1` の内容ハッシュも記録し、取得元が同じcommitを名乗っていても内容が一致しなければ配置を停止します。リポジトリ直下にだけライセンスがある外部配布元では、各配置先へ `UPSTREAM-LICENSE.txt` として同梱し、そのファイルもhash対象にします。
+
+| 分類 | 配布元 | 固定ref | Skill |
+| --- | --- | --- | --- |
+| 公式 | [openai/skills](https://github.com/openai/skills) | `49f948faa9258a0c61caceaf225e179651397431` | `gh-fix-ci`、`hatch-pet`、`openai-docs`、`pdf`、`playwright`、`screenshot`、`security-best-practices`、`yeet` |
+| 外部 | [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) | `a6e6f3456f2065eb555afe8ed2c28637f3cd4e1b` | Nature系20件 |
+| 外部 | [yusukebe/ax](https://github.com/yusukebe/ax) | `8abbca2fc400c2ff4866248ba1ec9309b948812f` | `ax` |
+| 外部 | [upstash/context7](https://github.com/upstash/context7) | `4e980f6b494d6f970cc5ec1df417ba684b2f6e0b` | `find-docs` |
+| 外部 | [mattpocock/skills](https://github.com/mattpocock/skills) | `v1.2.2` → `8b36d4fb2635b3c21998dcd8144439c9e5ba7302` | `grilling` |
+| 外部 | [microshuhao/Nature-Paper-Skills](https://github.com/microshuhao/Nature-Paper-Skills) | `44cff42ac22a5ac4dcfb7ba01b2e81c21d689ea6` | `scientific-writing` |
+
+`grilling` と `scientific-writing` の既存ローカル版には上流との差分があります。lockは第三者配布物として検証できる上流内容を正本にしています。`install` で置換する場合、既存版は削除せず `$CODEX_HOME/backups/locked-skills/` へ退避されます。
+
+## セットアップ
+
+macOS、Linux、WSLでは次を使います。
+
+```sh
+bash scripts/setup-skills.sh inspect
+bash scripts/setup-skills.sh dry-run
+bash scripts/setup-skills.sh install
+bash scripts/setup-skills.sh validate
+```
+
+native WindowsではPowerShell版を使います。
+
+```powershell
+& .\scripts\setup-skills.ps1 -Mode Inspect
+& .\scripts\setup-skills.ps1 -Mode DryRun
+& .\scripts\setup-skills.ps1 -Mode Install
+& .\scripts\setup-skills.ps1 -Mode Validate
+```
+
+`install` はまず全配布元を一時領域へ取得し、lockで指定したSkill subtreeだけを抽出します。archive全体のパストラバーサルと、選択範囲内のlink、特殊ファイル、frontmatter名、tree hashを検査します。全Skillのstagingが成功した後だけ既存パスを退避し、同一ファイルシステム内で配置します。ダウンロードしたSkill内のスクリプトや外部ツール用インストーラーは実行しません。
+
+繰り返し導入またはオフライン導入では、明示したcacheを利用できます。
+
+```sh
+bash scripts/setup-skills.sh install --source-cache /absolute/cache/path
+bash scripts/setup-skills.sh install --source-cache /absolute/cache/path --offline
+```
+
+## 実行時依存とPlugin
+
+Skillファイルの配置は、Skillが呼び出すCLIやAPI認証の導入とは分離します。現在lockで確認する任意依存は次のとおりです。
+
+- `ax`: `ax` executable
+- `find-docs`: `npx`（実行時に `ctx7` を呼び出す）
+
+任意依存がなければ検査結果に `runtime-missing-optional` と表示しますが、Skillファイル自体の導入は失敗させません。外部の `curl | sh`、package managerによるglobal install、API key設定は自動実行しません。
+
+原子的解析Skillの導入でも、Rや解析packageの導入、データ取得、解析本体、モデル、図の再生成は実行しません。添付のPython検証スクリプトは仕様の構文・整合性だけを検査します。
+
+Plugin由来Skillを再現する場合は、CodexのPlugin画面または対応する公式管理機構でPluginを導入します。`openai-bundled`、`openai-primary-runtime`、`openai-curated`、personal pluginのcacheパスをlockへ固定したり、そこからSkillだけをコピーしたりしません。
+
+## 更新手順
+
+外部更新は自動追従させません。更新時は次を1単位としてレビューします。
+
+1. 配布元URL、ライセンス、完全なcommit SHAを確認する。
+2. 対象Skillを一時領域へ取得し、命令文と同梱スクリプトの差分を確認する。
+3. tree hashを計算する。
+4. `skills.lock.json` のcommit、path、hashを同時に更新する。
+5. 一時的な `CODEX_HOME` とsource cacheで、staging、退避、配置、検証、rollbackを確認する。
+
+tree hashは管理スクリプトと同じ実装で計算できます。
+
+```sh
+python3 scripts/manage-locked-skills.py hash-tree --tree /absolute/path/to/skill
+```

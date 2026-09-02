@@ -1,12 +1,22 @@
 project:
-  type: default
-  render:
-    - MANUAL.qmd
+  type: book
+  output-dir: _book
+
+book:
+  title: "研究用Codex指示セット"
+  subtitle: "基礎知識と本リポジトリの目的、仕様、導入"
+  favicon: manual-favicon.svg
+  chapters:
+    - index.qmd
+    - basics.qmd
+    - repository.qmd
+  page-navigation: true
+  search: true
 
 format:
   html:
     toc: true
-    toc-location: left
+    toc-location: right
     toc-title: 目次
     toc-depth: 2
     theme:
@@ -17,5 +27,3 @@ format:
     code-overflow: wrap
     anchor-sections: true
     smooth-scroll: true
-    favicon: manual-favicon.svg
-    embed-resources: true

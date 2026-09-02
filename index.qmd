@@ -1,0 +1,31 @@
+# このBookについて {.unnumbered}
+
+::: {.section-intro}
+このBookは、Codexの指示を設計するための基礎知識と、`academic-agent-instructions` の目的、仕様、導入方法を分けて説明します。
+:::
+
+:::: {.manual-grid}
+::: {.manual-card}
+<span class="manual-tag">第1章</span>
+
+## 基礎知識
+
+AGENTS.md、Skill、hook、promptの役割と適用範囲を、特定のリポジトリに依存しない形で整理します。
+
+[基礎知識を読む](basics.qmd){.btn .btn-outline-primary}
+:::
+
+::: {.manual-card}
+<span class="manual-tag">第2章</span>
+
+## 本リポジトリ
+
+配布物の境界、グローバル指示、Skill、研究用Rテンプレート、導入とロールバックの仕様を説明します。
+
+[目的、仕様、導入を読む](repository.qmd){.btn .btn-outline-primary}
+:::
+::::
+
+::: {.manual-links}
+[導入を始める](repository.qmd#quickstart){.btn .btn-primary}
+:::

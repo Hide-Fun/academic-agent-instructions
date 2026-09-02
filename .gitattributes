@@ -1,2 +1,2 @@
-# Quarto embeds upstream JavaScript that contains intentional trailing spaces.
-MANUAL.html whitespace=-blank-at-eol
+# Quarto copies upstream CSS and JavaScript with intentional whitespace.
+_book/** -whitespace
