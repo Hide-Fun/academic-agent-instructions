@@ -1,7 +1,10 @@
 # このBookについて {.unnumbered}
 
 ::: {.section-intro}
-このマニュアルは、Codex、ChatGPT Work、プロジェクト、Skill、SSHの基礎知識と、`academic-agent-instructions` の目的、仕様、導入方法を分けて説明します。
+Codexに研究作業を任せると、返答だけでなく、PC上のファイル、Git差分、実行結果まで変化します。
+会話だけを見ていては、何を変更し、どこまで確認したのかを追い切れません。
+
+このBookは、Codexへ渡す裁量と、その作業を後から確かめる仕組みを一続きに扱います。
 :::
 
 :::: {.manual-grid}
@@ -10,7 +13,8 @@
 
 ## 基礎知識
 
-Codexでできること、ChatGPTとWorkとの違い、プロジェクト管理、Skill、SSH接続を、特定のリポジトリに依存しない形で整理します。
+回答を得る対話から、ファイルを変更する作業へ移ると何が変わるのか。
+Codex、プロジェクト、Git、Skill、SSHの関係から考えます。
 
 [基礎知識を読む](basics.qmd){.btn .btn-outline-primary}
 :::
@@ -18,14 +22,33 @@ Codexでできること、ChatGPTとWorkとの違い、プロジェクト管理�
 ::: {.manual-card}
 <span class="manual-tag">第2章</span>
 
+## PCとSSHへの導入
+
+作業場所がPCから研究室のサーバーへ移っても、同じ研究プロジェクトとして扱えるのでしょうか。
+デスクトップアプリ、Codex CLI、SSH接続の構成を示します。
+
+[導入の概要を読む](setup.qmd){.btn .btn-outline-primary}
+:::
+
+::: {.manual-card}
+<span class="manual-tag">第3章</span>
+
 ## 本リポジトリ
 
-配布物の境界、グローバル指示、Skill、研究用Rテンプレート、導入とロールバックの仕様を説明します。
+すべての規則を一つのAGENTS.mdへ集めると、関係のない指示まで毎回読み込まれます。
+このリポジトリが規則と手順を分けて配布する理由を示します。
 
 [目的、仕様、導入を読む](repository.qmd){.btn .btn-outline-primary}
 :::
-::::
 
-::: {.manual-links}
-[導入を始める](repository.qmd#quickstart){.btn .btn-primary}
+::: {.manual-card}
+<span class="manual-tag">第4章</span>
+
+## 制御の実装例
+
+AGENTS.md、Skill、Git hookを実際に開くと、中身は同じ「指示文」ではありません。
+実物の文章とコードから、その違いを確かめます。
+
+[実装例を読む](examples.qmd){.btn .btn-outline-primary}
 :::
+::::

@@ -292,8 +292,20 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./repository.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">実物から読むAGENTS.md、Skill、hook</span></span></a>
   </div>
 </li>
     </ul>
@@ -317,7 +329,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">研究用Codex指示セット</h1>
-<p class="subtitle lead">基礎知識と本リポジトリの目的、仕様、導入</p>
+<p class="subtitle lead">基礎知識、PCとSSHへの導入、本リポジトリの目的と仕様</p>
 </div>
 
 
@@ -337,28 +349,42 @@ ul.task-list li input[type="checkbox"] {
 <section id="このbookについて" class="level1 unnumbered">
 <h1 class="unnumbered">このBookについて</h1>
 <div class="section-intro">
-<p>このマニュアルは、Codex、ChatGPT Work、プロジェクト、Skill、SSHの基礎知識と、<code>academic-agent-instructions</code> の目的、仕様、導入方法を分けて説明します。</p>
+<p>Codexに研究作業を任せると、返答だけでなく、PC上のファイル、Git差分、実行結果まで変化します。 会話だけを見ていては、何を変更し、どこまで確認したのかを追い切れません。</p>
+<p>このBookは、Codexへ渡す裁量と、その作業を後から確かめる仕組みを一続きに扱います。</p>
 </div>
 <div class="manual-grid">
 <div class="manual-card">
 <p><span class="manual-tag">第1章</span></p>
 <section id="基礎知識" class="level2">
 <h2 class="anchored" data-anchor-id="基礎知識">基礎知識</h2>
-<p>Codexでできること、ChatGPTとWorkとの違い、プロジェクト管理、Skill、SSH接続を、特定のリポジトリに依存しない形で整理します。</p>
+<p>回答を得る対話から、ファイルを変更する作業へ移ると何が変わるのか。 Codex、プロジェクト、Git、Skill、SSHの関係から考えます。</p>
 <p><a href="./basics.html" class="btn btn-outline-primary">基礎知識を読む</a></p>
 </section>
 </div>
 <div class="manual-card">
 <p><span class="manual-tag">第2章</span></p>
+<section id="pcとsshへの導入" class="level2">
+<h2 class="anchored" data-anchor-id="pcとsshへの導入">PCとSSHへの導入</h2>
+<p>作業場所がPCから研究室のサーバーへ移っても、同じ研究プロジェクトとして扱えるのでしょうか。 デスクトップアプリ、Codex CLI、SSH接続の構成を示します。</p>
+<p><a href="./setup.html" class="btn btn-outline-primary">導入の概要を読む</a></p>
+</section>
+</div>
+<div class="manual-card">
+<p><span class="manual-tag">第3章</span></p>
 <section id="本リポジトリ" class="level2">
 <h2 class="anchored" data-anchor-id="本リポジトリ">本リポジトリ</h2>
-<p>配布物の境界、グローバル指示、Skill、研究用Rテンプレート、導入とロールバックの仕様を説明します。</p>
+<p>すべての規則を一つのAGENTS.mdへ集めると、関係のない指示まで毎回読み込まれます。 このリポジトリが規則と手順を分けて配布する理由を示します。</p>
 <p><a href="./repository.html" class="btn btn-outline-primary">目的、仕様、導入を読む</a></p>
 </section>
 </div>
+<div class="manual-card">
+<p><span class="manual-tag">第4章</span></p>
+<section id="制御の実装例" class="level2">
+<h2 class="anchored" data-anchor-id="制御の実装例">制御の実装例</h2>
+<p>AGENTS.md、Skill、Git hookを実際に開くと、中身は同じ「指示文」ではありません。 実物の文章とコードから、その違いを確かめます。</p>
+<p><a href="./examples.html" class="btn btn-outline-primary">実装例を読む</a></p>
+</section>
 </div>
-<div class="manual-links">
-<p><a href="./repository.html#quickstart" class="btn btn-primary">導入を始める</a></p>
 </div>
 
 

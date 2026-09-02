@@ -1,0 +1,227 @@
+# 実物から読むAGENTS.md、Skill、hook {#implementation-examples}
+
+::: {.section-intro}
+AGENTS.md、Skill、hookは、どれもagentの出力を制御します。
+では、中身も似た指示文なのでしょうか。
+
+実際のファイルを開くと、一つは日本語の規則、一つはfrontmatterと作業契約、もう一つはBashの条件分岐です。
+同じなのは、作業を一定の範囲へ収めるという目的だけです。
+:::
+
+## AGENTS.mdの判断規則 {#agents-example}
+
+最初に開くファイルは、特別な設定形式ではありません。
+AGENTS.mdは、見出しと箇条書きで構成されたMarkdown文書です。
+ただし、そこに書かれた一行が、Codexの判断基準になります。
+
+次の例は、[`global/AGENTS.md.in`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in) にある変更権限の節を短く抜粋したものです。
+
+```markdown
+## 依頼範囲と変更権限
+
+- 回答、説明、レビュー、診断、状況報告では、変更や再実行を
+  明示的に求められていない限り、ファイル、成果物、外部状態を変更しない。
+- 変更または構築を依頼された場合は、依頼範囲の変更を実装し、
+  リスクに見合う検証まで行う。
+- ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、
+  無関係な変更を修正、削除、commitに混入しない。
+```
+
+一つ目は「状況報告なら変更しない」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。
+条件と行動が一文の中で対応しています。
+
+もし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。
+この抜粋は、慎重さを依頼の種類ごとの行動へ変換しています。
+
+行動の境界が決まっても、変更後に何を検査するかは残ります。
+この配布リポジトリ自身の [`AGENTS.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md) では、変更対象と検査を次のように対応づけています。
+
+```markdown
+## 変更時の確認
+
+1. 配布構成と導入方法は `README.md` と `INSTALL.md` で確認する。
+2. グローバル配線を変更した場合は
+   `scripts/check-global-distribution.sh` を実行する。
+3. Rテンプレートを変更した場合は
+   `templates/research-r/README.md` の確認手順に従う。
+```
+
+番号は単なる説明順ではありません。
+この対応は、変更したファイルに必要な検査とコマンドをCodexが選ぶための判断材料になります。
+
+配布リポジトリの保守規則を、研究データの解析へそのまま持ち込むことはできません。
+研究用Rテンプレートの [`AGENTS.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/AGENTS.md) には、解析データとRコードに対する規則が入っています。
+
+```markdown
+## 最小規則
+
+- 生データを上書きせず、加工手順、除外条件、因子順、乱数seed、
+  主要パラメータをコードから追跡可能にする。
+- Rコードを変更したら、変更した各Rファイルへ
+  `air format <file>` と `air format <file> --check` を実行する。
+- 最終図は下流制約がなければ同じ内容をPDFとSVGで保存し、
+  実際の出力を開いて確認する。
+```
+
+「再現可能にする」という目的だけでは、何を残せばよいかが曖昧です。
+この規則は、上書き禁止、記録するパラメータ、実行するコマンド、確認する成果物まで指定します。
+その結果、Codexの作業は編集で止まらず、整形と出力確認まで進みます。
+
+## Skillの作業契約 {#skill-example}
+
+AGENTS.mdは、生データを上書きしないことまでは決められます。
+しかし、同位体データへどの参照群を割り当て、どの数値を検査するかは、個別の解析手順です。
+
+Skillの中心もMarkdownですが、冒頭に名前と選択条件を示すfrontmatterがあります。
+その後に続くのは、入力条件、処理の順序、付属スクリプト、検証条件です。
+
+次の例は、[`isotope-data-processing/SKILL.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/isotope-data-processing/SKILL.md) の冒頭です。
+
+```markdown
+---
+name: isotope-data-processing
+description: Normalize isotope data, assign an explicit autotrophic or
+  peloton reference profile, calculate e13c and e15n within
+  project-by-plot groups, and create descriptive group summaries.
+  Use when preparing isotope data before plotting or modelling;
+  do not use it for file I/O, inferential statistics, or visualization.
+---
+
+# isotope_data_processing
+
+Prepare isotope observations deterministically without performing
+inference or plotting.
+```
+
+`name` はSkillを指定するときの名前です。
+`description` には対象作業と、ファイル入出力、推測統計、作図を行わないという境界が並びます。
+Codexはこの記述を使い、依頼とSkillが一致するかを判断します。
+
+選択条件だけでは、処理は再現できません。
+同じ `SKILL.md` のworkflowは、参照する資料と実行する処理を番号付きで指定しています。
+
+```markdown
+## Workflow
+
+1. `references/workflow.md` で科学的な処理順と除外条件を読み、
+   `references/parameters.json` を固定パラメータとして扱う。
+2. 適用する参照profileを確認する。
+3. 列を対応づける場合は `references/input-contract.md` を読む。
+4. `scripts/isotope_data_processing.R` を対象projectへコピーする。
+   内容の異なる既存ファイルは上書きしない。
+5. スクリプトをsourceし、`isotope_data_processing()` を呼び出す。
+```
+
+付属するR関数の呼び出し方もSkill内に実例として書かれています。
+
+```r
+source("scripts/isotope_data_processing.R")
+processed <- isotope_data_processing(
+  input_data,
+  reference_profile = "autotrophic_reference",
+  create_summary = TRUE
+)
+```
+
+関数がエラーなく終了しても、科学的な前提が満たされたとは限りません。
+そこで手順の末尾に、処理後に成立していなければならない条件を置きます。
+
+```markdown
+## Required checks
+
+- 選択したすべての `project × plot` groupに有効な参照がある。
+- 参照groupの平均epsilonが、両同位体で `1e-10` 以内のゼロになる。
+- summaryのkeyが一意で、要素数1の標準偏差は `NA` になる。
+- 検証に失敗した行を削除したり、欠損値を黙って置換したりしない。
+```
+
+「同位体データを処理する」という短い依頼が、参照資料、固定パラメータ、実行コード、数値検査を含む仕様へ変わりました。
+作業を止める条件も書かれているため、入力の意味が不明なときに推測で進めない基準になります。
+
+## pre-commit hookの条件分岐 {#hook-example}
+
+AGENTS.mdに規則を書いても、Gitがその日本語を読んでstage状態を変えるわけではありません。
+commitのたびに同じ条件を機械的に判定するには、実行コードが必要です。
+
+hookは、Gitイベントから実行されるプログラムです。
+このリポジトリの [`templates/research-r/hooks/pre-commit`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit) はBashで実装されています。
+
+```bash
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+unstaged_any=false
+
+while IFS= read -r -d '' pdf_path; do
+  svg_path="${pdf_path%.pdf}.svg"
+
+  if [[ ! -e "$svg_path" ]] &&
+     ! git ls-files --error-unmatch -- "$svg_path" >/dev/null 2>&1; then
+    continue
+  fi
+
+  if git diff --cached --quiet -- "$svg_path"; then
+    if git rev-parse --verify HEAD >/dev/null 2>&1; then
+      git restore --staged -- "$pdf_path"
+    else
+      git rm --cached --quiet -- "$pdf_path"
+    fi
+    printf 'pre-commit: unstaged %s because %s has no staged change.\n' \
+      "$pdf_path" "$svg_path"
+    unstaged_any=true
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACMR -z -- '*.pdf')
+```
+
+最初の `git diff --cached` は、commit対象になっているPDFだけを列挙します。
+loop内では同じ基底名のSVGを組み立てます。
+対応するSVGが存在も追跡もされていなければ、そのPDFは処理対象から外れます。
+
+対応するSVGがある場合は、もう一度 `git diff --cached --quiet` を使ってSVGのstage済み差分を調べます。
+SVGに差分がなければ、`git restore --staged` でPDFだけをstageから外します。
+最初のcommitでは `HEAD` がないため、同じ結果になるよう `git rm --cached` を使っています。
+
+ここで変わるのはGitのindexだけです。
+作業ツリーにあるPDFとSVGは削除せず、処理したファイル名をterminalへ表示します。
+PDFとSVGの見た目が同一かどうかを判定するコードは含まれていません。
+
+導入スクリプトの [`install-pdf-svg-hook.sh`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/install-pdf-svg-hook.sh) にも、安全性を担う具体的な分岐があります。
+
+```bash
+if [[ -n "$configured_hooks_path" ]]; then
+  printf 'core.hooksPath is already configured: %s\n' \
+    "$configured_hooks_path" >&2
+  exit 3
+fi
+
+if [[ -e "$target_hook" || -L "$target_hook" ]]; then
+  if cmp -s "$source_hook" "$target_hook"; then
+    chmod +x "$target_hook"
+    exit 0
+  fi
+
+  printf 'Existing pre-commit hook was not overwritten: %s\n' \
+    "$target_hook" >&2
+  exit 2
+fi
+```
+
+同じhookが導入済みなら、実行権限を整えて正常終了します。
+内容の異なるhookがある場合は、上書きせず終了します。
+`core.hooksPath` による別のhook管理がある場合も、自動的に結合せず終了します。
+AGENTS.mdの「既存の利用者ファイルを保護する」という文章が、導入スクリプトでは条件分岐として実装されています。
+
+## 自然言語から実行コードまで {#compare-concrete-files}
+
+冒頭の三つは、同じ種類の指示文ではありませんでした。
+AGENTS.mdは自然言語による判断規則、Skillはfrontmatterと作業契約を持つMarkdown、hookはGitが直接実行するプログラムです。
+
+| 実物 | 中に書かれているもの |
+|---|---|
+| AGENTS.md | 条件、許可する行動、禁止事項、変更後の確認項目 |
+| `SKILL.md`と付属ファイル | 選択条件、入力契約、処理手順、固定パラメータ、実装、必須検査 |
+| `pre-commit` hook | stage済みファイルを取得し、条件を判定してGitのindexを変更するコード |
+
+研究者が「同位体データを処理して」と依頼したとき、AGENTS.mdは生データを守り、Skillは計算と検査を定め、hookはcommitへ入るファイルを選別します。
+三つが連携することで、短い依頼を、実行できて後から監査できる作業へつなげられます。

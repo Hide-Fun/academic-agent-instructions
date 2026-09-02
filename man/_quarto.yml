@@ -4,12 +4,14 @@ project:
 
 book:
   title: "研究用Codex指示セット"
-  subtitle: "基礎知識と本リポジトリの目的、仕様、導入"
+  subtitle: "基礎知識、PCとSSHへの導入、本リポジトリの目的と仕様"
   favicon: manual-favicon.svg
   chapters:
     - index.qmd
     - basics.qmd
+    - setup.qmd
     - repository.qmd
+    - examples.qmd
   page-navigation: true
   search: true
 
