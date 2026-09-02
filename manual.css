@@ -82,6 +82,7 @@ main.content dd {
 
 #title-block-header.quarto-title-block.default .quarto-title .title {
   max-width: 58rem;
+  color: var(--manual-accent-strong);
   font-size: clamp(2.15rem, 6vw, 4.5rem);
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -225,6 +226,7 @@ h3 {
 
 .architecture-scope {
   display: grid;
+  min-width: 0;
   align-content: start;
   gap: 0.65rem;
   padding: 0.9rem;
@@ -240,6 +242,7 @@ h3 {
 }
 
 .architecture-node {
+  min-width: 0;
   padding: 0.72rem 0.8rem;
   background: var(--manual-surface);
   border: 1px solid var(--manual-line);
@@ -255,6 +258,8 @@ h3 {
 
 .architecture-node code {
   overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-word;
   font-size: 0.78rem;
 }
 
@@ -373,7 +378,8 @@ details > :last-child {
   }
 
   .architecture-transfer {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 
   .architecture-transfer span::after {

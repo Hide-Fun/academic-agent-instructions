@@ -2249,6 +2249,7 @@ color: var(--manual-text-soft);
 }
 #title-block-header.quarto-title-block.default .quarto-title .title {
 max-width: 58rem;
+color: var(--manual-accent-strong);
 font-size: clamp(2.15rem, 6vw, 4.5rem);
 line-height: 1.08;
 letter-spacing: -0.035em;
@@ -2373,6 +2374,7 @@ box-shadow: var(--manual-shadow);
 }
 .architecture-scope {
 display: grid;
+min-width: 0;
 align-content: start;
 gap: 0.65rem;
 padding: 0.9rem;
@@ -2386,6 +2388,7 @@ font-size: 0.82rem;
 letter-spacing: 0.04em;
 }
 .architecture-node {
+min-width: 0;
 padding: 0.72rem 0.8rem;
 background: var(--manual-surface);
 border: 1px solid var(--manual-line);
@@ -2399,6 +2402,8 @@ display: block;
 }
 .architecture-node code {
 overflow-wrap: anywhere;
+white-space: normal;
+word-break: break-word;
 font-size: 0.78rem;
 }
 .architecture-node.optional {
@@ -2497,7 +2502,8 @@ bottom: -0.72rem;
 left: 50%;
 }
 .architecture-transfer {
-grid-template-columns: 1fr 1fr;
+grid-template-columns: 1fr;
+gap: 0.5rem;
 }
 .architecture-transfer span::after {
 content: " ↓";
@@ -2760,12 +2766,14 @@ text-decoration: none;
 
 
 <div class="manual-links">
-<p><a href="#quickstart" class="btn btn-primary">導入を始める</a> <a href="README.md" class="btn btn-outline-secondary">READMEを見る</a> <a href="INSTALL.md" class="btn btn-outline-secondary">導入詳細を見る</a></p>
+<p><a href="#quickstart" class="btn btn-primary">導入を始める</a></p>
 </div>
 <p><span class="manual-kicker">01 Overview</span></p>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">全体像</h2>
-<p>このリポジトリは、全プロジェクトに共通する学術的判断基準と、必要な場面だけで使う専門的な指示を分離して配布します。グローバル指示を小さく保ち、R固有の規則や個別作業の手順を適切な場所へ限定する設計です。 {.section-intro}</p>
+<div class="section-intro">
+<p>このリポジトリは、全プロジェクトに共通する学術的判断基準と、必要な場面だけで使う専門的な指示を分離して配布します。グローバル指示を小さく保ち、R固有の規則や個別作業の手順を適切な場所へ限定する設計です。</p>
+</div>
 <div class="manual-grid">
 <div class="manual-card">
 <p><span class="manual-tag">常時適用</span></p>
@@ -2829,13 +2837,16 @@ Skillと詳細文書を選ぶ
 ├── manual-light.scss       # ライトテーマのQuarto変数
 ├── manual-dark.scss        # ダークテーマのQuarto変数
 ├── manual.css              # 共通レイアウトと表示調整
+├── manual-favicon.svg      # マニュアル用favicon
 └── MANUAL.html             # Quartoで生成した閲覧用ファイル</code></pre>
 <p><span class="manual-kicker">02 Foundations</span></p>
 </section>
 </section>
 <section id="components" class="level2">
 <h2 class="anchored" data-anchor-id="components">AGENTS、Skills、hookの役割</h2>
-<p>三つの仕組みはCodexの作業を支えますが、働く時点と実行主体が異なります。AGENTSは持続的な判断基準、Skillは作業別の手順、hookはGitイベントで動く実行ファイルです。 {.section-intro}</p>
+<div class="section-intro">
+<p>三つの仕組みはCodexの作業を支えますが、働く時点と実行主体が異なります。AGENTSは持続的な判断基準、Skillは作業別の手順、hookはGitイベントで動く実行ファイルです。</p>
+</div>
 <div class="manual-grid">
 <div class="manual-card">
 <p><span class="manual-tag">持続的な指示</span></p>
@@ -2911,50 +2922,48 @@ Skillと詳細文書を選ぶ
 <section id="導入例のプロジェクトアーキテクチャ" class="level3">
 <h3 class="anchored" data-anchor-id="導入例のプロジェクトアーキテクチャ">導入例のプロジェクトアーキテクチャ</h3>
 <div class="manual-architecture" role="figure" aria-describedby="architecture-caption">
-<div class="architecture-scope">
-<pre><code>&lt;strong&gt;配布元リポジトリ&lt;/strong&gt;
-&lt;div class=&quot;architecture-node&quot;&gt;
-  &lt;strong&gt;グローバル配布物&lt;/strong&gt;
-  &lt;code&gt;global/AGENTS.md.in&lt;/code&gt;&lt;br&gt;
-  &lt;code&gt;global/docs/&lt;/code&gt;
-&lt;/div&gt;
-&lt;div class=&quot;architecture-node&quot;&gt;
-  &lt;strong&gt;導入の制御&lt;/strong&gt;
-  &lt;code&gt;prompts/&lt;/code&gt;&lt;br&gt;
-  &lt;code&gt;manage-academic-agent-instructions&lt;/code&gt;&lt;br&gt;
-  &lt;code&gt;scripts/manage-global.*&lt;/code&gt;
-&lt;/div&gt;
-&lt;div class=&quot;architecture-node optional&quot;&gt;
-  &lt;strong&gt;Skillと任意資材&lt;/strong&gt;
-  &lt;code&gt;.agents/skills/&lt;/code&gt;&lt;br&gt;
-  &lt;code&gt;templates/research-r/&lt;/code&gt;
-&lt;/div&gt;</code></pre>
-</div>
-<div class="architecture-transfer" aria-label="導入方法">
-<pre><code>&lt;span&gt;管理スクリプトで導入&lt;/span&gt;
-&lt;span&gt;正本へのリンクまたは個別配置&lt;/span&gt;</code></pre>
-</div>
-<div class="architecture-scope">
-<pre><code>&lt;strong&gt;利用環境&lt;/strong&gt;
-&lt;div class=&quot;architecture-node&quot;&gt;
-  &lt;strong&gt;グローバル指示&lt;/strong&gt;
-  &lt;code&gt;$CODEX_HOME/AGENTS.md&lt;/code&gt;&lt;br&gt;
-  &lt;code&gt;$CODEX_HOME/academic-agent-instructions/&lt;/code&gt;
-&lt;/div&gt;
-&lt;div class=&quot;architecture-node optional&quot;&gt;
-  &lt;strong&gt;個人作成Skillのリンク&lt;/strong&gt;
-  &lt;code&gt;$CODEX_HOME/skills/&amp;lt;skill-name&amp;gt;&lt;/code&gt;
-&lt;/div&gt;
-&lt;div class=&quot;architecture-node optional&quot;&gt;
-  &lt;strong&gt;研究プロジェクト固有&lt;/strong&gt;
-  &lt;code&gt;project/AGENTS.md&lt;/code&gt;&lt;br&gt;
-  &lt;code&gt;project/.agents/skills/&lt;/code&gt;&lt;br&gt;
-  &lt;code&gt;project/.git/hooks/pre-commit&lt;/code&gt;
-&lt;/div&gt;</code></pre>
-</div>
-<p class="architecture-caption" id="architecture-caption">
-新しいCodex runでは、グローバルAGENTS、プロジェクトAGENTS、該当Skillがそれぞれの境界から解決されます。
-</p>
+  <div class="architecture-scope">
+    <strong>配布元リポジトリ</strong>
+    <div class="architecture-node">
+      <strong>グローバル配布物</strong>
+      <code>global/AGENTS.md.in</code><br>
+      <code>global/docs/</code>
+    </div>
+    <div class="architecture-node">
+      <strong>導入の制御</strong>
+      <code>prompts/</code><br>
+      <code>manage-academic-agent-instructions</code><br>
+      <code>scripts/manage-global.*</code>
+    </div>
+    <div class="architecture-node optional">
+      <strong>Skillと任意資材</strong>
+      <code>.agents/skills/</code><br>
+      <code>templates/research-r/</code>
+    </div>
+  </div>
+  <div class="architecture-transfer" aria-label="導入方法">
+    <span>管理スクリプトで導入</span>
+    <span>正本へのリンクまたは個別配置</span>
+  </div>
+  <div class="architecture-scope">
+    <strong>利用環境</strong>
+    <div class="architecture-node">
+      <strong>グローバル指示</strong>
+      <code>$CODEX_HOME/AGENTS.md</code><br>
+      <code>$CODEX_HOME/academic-agent-instructions/</code>
+    </div>
+    <div class="architecture-node optional">
+      <strong>個人作成Skillのリンク</strong>
+      <code>$CODEX_HOME/skills/&lt;skill-name&gt;</code>
+    </div>
+    <div class="architecture-node optional">
+      <strong>研究プロジェクト固有</strong>
+      <code>project/AGENTS.md</code><br>
+      <code>project/.agents/skills/</code><br>
+      <code>project/.git/hooks/pre-commit</code>
+    </div>
+  </div>
+  <p class="architecture-caption" id="architecture-caption">新しいCodex runでは、グローバルAGENTS、プロジェクトAGENTS、該当Skillがそれぞれの境界から解決されます。</p>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled" title="グローバル導入の境界">
 <div class="callout-header d-flex align-content-center">
@@ -2974,7 +2983,9 @@ Skillと詳細文書を選ぶ
 </section>
 <section id="quickstart" class="level2">
 <h2 class="anchored" data-anchor-id="quickstart">グローバル指示を導入する</h2>
-<p>最初に導入先を検査し、dry runで変更予定を確認してから導入します。導入元のcommitを記録するため、dry runとinstallの前にはこのリポジトリをcleanにしてください。 {.section-intro}</p>
+<div class="section-intro">
+<p>最初に導入先を検査し、dry runで変更予定を確認してから導入します。導入元のcommitを記録するため、dry runとinstallの前にはこのリポジトリをcleanにしてください。</p>
+</div>
 <div class="callout callout-style-default callout-warning callout-titled" title="先に確認">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2990,15 +3001,15 @@ Skillと詳細文書を選ぶ
 </div>
 <section id="macoslinuxwsl" class="level3">
 <h3 class="anchored" data-anchor-id="macoslinuxwsl">macOS、Linux、WSL</h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh inspect</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh dry-run</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh install</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh inspect</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh dry-run</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh install</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="native-windows" class="level3">
 <h3 class="anchored" data-anchor-id="native-windows">Native Windows</h3>
-<div class="sourceCode" id="cb6"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Inspect</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode DryRun</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Install</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Inspect</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode DryRun</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Install</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>既定の導入先は <code>$CODEX_HOME</code>、未設定時は <code>~/.codex</code> です。WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。導入後は新しいCodex runを開始してください。</p>
 </section>
 <section id="codexに導入を任せる" class="level3">
@@ -3010,7 +3021,9 @@ Skillと詳細文書を選ぶ
 </section>
 <section id="agents" class="level2">
 <h2 class="anchored" data-anchor-id="agents">AGENTS.mdは何をするか</h2>
-<p>AGENTS.mdは、Codexが作業前に読む持続的な指示です。グローバル指示は共通方針を、プロジェクト側のAGENTS.mdはその場所に固有の規則を追加します。 {.section-intro}</p>
+<div class="section-intro">
+<p>AGENTS.mdは、Codexが作業前に読む持続的な指示です。グローバル指示は共通方針を、プロジェクト側のAGENTS.mdはその場所に固有の規則を追加します。</p>
+</div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -3059,7 +3072,9 @@ Skillと詳細文書を選ぶ
 </section>
 <section id="skills" class="level2">
 <h2 class="anchored" data-anchor-id="skills">Skillsの選び方と使い方</h2>
-<p>Skillは、特定作業の入口、禁止事項、実行手順、検証方法をまとめた再利用可能な指示です。ユーザーがSkill名を指定した場合、Codexはその <code>SKILL.md</code> を読み、記載された手順に従います。 {.section-intro}</p>
+<div class="section-intro">
+<p>Skillは、特定作業の入口、禁止事項、実行手順、検証方法をまとめた再利用可能な指示です。ユーザーがSkill名を指定した場合、Codexはその <code>SKILL.md</code> を読み、記載された手順に従います。</p>
+</div>
 <div class="callout callout-style-default callout-warning callout-titled" title="グローバル導入とは別です">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3074,15 +3089,15 @@ Skillと詳細文書を選ぶ
 </div>
 </div>
 <p>個別の個人作成Skillは名前を明示して確認、導入します。名前を省略する全件操作は、全件導入を意図するときだけ使います。</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh inspect <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh dry-run <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh install <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh validate <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh inspect <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh dry-run <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh install <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh validate <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>個人作成Skillのリンクと、commit固定した公式・第三者standalone Skillをまとめて確認する場合は統合スクリプトを使います。</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh inspect</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh dry-run</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh install</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh validate</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh inspect</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh dry-run</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh install</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh validate</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="manual-grid">
 <section id="manage-academic-agent-instructions" class="level3 manual-card">
 <h3 class="anchored" data-anchor-id="manage-academic-agent-instructions"><a href=".agents/skills/manage-academic-agent-instructions/SKILL.md">manage-academic-agent-instructions</a></h3>
@@ -3122,7 +3137,9 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </section>
 <section id="research-r" class="level2">
 <h2 class="anchored" data-anchor-id="research-r">研究用Rテンプレート</h2>
-<p>R固有の規則はグローバル指示へ混ぜず、必要なRプロジェクトにだけ配置します。既存のAGENTS.md、設定、hookを上書きしないよう、導入先を先に確認してください。 {.section-intro}</p>
+<div class="section-intro">
+<p>R固有の規則はグローバル指示へ混ぜず、必要なRプロジェクトにだけ配置します。既存のAGENTS.md、設定、hookを上書きしないよう、導入先を先に確認してください。</p>
+</div>
 <div class="manual-grid">
 <section id="コード" class="level3 manual-card">
 <h3 class="anchored" data-anchor-id="コード">コード</h3>
@@ -3143,17 +3160,19 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </div>
 <section id="導入後の代表的な確認" class="level3">
 <h3 class="anchored" data-anchor-id="導入後の代表的な確認">導入後の代表的な確認</h3>
-<div class="sourceCode" id="cb11"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">air</span> format . <span class="at">--check</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check-figure-output.R <span class="at">--all</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check-figure-output.R <span class="at">--staged</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">air</span> format . <span class="at">--check</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check-figure-output.R <span class="at">--all</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check-figure-output.R <span class="at">--staged</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>完全な配置手順とチェック項目は <a href="templates/research-r/README.md">research-r README</a> を正本としてください。</p>
 <p><span class="manual-kicker">07 Hooks</span></p>
 </section>
 </section>
 <section id="hooks" class="level2">
 <h2 class="anchored" data-anchor-id="hooks">hookと作図補助の役割</h2>
-<p>hookはGit commit直前の選別を担当し、作図補助関数は出力形式とdeviceを固定します。役割を分けることで、作図時の一貫性とGit差分の整理を両立します。 {.section-intro}</p>
+<div class="section-intro">
+<p>hookはGit commit直前の選別を担当し、作図補助関数は出力形式とdeviceを固定します。役割を分けることで、作図時の一貫性とGit差分の整理を両立します。</p>
+</div>
 <div class="manual-grid">
 <section id="pre-commit" class="level3 manual-card">
 <h3 class="anchored" data-anchor-id="pre-commit"><a href="templates/research-r/hooks/pre-commit">pre-commit</a></h3>
@@ -3217,16 +3236,18 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </div>
 <section id="hookを有効化する" class="level3">
 <h3 class="anchored" data-anchor-id="hookを有効化する">hookを有効化する</h3>
-<div class="sourceCode" id="cb12"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/install-pdf-svg-hook.sh</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--get</span> core.hooksPath</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/install-pdf-svg-hook.sh</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--get</span> core.hooksPath</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>詳しい仕様は <a href="templates/research-r/docs/instruction/git-pdf-svg-hook.md">git-pdf-svg-hook.md</a> を参照してください。</p>
 <p><span class="manual-kicker">08 Safety</span></p>
 </section>
 </section>
 <section id="safety" class="level2">
 <h2 class="anchored" data-anchor-id="safety">導入、検証、ロールバック</h2>
-<p>管理スクリプトは、検査、変更予定の表示、導入、検証、復元を分離します。symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では安全側に停止します。 {.section-intro}</p>
+<div class="section-intro">
+<p>管理スクリプトは、検査、変更予定の表示、導入、検証、復元を分離します。symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では安全側に停止します。</p>
+</div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -3263,14 +3284,16 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb13"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh validate</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh rollback</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh validate</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh rollback</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>installとrollbackは利用者の状態を変更します。Codexに実行させる場合は、対象パスと操作内容を確認してから明示的に許可してください。backupの場所、カスタム <code>CODEX_HOME</code>、OS別の完全な手順は <a href="INSTALL.md">INSTALL.md</a> にあります。</p>
 <p><span class="manual-kicker">09 Maintenance</span></p>
 </section>
 <section id="maintenance" class="level2">
 <h2 class="anchored" data-anchor-id="maintenance">リポジトリを変更するときの確認</h2>
-<p>変更した境界に応じて検査を選びます。既存の利用者差分は混ぜず、意味的に原子的な単位でcommitします。 {.section-intro}</p>
+<div class="section-intro">
+<p>変更した境界に応じて検査を選びます。既存の利用者差分は混ぜず、意味的に原子的な単位でcommitします。</p>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -3305,10 +3328,10 @@ $new-phytologist-submission-check で投稿パッケージを監査して。</co
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb14"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render MANUAL.qmd</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/check-global-distribution.sh</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render MANUAL.qmd</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/check-global-distribution.sh</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>完了報告には、変更内容、実行した検証、残る制約、新しいCodex runで確認すべき項目を含めます。commitメッセージは作業手順ではなく、変更が必要だった理由を短く表します。</p>
 <p><span class="manual-kicker">10 Troubleshooting</span></p>
 </section>

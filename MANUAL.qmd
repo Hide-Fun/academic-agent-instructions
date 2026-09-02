@@ -11,16 +11,15 @@ page-layout: article
 
 ::: {.manual-links}
 [導入を始める](#quickstart){.btn .btn-primary}
-[READMEを見る](README.md){.btn .btn-outline-secondary}
-[導入詳細を見る](INSTALL.md){.btn .btn-outline-secondary}
 :::
 
 <span class="manual-kicker">01 Overview</span>
 
 ## 全体像 {#overview}
 
+::: {.section-intro}
 このリポジトリは、全プロジェクトに共通する学術的判断基準と、必要な場面だけで使う専門的な指示を分離して配布します。グローバル指示を小さく保ち、R固有の規則や個別作業の手順を適切な場所へ限定する設計です。
-{.section-intro}
+:::
 
 :::: {.manual-grid}
 ::: {.manual-card}
@@ -87,6 +86,7 @@ academic-agent-instructions/
 ├── manual-light.scss       # ライトテーマのQuarto変数
 ├── manual-dark.scss        # ダークテーマのQuarto変数
 ├── manual.css              # 共通レイアウトと表示調整
+├── manual-favicon.svg      # マニュアル用favicon
 └── MANUAL.html             # Quartoで生成した閲覧用ファイル
 ```
 
@@ -94,8 +94,9 @@ academic-agent-instructions/
 
 ## AGENTS、Skills、hookの役割 {#components}
 
+::: {.section-intro}
 三つの仕組みはCodexの作業を支えますが、働く時点と実行主体が異なります。AGENTSは持続的な判断基準、Skillは作業別の手順、hookはGitイベントで動く実行ファイルです。
-{.section-intro}
+:::
 
 :::: {.manual-grid}
 ::: {.manual-card}
@@ -140,6 +141,7 @@ commitなどのGitイベントに応じてGit自身が実行するプログラ�
 
 ### 導入例のプロジェクトアーキテクチャ
 
+```{=html}
 <div class="manual-architecture" role="figure" aria-describedby="architecture-caption">
   <div class="architecture-scope">
     <strong>配布元リポジトリ</strong>
@@ -184,6 +186,7 @@ commitなどのGitイベントに応じてGit自身が実行するプログラ�
   </div>
   <p class="architecture-caption" id="architecture-caption">新しいCodex runでは、グローバルAGENTS、プロジェクトAGENTS、該当Skillがそれぞれの境界から解決されます。</p>
 </div>
+```
 
 ::: {.callout-warning title="グローバル導入の境界"}
 `manage-global` が導入するのはグローバルAGENTSと詳細文書です。個人作成Skillは `manage-personal-skills` でリンクし、研究用RテンプレートとGit hookは対象プロジェクトへ別に配置します。
@@ -193,8 +196,9 @@ commitなどのGitイベントに応じてGit自身が実行するプログラ�
 
 ## グローバル指示を導入する {#quickstart}
 
+::: {.section-intro}
 最初に導入先を検査し、dry runで変更予定を確認してから導入します。導入元のcommitを記録するため、dry runとinstallの前にはこのリポジトリをcleanにしてください。
-{.section-intro}
+:::
 
 ::: {.callout-warning title="先に確認"}
 未commitの編集がある場合は、commitするか別の安全な場所へ退避します。既存ファイルを無断で上書きする導入経路はありません。
@@ -230,8 +234,9 @@ prompts/install-or-update-global-instructions.md を読み、書かれている�
 
 ## AGENTS.mdは何をするか {#agents}
 
+::: {.section-intro}
 AGENTS.mdは、Codexが作業前に読む持続的な指示です。グローバル指示は共通方針を、プロジェクト側のAGENTS.mdはその場所に固有の規則を追加します。
-{.section-intro}
+:::
 
 | 層 | 役割 | このリポジトリでの例 |
 |---|---|---|
@@ -255,8 +260,9 @@ AGENTS.mdは、Codexが作業前に読む持続的な指示です。グローバ
 
 ## Skillsの選び方と使い方 {#skills}
 
+::: {.section-intro}
 Skillは、特定作業の入口、禁止事項、実行手順、検証方法をまとめた再利用可能な指示です。ユーザーがSkill名を指定した場合、Codexはその `SKILL.md` を読み、記載された手順に従います。
-{.section-intro}
+:::
 
 ::: {.callout-warning title="グローバル導入とは別です"}
 `manage-global` が導入するのはグローバルAGENTSと詳細文書です。個人作成Skillは `.agents/skills/` を正本とし、`manage-personal-skills` が `$CODEX_HOME/skills` から正本へのリンクを管理します。公式・第三者standalone Skillは `skills.lock.json` に固定し、別の管理経路で配置します。
@@ -334,8 +340,9 @@ Skillを使うときも、対象ファイル、期待する変更、出力先を
 
 ## 研究用Rテンプレート {#research-r}
 
+::: {.section-intro}
 R固有の規則はグローバル指示へ混ぜず、必要なRプロジェクトにだけ配置します。既存のAGENTS.md、設定、hookを上書きしないよう、導入先を先に確認してください。
-{.section-intro}
+:::
 
 :::: {.manual-grid}
 ::: {.manual-card}
@@ -378,8 +385,9 @@ git status --short
 
 ## hookと作図補助の役割 {#hooks}
 
+::: {.section-intro}
 hookはGit commit直前の選別を担当し、作図補助関数は出力形式とdeviceを固定します。役割を分けることで、作図時の一貫性とGit差分の整理を両立します。
-{.section-intro}
+:::
 
 :::: {.manual-grid}
 ::: {.manual-card}
@@ -432,8 +440,9 @@ git status --short
 
 ## 導入、検証、ロールバック {#safety}
 
+::: {.section-intro}
 管理スクリプトは、検査、変更予定の表示、導入、検証、復元を分離します。symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では安全側に停止します。
-{.section-intro}
+:::
 
 | 操作 | ファイル変更 | 用途 |
 |---|---|---|
@@ -454,8 +463,9 @@ installとrollbackは利用者の状態を変更します。Codexに実行させ
 
 ## リポジトリを変更するときの確認 {#maintenance}
 
+::: {.section-intro}
 変更した境界に応じて検査を選びます。既存の利用者差分は混ぜず、意味的に原子的な単位でcommitします。
-{.section-intro}
+:::
 
 | 変更対象 | 最低限の確認 |
 |---|---|
