@@ -352,13 +352,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="section-intro">
-<p>ChatGPTからCodexへの移行は、個別のチャットで完結する対話から、プロジェクトの文脈を引き継いでPC上のファイルを変更する作業への移行です。 返答は会話欄で終わらず、リポジトリの差分やコマンドの実行結果として残ります。</p>
-<p>Codexは、調査、編集、実行、検証を一つの依頼の中で進められます。 ただし、その順序までagentへ委ねるなら、agentへ渡す裁量も大きくなります。</p>
-<p>研究では、解析の再現可能性を支えるために履歴を残してきました。 複数のファイルを編集し、コマンドを実行するagentには、その履歴が作業の監査にも必要です。 何を任せ、どの記録で確かめるのか。 Codex、Git、AGENTS.md、Skill、プロジェクト、SSH接続は、この問いにそれぞれ異なる答えを持っています。</p>
+<p>ChatGPTからCodexへの移行は、個別のチャットで完結する対話から、<strong>プロジェクトの文脈を引き継いでPC上のファイルを変更する作業</strong>への移行です。 返答は会話欄で終わらず、リポジトリの差分やコマンドの実行結果として残ります。</p>
+<p>Codexは、調査、編集、実行、検証を一つの依頼の中で進められます。 ただし、その順序までagentへ委ねるなら、agentへ渡す<strong>裁量</strong>も大きくなります。</p>
+<p>研究では、解析の再現可能性を支えるために履歴を残してきました。 複数のファイルを編集し、コマンドを実行するagentには、その履歴が作業の<strong>監査</strong>にも必要です。 何を任せ、どの記録で確かめるのか。 Codex、Git、AGENTS.md、Skill、プロジェクト、SSH接続は、この問いにそれぞれ異なる答えを持っています。</p>
 </div>
 <section id="codex-capabilities" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="codex-capabilities"><span class="header-section-number">1.1</span> Codexで何ができるか</h2>
-<p>「この解析が失敗する原因を調べて」と依頼すると、Codexは説明だけで止まりません。 リポジトリを読み、必要ならファイルを編集し、コマンドを実行して結果を確かめます。</p>
+<p>「この解析が失敗する原因を調べて」と依頼すると、Codexは<strong>説明だけで止まりません</strong>。 リポジトリを読み、必要ならファイルを編集し、コマンドを実行して結果を確かめます。</p>
 <p><strong>Codex</strong>は、既存実装の読解から変更と検証までを、一つのタスクとして進めるエージェントです。</p>
 <div class="manual-grid">
 <div class="manual-card">
@@ -434,7 +434,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>研究では、文章だけでなく、解析スクリプト、データ処理、作図、依存関係、実行環境、再現手順まで扱います。 作業の結果がファイルと実行環境へ残るため、このBookではCodexを研究プロジェクトの標準に据えます。 短い相談ならChat、コードや実行環境を伴わない資料作成ならWorkが適しています。</p>
+<p>研究では、文章だけでなく、解析スクリプト、データ処理、作図、依存関係、実行環境、再現手順まで扱います。 作業の結果がファイルと実行環境へ残るため、このBookでは<strong>Codexを研究プロジェクトの標準</strong>に据えます。 短い相談ならChat、コードや実行環境を伴わない資料作成ならWorkが適しています。</p>
 </section>
 <section id="project-management" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="project-management"><span class="header-section-number">1.3</span> プロジェクト単位で管理する理由</h2>
@@ -458,7 +458,7 @@ Figure&nbsp;1.1: 三つの作業画面が同じ研究用Gitリポジトリを開
 <section id="研究プロジェクトとgit履歴" class="level3" data-number="1.3.2">
 <h3 data-number="1.3.2" class="anchored" data-anchor-id="研究プロジェクトとgit履歴"><span class="header-section-number">1.3.2</span> 研究プロジェクトとGit履歴</h3>
 <p>研究者はすでに、RStudio ProjectやVS Code workspaceを使い、スクリプト、データの説明、文書、設定を一つの研究ディレクトリへ集めています。 そのディレクトリがGitリポジトリなら、新しい管理単位を増やす必要はありません。 Codexでも同じリポジトリのルートを登録すれば、研究者、エディタ、Codexが同じ作業単位を共有できます。</p>
-<p>Gitの作業ツリー、差分、ブランチ、コミットは、Codexがスクリプトや文書へ加えた変更を既存の版管理へ取り込みます。 研究者はCodexの変更を差分で確認し、別ブランチやworktreeへ分離し、採用した変更をコミットとして残し、必要なら以前の状態へ戻せます。 研究成果を管理してきたGit履歴は、Codexが成果物へ加えた変更を監査する記録にもなります。</p>
+<p>Gitの作業ツリー、差分、ブランチ、コミットは、Codexがスクリプトや文書へ加えた変更を既存の版管理へ取り込みます。 研究者はCodexの変更を差分で確認し、別ブランチやworktreeへ分離し、採用した変更をコミットとして残し、必要なら以前の状態へ戻せます。 研究成果を管理してきた<strong>Git履歴</strong>は、Codexが成果物へ加えた変更を監査する記録にもなります。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -490,11 +490,11 @@ Figure&nbsp;1.1: 三つの作業画面が同じ研究用Gitリポジトリを開
 </tr>
 </tbody>
 </table>
-<p>ただし、「GitだけでCodexの作業履歴をすべて保持できる」と考えるのは正確ではありません。 Gitはコミットされたファイル状態と変更を保持しますが、会話、判断の経緯、実行したすべてのコマンド、コミット前に破棄した試行までは通常記録しません。 Gitを成果物の変更履歴、Codexのタスクを依頼と判断の履歴として対応づけると、両者の不足を補えます。</p>
+<p>ただし、<strong>GitだけでCodexの作業履歴をすべて保持できるわけではありません</strong>。 Gitはコミットされたファイル状態と変更を保持しますが、会話、判断の経緯、実行したすべてのコマンド、コミット前に破棄した試行までは通常記録しません。 Gitを成果物の変更履歴、Codexのタスクを依頼と判断の履歴として対応づけると、両者の不足を補えます。</p>
 </section>
 <section id="不要なディレクトリへのアクセスを制限する" class="level3" data-number="1.3.3">
 <h3 data-number="1.3.3" class="anchored" data-anchor-id="不要なディレクトリへのアクセスを制限する"><span class="header-section-number">1.3.3</span> 不要なディレクトリへのアクセスを制限する</h3>
-<p>プロジェクト名を付けただけでは、ファイルへのアクセスは狭まりません。 Codexでリポジトリのルートを開き、sandboxと承認設定を併用すると、プロジェクト外への書き込み、ネットワーク利用、権限を要するコマンドを制限できます。 ホームディレクトリや複数の研究を含む親ディレクトリではなく、実際に変更する一つのリポジトリを選ぶと境界が明確になります。</p>
+<p><strong>プロジェクト名を付けただけでは、ファイルへのアクセスは狭まりません</strong>。 Codexでリポジトリのルートを開き、sandboxと承認設定を併用すると、プロジェクト外への書き込み、ネットワーク利用、権限を要するコマンドを制限できます。 ホームディレクトリや複数の研究を含む親ディレクトリではなく、実際に変更する一つのリポジトリを選ぶと境界が明確になります。</p>
 <p>一方、ChatGPTのプロジェクト専用メモリが制限するのは会話で参照するコンテキストです。 これはOS上のファイルアクセス制御ではありません。 ChatGPT Workへローカルフォルダやアプリの利用を許可する場合は、プロジェクトのメモリ設定とは別に、選択したフォルダとアプリの権限を確認する必要があります。</p>
 <table class="caption-top table">
 <colgroup>
@@ -549,7 +549,7 @@ Figure&nbsp;1.1: 三つの作業画面が同じ研究用Gitリポジトリを開
 </section>
 <section id="components" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="components"><span class="header-section-number">1.4</span> Coding agentの出力を制御する</h2>
-<p>すべての規則を一つの長いpromptへ書けば済むようにも見えます。 しかし、毎回守る変更境界と、特定の解析でだけ使う手順と、commit時の機械検査では、必要になる時点が違います。</p>
+<p>すべての規則を一つの長いpromptへ書けば済むようにも見えます。 しかし、毎回守る変更境界と、特定の解析でだけ使う手順と、commit時の機械検査では、<strong>必要になる時点</strong>が違います。</p>
 <p>制御する対象は、回答だけではありません。 編集するファイル、変更の内容、実行するコマンド、検証方法まで含まれます。</p>
 <table class="caption-top table">
 <colgroup>
@@ -619,7 +619,7 @@ SKILL.mdを読む
 <pre class="text"><code>$skill-name を使って、対象ファイルを期待する状態へ変更してください。
 出力先は output/ とし、既存の書式を保持してください。
 変更後にSkillで定めた検証を実行してください。</code></pre>
-<p>Skillは手順を再利用する仕組みであり、権限を追加する仕組みではありません。 削除、外部公開、権限昇格などに承認が必要なら、Skillを指定しても同じ承認が必要です。</p>
+<p>Skillは手順を再利用する仕組みであり、<strong>権限を追加する仕組みではありません</strong>。 削除、外部公開、権限昇格などに承認が必要なら、Skillを指定しても同じ承認が必要です。</p>
 </section>
 <section id="remote-ssh" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="remote-ssh"><span class="header-section-number">1.6</span> SSH接続でリモート実行する理由</h2>
@@ -642,7 +642,7 @@ SKILL.mdを読む
 <p>接続先で動くタスクをデスクトップや対応するモバイルクライアントから確認し、承認や追加指示を送れます。</p>
 </section>
 </div>
-<p>SSH接続そのものは、Codexのアクセスを安全な範囲へ自動的に狭めません。 実際の境界は、SSHユーザーの権限、接続先で開いたプロジェクト、sandbox、接続先の秘密情報管理で決まります。 管理者権限のあるユーザーを避け、対象リポジトリを直接開き、接続先にもプロジェクト固有の指示を置く構成が扱いやすくなります。</p>
+<p><strong>SSH接続そのものは、Codexのアクセスを安全な範囲へ自動的に狭めません</strong>。 実際の境界は、SSHユーザーの権限、接続先で開いたプロジェクト、sandbox、接続先の秘密情報管理で決まります。 管理者権限のあるユーザーを避け、対象リポジトリを直接開き、接続先にもプロジェクト固有の指示を置く構成が扱いやすくなります。</p>
 <p>PCへの導入とSSH接続の全体像は<a href="./setup.html">CodexをPCとリモート環境で使う</a>で説明します。 現行仕様の詳細はOpenAI公式の<a href="https://developers.openai.com/codex/app/remote/">Remote connections</a>で確認できます。</p>
 
 

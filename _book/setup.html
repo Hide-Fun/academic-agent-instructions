@@ -349,7 +349,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="section-intro">
-<p>アプリをインストールできても、どのフォルダを開き、どのコンピューターでコマンドを実行するかはまだ決まっていません。 Codexの画面が同じでも、ローカルPCとSSH接続先では、使うファイル、依存関係、権限が異なります。</p>
+<p>アプリをインストールできても、どのフォルダを開き、どのコンピューターでコマンドを実行するかはまだ決まっていません。 Codexの画面が同じでも、<strong>ローカルPCとSSH接続先</strong>では、使うファイル、依存関係、権限が異なります。</p>
 <p>研究リポジトリと実行場所を対応づけると、Codexが読むファイルとコマンドを動かす環境が明確になります。 OS別の操作やSSH鍵の設定は変わりうるため、詳細はOpenAIの公式資料で確認します。</p>
 </div>
 <section id="desktop-setup" class="level2" data-number="2.1">
@@ -371,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </div>
 </div>
-<p>最初に開くフォルダが広すぎると、別の研究や個人ファイルまで作業範囲に入りえます。 ホームディレクトリ全体ではなく、一つの研究を構成するGitリポジトリのルートをプロジェクトとして開きます。 RStudio ProjectやVS Code workspaceと同じディレクトリを選べば、人間とCodexが同じスクリプト、文書、設定、Git履歴を共有できます。</p>
+<p>最初に開くフォルダが広すぎると、別の研究や個人ファイルまで作業範囲に入りえます。 ホームディレクトリ全体ではなく、<strong>一つの研究を構成するGitリポジトリのルート</strong>をプロジェクトとして開きます。 RStudio ProjectやVS Code workspaceと同じディレクトリを選べば、人間とCodexが同じスクリプト、文書、設定、Git履歴を共有できます。</p>
 <div class="manual-flow" aria-label="PCへCodexを導入する流れ">
 <div>
 アプリを導入
@@ -390,7 +390,7 @@ Codexを選択
 <section id="remote-ssh-setup" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="remote-ssh-setup"><span class="header-section-number">2.2</span> SSH接続先をCodexで使う</h2>
 <p>ターミナルからSSH接続できても、そのホスト上でCodexが動く準備まで整っているとは限りません。 ChatGPTデスクトップアプリはPCのSSH設定からホストを見つけ、そのホスト上のCodexを起動します。 ファイルの読み書きとコマンド実行はリモート側で行われるため、データ、依存関係、認証情報、計算資源をリモート環境に置いたまま作業できます。</p>
-<p>この仕組みには、三つの前提があります。</p>
+<p>この仕組みには、<strong>三つの前提</strong>があります。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -466,7 +466,7 @@ SSH接続は権限の境界そのものではありません
 </tr>
 </tbody>
 </table>
-<p>この構成では、アプリの操作感を変えずに実行場所をローカルと <code>slab</code> へ分けられます。 しかし、履歴管理の単位は実行場所ではなくリポジトリです。 研究成果を扱うリモートプロジェクトもGitリポジトリとして保存し、タスクの依頼履歴とGit差分の両方を確認できる状態にします。</p>
+<p>この構成では、アプリの操作感を変えずに実行場所をローカルと <code>slab</code> へ分けられます。 しかし、<strong>履歴管理の単位は実行場所ではなくリポジトリ</strong>です。 研究成果を扱うリモートプロジェクトもGitリポジトリとして保存し、タスクの依頼履歴とGit差分の両方を確認できる状態にします。</p>
 <p>接続後は、<strong>選択中のホスト</strong>、<strong>開いているプロジェクトフォルダ</strong>、<strong>Gitの状態</strong>を確認します。 三点が同じ研究単位を指していることを確かめてから、編集や長時間の解析を依頼します。</p>
 
 

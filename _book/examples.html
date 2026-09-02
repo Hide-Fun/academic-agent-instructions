@@ -385,7 +385,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="section-intro">
 <p>AGENTS.md、Skill、hookは、どれもagentの出力を制御します。 では、中身も似た指示文なのでしょうか。</p>
-<p>実際のファイルを開くと、一つは日本語の規則、一つはfrontmatterと作業契約、もう一つはBashの条件分岐です。 同じなのは、作業を一定の範囲へ収めるという目的だけです。</p>
+<p>実際のファイルを開くと、<strong>一つは日本語の規則</strong>、<strong>一つはfrontmatterと作業契約</strong>、<strong>もう一つはBashの条件分岐</strong>です。 同じなのは、作業を一定の範囲へ収めるという目的だけです。</p>
 </div>
 <section id="agents-example" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="agents-example"><span class="header-section-number">4.1</span> AGENTS.mdの判断規則</h2>
@@ -399,7 +399,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  リスクに見合う検証まで行う。</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  無関係な変更を修正、削除、commitに混入しない。</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>一つ目は「状況報告なら変更しない」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。 条件と行動が一文の中で対応しています。</p>
+<p>一つ目は「状況報告なら変更しない」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。 <strong>条件と行動</strong>が一文の中で対応しています。</p>
 <p>もし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。 この抜粋は、慎重さを依頼の種類ごとの行動へ変換しています。</p>
 <p>行動の境界が決まっても、変更後に何を検査するかは残ります。 この配布リポジトリ自身の <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md"><code>AGENTS.md</code></a> では、変更対象と検査を次のように対応づけています。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 変更時の確認</span></span>
@@ -423,7 +423,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="skill-example" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="skill-example"><span class="header-section-number">4.2</span> Skillの作業契約</h2>
-<p>AGENTS.mdは、生データを上書きしないことまでは決められます。 しかし、同位体データへどの参照群を割り当て、どの数値を検査するかは、個別の解析手順です。</p>
+<p>AGENTS.mdは、生データを上書きしないことまでは決められます。 しかし、同位体データへどの参照群を割り当て、どの数値を検査するかは、<strong>個別の解析手順</strong>です。</p>
 <p>Skillの中心もMarkdownですが、冒頭に名前と選択条件を示すfrontmatterがあります。 その後に続くのは、入力条件、処理の順序、付属スクリプト、検証条件です。</p>
 <p>次の例は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/isotope-data-processing/SKILL.md"><code>isotope-data-processing/SKILL.md</code></a> の冒頭です。</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
@@ -457,7 +457,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">reference_profile =</span> <span class="st">"autotrophic_reference"</span>,</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">create_summary =</span> <span class="cn">TRUE</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>関数がエラーなく終了しても、科学的な前提が満たされたとは限りません。 そこで手順の末尾に、処理後に成立していなければならない条件を置きます。</p>
+<p><strong>関数がエラーなく終了しても、科学的な前提が満たされたとは限りません</strong>。 そこで手順の末尾に、処理後に成立していなければならない条件を置きます。</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Required checks</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>選択したすべての <span class="in">`project × plot`</span> groupに有効な参照がある。</span>
@@ -497,7 +497,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&lt;</span> <span class="op">&lt;(</span><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--name-only</span> <span class="at">--diff-filter</span><span class="op">=</span>ACMR <span class="at">-z</span> <span class="at">--</span> <span class="st">'*.pdf'</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>最初の <code>git diff --cached</code> は、commit対象になっているPDFだけを列挙します。 loop内では同じ基底名のSVGを組み立てます。 対応するSVGが存在も追跡もされていなければ、そのPDFは処理対象から外れます。</p>
 <p>対応するSVGがある場合は、もう一度 <code>git diff --cached --quiet</code> を使ってSVGのstage済み差分を調べます。 SVGに差分がなければ、<code>git restore --staged</code> でPDFだけをstageから外します。 最初のcommitでは <code>HEAD</code> がないため、同じ結果になるよう <code>git rm --cached</code> を使っています。</p>
-<p>ここで変わるのはGitのindexだけです。 作業ツリーにあるPDFとSVGは削除せず、処理したファイル名をterminalへ表示します。 PDFとSVGの見た目が同一かどうかを判定するコードは含まれていません。</p>
+<p>ここで変わるのは<strong>Gitのindexだけ</strong>です。 作業ツリーにあるPDFとSVGは削除せず、処理したファイル名をterminalへ表示します。 PDFとSVGの見た目が同一かどうかを判定するコードは含まれていません。</p>
 <p>導入スクリプトの <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/install-pdf-svg-hook.sh"><code>install-pdf-svg-hook.sh</code></a> にも、安全性を担う具体的な分岐があります。</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-n</span> <span class="st">"</span><span class="va">$configured_hooks_path</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">'core.hooksPath is already configured: %s\n'</span> <span class="dt">\</span></span>
@@ -519,7 +519,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="compare-concrete-files" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="compare-concrete-files"><span class="header-section-number">4.4</span> 自然言語から実行コードまで</h2>
-<p>冒頭の三つは、同じ種類の指示文ではありませんでした。 AGENTS.mdは自然言語による判断規則、Skillはfrontmatterと作業契約を持つMarkdown、hookはGitが直接実行するプログラムです。</p>
+<p>冒頭の三つは、同じ種類の指示文ではありませんでした。 <strong>AGENTS.mdは自然言語による判断規則</strong>、<strong>Skillはfrontmatterと作業契約を持つMarkdown</strong>、<strong>hookはGitが直接実行するプログラム</strong>です。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">

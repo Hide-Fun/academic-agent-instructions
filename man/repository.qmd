@@ -4,7 +4,7 @@
 規則を増やせば、agentの挙動が安定するように思えるかもしれません。
 しかし、Rを使わない作業へR固有の規則を読み込ませても、判断に不要な条件が増えるだけです。
 
-`academic-agent-instructions` は、学術作業に共通する規則の量を抑え、専門的な指示を必要な作業だけへ届けます。
+`academic-agent-instructions` は、**学術作業に共通する規則**の量を抑え、**専門的な指示**を必要な作業だけへ届けます。
 :::
 
 ## 目的と配布単位 {#overview}
@@ -64,7 +64,7 @@ R、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめま
 
 ### Codexプロジェクトとの対応
 
-配布物を導入しても、CodexやChatGPT Workのプロジェクトは自動作成されません。
+配布物を導入しても、**CodexやChatGPT Workのプロジェクトは自動作成されません**。
 利用者が研究リポジトリを一つのプロジェクトとして登録し、必要な指示とSkillをその環境へ配置するための配布物です。
 
 | 基礎章の概念 | このリポジトリが提供するもの | 利用者が設定するもの |
@@ -103,7 +103,7 @@ academic-agent-instructions/
 ## 配布構成と適用の流れ {#architecture}
 
 指示を分けただけでは、導入先まで分かれるとは限りません。
-管理スクリプトは、グローバル指示、個人作成Skill、プロジェクト固有の資材を別々の境界へ配置します。
+管理スクリプトは、グローバル指示、個人作成Skill、プロジェクト固有の資材を**別々の境界**へ配置します。
 
 ```{=html}
 <div class="manual-architecture" role="figure" aria-describedby="architecture-caption">
@@ -160,7 +160,7 @@ academic-agent-instructions/
 ## グローバル指示の仕様 {#global-spec}
 
 Rの整形規則や特定誌の投稿要件までグローバル指示へ入れると、無関係な作業にも同じ規則が付いて回ります。
-[global/AGENTS.md.in](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in) には、全プロジェクトで必要になる方針だけを置き、生成後のグローバルAGENTSを8 KiB以下に保ちます。
+[global/AGENTS.md.in](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in) には、**全プロジェクトで必要になる方針だけ**を置き、生成後のグローバルAGENTSを8 KiB以下に保ちます。
 
 - 主張を論理、方法、再現性、代替説明から検討する。
 - 読み取り、診断、変更を区別し、依頼範囲を不必要に広げない。
@@ -174,7 +174,7 @@ Rの整形規則や特定誌の投稿要件までグローバル指示へ入れ�
 
 ::: {.section-intro}
 個人作成Skillと外部配布Skillを同じ方法で更新すると、正本の所在と更新元が曖昧になります。
-個人作成Skillは `.agents/skills/` を正本としてリンクし、公式または第三者のstandalone Skillは `skills.lock.json` で取得元を固定します。
+**個人作成Skill**は `.agents/skills/` を正本としてリンクし、**公式または第三者のstandalone Skill**は `skills.lock.json` で取得元を固定します。
 :::
 
 個人作成Skillは名前を明示して確認、導入します。
@@ -248,7 +248,7 @@ $new-phytologist-submission-check で投稿パッケージを監査して。
 
 ::: {.section-intro}
 R固有の規則は、Rを使わないプロジェクトには不要です。
-研究用Rテンプレートは、コード整形、再現可能な入出力、Quarto、作図、Git hookを対象プロジェクトの中だけへ加えます。
+研究用Rテンプレートは、コード整形、再現可能な入出力、Quarto、作図、Git hookを**対象プロジェクトの中だけ**へ加えます。
 :::
 
 :::: {.manual-grid}
@@ -293,7 +293,7 @@ git status --short
 
 ::: {.section-intro}
 PDFは、図の見た目が変わっていなくてもメタデータによる差分を持つことがあります。
-作図補助関数が出力形式を揃え、Git hookがcommit直前の差分を選別します。
+**作図補助関数**が出力形式を揃え、**Git hook**がcommit直前の差分を選別します。
 同じ図を扱っていても、解いている問題は別です。
 :::
 
@@ -350,7 +350,7 @@ git status --short
 ## グローバル指示を導入する {#quickstart}
 
 ::: {.section-intro}
-グローバル指示の導入は、現在使っているCodexの判断基準を変更します。
+**グローバル指示の導入は、現在使っているCodexの判断基準を変更します**。
 管理スクリプトは導入先を検査し、dry runで変更予定を表示してからファイルを配置します。
 導入元のcommitを記録できるよう、dry runとinstallの前にはこのリポジトリをcleanにします。
 :::
@@ -401,7 +401,7 @@ prompts/install-or-update-global-instructions.md を読み、書かれている�
 ## 検証とロールバック {#safety}
 
 ::: {.section-intro}
-backupがあっても、どの導入操作に対応するか分からなければ安全には戻せません。
+**backupがあっても、どの導入操作に対応するか分からなければ安全には戻せません**。
 管理スクリプトは、検査、変更予定の表示、導入、検証、復元を別のmodeとして記録します。
 symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では停止します。
 :::
