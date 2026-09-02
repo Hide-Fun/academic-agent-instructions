@@ -441,8 +441,45 @@ ul.task-list li input[type="checkbox"] {
 <p>Codexでは、タスクをプロジェクトへまとめることで、対象リポジトリ、実行環境、過去のタスクを対応づけられます。 同じプロジェクトで調査、実装、修正を続けると、作業の経緯とGit上の状態を追いやすくなります。</p>
 <p>ChatGPTとChatGPT Workでは、プロジェクトに会話、ファイル、プロジェクト指示を集められます。 プロジェクト専用メモリを選ぶと、同じプロジェクト内の会話を参照しつつ、別プロジェクトや通常の会話を参照しないコンテキスト境界を作れます。 この挙動と利用条件は<a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a>に整理されています。</p>
 </section>
-<section id="不要なディレクトリへのアクセスを制限する" class="level3" data-number="1.3.2">
-<h3 data-number="1.3.2" class="anchored" data-anchor-id="不要なディレクトリへのアクセスを制限する"><span class="header-section-number">1.3.2</span> 不要なディレクトリへのアクセスを制限する</h3>
+<section id="研究プロジェクトとgit履歴" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="研究プロジェクトとgit履歴"><span class="header-section-number">1.3.2</span> 研究プロジェクトとGit履歴</h3>
+<p>研究では、RStudio ProjectやVS Code workspaceを使い、一つの研究ディレクトリへスクリプト、データの説明、文書、設定をまとめ、そのディレクトリをGitリポジトリとして管理する構成がよく使われます。 Codexでも同じリポジトリのルートをプロジェクトとして登録すれば、研究者、エディタ、Codexが同じ作業単位を共有できます。</p>
+<p>Gitの作業ツリー、差分、ブランチ、コミットは、Codexがスクリプトや文書へ加えた変更を既存の版管理へ取り込みます。 研究者はCodexの変更を差分で確認し、別ブランチやworktreeへ分離し、採用した変更をコミットとして残し、必要なら以前の状態へ戻せます。 この意味で、研究成果を管理するためのGit履歴を、Codexが成果物へ行った作業の履歴にも流用できます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>管理単位</th>
+<th>保持するもの</th>
+<th>Codex作業での役割</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RStudio Project、VS Code workspace</td>
+<td>作業ディレクトリ、エディタ設定、実行環境への入口</td>
+<td>人間が開く研究単位を揃える</td>
+</tr>
+<tr class="even">
+<td>Gitリポジトリ</td>
+<td>追跡対象ファイル、差分、ブランチ、コミット</td>
+<td>Codexによる成果物の変更を確認し、採否と復元を管理する</td>
+</tr>
+<tr class="odd">
+<td>Codexプロジェクト、タスク</td>
+<td>対象リポジトリ、依頼、応答、承認、タスクの経過</td>
+<td>変更の目的とCodexとのやり取りを保持する</td>
+</tr>
+</tbody>
+</table>
+<p>ただし、「GitだけでCodexの作業履歴をすべて保持できる」わけではありません。 Gitはコミットされたファイル状態と変更を保持しますが、会話、判断の経緯、実行したすべてのコマンド、コミット前に破棄した試行までは通常記録しません。 Gitを成果物の変更履歴、Codexのタスクを依頼と判断の履歴として対応づけると、両者の不足を補えます。</p>
+</section>
+<section id="不要なディレクトリへのアクセスを制限する" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="不要なディレクトリへのアクセスを制限する"><span class="header-section-number">1.3.3</span> 不要なディレクトリへのアクセスを制限する</h3>
 <p>Codexでリポジトリのルートをプロジェクトとして開くと、作業対象とするフォルダを明示できます。 Codexのsandboxと承認設定を併用すれば、そのフォルダや作業branchの外側への書き込み、ネットワーク利用、権限を要するコマンドを制限できます。 ホームディレクトリや複数の研究を含む親ディレクトリではなく、実際に変更する一つのリポジトリを選ぶと境界が明確になります。</p>
 <p>一方、ChatGPTのプロジェクト専用メモリが制限するのは会話で参照するコンテキストです。 これはOS上のファイルアクセス制御ではありません。 ChatGPT Workへローカルフォルダやアプリの利用を許可する場合は、プロジェクトのメモリ設定とは別に、選択したフォルダとアプリの権限を確認する必要があります。</p>
 <table class="caption-top table">
