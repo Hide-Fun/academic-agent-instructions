@@ -17,14 +17,15 @@
 ## 変更時の確認
 
 1. 配布構成と導入方法は `README.md` と `INSTALL.md` で確認する。
-2. グローバル配線を変更した場合は `scripts/check-global-distribution.sh` を実行する。
-3. Rテンプレートを変更した場合は `templates/research-r/README.md` の確認手順に従う。
-4. 導入処理を変更した場合は、`.agents/skills/manage-academic-agent-instructions/` の安全境界とOS別スクリプトのインターフェースを一致させる。
-5. 導入処理を変更した場合は、一時的な `CODEX_HOME` を使って配置、退避、復元を検証する。
-6. 変更を完了したら、ユーザーが禁止しない限り、リスクに見合う検証を実施した対象差分だけを意味的に原子的な単位でローカルcommitする。既存差分から安全に分離できない場合はcommitせず報告する。
-7. 個人作成skillまたはその導入処理を変更した場合は、全skillの構造検査と、一時的な `CODEX_HOME` を使ったリンク作成、既存パスの退避、検証、ロールバックを確認する。
-8. skill導入処理を変更した場合は、Bash版とPowerShell版のモード、引数、安全境界を一致させる。
-9. 公式・第三者skillのlockまたは導入処理を変更した場合は、`scripts/check-skills.sh` と一時的な `CODEX_HOME` を使い、取得済みarchiveの検証、既存パスの退避、配置、rollbackを確認する。
+2. 利用者に影響する変更は `NEWS.md` の `Unreleased` に追記する。リリース時はその項目をバージョン番号と日付の節へ移し、空の `Unreleased` を残す。
+3. グローバル配線を変更した場合は `scripts/check-global-distribution.sh` を実行する。
+4. Rテンプレートを変更した場合は `templates/research-r/README.md` の確認手順に従う。
+5. 導入処理を変更した場合は、`.agents/skills/manage-academic-agent-instructions/` の安全境界とOS別スクリプトのインターフェースを一致させる。
+6. 導入処理を変更した場合は、一時的な `CODEX_HOME` を使って配置、退避、復元を検証する。
+7. 変更を完了したら、ユーザーが禁止しない限り、リスクに見合う検証を実施した対象差分だけを意味的に原子的な単位でローカルcommitする。既存差分から安全に分離できない場合はcommitせず報告する。
+8. 個人作成skillまたはその導入処理を変更した場合は、全skillの構造検査と、一時的な `CODEX_HOME` を使ったリンク作成、既存パスの退避、検証、ロールバックを確認する。
+9. skill導入処理を変更した場合は、Bash版とPowerShell版のモード、引数、安全境界を一致させる。
+10. 公式・第三者skillのlockまたは導入処理を変更した場合は、`scripts/check-skills.sh` と一時的な `CODEX_HOME` を使い、取得済みarchiveの検証、既存パスの退避、配置、rollbackを確認する。
 
 ## 完了条件
 
