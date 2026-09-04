@@ -80,6 +80,38 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
     def test_active_rule_matches_distributed_template(self):
         self.assertEqual(RULE_TEMPLATE.read_bytes(), ACTIVE_RULE.read_bytes())
 
+    def test_auth_retry_is_single_read_only_escalation(self):
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        setup_text = (
+            SKILL_ROOT / "references" / "setup-and-authorization.md"
+        ).read_text(encoding="utf-8")
+
+        for text in (skill_text, setup_text):
+            self.assertIn("同じargvとcwdの読取りcommand", text)
+            self.assertIn("sandbox外へ1回だけ", text)
+            self.assertIn("`sandbox_permissions`", text)
+            self.assertIn("`require_escalated`", text)
+            self.assertIn("`--show-token`", text)
+            self.assertIn("`gh auth token`", text)
+
+        self.assertIn("書込み操作", skill_text)
+        self.assertIn("書込みcommand", setup_text)
+
+        rules_text = RULE_TEMPLATE.read_text(encoding="utf-8")
+        self.assertIn(
+            'pattern = ["gh", "auth", "status"],\n    decision = "allow"',
+            rules_text,
+        )
+        self.assertIn(
+            'pattern = ["gh", "repo", "view"],\n    decision = "allow"',
+            rules_text,
+        )
+        self.assertIn(
+            'pattern = ["gh", "auth", ["login", "logout", "refresh", '
+            '"switch", "setup-git"]],\n    decision = "forbidden"',
+            rules_text,
+        )
+
     def test_distributed_ignore_pattern_is_narrow_and_effective(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)

@@ -7,6 +7,7 @@
 
 ### Fixed
 
+- `github-issue-collaboration` の認証・repo権限の読取り確認がsandbox内のネットワークやcredential隔離で失敗し得る場合、同じcommandをsandbox外で1回だけ自動再試行するようにしました。保存済みの限定prefixは再承認を求めず、token表示・認証変更・書込みcommandの自動再送には広げません。
 - `github-issue-collaboration` のサイクル一時領域を、`.codex/` が読み取り専用に保護される環境で反復していた編集承認を避けるため、通常のworkspace書込み境界へ移しました。ignoreはGit混入防止として一度確認し、通常workspace書込みが許可された環境では新pathへの一時ファイル作成を自律実行できます。
 
 ## v0.9.0 - 2026-09-03

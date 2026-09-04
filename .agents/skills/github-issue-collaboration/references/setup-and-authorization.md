@@ -14,7 +14,13 @@
 4. `gh repo view OWNER/REPO --json nameWithOwner,url,viewerPermission` と、必要なread-only取得を使い、CLIが見ているrepo、viewer permission、Issue・PRへのread accessを確認する。GitをSSHで使う場合、API認証とGit remote認証は別経路なので両方を区別する。
 5. 対象worktreeの `.codex/rules/github-issue-collaboration.rules`、Git ignore、既存の `.codex/` project trust、repoの `AGENTS.md` と運用規約を確認する。rules fileの存在だけを読込済みの証拠にしない。
 
-未認証なら秘密情報を受け取らない。ユーザー自身に `gh auth login --hostname HOST --web` などGitHub CLIの公式フローを実行してもらい、認証完了後の新しいrunまで停止する。認証済みでも必要なrepo permissionがなければ、対象repoの所有者または管理者による権限付与を依頼して停止する。token文字列、SSH秘密鍵、device codeを会話、Issue、ファイル、Gitへ保存しない。
+### sandbox内で失敗する認証・権限確認
+
+`gh auth status --active --hostname HOST` または `gh repo view OWNER/REPO --json nameWithOwner,url,viewerPermission` がsandbox内で失敗し、ネットワーク・DNS・keychain・credential helper・socketの隔離が原因になり得る場合は、そこで未認証・token無効・権限不足と結論しない。同じargvとcwdの読取りcommandを、正式なescalation機構でsandbox外へ1回だけ直ちに再試行する。実行ツールが `sandbox_permissions` を受ける場合は `require_escalated` と簡潔な `justification` を指定する。会話での確認質問を先に挟まず、project-local rulesまたは保存済み承認の限定prefixを使う。未保存なら実行環境が正式な承認を一度提示できるが、保存済みの同じprefixについて承認を取り直さない。
+
+再試行時にhost、repo、account、引数、credential sourceを変えない。`--show-token`、`gh auth token`、credential fileの読取り、`gh auth login`・`refresh`・`switch` などの認証変更を追加しない。shell wrapper、複合command、広い `gh` prefixを承認対象にしない。sandbox外で成功すればその結果で続行し、同じ再試行も失敗した場合だけ実際のエラーとして扱う。引数誤り、存在しないsubcommandなどsandbox外で改善しないことが明らかな失敗は再試行しない。書込みcommandは、sandbox内の失敗後に送信成否が不明になり得るため、この自動再試行の対象にしない。
+
+sandbox外の再試行後も未認証なら秘密情報を受け取らない。ユーザー自身に `gh auth login --hostname HOST --web` などGitHub CLIの公式フローを実行してもらい、認証完了後の新しいrunまで停止する。認証済みでも必要なrepo permissionがなければ、対象repoの所有者または管理者による権限付与を依頼して停止する。token文字列、SSH秘密鍵、device codeを会話、Issue、ファイル、Gitへ保存しない。
 
 通常の共有作業で必要なrepo権限の目安は次のとおり。Organization repoでは、pushまで行う利用者は通常Write、Issue管理だけならTriageが目安である。GitHub Appまたはfine-grained tokenでは、Issue操作にIssues read/write、commit・branch共有にContents read/write、PR運用にPull requests read/writeが必要になる。認証方式によってCLIに見えるscope情報が異なるため、scope名だけで成功を断定せず、viewer permissionと実際のread結果を合わせて判断する。権限確認のためにdummy Issue、dummy branch、書込みAPIを作らない。
 
@@ -24,6 +30,7 @@
 
 - 対象GitHub host、owner/repo、checkout/worktree、同期元remote・branch、push先。
 - `.codex/rules/github-issue-collaboration.rules` へ配置するrules templateと、許可・禁止するcommand prefix。
+- `gh auth status` と `gh repo view` のsandbox外再試行は同じ読取りcommandに限定し、rulesまたは保存済みprefixの範囲なら再承認せず、未承認なら正式な承認を一度だけ提示すること。
 - worktree相対の `tmp/github-issue-collaboration/` を一時領域として使い、必要なら `/tmp/github-issue-collaboration/` を `.gitignore` へ追加すること。
 - project-local `.codex/` layerを信頼する必要があること。project trustはそのrepoの設定を有効にする判断であり、GitHub認証やrepoへの信頼とは別であること。
 - rulesはprefix判定であり、別repoへの `gh --repo`、`git push` の後続flag、worktree destinationを完全には制限しないこと。skillが各操作前にrepo、remote、branch、refspec、危険flagを照合すること。
