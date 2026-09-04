@@ -5,6 +5,14 @@
 
 ## Unreleased
 
+### Added
+
+- `github-issue-collaboration` に、承認済みrepo・remote・rules hash・budgetを固定するversioned manifestと、cycle stage・operation ID・完了項目を保持する再開可能な自律runtimeを追加しました。writeの成否不明時はremote effectを照合し、確認済みabsenceだけを同じmarkerで再試行します。
+
+### Changed
+
+- `github-issue-collaboration` は、GitHub commentの時刻とcycle IDでclaim競合を決定し、承認済みbudget内で複数Issueを継続できます。dirty checkoutのworktree計画と、探索で作成した軽微なIssueの同一cycle実行もmanifestで明示的に制御します。
+
 ### Fixed
 
 - `github-issue-collaboration` の認証・repo権限の読取り確認がsandbox内のネットワークやcredential隔離で失敗し得る場合、同じcommandをsandbox外で1回だけ自動再試行するようにしました。保存済みの限定prefixは再承認を求めず、token表示・認証変更・書込みcommandの自動再送には広げません。

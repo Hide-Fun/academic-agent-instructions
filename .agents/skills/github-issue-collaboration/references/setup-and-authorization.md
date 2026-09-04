@@ -12,7 +12,7 @@
 2. remote URLを正規化してGitHub hostとowner/repoを確定する。複数remote、fork、複数checkoutがあり、同期元やpush先を一意に決められなければ、その不足情報だけをユーザーに尋ねる。
 3. `gh auth status --active --hostname HOST` で対象hostのactive accountと認証成否を確認する。`--show-token`、`gh auth token`、credential fileの読取りを使わない。
 4. `gh repo view OWNER/REPO --json nameWithOwner,url,viewerPermission` と、必要なread-only取得を使い、CLIが見ているrepo、viewer permission、Issue・PRへのread accessを確認する。GitをSSHで使う場合、API認証とGit remote認証は別経路なので両方を区別する。
-5. 対象worktreeの `.codex/rules/github-issue-collaboration.rules`、Git ignore、既存の `.codex/` project trust、repoの `AGENTS.md` と運用規約を確認する。rules fileの存在だけを読込済みの証拠にしない。
+5. 対象worktreeの `.codex/rules/github-issue-collaboration.rules`、`.github/github-issue-collaboration.json`、Git ignore、既存の `.codex/` project trust、repoの `AGENTS.md` と運用規約を確認する。rules fileやmanifestの存在だけを読込・検証済みの証拠にしない。
 
 ### sandbox内で失敗する認証・権限確認
 
@@ -30,6 +30,7 @@ sandbox外の再試行後も未認証なら秘密情報を受け取らない。�
 
 - 対象GitHub host、owner/repo、checkout/worktree、同期元remote・branch、push先。
 - `.codex/rules/github-issue-collaboration.rules` へ配置するrules templateと、許可・禁止するcommand prefix。
+- `.github/github-issue-collaboration.json` に固定する対象repo、remote、base branch、push remote、rules hash、runtime・worktree root、1 cycleの件数・時間budget、探索で作成した軽微なIssueを同一cycleで実行するか。
 - `gh auth status` と `gh repo view` のsandbox外再試行は同じ読取りcommandに限定し、rulesまたは保存済みprefixの範囲なら再承認せず、未承認なら正式な承認を一度だけ提示すること。
 - worktree相対の `tmp/github-issue-collaboration/` を一時領域として使い、必要なら `/tmp/github-issue-collaboration/` を `.gitignore` へ追加すること。
 - project-local `.codex/` layerを信頼する必要があること。project trustはそのrepoの設定を有効にする判断であり、GitHub認証やrepoへの信頼とは別であること。
@@ -38,7 +39,7 @@ sandbox外の再試行後も未認証なら秘密情報を受け取らない。�
 - setup filesだけをatomic commitにするか、setup branchを同じrepoへpushするか。repo規約とユーザーの選択を明示し、承認範囲に含まれないcommit・pushを行わないこと。
 - 配置・構文検証後にCodexの再起動が必要であり、そのrunでは通常サイクルを開始しないこと。
 
-既存rulesが有効で必要な範囲をすでに満たす場合、rulesのための新しい承認や重複rulesを作らない。専用一時pathが未ignoreなど別のセットアップ変更が残る場合は、その不足だけを一度のセットアップ案に含める。すべて満たしていれば新しい承認は求めず、その事実と残る制限を報告する。既存rulesが広すぎる場合も、このskillの通常サイクルは下記の狭い操作範囲を超えない。rulesの縮小・置換は別の設定変更なので、無断で行わない。
+既存rulesとmanifestが有効で必要な範囲をすでに満たす場合、新しい承認や重複fileを作らない。専用一時pathが未ignoreなど別のセットアップ変更が残る場合は、その不足だけを一度のセットアップ案に含める。すべて満たしていれば新しい承認は求めず、その事実と残る制限を報告する。既存rulesが広すぎる場合も、このskillの通常サイクルは下記の狭い操作範囲を超えない。rulesやmanifestの変更は別の設定変更なので、通常サイクル中に無断で行わない。manifestの生成・検証とcycle運用は [自律runtimeの運用契約](autonomous-runtime.md) に従う。
 
 ## 3. project-local rules
 
@@ -119,7 +120,9 @@ clean checkoutでも、repo規約が作業branchを求めるならsetup branch�
 - 対象repo、remote、認証主体、worktreeがセットアップ時と一致する。
 - project `.codex/` layerが信頼され、rulesが読込まれている。
 - rules templateの構文と代表的なallow・forbidden判定が検証済みである。
+- versioned manifestが対象repo・remote・branch・rules hashと一致し、承認済みbudgetを保持している。
 - 専用一時pathがGit管理対象外で、他cycleと衝突しない所有directoryを作れる。
+- `cycle-list --active-only` で再開対象を一意に決められるか、未完了cycleがない。
 - checkoutがcleanで、確認した同期元へのfast-forward pullを実行できる。
 
 通常サイクルでは `manual-check`、`need_final_check`、ユーザーの `pass_check` を維持する。main等への直接push・merge、generic write API、認証・rules・trust・ignore変更、force・履歴改変、破壊操作は含まれない。必要なcommandがtemplateの範囲外なら、rulesをその場で広げず、具体的な不足と残作業を報告して停止する。

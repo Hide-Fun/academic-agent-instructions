@@ -8,11 +8,27 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SKILL_ROOT = REPO_ROOT / ".agents" / "skills" / "github-issue-collaboration"
 RULE_TEMPLATE = SKILL_ROOT / "assets" / "github-issue-collaboration.rules"
 ACTIVE_RULE = REPO_ROOT / ".codex" / "rules" / "github-issue-collaboration.rules"
+AUTONOMOUS_RUNTIME = SKILL_ROOT / "scripts" / "autonomy_runtime.py"
+AUTONOMOUS_REFERENCE = SKILL_ROOT / "references" / "autonomous-runtime.md"
 CANONICAL_TEMP_ROOT = "tmp/github-issue-collaboration"
 LEGACY_PROTECTED_ROOT = ".codex/tmp/github-issue-collaboration"
 
 
 class GitHubIssueCollaborationContractTests(unittest.TestCase):
+    def test_autonomous_runtime_is_wired_without_hiding_external_commands(self):
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        runtime_text = AUTONOMOUS_RUNTIME.read_text(encoding="utf-8")
+        reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
+
+        self.assertIn(
+            "[自律runtimeの運用契約](references/autonomous-runtime.md)", skill_text
+        )
+        self.assertIn("versioned manifest", skill_text)
+        self.assertIn("prepare-operation", reference_text)
+        self.assertIn("claim-winner", reference_text)
+        self.assertNotIn("subprocess", runtime_text)
+        self.assertNotIn("import shlex", runtime_text)
+
     def test_new_cycles_stay_outside_protected_codex_config(self):
         canonical_markers = {
             SKILL_ROOT / "SKILL.md": (
