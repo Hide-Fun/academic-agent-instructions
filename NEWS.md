@@ -5,6 +5,10 @@
 
 ## Unreleased
 
+### Added
+
+- 完成済みのR図を対象projectのhelper契約で保存し、PDF/SVGなどの実出力を検証する`save-publication-figure` Skillを追加しました。research-rの共通可視化文書と`ggbipartite-visualization`は、このSkillへ保存処理をルーティングします。
+
 ### Fixed
 
 - `github-issue-collaboration` のサイクル一時領域を、`.codex/` が読み取り専用に保護される環境で反復していた編集承認を避けるため、通常のworkspace書込み境界へ移しました。ignoreはGit混入防止として一度確認し、通常workspace書込みが許可された環境では新pathへの一時ファイル作成を自律実行できます。

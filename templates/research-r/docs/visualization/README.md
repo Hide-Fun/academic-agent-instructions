@@ -16,6 +16,7 @@
 
 ## 既存Skill
 
+- `save-publication-figure`: 完成済みのR図をprojectの出力契約で保存し、実出力を検証する
 - `ggbipartite-visualization`: 二者ネットワーク、および一つまたは二つの系統樹を併置する二者ネットワーク
 
 ## 既存ガイド

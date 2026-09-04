@@ -53,6 +53,8 @@ combined_plot <- (
 
 ## PDFとSVG
 
+完成図を保存するときは`$save-publication-figure` Skillを使い、このproject-local helper契約を適用します。
+Skillを利用できない環境でも、以下のhelper呼出しを実行正本とします。
 下流制約がなければ、同じ完成plot objectを同じ全体寸法のPDFとSVGへ保存します。
 保存処理は`scripts/figure-output.R`へ集約し、論文図の寸法は`mm`を既定とします。
 `save_paper_figure()`はPDFを`cairo_pdf`、SVGを`svglite`で出力し、plot、背景色、寸法、単位を固定します。
