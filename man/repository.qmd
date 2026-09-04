@@ -330,7 +330,7 @@ staged PDFと同名SVGの状態を調べ、SVG差分のないPDFをunstageしま
 | PDFと同名SVGの両方に差分がある | PDFをstagedのまま維持する |
 | PDFだけに差分があり、同名SVGは追跡済みで差分がない | PDFだけをunstageする |
 | PDFに同名SVGがない | PDFを変更しない |
-| SVGが未追跡である | 自動判断せず、PDFを変更しない |
+| PDFだけに差分があり、同名SVGは未追跡 | PDFだけをunstageする |
 
 ::: {.callout-warning title="視覚的一致の検査ではありません"}
 hookはGit差分の有無を見ます。
