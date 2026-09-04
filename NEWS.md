@@ -5,6 +5,10 @@
 
 ## Unreleased
 
+### Added
+
+- 棒、積み上げ棒、100%積み上げ棒について、集計、分母、カテゴリ順、凡例を再現可能に管理する`reproducible-bar-plot` Skillを追加し、research-rの重複ガイドをSkillへのルーティングへ置き換えました。
+
 ### Fixed
 
 - `github-issue-collaboration` のサイクル一時領域を、`.codex/` が読み取り専用に保護される環境で反復していた編集承認を避けるため、通常のworkspace書込み境界へ移しました。ignoreはGit混入防止として一度確認し、通常workspace書込みが許可された環境では新pathへの一時ファイル作成を自律実行できます。
