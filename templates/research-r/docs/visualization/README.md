@@ -17,6 +17,8 @@
 ## 既存Skill
 
 - `ggbipartite-visualization`: 二者ネットワーク、および一つまたは二つの系統樹を併置する二者ネットワーク
+- `isotope-plot-delta`: 調製済みデータから、動的軸を使う単一projectのdelta同位体図を描く
+- `isotope-plot-epsilon`: 調製済みデータから、動的軸を使う単一projectのenrichment factor同位体図を描く
 
 ## 既存ガイド
 

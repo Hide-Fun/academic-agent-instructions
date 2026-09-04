@@ -19,8 +19,12 @@
   "mean_point_size": 3.7,
   "singleton_point_size": 3.7,
   "direct_label": {"size_pt": 18, "nudge_x": 0.5, "nudge_y": 0.5},
-  "x": {"breaks": [-37, -34, -31, -28, -25], "limits": [-37, -24]},
-  "y": {"breaks": [-7, -4, -1, 2, 5], "limits": [-7, 6]},
-  "coord_fixed_ratio": 0.6,
+  "axis_limits": {
+    "policy": "data-derived",
+    "helper": "ggbothbar::fix_limit",
+    "scale_expansion_mult": {"lower": 0.05, "upper": 0.2},
+    "fixed_override": "only when explicitly required by the user or an external figure specification"
+  },
+  "fix_limit_ratio": 0.65,
   "clip": "off"
 }
