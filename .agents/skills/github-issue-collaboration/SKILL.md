@@ -15,7 +15,7 @@ description: "共有GitHub repoのIssueから開発・研究タスクを自律�
 
 ## 初回セットアップ
 
-対象repoでこのskillを初めて自律実行する前、または対象repo・GitHub host・認証主体・project-local rulesが変わったときは、通常サイクルへ入らず [初回セットアップと認可](references/setup-and-authorization.md) を読む。対象repoとremote、GitHub CLI認証・必要権限、現在のcheckout/worktree、未commit差分、projectの `.codex/` trust、rulesと一時領域のignore状態を読み取りで確認する。
+対象repoでこのskillを初めて自律実行する前、または対象repo・GitHub host・認証主体・project-local rulesが変わったときは、通常サイクルへ入らず [初回セットアップと認可](references/setup-and-authorization.md) を読む。対象repoとremote、GitHub CLI認証・必要権限、現在のcheckout/worktree、未commit差分、projectの `.codex/` trust、rulesと一時領域のignore状態を読み取りで確認する。manifestに専用`worktree_root`を設定する場合は、その解決済みpathをCodexの`workspace-write`追加rootへ登録し、新しいrunで反映を確認する。
 
 `gh auth status --active --hostname HOST` または `gh repo view OWNER/REPO --json nameWithOwner,url,viewerPermission` がsandbox内で失敗し、ネットワーク・DNS・keychain・credential helper・socketの隔離が原因になり得る場合は、失敗をtoken無効や権限不足と断定しない。同じargvとcwdの読取りcommandを、正式なescalation機構でsandbox外へ1回だけ自動再試行する。実行ツールが `sandbox_permissions` を受ける場合は `require_escalated` と簡潔な `justification` を指定する。会話で事前確認を挟まず、既存rulesまたは保存済みの限定prefixを使い、prefixやcommandを広げない。未保存なら実行環境が正式な承認を一度提示できるが、保存後は同じprefixの再承認を求めない。`--show-token` の追加、`gh auth token`、credential fileの読取り、認証変更は行わない。sandbox外でも失敗した結果だけを実際の認証・権限判定に使う。引数誤りなどsandboxで改善しないことが明らかな失敗は再試行しない。
 
@@ -105,7 +105,7 @@ agentは `pass_check` を自分で付けない。ユーザーによる付与を�
 
 ### 1. 現在の状態を読む
 
-初回セットアップ済みの実際のcheckout/worktreeで、rules file、project trust、専用一時pathのignore、対象repoとremote、認証主体が変わっていないことを確認する。差異があれば通常サイクルへ入らずセットアップ手順へ戻す。認証済みのGitHub CLIまたは利用可能なGitHubツールを使い、対象repoを明示してIssueとコメントを取得する。最初に上記の `pass_check` によるclose処理を行う。ローカル作業に進む場合はremote、branch、未commit差分も確認する。認証情報の値は表示しない。
+初回セットアップ済みの実際のcheckout/worktreeで、rules file、project trust、専用一時pathのignore、対象repoとremote、認証主体、manifestの解決済み`worktree_root`が`workspace-write`の書込み対象であることを確認する。差異があれば通常サイクルへ入らずセットアップ手順へ戻し、worktree内の処理ごとにsandbox escalationを繰り返さない。認証済みのGitHub CLIまたは利用可能なGitHubツールを使い、対象repoを明示してIssueとコメントを取得する。最初に上記の `pass_check` によるclose処理を行う。ローカル作業に進む場合はremote、branch、未commit差分も確認する。認証情報の値は表示しない。
 
 openかつ `in-progress`・`memo`・`manual-check`・`need_final_check`・`pass_check` のいずれもないIssueを通常の作業候補とする。ユーザー指定のIssueや優先度があれば、この適格条件の範囲で従い、なければ、依存する作業が済んでいて現在の環境・権限・予算で進められるものを選ぶ。候補一覧がページ分割・件数制限されている場合、取得できた範囲だけで「仕事がない」と断定しない。
 

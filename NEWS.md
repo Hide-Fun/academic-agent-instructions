@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `github-issue-collaboration`の初回セットアップで、manifestの専用worktree rootをCodexの`workspace-write`追加rootへ安全に登録するhelperを追加しました。既存configは退避し、approval policyやauto-review設定を変更しません。
+
 ### Added
 
 - `github-issue-collaboration` に、承認済みrepo・remote・rules hash・budgetを固定するversioned manifestと、cycle stage・operation ID・完了項目を保持する再開可能な自律runtimeを追加しました。writeの成否不明時はremote effectを照合し、確認済みabsenceだけを同じmarkerで再試行します。

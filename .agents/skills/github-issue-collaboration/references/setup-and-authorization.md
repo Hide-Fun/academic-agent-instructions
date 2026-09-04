@@ -13,6 +13,7 @@
 3. `gh auth status --active --hostname HOST` で対象hostのactive accountと認証成否を確認する。`--show-token`、`gh auth token`、credential fileの読取りを使わない。
 4. `gh repo view OWNER/REPO --json nameWithOwner,url,viewerPermission` と、必要なread-only取得を使い、CLIが見ているrepo、viewer permission、Issue・PRへのread accessを確認する。GitをSSHで使う場合、API認証とGit remote認証は別経路なので両方を区別する。
 5. 対象worktreeの `.codex/rules/github-issue-collaboration.rules`、`.github/github-issue-collaboration.json`、Git ignore、既存の `.codex/` project trust、repoの `AGENTS.md` と運用規約を確認する。rules fileやmanifestの存在だけを読込・検証済みの証拠にしない。
+6. manifestに`worktree_root`がある場合は、repoの親directoryから解決した絶対pathと、Codexの有効な`sandbox_mode`および`sandbox_workspace_write.writable_roots`を確認する。`config.toml`の内容や認証情報を会話・ログへ表示せず、専用helperの`inspect`結果だけを使う。
 
 ### sandbox内で失敗する認証・権限確認
 
@@ -33,13 +34,34 @@ sandbox外の再試行後も未認証なら秘密情報を受け取らない。�
 - `.github/github-issue-collaboration.json` に固定する対象repo、remote、base branch、push remote、rules hash、runtime・worktree root、1 cycleの件数・時間budget、探索で作成した軽微なIssueを同一cycleで実行するか。
 - `gh auth status` と `gh repo view` のsandbox外再試行は同じ読取りcommandに限定し、rulesまたは保存済みprefixの範囲なら再承認せず、未承認なら正式な承認を一度だけ提示すること。
 - worktree相対の `tmp/github-issue-collaboration/` を一時領域として使い、必要なら `/tmp/github-issue-collaboration/` を `.gitignore` へ追加すること。
+- manifestの解決済み`worktree_root`をCodexの`sandbox_workspace_write.writable_roots`へ追加すること。`workspace-write`を維持し、`approval_policy`、`approvals_reviewer`、network access、`danger-full-access`はこの設定の副作用として変更しないこと。既存`config.toml`は専用backupへ保存し、追加後は新しいrunが必要であること。
 - project-local `.codex/` layerを信頼する必要があること。project trustはそのrepoの設定を有効にする判断であり、GitHub認証やrepoへの信頼とは別であること。
 - rulesはprefix判定であり、別repoへの `gh --repo`、`git push` の後続flag、worktree destinationを完全には制限しないこと。skillが各操作前にrepo、remote、branch、refspec、危険flagを照合すること。
 - 既存checkoutがdirtyなら、現在の差分へsetup変更を混ぜず、確認した同期元からcleanな専用worktree/setup branchを用意すること。
 - setup filesだけをatomic commitにするか、setup branchを同じrepoへpushするか。repo規約とユーザーの選択を明示し、承認範囲に含まれないcommit・pushを行わないこと。
-- 配置・構文検証後にCodexの再起動が必要であり、そのrunでは通常サイクルを開始しないこと。
+- 配置・構文検証とworktree書込みrootの登録後にCodexの再起動が必要であり、そのrunでは通常サイクルを開始しないこと。
 
 既存rulesとmanifestが有効で必要な範囲をすでに満たす場合、新しい承認や重複fileを作らない。専用一時pathが未ignoreなど別のセットアップ変更が残る場合は、その不足だけを一度のセットアップ案に含める。すべて満たしていれば新しい承認は求めず、その事実と残る制限を報告する。既存rulesが広すぎる場合も、このskillの通常サイクルは下記の狭い操作範囲を超えない。rulesやmanifestの変更は別の設定変更なので、通常サイクル中に無断で行わない。manifestの生成・検証とcycle運用は [自律runtimeの運用契約](autonomous-runtime.md) に従う。
+
+### worktree書込みrootの登録
+
+manifestを作成・検証した後、次のhelperで必要な変更だけを確認する。`--codex-home`は、明示値、`CODEX_HOME`、platform既定の順で解決される。初回セットアップ案の承認前は`inspect`だけを実行する。
+
+```sh
+python3 .agents/skills/github-issue-collaboration/scripts/configure_codex_worktree_access.py \
+  inspect --repo-root "$PWD"
+```
+
+承認後、同じrepo rootと`CODEX_HOME`で`install`を実行する。
+
+```sh
+python3 .agents/skills/github-issue-collaboration/scripts/configure_codex_worktree_access.py \
+  install --repo-root "$PWD"
+```
+
+helperはmanifestの`worktree_root`をrepo親directoryから絶対pathへ解決し、`sandbox_mode = "workspace-write"`と`[sandbox_workspace_write].writable_roots`だけを確認・補完する。既存configが`read-only`または`danger-full-access`なら自動変更せず停止する。既存`config.toml`を変更する場合は`$CODEX_HOME/backups/github-issue-collaboration/<UTC時刻>-<識別子>/config.toml`へ退避し、同じrootが登録済みなら変更もbackupも作らない。symlink、無効なTOML、文字列配列でない`writable_roots`、安全に保持できないinline・dotted表現では停止する。
+
+`approval_policy = "never"`は自動承認ではなく、sandbox外操作の承認要求を出さず失敗させる設定なので、この目的で変更しない。`approvals_reviewer = "auto_review"`もsandboxの書込み境界を増やさないため、このhelperの対象外とする。設定後はCodexを再起動し、新しいrunでworktree配下への通常書込みがsandbox escalationなしで成功することを確認する。公式仕様は[Config Reference](https://developers.openai.com/codex/config-reference)、[Developer settings](https://learn.chatgpt.com/docs/developer-settings)、[Developer commands](https://developers.openai.com/codex/cli/reference)を参照する。
 
 ## 3. project-local rules
 
@@ -121,6 +143,7 @@ clean checkoutでも、repo規約が作業branchを求めるならsetup branch�
 - project `.codex/` layerが信頼され、rulesが読込まれている。
 - rules templateの構文と代表的なallow・forbidden判定が検証済みである。
 - versioned manifestが対象repo・remote・branch・rules hashと一致し、承認済みbudgetを保持している。
+- manifestの解決済み`worktree_root`が、`workspace-write`の追加書込みrootとして登録され、新しいrunで書込み可能である。
 - 専用一時pathがGit管理対象外で、他cycleと衝突しない所有directoryを作れる。
 - `cycle-list --active-only` で再開対象を一意に決められるか、未完了cycleがない。
 - checkoutがcleanで、確認した同期元へのfast-forward pullを実行できる。
