@@ -5,6 +5,10 @@
 
 ## Unreleased
 
+### Changed
+
+- research-rテンプレートの二者ネットワーク実装例を重複保持せず、`ggbipartite-visualization` Skillへ一本化しました。
+
 ### Fixed
 
 - 未追跡の同名SVGがある場合にPDFをunstageするpre-commit hookの説明を、実際の挙動と一致させました。
