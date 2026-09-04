@@ -14,7 +14,7 @@
 
 `glm-glmm-modeling` は、モデル構成の推奨とユーザー確認、適合結果・DHARMa診断を踏まえた改訂、承認済みモデルのemmeans比較・RDS／CSV保存を3段階で進めます。確認なしにモデルの選択や改訂を確定しません。
 
-[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) は、共有Issueから各agentが未着手の開発・研究タスクを選び、作業前のpullと作業後のcommit・pushで引き継ぐ手順です。候補がなければrepo全体を読み取りで調査して課題を提案・作成します。`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。完了後は `need_final_check` を付けて待ち、ユーザーが `pass_check` を付けたIssueを次回巡回で閉じます。対象repoでの初回自律実行前にGitHub認証・権限、project-local rules、Git管理外のproject内一時領域を確認し、必要なセットアップだけ一度承認を求めます。セットアップ後の通常サイクルは操作ごとの承認なしで進めます。
+[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) は、共有Issueから各agentが未着手の開発・研究タスクを選び、作業前のpullと作業後のcommit・pushで引き継ぐ手順です。候補がなければrepo全体を読み取りで調査して課題を提案・作成します。`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。完了後は `need_final_check` を付けて待ち、ユーザーが `pass_check` を付けたIssueを次回巡回で閉じます。対象repoでの初回自律実行前にGitHub認証・権限、project-local rules、Codex設定領域と分離したGit管理外のproject内一時領域を確認し、必要なセットアップだけ一度承認を求めます。セットアップ後の通常サイクルは操作ごとの承認なしで進めます。
 
 ## 特徴
 

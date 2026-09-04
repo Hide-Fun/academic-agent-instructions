@@ -20,18 +20,18 @@
 
 ## 2. 一度だけ求めるセットアップ承認
 
-認証・対象repo・remote・作業場所を確認でき、対象worktreeに有効なrulesがない場合は、変更前に次を一つのセットアップ案としてユーザーへ示し、一度だけ明示承認を得る。
+認証・対象repo・remote・作業場所を確認でき、rulesの配置・更新や専用一時pathのignore追加などセットアップ変更が必要な場合は、変更前に次を一つのセットアップ案としてユーザーへ示し、一度だけ明示承認を得る。
 
 - 対象GitHub host、owner/repo、checkout/worktree、同期元remote・branch、push先。
 - `.codex/rules/github-issue-collaboration.rules` へ配置するrules templateと、許可・禁止するcommand prefix。
-- `.codex/tmp/github-issue-collaboration/` を一時領域として使い、必要なら `/.codex/tmp/github-issue-collaboration/` を `.gitignore` へ追加すること。
+- worktree相対の `tmp/github-issue-collaboration/` を一時領域として使い、必要なら `/tmp/github-issue-collaboration/` を `.gitignore` へ追加すること。
 - project-local `.codex/` layerを信頼する必要があること。project trustはそのrepoの設定を有効にする判断であり、GitHub認証やrepoへの信頼とは別であること。
 - rulesはprefix判定であり、別repoへの `gh --repo`、`git push` の後続flag、worktree destinationを完全には制限しないこと。skillが各操作前にrepo、remote、branch、refspec、危険flagを照合すること。
 - 既存checkoutがdirtyなら、現在の差分へsetup変更を混ぜず、確認した同期元からcleanな専用worktree/setup branchを用意すること。
 - setup filesだけをatomic commitにするか、setup branchを同じrepoへpushするか。repo規約とユーザーの選択を明示し、承認範囲に含まれないcommit・pushを行わないこと。
 - 配置・構文検証後にCodexの再起動が必要であり、そのrunでは通常サイクルを開始しないこと。
 
-既存rulesが有効で必要な範囲をすでに満たす場合、新しい承認や重複rulesを作らず、その事実と残る制限を報告する。既存rulesが広すぎる場合も、このskillの通常サイクルは下記の狭い操作範囲を超えない。rulesの縮小・置換は別の設定変更なので、無断で行わない。
+既存rulesが有効で必要な範囲をすでに満たす場合、rulesのための新しい承認や重複rulesを作らない。専用一時pathが未ignoreなど別のセットアップ変更が残る場合は、その不足だけを一度のセットアップ案に含める。すべて満たしていれば新しい承認は求めず、その事実と残る制限を報告する。既存rulesが広すぎる場合も、このskillの通常サイクルは下記の狭い操作範囲を超えない。rulesの縮小・置換は別の設定変更なので、無断で行わない。
 
 ## 3. project-local rules
 
@@ -67,19 +67,25 @@ Codexは起動時にactive config layerの `rules/` を読む。project-local `<
 
 ## 4. Git管理対象外の一時領域
 
-一時領域は、実際に作業する各checkout/worktreeのrootにある `.codex/tmp/github-issue-collaboration/` とする。OSの `/tmp`・`/private/tmp`、ユーザーhome、元checkout、共有された別worktreeは使わない。`.codex/rules/` は設定、`.codex/tmp/` は非設定の一時データであり、役割を混同しない。
+一時領域は、実際に作業する各checkout/worktreeのrootにある `tmp/github-issue-collaboration/` とする。先頭 `/` のないworktree相対pathであり、OSの `/tmp`・`/private/tmp`、ユーザーhome、元checkout、共有された別worktreeは使わない。
 
-既存ignoreを優先する。すでに `.codex/` 全体または対象pathがignoreされていれば変更しない。ignoreされていなければ、ユーザーが承認した範囲でrepo rootの `.gitignore` へ次の限定patternを追加する。
+`.codex/` はrulesなどのCodex設定用に保ち、変更可能なサイクルデータを置かない。workspace権限が `.codex/` を読み取り専用に保護する環境では、そこへ一時データを置くとファイル編集の承認がサイクルごとに発生し得る。一時ファイルのためにpermission profileやsandboxを広げず、通常のworkspace書込み境界にある上記pathを使う。
+
+既存ignoreを優先する。すでに `tmp/` 全体または対象pathがignoreされていれば変更しない。ignoreされていなければ、ユーザーが承認した範囲でrepo rootの `.gitignore` へ次の限定patternを追加する。
 
 ```gitignore
-/.codex/tmp/github-issue-collaboration/
+/tmp/github-issue-collaboration/
 ```
 
-`.git/info/exclude`、global gitignore、sandbox外のGit metadataを既定の解決策にしない。既存の `.codex/` 全体ignoreを解除してrulesだけtrackする、または既存ignoreの意味を変える場合は、別の選択としてユーザーに示す。使用前に、存在しないprobe pathでも次の確認を行う。
+`.git/info/exclude`、global gitignore、sandbox外のGit metadataを既定の解決策にしない。既存の `.codex/` 全体ignoreを解除してrulesだけtrackする、または既存の `tmp/` ignoreの意味を変える場合は、別の選択としてユーザーに示す。使用前に、存在しないprobe pathでも次の確認を行う。
 
 ```sh
-git check-ignore --quiet --no-index .codex/tmp/github-issue-collaboration/probe
+git check-ignore --quiet --no-index tmp/github-issue-collaboration/probe
 ```
+
+ignoreはGitへの混入を防ぐだけで、ファイルシステムの書込み権限を与えない。作成前と再開前に、worktree rootから専用一時root・所有ディレクトリまでの既存path componentがsymbolic linkまたはreparse pointでないことを確認し、解決後のpathが同じworktree内に収まることを確認する。所有ディレクトリの作成後も再確認する。確認できない、またはworktree外へ解決される場合は書き込まず停止する。
+
+旧版で `/.codex/tmp/github-issue-collaboration/` をignoreしているrepoでは、その設定を自動削除しない。旧領域にファイルが残っていれば回復対象として `owner.json` とrepo/worktreeを照合し、新しいサイクルには再利用しない。新pathがまだignoreされていなければ、その追加だけを一度のセットアップ案に含める。既存rules内の旧pathはinline testの例でありprefixの許可範囲を固定しないため、それだけを理由にrulesを再配置する必要はない。
 
 各サイクルは `YYYYMMDDTHHMMSSZ-issueNN-ランダム識別子` または `YYYYMMDDTHHMMSSZ-explore-ランダム識別子` の新規所有ディレクトリを作り、`owner.json` でcycle ID、repo、worktree、Issue、agent、時刻を記録する。安全なbasenameだけを使い、Issue番号だけに依存しない。他cycleの所有ディレクトリは変更しない。
 

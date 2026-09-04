@@ -23,7 +23,7 @@ prefix_rule(
     justification = "Allow the Issue lifecycle used by the approved collaboration cycle.",
     match = [
         "gh issue list --repo owner/repo --state open",
-        "gh issue comment 61 --repo owner/repo --body-file .codex/tmp/github-issue-collaboration/cycle/comment.md",
+        "gh issue comment 61 --repo owner/repo --body-file tmp/github-issue-collaboration/cycle/comment.md",
         "gh issue edit 61 --repo owner/repo --add-label in-progress",
     ],
     not_match = ["gh issue reopen 61 --repo owner/repo"],
@@ -46,7 +46,7 @@ prefix_rule(
     justification = "Allow Pull Request inspection and reporting without merge operations.",
     match = [
         "gh pr view 12 --repo owner/repo",
-        "gh pr create --repo owner/repo --title Work --body-file .codex/tmp/github-issue-collaboration/cycle/pr.md",
+        "gh pr create --repo owner/repo --title Work --body-file tmp/github-issue-collaboration/cycle/pr.md",
     ],
     not_match = ["gh pr merge 12 --repo owner/repo"],
 )
@@ -95,7 +95,7 @@ prefix_rule(
     justification = "Allow local Git state inspection for the verified checkout.",
     match = [
         "git status --short --branch",
-        "git check-ignore --quiet --no-index .codex/tmp/github-issue-collaboration/probe",
+        "git check-ignore --quiet --no-index tmp/github-issue-collaboration/probe",
     ],
 )
 
