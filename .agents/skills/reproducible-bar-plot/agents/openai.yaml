@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reproducible bar plot"
+  short_description: "Build auditable count and proportion bar plots"
+  default_prompt: "Use $reproducible-bar-plot to create an auditable stacked bar plot with explicit totals, ordering, and denominator checks."
