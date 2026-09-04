@@ -17,11 +17,11 @@
 ## 既存Skill
 
 - `ggbipartite-visualization`: 二者ネットワーク、および一つまたは二つの系統樹を併置する二者ネットワーク
+- `reproducible-jitter-plot`: jitterを使う点図の再現可能なseed、移動方向、移動幅、表示上の歪みの確認
 
 ## 既存ガイド
 
 - `figures/bar-plot.md`: 棒グラフ、積み上げ棒グラフ、100% 積み上げ棒グラフ
 - `figures/isotope-plot.md`: 安定同位体比の 2 軸図
-- `figures/jitter.md`: jitter を使う点図
 - `figures/phylogenetic-tree.md`: 系統樹
 - `figures/upset.md`: UpSet plot

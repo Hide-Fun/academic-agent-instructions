@@ -5,6 +5,10 @@
 
 ## Unreleased
 
+### Added
+
+- jitterを使う点図について、seed、移動方向、移動幅、表示上の歪みを再現可能に管理する`reproducible-jitter-plot` Skillを追加し、research-rの重複ガイドをSkillへのルーティングへ置き換えました。
+
 ### Fixed
 
 - `github-issue-collaboration` のサイクル一時領域を、`.codex/` が読み取り専用に保護される環境で反復していた編集承認を避けるため、通常のworkspace書込み境界へ移しました。ignoreはGit混入防止として一度確認し、通常workspace書込みが許可された環境では新pathへの一時ファイル作成を自律実行できます。
