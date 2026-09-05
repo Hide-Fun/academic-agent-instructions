@@ -9,12 +9,16 @@
 
 - `github-issue-collaboration`の初回セットアップで、manifestの専用worktree rootをCodexの`workspace-write`追加rootへ安全に登録するhelperを追加しました。既存configは退避し、approval policyやauto-review設定を変更しません。
 - `github-issue-collaboration` に、承認済みrepo・remote・rules hash・budgetを固定するversioned manifestと、cycle stage・operation ID・完了項目を保持する再開可能な自律runtimeを追加しました。writeの成否不明時はremote effectを照合し、確認済みabsenceだけを同じmarkerで再試行します。
+- 完成済みのR図を対象projectのhelper契約で保存し、PDF/SVGなどの実出力を検証する`save-publication-figure` Skillを追加しました。research-rの共通可視化文書と`ggbipartite-visualization`は、このSkillへ保存処理をルーティングします。
 - 棒、積み上げ棒、100%積み上げ棒について、集計、分母、カテゴリ順、凡例を再現可能に管理する`reproducible-bar-plot` Skillを追加し、research-rの重複ガイドをSkillへのルーティングへ置き換えました。
+- jitterを使う点図について、seed、移動方向、移動幅、表示上の歪みを再現可能に管理する`reproducible-jitter-plot` Skillを追加し、research-rの重複ガイドをSkillへのルーティングへ置き換えました。
+- UpSet plotについて、集合membership、intersectionの選択・順序・省略条件、欠測方針を再現可能に管理する`reproducible-upset-plot` Skillを追加し、research-rの重複ガイドをSkillへのルーティングへ置き換えました。
 
 ### Changed
 
 - `github-issue-collaboration` の一律なPR merge禁止を、同一repo、base・作業branch、検証済みHEAD、CI、review、repoで有効なmerge方式を再確認するguard付き自律mergeへ置き換えました。HEAD SHA固定のないmerge、admin bypass、auto-merge設定変更、branch削除、local `git merge`、mainへの直接pushは引き続き許可しません。
 - `github-issue-collaboration` は、GitHub commentの時刻とcycle IDでclaim競合を決定し、承認済みbudget内で複数Issueを継続できます。dirty checkoutのworktree計画と、探索で作成した軽微なIssueの同一cycle実行もmanifestで明示的に制御します。
+- `isotope-plot-delta`と`isotope-plot-epsilon`の固定軸を既定から外し、表示データから軸範囲を決める`ggbothbar::fix_limit()`を既定にしました。research-rの同位体図ガイド、Skill索引、回帰テストも同じ既定へ揃えました。
 
 ### Fixed
 
