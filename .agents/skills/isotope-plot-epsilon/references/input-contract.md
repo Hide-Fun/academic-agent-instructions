@@ -10,6 +10,7 @@
 | `label_positions` | `mean_e13c`, `mean_e15n`, `label` | Precomputed direct-label positions |
 
 All non-label measurement and position columns must be numeric and finite. Labels must be non-missing and non-empty. Each role must already contain data for one project only. A `project` column is optional; when present in any role, all non-empty roles carrying it must resolve to the same single identifier. Multiple identifiers are rejected instead of being pooled. An empty `singleton_groups` data frame must still define its required measurement columns.
+Across the plotted measurements and label positions, both the carbon and nitrogen coordinates must have a nonzero range so that the data-derived aspect ratio can be calculated.
 
 Minimal object shape:
 

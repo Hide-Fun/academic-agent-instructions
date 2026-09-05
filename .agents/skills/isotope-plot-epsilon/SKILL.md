@@ -1,6 +1,6 @@
 ---
 name: isotope-plot-epsilon
-description: Create a fixed single-project ε13C–ε15N isotope plot from already-prepared R data frames. Use when plotting epsilon reference boxes, target-group error bars and mean points, singleton points, filtered direct labels, and zero reference lines with the Figure 7 axis and theme specification; do not use it to calculate isotope values, aggregate groups, or combine multiple projects.
+description: Create a single-project ε13C–ε15N isotope plot with data-derived axis limits from already-prepared R data frames. Use when plotting epsilon reference boxes, target-group error bars and mean points, singleton points, filtered direct labels, and zero reference lines; do not use it to calculate isotope values, aggregate groups, or combine multiple projects.
 ---
 
 # isotope_plot_epsilon
@@ -29,6 +29,6 @@ Saving is deliberately separate from this function. Use the requested path, devi
 - The output is one untagged panel for one project. Reject inputs containing more than one project identifier.
 - Direct labels exclude exactly `Autotrophic plants`.
 - Green reference boxes are present and the horizontal and vertical zero lines are the last data layers.
-- Axis breaks, limits, aspect ratio, theme, point sizes, error bars, and label nudges match [references/plot-spec.json](references/plot-spec.json).
+- Data-derived axis limits, aspect ratio, theme, point sizes, error bars, and label nudges match [references/plot-spec.json](references/plot-spec.json). Use fixed limits only when the user or an external figure specification explicitly requires them.
 - Labels are not clipped or unreadably overlapped.
 - Report any missing package, invalid input, omitted save setting, or unresolved visual overlap instead of silently changing the specification.

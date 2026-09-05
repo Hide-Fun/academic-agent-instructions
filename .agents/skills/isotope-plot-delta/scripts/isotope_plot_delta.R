@@ -3,7 +3,12 @@ suppressPackageStartupMessages({
   library(ggbothbar)
 })
 
-isotope_plot_delta_validate_frame <- function(data, role, columns, numeric_columns) {
+isotope_plot_delta_validate_frame <- function(
+  data,
+  role,
+  columns,
+  numeric_columns
+) {
   if (!is.data.frame(data)) {
     stop("`", role, "` must be a data frame.", call. = FALSE)
   }
@@ -11,16 +16,22 @@ isotope_plot_delta_validate_frame <- function(data, role, columns, numeric_colum
   missing_columns <- setdiff(columns, names(data))
   if (length(missing_columns) > 0L) {
     stop(
-      "`", role, "` is missing required column(s): ",
+      "`",
+      role,
+      "` is missing required column(s): ",
       paste(missing_columns, collapse = ", "),
       call. = FALSE
     )
   }
 
-  invalid_numeric <- numeric_columns[!vapply(data[numeric_columns], is.numeric, logical(1))]
+  invalid_numeric <- numeric_columns[
+    !vapply(data[numeric_columns], is.numeric, logical(1))
+  ]
   if (length(invalid_numeric) > 0L) {
     stop(
-      "`", role, "` column(s) must be numeric: ",
+      "`",
+      role,
+      "` column(s) must be numeric: ",
       paste(invalid_numeric, collapse = ", "),
       call. = FALSE
     )
@@ -33,7 +44,9 @@ isotope_plot_delta_validate_frame <- function(data, role, columns, numeric_colum
   )]
   if (length(non_finite) > 0L) {
     stop(
-      "`", role, "` column(s) contain missing or non-finite values: ",
+      "`",
+      role,
+      "` column(s) contain missing or non-finite values: ",
       paste(non_finite, collapse = ", "),
       call. = FALSE
     )
@@ -42,7 +55,12 @@ isotope_plot_delta_validate_frame <- function(data, role, columns, numeric_colum
   if ("label" %in% columns) {
     labels <- as.character(data$label)
     if (any(is.na(labels) | !nzchar(trimws(labels)))) {
-      stop("`", role, "$label` contains missing or empty labels.", call. = FALSE)
+      stop(
+        "`",
+        role,
+        "$label` contains missing or empty labels.",
+        call. = FALSE
+      )
     }
   }
 
@@ -84,7 +102,11 @@ isotope_plot_delta_validate <- function(data) {
   roles <- c("multiple_groups", "singleton_groups", "label_positions")
   missing_roles <- setdiff(roles, names(data))
   if (length(missing_roles) > 0L) {
-    stop("Missing data role(s): ", paste(missing_roles, collapse = ", "), call. = FALSE)
+    stop(
+      "Missing data role(s): ",
+      paste(missing_roles, collapse = ", "),
+      call. = FALSE
+    )
   }
 
   isotope_plot_delta_validate_frame(
@@ -123,15 +145,16 @@ isotope_plot_delta_panel <- function(data, isotope_theme) {
     stat_mean_point(size = 3.7)
 
   if (nrow(singleton) > 0L) {
-    panel <- panel + geom_point(
-      data = singleton,
-      mapping = aes(x = .data$d13c, y = .data$d15n),
-      size = 3.7,
-      inherit.aes = FALSE
-    )
+    panel <- panel +
+      geom_point(
+        data = singleton,
+        mapping = aes(x = .data$d13c, y = .data$d15n),
+        size = 3.7,
+        inherit.aes = FALSE
+      )
   }
 
-  panel +
+  panel <- panel +
     geom_text(
       data = labels,
       mapping = aes(
@@ -148,15 +171,11 @@ isotope_plot_delta_panel <- function(data, isotope_theme) {
       x = label_isotope(13, "C", "delta"),
       y = label_isotope(15, "N", "delta")
     ) +
-    scale_x_continuous(breaks = c(-37, -34, -31, -28, -25)) +
-    scale_y_continuous(breaks = c(-7, -4, -1, 2, 5)) +
-    coord_fixed(
-      ratio = 0.6,
-      xlim = c(-37, -24),
-      ylim = c(-7, 6),
-      clip = "off"
-    ) +
+    scale_x_continuous(expand = expansion(mult = c(0.05, 0.2))) +
+    scale_y_continuous(expand = expansion(mult = c(0.05, 0.2))) +
     isotope_theme
+
+  fix_limit(panel, .ratio = 0.65, .clip = "off")
 }
 
 isotope_plot_delta <- function(data) {

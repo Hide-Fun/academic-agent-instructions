@@ -53,8 +53,15 @@ labs(
   )
 ```
 
-比較するパネルでは、全データから共通のx軸とy軸のlimitsとbreaksを作り、同じアスペクト比を使います。
-`coord_fixed()`または同等のhelperを使い、ratioをコードへ残します。
+軸範囲は、明示的な外部仕様がない限り、表示データから動的に決めます。
+単一パネルでは`ggbothbar::fix_limit()`を使い、ratioをコードへ残します。
+固定limitsへ切り替えるのは、利用者または投稿先などの外部仕様が明示した場合だけです。
+
+```r
+p <- ggbothbar::fix_limit(p, .ratio = 0.65, .clip = "off")
+```
+
+比較するパネルでは、全パネルのデータから共通のx軸とy軸のlimitsとbreaksを動的に作り、同じアスペクト比を使います。
 異なる範囲が必要な場合は、比較不能になる範囲をキャプションで明示します。
 
 ## 点とエラーバー
@@ -172,7 +179,8 @@ p + geom_marquee(
 - enrichment factorを`calc_enrichment()`で計算し、reference群を明示したか。
 - enrichment factor図のreference群を原点中心のerror boxで表し、比較群と同じ不確実性を使ったか。
 - 軸の同位体表記、量、単位が正しいか。
-- パネル間でlimits、breaks、アスペクト比が揃っているか。
+- 単一パネルの軸範囲を表示データから決め、固定limitsを使う場合は外部仕様を記録したか。
+- 比較パネル間で動的に求めた共通limits、breaks、アスペクト比が揃っているか。
 - 両方向のエラーバーが同じ不確実性を表すか。
 - `crossbar_width_cm`を明示し、掲載実寸でcrossbar幅を確認したか。
 - 直接ラベルをptで指定し、theme文字とのサイズ関係が明示されているか。

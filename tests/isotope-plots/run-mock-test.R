@@ -28,11 +28,19 @@ dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 source(file.path(
   repo_root,
-  ".agents", "skills", "isotope-plot-delta", "scripts", "isotope_plot_delta.R"
+  ".agents",
+  "skills",
+  "isotope-plot-delta",
+  "scripts",
+  "isotope_plot_delta.R"
 ))
 source(file.path(
   repo_root,
-  ".agents", "skills", "isotope-plot-epsilon", "scripts", "isotope_plot_epsilon.R"
+  ".agents",
+  "skills",
+  "isotope-plot-epsilon",
+  "scripts",
+  "isotope_plot_epsilon.R"
 ))
 
 fixture_path <- file.path(test_dir, "mock_isotope_project4.csv")
@@ -71,8 +79,7 @@ delta_data <- list(
     c("project", "d13c", "d15n"),
     drop = FALSE
   ],
-  label_positions = delta_labels[
-    ,
+  label_positions = delta_labels[,
     c("project", "mean_d13c", "mean_d15n", "label"),
     drop = FALSE
   ]
@@ -94,8 +101,7 @@ epsilon_data <- list(
     c("project", "e13c", "e15n"),
     drop = FALSE
   ],
-  label_positions = epsilon_labels[
-    ,
+  label_positions = epsilon_labels[,
     c("project", "mean_e13c", "mean_e15n", "label"),
     drop = FALSE
   ]
@@ -104,6 +110,25 @@ epsilon_data <- list(
 previous_theme <- theme_get()
 delta_plot <- isotope_plot_delta(delta_data)
 epsilon_plot <- isotope_plot_epsilon(epsilon_data)
+
+delta_wide_data <- delta_data
+delta_wide_data$multiple_groups$d13c <- 2 * delta_wide_data$multiple_groups$d13c
+delta_wide_data$singleton_groups$d13c <- 2 *
+  delta_wide_data$singleton_groups$d13c
+delta_wide_data$label_positions$mean_d13c <- 2 *
+  delta_wide_data$label_positions$mean_d13c
+delta_wide_plot <- isotope_plot_delta(delta_wide_data)
+
+epsilon_wide_data <- epsilon_data
+epsilon_wide_data$target_multiple_groups$e13c <- 2 *
+  epsilon_wide_data$target_multiple_groups$e13c
+epsilon_wide_data$reference_multiple_groups$e13c <- 2 *
+  epsilon_wide_data$reference_multiple_groups$e13c
+epsilon_wide_data$singleton_groups$e13c <- 2 *
+  epsilon_wide_data$singleton_groups$e13c
+epsilon_wide_data$label_positions$mean_e13c <- 2 *
+  epsilon_wide_data$label_positions$mean_e13c
+epsilon_wide_plot <- isotope_plot_epsilon(epsilon_wide_data)
 
 stopifnot(
   inherits(delta_plot, "ggplot"),
@@ -116,8 +141,14 @@ stopifnot(
   !"Autotrophic plants" %in% epsilon_plot$layers[[4L]]$data$label,
   inherits(epsilon_plot$layers[[6L]]$geom, "GeomHline"),
   inherits(epsilon_plot$layers[[7L]]$geom, "GeomVline"),
-  identical(delta_plot$coordinates$ratio, 0.6),
-  identical(epsilon_plot$coordinates$ratio, 0.6)
+  is.null(delta_plot$coordinates$limits$x),
+  is.null(delta_plot$coordinates$limits$y),
+  is.null(epsilon_plot$coordinates$limits$x),
+  is.null(epsilon_plot$coordinates$limits$y),
+  is.finite(delta_plot$coordinates$ratio),
+  is.finite(epsilon_plot$coordinates$ratio),
+  delta_wide_plot$coordinates$ratio > delta_plot$coordinates$ratio,
+  epsilon_wide_plot$coordinates$ratio > epsilon_plot$coordinates$ratio
 )
 
 remove_project <- function(frame) {
@@ -185,6 +216,8 @@ results <- c(
   "multiple_projects_rejected_epsilon=true",
   "epsilon_autotrophic_label_hidden=true",
   "epsilon_zero_lines_last=true",
+  "dynamic_axis_limits_delta=true",
+  "dynamic_axis_limits_epsilon=true",
   "render_width_mm=240",
   "render_height_mm=160",
   "render_dpi=150"

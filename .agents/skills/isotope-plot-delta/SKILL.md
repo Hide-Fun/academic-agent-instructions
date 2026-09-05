@@ -1,6 +1,6 @@
 ---
 name: isotope-plot-delta
-description: Create a fixed single-project δ13C–δ15N isotope plot from already-prepared R data frames. Use when plotting delta isotope group error bars, mean points, singleton points, and direct labels with the Figure 7 axis and theme specification; do not use it to calculate isotope values, aggregate groups, or combine multiple projects.
+description: Create a single-project δ13C–δ15N isotope plot with data-derived axis limits from already-prepared R data frames. Use when plotting delta isotope group error bars, mean points, singleton points, and direct labels; do not use it to calculate isotope values, aggregate groups, or combine multiple projects.
 ---
 
 # isotope_plot_delta
@@ -28,6 +28,6 @@ Saving is deliberately separate from this function. Use the requested path, devi
 
 - The output is one untagged panel for one project. Reject inputs containing more than one project identifier.
 - All labels in `label_positions` are drawn.
-- Axis breaks, limits, aspect ratio, theme, point sizes, error bars, and label nudges match [references/plot-spec.json](references/plot-spec.json).
+- Data-derived axis limits, aspect ratio, theme, point sizes, error bars, and label nudges match [references/plot-spec.json](references/plot-spec.json). Use fixed limits only when the user or an external figure specification explicitly requires them.
 - Labels are not clipped or unreadably overlapped.
 - Report any missing package, invalid input, omitted save setting, or unresolved visual overlap instead of silently changing the specification.
