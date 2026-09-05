@@ -337,6 +337,110 @@ class GitHubIssueCollaborationRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(absent_write["action"], "retry_after_absence")
 
+        uncertain_merge = self.run_runtime(
+            "retry-plan", "--kind", "merge", "--attempt", "1"
+        )
+        self.assertEqual(uncertain_merge["action"], "reconcile")
+
+        absent_merge = self.run_runtime(
+            "retry-plan",
+            "--kind",
+            "merge",
+            "--attempt",
+            "1",
+            "--reconciliation",
+            "absent",
+        )
+        self.assertEqual(absent_merge["action"], "retry_after_absence")
+
+    def test_merge_plan_requires_verified_head_and_checks(self) -> None:
+        head = "c" * 40
+        common = [
+            "merge-plan",
+            "--repo-root",
+            str(self.repo),
+            "--pr",
+            "12",
+            "--state",
+            "OPEN",
+            "--base",
+            "main",
+            "--head-branch",
+            "codex/issue-12",
+            "--expected-head-branch",
+            "codex/issue-12",
+            "--head",
+            head,
+            "--expected-head",
+            head,
+            "--mergeable",
+            "MERGEABLE",
+            "--merge-state-status",
+            "CLEAN",
+            "--checks",
+            "pass",
+            "--review-decision",
+            "APPROVED",
+            "--method",
+            "squash",
+            "--allowed-method",
+            "merge",
+            "--allowed-method",
+            "squash",
+        ]
+        plan = self.run_runtime(*common)
+        self.assertEqual(plan["operation"]["kind"], "merge")
+        self.assertEqual(
+            plan["argv"],
+            [
+                "gh",
+                "pr",
+                "merge",
+                "--match-head-commit",
+                head,
+                "--squash",
+                "12",
+                "--repo",
+                "owner/repo",
+            ],
+        )
+
+        changed_head = common.copy()
+        changed_head[changed_head.index("--expected-head") + 1] = "d" * 40
+        error = self.run_runtime(*changed_head, expected=2)
+        self.assertIn("head commit changed", error["error"])
+
+        failed_checks = common.copy()
+        failed_checks[failed_checks.index("--checks") + 1] = "fail"
+        error = self.run_runtime(*failed_checks, expected=2)
+        self.assertIn("checks are not all successful", error["error"])
+
+        cross_repository = [*common, "--cross-repository"]
+        error = self.run_runtime(*cross_repository, expected=2)
+        self.assertIn("cross-repository", error["error"])
+
+        disallowed_method = common.copy()
+        first_allowed = disallowed_method.index("--allowed-method")
+        del disallowed_method[first_allowed : first_allowed + 2]
+        second_allowed = disallowed_method.index("--allowed-method")
+        del disallowed_method[second_allowed : second_allowed + 2]
+        disallowed_method.extend(["--allowed-method", "merge"])
+        error = self.run_runtime(*disallowed_method, expected=2)
+        self.assertIn("merge method is not enabled", error["error"])
+
+    def test_cycle_can_record_merge_before_reporting(self) -> None:
+        cycle = self.cycle()
+        self.transition(cycle, "created", "claimed")
+        self.transition(cycle, "claimed", "synced")
+        self.transition(cycle, "synced", "working")
+        self.transition(cycle, "working", "verified")
+        self.transition(cycle, "verified", "committed")
+        self.transition(cycle, "committed", "pushed")
+        self.transition(cycle, "pushed", "merging")
+        self.transition(cycle, "merging", "merged")
+        reported = self.transition(cycle, "merged", "reported")
+        self.assertEqual(reported["state"]["stage"], "reported")
+
     def test_exploration_can_adopt_created_issue_in_same_cycle(self) -> None:
         cycle = self.cycle("explore")
         self.transition(cycle, "created", "exploring")

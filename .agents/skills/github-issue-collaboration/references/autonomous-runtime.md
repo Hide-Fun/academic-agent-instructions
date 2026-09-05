@@ -49,7 +49,7 @@ python3 <skill-root>/scripts/autonomy_runtime.py cycle-init \
   --repo-root <checkout> --issue 61 --agent codex-a --head <commit>
 ```
 
-返されたcycle directoryの `owner.json` と `state.json` を正本とする。`state.json` は `created → claimed → synced → working → verified → committed → pushed → reported → complete` を基本とし、探索では `exploring`・`issue_created`、待機では `waiting_ci`・`awaiting_final_check`、回復では `blocked`・`reconcile_required` を使う。実際の副作用を確認してからcompare-and-setで遷移する。
+返されたcycle directoryの `owner.json` と `state.json` を正本とする。`state.json` は `created → claimed → synced → working → verified → committed → pushed → merging → merged → reported → complete` を基本とし、PRを使わないrepoでは `verified` または `pushed` から `reported` へ進める。探索では `exploring`・`issue_created`、待機では `waiting_ci`・`awaiting_final_check`、回復では `blocked`・`reconcile_required` を使う。実際の副作用を確認してからcompare-and-setで遷移する。
 
 ```sh
 python3 <skill-root>/scripts/autonomy_runtime.py transition \
@@ -63,7 +63,7 @@ python3 <skill-root>/scripts/autonomy_runtime.py transition \
 
 ## 3. 外部操作のidempotency
 
-read以外のIssue作成、comment、labelなどのstate-set、pushは、実行前に `prepare-operation` でoperation IDを確保する。comment・Issue・PR本文には返されたHTML markerをそのまま末尾へ含める。markerは画面表示されないが、再取得時に同じeffectを識別できる。
+read以外のIssue作成、comment、labelなどのstate-set、push、PR mergeは、実行前に `prepare-operation` でoperation IDを確保する。comment・Issue・PR本文には返されたHTML markerをそのまま末尾へ含める。markerは画面表示されないが、再取得時に同じeffectを識別できる。
 
 ```sh
 python3 <skill-root>/scripts/autonomy_runtime.py prepare-operation \
@@ -84,10 +84,10 @@ python3 <skill-root>/scripts/autonomy_runtime.py prepare-operation \
 | --- | --- |
 | readがsandbox隔離の可能性あり | 同一argv・cwdを正式なescalationでsandbox外へ1回再試行 |
 | その他のread | manifestの上限まで短いbackoffで再試行 |
-| create・comment・push | remote effectを先に照合し、absence確認後だけ1回再試行 |
+| create・comment・push・merge | remote effectを先に照合し、absence確認後だけ1回再試行 |
 | label等のstate-set | 現在stateを照合し、absence確認後だけ最大2回再試行 |
 
-認証変更、権限拡張、force、merge、破壊的操作をretryで代替しない。
+認証変更、権限拡張、force、admin bypass、auto-merge設定変更、branch削除、破壊的操作をretryで代替しない。
 
 ## 4. claim競合
 
@@ -108,6 +108,23 @@ checkoutがdirtyでmanifestに `worktree_root` があれば、Issue番号と短�
 
 探索で軽微なIssueを作成した場合は、投稿を再取得してから `adopt-created-issue` を実行する。`continue_same_cycle` がtrueで、`manual-check` 不要、budget内、claim winnerであれば、次回runを待たず通常の着手手順へ進む。重要変更、投稿禁止、budget超過、重複、権限不足では同一cycle実行しない。
 
-## 6. 出力と失敗
+## 6. 検証済みPR merge
+
+PRを統合する直前に、repoの有効なmerge方式とdefault方式、PRのstate、draft・fork状態、base・head branch、head OID、mergeability、merge state、review decision、全checkをreadで再取得する。check結果は成功またはskipだけを `pass` とし、pending・failure・取得不能を成功扱いしない。検証済みの作業HEADと同じ完全なSHAだけを次へ渡す。
+
+```sh
+python3 <skill-root>/scripts/autonomy_runtime.py merge-plan \
+  --repo-root <checkout> --pr 61 --state OPEN --base main \
+  --head-branch codex/issue-61 --expected-head-branch codex/issue-61 \
+  --head <verified-commit> --expected-head <verified-commit> \
+  --mergeable MERGEABLE --merge-state-status CLEAN --checks pass \
+  --review-decision APPROVED --method squash --allowed-method squash
+```
+
+helperはmanifestのrepo・base branch、head branch・OID一致、同一repo、非draft、review・check条件、有効なmerge方式を検証し、`gh pr merge --match-head-commit HEAD --<method> PR --repo OWNER/REPO` のargvだけを返す。このargvを変更せず実行し、`--admin`、`--auto`、`--disable-auto`、`--delete-branch`・`-d` を追加しない。rulesのprefix判定だけでは後続flagを完全に制限できないため、helper検証とskillのargv照合を省略しない。
+
+merge前にkind `merge` のoperationを作り、成功後はPR stateとhead OIDを再取得する。`MERGED`ならremote evidenceを記録して `merged` へ進む。merge queueへ投入され、まだopenなら `waiting_ci` にして次回runで同じHEADの完了を確認する。response不明時はPR・queue・基準branchを照合し、merge済みまたはqueuedならconfirmed、未実行が確認できればabsent、判断不能なら`reconcile_required`とする。HEADが変わったら旧operationを再送せず、新しい検証からやり直す。
+
+## 7. 出力と失敗
 
 helperは成功時にstdoutへ1行JSONを出し終了code 0、contract違反時にstderrへ1行JSONを出し終了code 2とする。JSONにtokenやcredentialを入れない。想定外の例外は成功扱いせず、stateと外部effectを照合してから再開する。

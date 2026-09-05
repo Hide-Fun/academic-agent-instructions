@@ -5,6 +5,7 @@
 
 ## Unreleased
 
+- `github-issue-collaboration` の一律なPR merge禁止を、同一repo、base・作業branch、検証済みHEAD、CI、review、repoで有効なmerge方式を再確認するguard付き自律mergeへ置き換えました。HEAD SHA固定のないmerge、admin bypass、auto-merge設定変更、branch削除、local `git merge`、mainへの直接pushは引き続き許可しません。
 - `github-issue-collaboration`の初回セットアップで、manifestの専用worktree rootをCodexの`workspace-write`追加rootへ安全に登録するhelperを追加しました。既存configは退避し、approval policyやauto-review設定を変更しません。
 
 ### Added

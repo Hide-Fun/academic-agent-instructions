@@ -34,17 +34,19 @@ BASE_TRANSITIONS = {
     "claimed": {"synced", "blocked", "reconcile_required"},
     "synced": {"working", "blocked"},
     "working": {"verified", "waiting_ci", "blocked", "reconcile_required"},
-    "waiting_ci": {"working", "verified", "blocked"},
-    "verified": {"committed", "reported", "blocked"},
+    "waiting_ci": {"working", "verified", "merging", "merged", "blocked"},
+    "verified": {"committed", "merging", "reported", "blocked"},
     "committed": {"pushed", "blocked", "reconcile_required"},
-    "pushed": {"reported", "blocked", "reconcile_required"},
+    "pushed": {"merging", "waiting_ci", "reported", "blocked", "reconcile_required"},
+    "merging": {"merged", "waiting_ci", "blocked", "reconcile_required"},
+    "merged": {"reported", "blocked"},
     "reported": {"awaiting_final_check", "complete", "blocked"},
     "awaiting_final_check": {"working", "complete", "blocked"},
     "blocked": set(),
     "reconcile_required": set(),
     "complete": set(),
 }
-OPERATION_KINDS = {"read", "state-set", "create", "comment", "push"}
+OPERATION_KINDS = {"read", "state-set", "create", "comment", "push", "merge"}
 OPERATION_RESULTS = {"confirmed", "absent", "uncertain"}
 SAFE_REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SAFE_HOST = re.compile(r"^[A-Za-z0-9.-]+$")
@@ -890,6 +892,7 @@ def command_retry_operation(args: argparse.Namespace) -> dict[str, Any]:
         "create": 2,
         "comment": 2,
         "push": 2,
+        "merge": 2,
     }[operation["kind"]]
     if operation["attempts"] >= retry_limit:
         raise ContractError("operation retry limit is exhausted")
@@ -943,7 +946,7 @@ def retry_decision(
             "reason": "idempotent_state_still_absent",
             "backoff_seconds": min(2 ** (attempt - 1), 4),
         }
-    if kind in {"create", "comment", "push"} and attempt < 2:
+    if kind in {"create", "comment", "push", "merge"} and attempt < 2:
         return {
             "action": "retry_after_absence",
             "reason": "marker_or_remote_ref_absent",
@@ -1095,6 +1098,67 @@ def slugify(value: str) -> str:
     if not slug:
         raise ContractError("slug must contain an ASCII letter or digit")
     return slug[:48].rstrip("-")
+
+
+def command_merge_plan(args: argparse.Namespace) -> dict[str, Any]:
+    repo = repository_root(args.repo_root)
+    _, manifest = load_manifest(repo, args.manifest)
+    if args.pr < 1:
+        raise ContractError("pull request number must be positive")
+    base = safe_git_name(args.base, "pull request base branch")
+    if base != manifest["base_branch"]:
+        raise ContractError("pull request base branch does not match manifest")
+    head_branch = safe_git_name(args.head_branch, "pull request head branch")
+    expected_head_branch = safe_git_name(
+        args.expected_head_branch, "expected head branch"
+    )
+    if head_branch != expected_head_branch:
+        raise ContractError("pull request head branch does not match working branch")
+    validate_head(args.head)
+    validate_head(args.expected_head)
+    if args.head != args.expected_head:
+        raise ContractError("pull request head commit changed after verification")
+    if args.state != "OPEN":
+        raise ContractError("pull request is not open")
+    if args.is_draft:
+        raise ContractError("draft pull request cannot be merged")
+    if args.cross_repository:
+        raise ContractError("cross-repository pull request is outside the cycle")
+    if args.mergeable != "MERGEABLE":
+        raise ContractError("pull request is not currently mergeable")
+    if args.merge_state_status not in {"CLEAN", "UNSTABLE", "HAS_HOOKS", "BLOCKED"}:
+        raise ContractError("pull request merge state is not safe to submit")
+    if args.checks != "pass":
+        raise ContractError("pull request checks are not all successful or skipped")
+    if args.review_decision not in {"NONE", "APPROVED"}:
+        raise ContractError("pull request review requirements are not satisfied")
+    allowed_methods = set(args.allowed_method)
+    if args.method not in allowed_methods:
+        raise ContractError("selected merge method is not enabled by the repository")
+    method_flag = f"--{args.method}"
+    operation_target = f"pr:{args.pr}:merge:{args.head}"
+    return {
+        "ok": True,
+        "action": "merge_or_enqueue",
+        "operation": {"kind": "merge", "target": operation_target},
+        "argv": [
+            "gh",
+            "pr",
+            "merge",
+            "--match-head-commit",
+            args.head,
+            method_flag,
+            str(args.pr),
+            "--repo",
+            manifest["repository"],
+        ],
+        "postcondition": {
+            "repository": manifest["repository"],
+            "pr": args.pr,
+            "expected_head": args.head,
+            "accepted_states": ["MERGED", "QUEUED"],
+        },
+    }
 
 
 def command_worktree_plan(args: argparse.Namespace) -> dict[str, Any]:
@@ -1250,6 +1314,42 @@ def build_parser() -> argparse.ArgumentParser:
     next_item.add_argument("--head", required=True)
     next_item.add_argument("--note")
     next_item.set_defaults(handler=command_next_item)
+
+    merge_plan = subparsers.add_parser("merge-plan")
+    add_common(merge_plan)
+    merge_plan.add_argument("--pr", type=int, required=True)
+    merge_plan.add_argument(
+        "--state", choices=["OPEN", "CLOSED", "MERGED"], required=True
+    )
+    merge_plan.add_argument("--base", required=True)
+    merge_plan.add_argument("--head-branch", required=True)
+    merge_plan.add_argument("--expected-head-branch", required=True)
+    merge_plan.add_argument("--head", required=True)
+    merge_plan.add_argument("--expected-head", required=True)
+    merge_plan.add_argument("--is-draft", action="store_true")
+    merge_plan.add_argument("--cross-repository", action="store_true")
+    merge_plan.add_argument(
+        "--mergeable", choices=["MERGEABLE", "CONFLICTING", "UNKNOWN"], required=True
+    )
+    merge_plan.add_argument("--merge-state-status", required=True)
+    merge_plan.add_argument(
+        "--checks", choices=["pass", "pending", "fail"], required=True
+    )
+    merge_plan.add_argument(
+        "--review-decision",
+        choices=["NONE", "APPROVED", "CHANGES_REQUESTED", "REVIEW_REQUIRED"],
+        required=True,
+    )
+    merge_plan.add_argument(
+        "--method", choices=["merge", "squash", "rebase"], required=True
+    )
+    merge_plan.add_argument(
+        "--allowed-method",
+        choices=["merge", "squash", "rebase"],
+        action="append",
+        required=True,
+    )
+    merge_plan.set_defaults(handler=command_merge_plan)
 
     worktree = subparsers.add_parser("worktree-plan")
     add_common(worktree)

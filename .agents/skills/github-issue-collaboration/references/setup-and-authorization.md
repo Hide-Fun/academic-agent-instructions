@@ -2,7 +2,7 @@
 
 対象repoでこのskillを初めて自律実行する前、またはGitHub host、owner/repo、認証主体、checkout/worktree、project-local rulesの前提が変わったときに読む。ここで扱う初回セットアップは、セットアップ後の通常サイクルとは別である。
 
-通常サイクルの依頼は、確認済みrulesと上位制約の範囲にあるIssue・label・PR操作、pull、branch/worktree、作業、検証、commit、同じrepoの作業branchへの通常push、結果報告を含む。初回セットアップ完了後は操作ごとの承認を取り直さない。一方、GitHub認証、project trust、rules、ignore、公開範囲、merge、force、履歴改変を通常サイクルの依頼から推定して変更しない。
+通常サイクルの依頼は、確認済みrulesと上位制約の範囲にあるIssue・label・PR操作、pull、branch/worktree、作業、検証、commit、同じrepoの作業branchへの通常push、検証済みHEADを固定した同一repoのPR merge、結果報告を含む。初回セットアップ完了後は操作ごとの承認を取り直さない。一方、GitHub認証、project trust、rules、ignore、公開範囲、force、履歴改変、admin bypassやauto-merge設定を通常サイクルの依頼から推定して変更しない。
 
 ## 1. 変更前の確認
 
@@ -30,7 +30,7 @@ sandbox外の再試行後も未認証なら秘密情報を受け取らない。�
 認証・対象repo・remote・作業場所を確認でき、rulesの配置・更新や専用一時pathのignore追加などセットアップ変更が必要な場合は、変更前に次を一つのセットアップ案としてユーザーへ示し、一度だけ明示承認を得る。
 
 - 対象GitHub host、owner/repo、checkout/worktree、同期元remote・branch、push先。
-- `.codex/rules/github-issue-collaboration.rules` へ配置するrules templateと、許可・禁止するcommand prefix。
+- `.codex/rules/github-issue-collaboration.rules` へ配置するrules templateと、検証済みHEAD固定のPR mergeを含む許可・禁止command prefix。
 - `.github/github-issue-collaboration.json` に固定する対象repo、remote、base branch、push remote、rules hash、runtime・worktree root、1 cycleの件数・時間budget、探索で作成した軽微なIssueを同一cycleで実行するか。
 - `gh auth status` と `gh repo view` のsandbox外再試行は同じ読取りcommandに限定し、rulesまたは保存済みprefixの範囲なら再承認せず、未承認なら正式な承認を一度だけ提示すること。
 - worktree相対の `tmp/github-issue-collaboration/` を一時領域として使い、必要なら `/tmp/github-issue-collaboration/` を `.gitignore` へ追加すること。
@@ -74,14 +74,14 @@ Codexのrulesは実験的機能である。`.rules` はStarlarkで記述し、`p
 | GitHub認証・repo | `gh auth status`、`gh repo view` の読み取り |
 | Issue | list、view、create、comment、edit、ユーザーの有効な `pass_check` に従うclose |
 | label | list、create、edit。deleteは不可 |
-| PR | list、view、create、edit、comment、status、checks、diff。mergeは不可 |
+| PR | list、view、create、edit、comment、status、checks、diff。mergeはruntimeが検証した同一repo・HEAD固定commandだけ |
 | API | 引数順を固定した明示的な `gh api --method GET` または `gh api -X GET` のみ。generic write APIは不可 |
 | Git読み取り | status、diff、log、show、rev-parse、branch/remote確認、merge-base、ls-files、check-ignore、ls-remote |
 | Git lifecycle | 固定optionのfast-forward pull、新規work branch、worktree list/add、明示pathのadd、`git commit -F`、`git push --porcelain` による通常push |
 
-merge、label delete、明示的なAPI write、reset、restore、clean、rebase、merge、cherry-pick、tag、branch/worktree削除、commit amend、force・mirror・delete pushはrulesで禁止する。rulesに列挙されていないcommandは、別のactive config layerやsandbox policyの判断に従う。このtemplateは完全なcapability sandboxではない。
+PR mergeのうち `--admin`、`--auto`、`--disable-auto`、`--delete-branch`・`-d`、およびHEAD固定のない形式は許可しない。label delete、明示的なAPI write、`git reset`、restore、clean、rebase、merge、cherry-pick、tag、branch/worktree削除、commit amend、force・mirror・delete pushはrulesで禁止する。rulesに列挙されていないcommandは、別のactive config layerやsandbox policyの判断に従う。このtemplateは完全なcapability sandboxではない。
 
-特に `prefix_rule(["gh", "issue", ...])` は後続の `--repo` 値を固定せず、`prefix_rule(["git", "push", "--porcelain"])` は後続flagやrefspecの意味を解釈しない。したがってskillは、すべてのGitHub操作で `--repo OWNER/REPO` を明示して直前にremoteと照合し、Git操作ではcwd、toplevel、remote URL、branch、push refspecを照合する。`--force`、`-f`、`--force-with-lease`、`--mirror`、`--delete`、先頭 `+` のrefspecをどの位置にも含めない。外部由来文字列を追加flagとして連結しない。
+特に `prefix_rule(["gh", "issue", ...])` は後続の `--repo` 値を固定せず、`prefix_rule(["gh", "pr", "merge", "--match-head-commit"])` は後続flagの全体を解釈せず、`prefix_rule(["git", "push", "--porcelain"])` は後続flagやrefspecの意味を解釈しない。したがってskillは、すべてのGitHub操作で `--repo OWNER/REPO` を明示して直前にremoteと照合し、PR mergeではruntimeが返すargvと完全一致させ、Git操作ではcwd、toplevel、remote URL、branch、push refspecを照合する。`--force`、`-f`、`--force-with-lease`、`--mirror`、`--delete`、先頭 `+` のrefspecをどの位置にも含めない。外部由来文字列を追加flagとして連結しない。
 
 配置後は、利用しているCodex CLIでrule fileとinline testsを構文検査する。
 
@@ -130,7 +130,7 @@ commit前、push前、cleanup後にGit status、untracked、staged paths、ignor
 1. 認証・repo・remoteを読み取りで確定し、上記のセットアップ案にclean worktree/setup branchの作成を含めて一度だけ承認を得る。
 2. 承認後、確認したremoteをfetchし、その最新の基準branchから専用のclean worktreeとsetup branchを作る。worktree destinationとbranch名を明示し、既存pathやbranchを上書きしない。
 3. clean worktree内だけでrulesと必要な `.gitignore` を配置・検証する。setupをcommitする場合は、この二つのpathだけをstageし、既存差分や一時内容を含めない。
-4. setup branchのpushが承認範囲に含まれる場合だけ、同じrepoへ通常pushする。main等へ直接push、merge、forceを行わない。
+4. setup branchのpushが承認範囲に含まれる場合だけ、同じrepoへ通常pushする。このセットアップrunではmain等へ直接pushせず、PR mergeやlocal `git merge`、forceも行わない。
 5. 元のdirty checkoutは変更せず、実際に作業するclean worktreeを次回runのprojectとして使う。再起動後、そのworktree内の専用一時pathを使う。
 
 clean checkoutでも、repo規約が作業branchを求めるならsetup branchを先に作る。setupは通常サイクル前の設定変更なので、同じrunでIssueを取得・着手しない。setup commit後にremoteが進んで次回のfast-forward pullが成立しなければ、rebaseやforceで解決せず停止する。
@@ -148,7 +148,7 @@ clean checkoutでも、repo規約が作業branchを求めるならsetup branch�
 - `cycle-list --active-only` で再開対象を一意に決められるか、未完了cycleがない。
 - checkoutがcleanで、確認した同期元へのfast-forward pullを実行できる。
 
-通常サイクルでは `manual-check`、`need_final_check`、ユーザーの `pass_check` を維持する。main等への直接push・merge、generic write API、認証・rules・trust・ignore変更、force・履歴改変、破壊操作は含まれない。必要なcommandがtemplateの範囲外なら、rulesをその場で広げず、具体的な不足と残作業を報告して停止する。
+通常サイクルでは `manual-check`、`need_final_check`、ユーザーの `pass_check` を維持する。main等への直接push、local `git merge`、generic write API、認証・rules・trust・ignore変更、force・履歴改変、admin bypass、auto-merge設定変更、破壊操作は含まれない。PR mergeはruntimeが検証した同一repo・HEAD固定commandだけを含む。必要なcommandがtemplateの範囲外なら、rulesをその場で広げず、具体的な不足と残作業を報告して停止する。
 
 ## 公式仕様
 

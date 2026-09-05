@@ -96,6 +96,24 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
     def test_active_rule_matches_distributed_template(self):
         self.assertEqual(RULE_TEMPLATE.read_bytes(), ACTIVE_RULE.read_bytes())
 
+    def test_pr_merge_requires_runtime_verified_head_command(self):
+        rules_text = RULE_TEMPLATE.read_text(encoding="utf-8")
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
+
+        self.assertIn(
+            'pattern = ["gh", "pr", "merge", "--match-head-commit"]',
+            rules_text,
+        )
+        self.assertNotIn(
+            'pattern = ["gh", "pr", "merge"],\n    decision = "forbidden"',
+            rules_text,
+        )
+        self.assertIn("`merge-plan`", skill_text)
+        self.assertIn("--match-head-commit HEAD", skill_text)
+        self.assertIn("`--admin`", skill_text)
+        self.assertIn("## 6. 検証済みPR merge", reference_text)
+
     def test_auth_retry_is_single_read_only_escalation(self):
         skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
         setup_text = (
