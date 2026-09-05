@@ -67,9 +67,14 @@ def main() -> None:
         "workflow_revision": workflow.get("workflow_revision"),
         "execution_workspace": {
             "root": str(root),
+            "temporary_artifacts": ".collective/artifacts/temporary/",
+            "accepted_artifacts": ".collective/artifacts/accepted/",
             "instruction": (
                 "Use this selected workspace as cwd and as --root for collective helpers. "
                 "Check planned output paths against the active run's filesystem boundary before writing. "
+                "Keep runtime state, audit notes, and deliverables inside this workspace. "
+                "Do not create a separate workspace in OS temporary directories, home, the skill installation, "
+                "or another checkout. If this operator cannot write here, return its findings to Root. "
                 "This path is context, not a permission grant; do not fall back to the source checkout."
             ),
         },

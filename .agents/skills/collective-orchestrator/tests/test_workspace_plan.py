@@ -25,6 +25,10 @@ def load_planner():
 
 
 def run_plan(*args: str, check: bool = True) -> tuple[subprocess.CompletedProcess[str], dict]:
+    # Each existing fixture is itself the task project. Mismatch tests supply
+    # a distinct explicit anchor; the production CLI never defaults this value.
+    if "--project-root" not in args:
+        args = (*args, "--project-root", args[args.index("--root") + 1])
     result = subprocess.run(
         [sys.executable, str(SCRIPT), *args],
         check=False,
@@ -74,6 +78,10 @@ class WorkspacePlanTests(unittest.TestCase):
             self.assertEqual(plan["action"], "use_worktree")
             self.assertEqual(plan["reason"], "create_dedicated_worktree")
             self.assertFalse(plan["source_dirty"])
+            self.assertEqual(plan["argv"][:3], ["git", "worktree", "add"])
+            self.assertNotIn("-C", plan["argv"])
+            self.assertEqual(plan["cwd"], str(repo))
+            self.assertEqual(plan["project_root"], str(repo))
             self.assertEqual(plan["argv"][-1], subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip())
             self.assertIn(str(Path(plan["workspace"]) / ".collective"), plan["required_paths"])
             self.assertIn(str(Path(plan["workspace"]) / ".gitignore"), plan["required_paths"])
@@ -134,7 +142,7 @@ class WorkspacePlanTests(unittest.TestCase):
         with temporary:
             worktrees = repo.parent / "worktrees"
             _, create_plan = run_plan(*self.git_args(repo, worktrees, "--worktree-root", str(worktrees), "--branch", "codex/reuse"))
-            subprocess.run(create_plan["argv"], check=True, capture_output=True, text=True)
+            subprocess.run(create_plan["argv"], cwd=create_plan["cwd"], check=True, capture_output=True, text=True)
 
             _, reuse_plan = run_plan(*self.git_args(repo, worktrees, "--worktree-root", str(worktrees), "--branch", "codex/reuse"))
 
@@ -240,7 +248,7 @@ class WorkspacePlanTests(unittest.TestCase):
             worktrees = repo.parent / "worktrees"
             _, proposed = run_plan(*self.git_args(repo, worktrees, "--worktree-root", str(worktrees), "--branch", "codex/replaced"))
             destination = Path(proposed["workspace"])
-            subprocess.run(proposed["argv"], check=True, capture_output=True, text=True)
+            subprocess.run(proposed["argv"], cwd=proposed["cwd"], check=True, capture_output=True, text=True)
             shutil.rmtree(destination)
             destination.mkdir()
             subprocess.run(["git", "init", "-qb", "codex/replaced", str(destination)], check=True)
@@ -260,7 +268,7 @@ class WorkspacePlanTests(unittest.TestCase):
         with temporary:
             worktrees = repo.parent / "worktrees"
             _, proposed = run_plan(*self.git_args(repo, worktrees, "--worktree-root", str(worktrees), "--branch", "codex/missing"))
-            subprocess.run(proposed["argv"], check=True, capture_output=True, text=True)
+            subprocess.run(proposed["argv"], cwd=proposed["cwd"], check=True, capture_output=True, text=True)
             shutil.rmtree(Path(proposed["workspace"]))
 
             result, plan = run_plan(*self.git_args(repo, worktrees, "--worktree-root", str(worktrees), "--branch", "codex/missing"), check=False)
@@ -277,6 +285,46 @@ class WorkspacePlanTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 3)
         self.assertEqual(plan["reason"], "no_declared_writable_root")
+
+    def test_writable_external_temporary_directory_is_not_the_task_project(self) -> None:
+        temporary, repo = self.make_repo()
+        with temporary:
+            outside = repo.parent / "temporary-audit"
+            outside.mkdir()
+            result, plan = run_plan(
+                "--root", str(outside), "--project-root", str(repo),
+                "--write-path", "report.md", "--writable-root", str(repo.parent),
+                check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("outside the declared project", plan["error"])
+            self.assertEqual(list(outside.iterdir()), [])
+            self.assertFalse((repo / ".collective").exists())
+
+    def test_registered_worktree_can_use_original_project_anchor(self) -> None:
+        temporary, repo = self.make_repo()
+        with temporary:
+            worktrees = repo.parent / "worktrees"
+            _, creation = run_plan(*self.git_args(repo, worktrees, "--worktree-root", str(worktrees)))
+            subprocess.run(creation["argv"], cwd=creation["cwd"], check=True, capture_output=True)
+            _, plan = run_plan(
+                "--root", creation["workspace"], "--project-root", str(repo),
+                "--write-path", "report.md", "--writable-root", str(worktrees),
+            )
+            self.assertEqual(plan["action"], "use_current")
+            self.assertEqual(plan["project_root"], str(repo))
+            self.assertEqual(plan["workspace"], creation["workspace"])
+            self.assertNotIn("argv", plan)
+
+    def test_project_anchor_must_be_explicit(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--root", temporary, "--writable-root", temporary],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("--project-root", result.stderr)
+            self.assertEqual(list(Path(temporary).iterdir()), [])
 
 
 if __name__ == "__main__":

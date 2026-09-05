@@ -32,6 +32,7 @@
 
 ### Fixed
 
+- `collective-orchestrator`の作業rootを明示した対象projectまたは登録済みworktreeへ限定し、OS一時領域に調査記録・成果物を分離する運用を修正しました。worktree作成計画は`git worktree add`と実行ツールの`cwd`を分け、保存済み承認prefixと異なる`git -C`形式を生成しません。
 - `collective-orchestrator`で、状態初期化や編集より先に現在のsandbox境界から作業場所を計画し、承認済みの専用worktreeへ移る手順を追加しました。書込み試行による権限確認を避け、各operatorへ実際の作業rootを渡します。
 - `github-issue-collaboration`がIssue eventを読む`gh api`で既定GETを省略し、`pass_check`の付与者・時刻確認時に承認を発生させる問題を修正しました。generic APIのreadは既存rulesに一致する`gh api --method GET`の引数順へ固定します。
 - `github-issue-collaboration`がcleanなsource checkoutをそのまま使い、sandboxで保護された`.agents/skills/`などの作成・編集時に承認を発生させる問題を修正しました。変更または解析出力を伴うcycleは、cycle作成前に登録済みの書込み可能なIssue専用worktreeへ移ります。

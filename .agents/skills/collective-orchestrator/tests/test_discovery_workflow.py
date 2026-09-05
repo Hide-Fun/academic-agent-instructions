@@ -647,6 +647,8 @@ class DiscoveryWorkflowTests(unittest.TestCase):
             self.assertEqual(default_contract["baseline_sha256"], sha256_value(workflow["baseline"]))
             self.assertEqual(default_contract["baseline"], workflow["baseline"])
             self.assertEqual(default_contract["execution_workspace"]["root"], str(root.resolve()))
+            self.assertEqual(default_contract["execution_workspace"]["temporary_artifacts"], ".collective/artifacts/temporary/")
+            self.assertEqual(default_contract["execution_workspace"]["accepted_artifacts"], ".collective/artifacts/accepted/")
             self.assertEqual(default_contract["shared_signals"], [])
             self.assertEqual(default_contract["context_exposure"]["signal_ids"], [])
             self.assertEqual([item["id"] for item in selected_contract["shared_signals"]], ["S002"])

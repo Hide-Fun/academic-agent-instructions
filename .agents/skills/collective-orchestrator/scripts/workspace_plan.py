@@ -227,7 +227,7 @@ def _destination(worktree_root: Path, branch: str) -> Path:
 
 
 def _registered_destination_problem(
-    source: Path, destination: Path, item: Worktree, branch: str
+    source: Path, destination: Path, item: Worktree, branch: str | None
 ) -> str | None:
     if not destination.is_dir():
         return "registered_worktree_destination_missing"
@@ -256,7 +256,8 @@ def _registered_destination_problem(
     current_ref = _run_git(
         destination, "rev-parse", "--symbolic-full-name", "HEAD"
     ).strip()
-    if current_ref != f"refs/heads/{branch}":
+    expected_ref = f"refs/heads/{branch}" if branch else "HEAD"
+    if current_ref != expected_ref:
         return "registered_worktree_current_branch_mismatch"
     current_head = _run_git(destination, "rev-parse", "HEAD").strip().lower()
     if current_head != item.head:
@@ -277,7 +278,7 @@ def _setup(reason: str, source: Path, relative_paths: Sequence[Path], **extra: o
     return result
 
 
-def plan_workspace(
+def _plan_workspace(
     root: str | Path,
     write_paths: Sequence[str],
     writable_roots: Sequence[str],
@@ -438,10 +439,9 @@ def plan_workspace(
         "head": head,
         "source_dirty": dirty,
         "git": True,
+        "cwd": str(source),
         "argv": [
             "git",
-            "-C",
-            str(source),
             "worktree",
             "add",
             "-b",
@@ -452,9 +452,44 @@ def plan_workspace(
     }
 
 
+def plan_workspace(
+    root: str | Path,
+    write_paths: Sequence[str],
+    writable_roots: Sequence[str],
+    read_only_roots: Sequence[str] = (),
+    worktree_root: str | Path | None = None,
+    branch: str | None = None,
+    *,
+    project_root: str | Path,
+) -> dict:
+    """Anchor location selection to the user's project, not any writable folder."""
+    project = _root_canonical(project_root)
+    requested = _root_canonical(root)
+    if not project.is_dir():
+        raise ContractError(f"project root is not an existing directory: {project}")
+    if requested != project:
+        project_top = _run_git(project, "rev-parse", "--show-toplevel", allow_not_repo=True)
+        if project_top is None or _root_canonical(project_top.strip()) != project:
+            raise ContractError("root must match the declared project root or its registered worktree")
+        worktrees = _parse_worktrees(_run_git(project, "worktree", "list", "--porcelain", "-z"))
+        matching = [item for item in worktrees if item.path == requested]
+        if len(matching) != 1:
+            raise ContractError("root is outside the declared project and its registered worktrees")
+        item = matching[0]
+        problem = _registered_destination_problem(project, requested, item, item.branch)
+        if problem:
+            raise ContractError(f"project worktree mismatch: {problem}")
+    result = _plan_workspace(
+        requested, write_paths, writable_roots, read_only_roots, worktree_root, branch
+    )
+    result["project_root"] = str(project)
+    return result
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True)
+    parser.add_argument("--project-root", required=True, help="Actual task project from user/runtime context; never infer from skill location")
     parser.add_argument("--write-path", action="append", default=[])
     parser.add_argument("--writable-root", action="append", default=[])
     parser.add_argument("--read-only-root", action="append", default=[])
@@ -473,6 +508,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.read_only_root,
             args.worktree_root,
             args.branch,
+            project_root=args.project_root,
         )
     except ContractError as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, sort_keys=True), file=sys.stderr)
