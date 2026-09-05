@@ -11,10 +11,10 @@ Render the δ variant without changing the scientific preprocessing.
 
 1. Confirm that R has `ggplot2` and `ggbothbar` available.
 2. Read [references/input-contract.md](references/input-contract.md) when mapping user data into the required roles or diagnosing validation failures.
-3. Keep all isotope calculations, group construction, and aggregation outside this Skill. Ask for prepared inputs if any required role is missing.
+3. Keep all isotope calculations, group construction, and aggregation outside this Skill. Ask for prepared inputs if any required role is missing. If the isotope quantity, reference rule, uncertainty, or panel comparison is not yet fixed, use `$isotope-figure-workflow` first instead of coercing the input into this Skill's list contract.
 4. Copy `scripts/isotope_plot_delta.R` into the target project's reproducible analysis scripts before using it for a deliverable. Do not overwrite a differing existing file; choose a new descriptive filename instead.
 5. Source the copied script and call `isotope_plot_delta(data)`, where `data` contains one project's named data frames as defined by the input contract.
-6. Save the returned ggplot object using the target project's explicit format and dimensions. Do not invent output dimensions when the user or project does not specify them.
+6. Hand the returned ggplot object to `$save-publication-figure`, using the target project's explicit format and dimensions. Do not invent output dimensions when the user or project does not specify them.
 7. Inspect the rendered figure and verify the checklist below.
 
 ```r
@@ -22,7 +22,7 @@ source("scripts/isotope_plot_delta.R")
 delta_plot <- isotope_plot_delta(delta_data)
 ```
 
-Saving is deliberately separate from this function. Use the requested path, device, and dimensions.
+Saving is deliberately separate from this function and follows the selected export Skill and project contract.
 
 ## Required checks
 
