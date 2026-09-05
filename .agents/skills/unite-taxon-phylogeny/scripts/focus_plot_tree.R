@@ -34,13 +34,109 @@ value_or <- function(x, default) {
   if (is.null(x) || identical(x, "")) default else x
 }
 
+as_positive_number <- function(x, name) {
+  value <- suppressWarnings(as.numeric(x))
+  if (length(value) != 1 || is.na(value) || !is.finite(value) || value <= 0) {
+    stop("--", name, " must be a positive finite number.", call. = FALSE)
+  }
+  value
+}
+
+as_formats <- function(x) {
+  formats <- unlist(strsplit(tolower(as.character(x)), "[,[:space:]]+"))
+  formats <- sub("^\\.", "", formats[nzchar(formats)])
+  if (!length(formats)) {
+    stop("--formats must contain at least one format.", call. = FALSE)
+  }
+  invalid <- setdiff(formats, c("pdf", "svg", "png"))
+  if (length(invalid)) {
+    stop(
+      "--formats contains unsupported format(s): ",
+      paste(invalid, collapse = ", "),
+      call. = FALSE
+    )
+  }
+  unique(formats)
+}
+
+save_device_for_format <- function(format) {
+  switch(
+    format,
+    pdf = grDevices::cairo_pdf,
+    svg = svglite::svglite,
+    png = grDevices::png,
+    stop(
+      "No explicit graphics device is configured for: ",
+      format,
+      call. = FALSE
+    )
+  )
+}
+
+project_figure_helper <- function() {
+  candidate <- file.path(getwd(), "scripts", "figure-output.R")
+  if (!file.exists(candidate)) {
+    return(NULL)
+  }
+  normalizePath(candidate, mustWork = TRUE)
+}
+
+load_project_save_function <- function(path) {
+  helper_env <- new.env(parent = globalenv())
+  sys.source(path, envir = helper_env)
+  save_function <- helper_env$save_paper_figure
+  if (!is.function(save_function)) {
+    stop(
+      "Project figure helper must define save_paper_figure(): ",
+      path,
+      call. = FALSE
+    )
+  }
+  save_function
+}
+
+save_plot_outputs <- function(plot, stem, formats, width, height, dpi) {
+  paths <- stats::setNames(paste0(stem, ".", formats), formats)
+  helper_path <- project_figure_helper()
+  remaining_formats <- formats
+  backend <- "explicit-device-fallback"
+
+  if (!is.null(helper_path) && all(c("pdf", "svg") %in% formats)) {
+    save_paper_figure <- load_project_save_function(helper_path)
+    save_paper_figure(
+      plot = plot,
+      stem = stem,
+      width_mm = width * 25.4,
+      height_mm = height * 25.4
+    )
+    remaining_formats <- setdiff(formats, c("pdf", "svg"))
+    backend <- "project-helper"
+  }
+
+  for (format in remaining_formats) {
+    ggsave(
+      filename = paths[[format]],
+      plot = plot,
+      width = width,
+      height = height,
+      units = "in",
+      dpi = dpi,
+      limitsize = FALSE,
+      device = save_device_for_format(format),
+      bg = "white"
+    )
+  }
+
+  list(paths = paths, backend = backend, helper = helper_path)
+}
+
 nice_scale_width <- function(x) {
   if (!is.finite(x) || x <= 0) {
     stop("x must be a positive finite number.", call. = FALSE)
   }
 
   exponent <- floor(log10(x))
-  fraction <- x / (10 ^ exponent)
+  fraction <- x / (10^exponent)
 
   nice_fraction <- if (fraction <= 1) {
     1
@@ -52,7 +148,7 @@ nice_scale_width <- function(x) {
     10
   }
 
-  nice_fraction * (10 ^ exponent)
+  nice_fraction * (10^exponent)
 }
 
 tree_total_width <- function(tree) {
@@ -174,7 +270,7 @@ if (isTRUE(args[["help"]])) {
     paste(
       c(
         "Usage:",
-        "  Rscript focus_plot_tree.R --treefile PATH --out-prefix PREFIX [--metadata PATH] [--query-ids PATH] [--outgroup-ids PATH] [--focus-mode all|nearest] [--neighbors-per-query 15] [--width 11] [--height 8.5] [--font-family sans] [--treescale-ratio 0.1]"
+        "  Rscript focus_plot_tree.R --treefile PATH --out-prefix PREFIX [--metadata PATH] [--query-ids PATH] [--outgroup-ids PATH] [--focus-mode all|nearest] [--neighbors-per-query 15] [--formats pdf,svg] [--width 11] [--height 8.5] [--dpi 300] [--font-family sans] [--treescale-ratio 0.1]"
       ),
       collapse = "\n"
     ),
@@ -184,20 +280,31 @@ if (isTRUE(args[["help"]])) {
   quit(save = "no", status = 0)
 }
 
-treefile <- value_or(args[["treefile"]], stop("Missing --treefile", call. = FALSE))
-out_prefix <- value_or(args[["out-prefix"]], stop("Missing --out-prefix", call. = FALSE))
+treefile <- value_or(
+  args[["treefile"]],
+  stop("Missing --treefile", call. = FALSE)
+)
+out_prefix <- value_or(
+  args[["out-prefix"]],
+  stop("Missing --out-prefix", call. = FALSE)
+)
 metadata_path <- value_or(args[["metadata"]], NULL)
 query_ids_path <- value_or(args[["query-ids"]], NULL)
 outgroup_ids_path <- value_or(args[["outgroup-ids"]], NULL)
 focus_mode <- value_or(args[["focus-mode"]], "all")
 neighbors_per_query <- as.integer(value_or(args[["neighbors-per-query"]], "15"))
-plot_width <- as.numeric(value_or(args[["width"]], "11"))
-plot_height <- as.numeric(value_or(args[["height"]], "8.5"))
+formats <- as_formats(value_or(args[["formats"]], "pdf,svg"))
+plot_width <- as_positive_number(value_or(args[["width"]], "11"), "width")
+plot_height <- as_positive_number(value_or(args[["height"]], "8.5"), "height")
+dpi <- as_positive_number(value_or(args[["dpi"]], "300"), "dpi")
 font_family <- value_or(args[["font-family"]], "sans")
 treescale_ratio <- as.numeric(value_or(args[["treescale-ratio"]], "0.1"))
 
 if (!focus_mode %in% c("all", "nearest")) {
   stop("focus-mode must be one of: all, nearest", call. = FALSE)
+}
+if ("svg" %in% formats && !requireNamespace("svglite", quietly = TRUE)) {
+  stop("Required R package is not installed: svglite", call. = FALSE)
 }
 
 tree <- read.tree(treefile)
@@ -209,13 +316,22 @@ query_ids <- read_query_ids(query_ids_path, metadata)
 outgroup_ids <- read_outgroup_ids(outgroup_ids_path, metadata)
 
 if (length(query_ids) == 0) {
-  stop("No query IDs were provided. Supply --query-ids or metadata$is_query.", call. = FALSE)
+  stop(
+    "No query IDs were provided. Supply --query-ids or metadata$is_query.",
+    call. = FALSE
+  )
 }
 if (length(outgroup_ids) != 2) {
-  stop("Exactly 2 outgroup IDs are required. Supply --outgroup-ids or metadata source/is_outgroup.", call. = FALSE)
+  stop(
+    "Exactly 2 outgroup IDs are required. Supply --outgroup-ids or metadata source/is_outgroup.",
+    call. = FALSE
+  )
 }
 if (!all(outgroup_ids %in% tree$tip.label)) {
-  stop("At least one outgroup ID is absent from the tree tip labels.", call. = FALSE)
+  stop(
+    "At least one outgroup ID is absent from the tree tip labels.",
+    call. = FALSE
+  )
 }
 if (any(outgroup_ids %in% query_ids)) {
   stop("Outgroup IDs must not overlap with query IDs.", call. = FALSE)
@@ -279,7 +395,17 @@ plot_metadata <- metadata %>%
   filter(tip_id %in% tree_plot$tip.label) %>%
   mutate(
     source = case_when(
-      source %in% c("query", "outgroup", "user_literature", "verified_mode", "unite", "genbank", "other") ~ source,
+      source %in%
+        c(
+          "query",
+          "outgroup",
+          "user_literature",
+          "verified_mode",
+          "unite",
+          "genbank",
+          "other"
+        ) ~
+        source,
       TRUE ~ "other"
     ),
     point_group = case_when(
@@ -306,10 +432,11 @@ treescale_offset <- treescale_width * 0.25
 support_nudge_x <- tree_total_width(tree_plot) * 0.01
 
 base_tree <- ggtree(tree_plot) +
-  scale_x_continuous(expand = expansion(mult = c(0.08, 0.55)))
+  scale_x_continuous(expand = expansion(mult = c(0.15, 0.55)))
 
 if (requireNamespace("ggbipartite", quietly = TRUE)) {
-  tree_plot_obj <- base_tree %<+% plot_metadata +
+  tree_plot_obj <- base_tree %<+%
+    plot_metadata +
     ggbipartite::geom_tipmarquee(
       aes(label = display_label, color = source),
       align = TRUE,
@@ -320,7 +447,8 @@ if (requireNamespace("ggbipartite", quietly = TRUE)) {
       family = font_family
     )
 } else {
-  tree_plot_obj <- base_tree %<+% plot_metadata +
+  tree_plot_obj <- base_tree %<+%
+    plot_metadata +
     geom_tiplab(
       aes(label = display_label, color = source),
       align = TRUE,
@@ -401,12 +529,17 @@ tree_plot_obj <- tree_plot_obj +
 
 out_prefix_path <- normalizePath(dirname(out_prefix), mustWork = FALSE)
 dir.create(out_prefix_path, recursive = TRUE, showWarnings = FALSE)
-pdf_path <- paste0(out_prefix, ".", focus_mode, ".pdf")
-png_path <- paste0(out_prefix, ".", focus_mode, ".png")
+plot_stem <- paste0(out_prefix, ".", focus_mode)
 tips_path <- paste0(out_prefix, ".", focus_mode, ".tips.tsv")
 
-ggsave(pdf_path, tree_plot_obj, width = plot_width, height = plot_height, units = "in")
-ggsave(png_path, tree_plot_obj, width = plot_width, height = plot_height, units = "in", dpi = 300)
+save_result <- save_plot_outputs(
+  plot = tree_plot_obj,
+  stem = plot_stem,
+  formats = formats,
+  width = plot_width,
+  height = plot_height,
+  dpi = dpi
+)
 write_tsv(
   plot_metadata %>%
     transmute(tip_id, display_label, source),
@@ -417,11 +550,18 @@ cat(
   paste(
     c(
       paste0("treefile\t", treefile),
-      paste0("plot_pdf\t", pdf_path),
-      paste0("plot_png\t", png_path),
+      paste0("plot_", names(save_result$paths), "\t", save_result$paths),
       paste0("tips_tsv\t", tips_path),
+      paste0("save_backend\t", save_result$backend),
+      paste0(
+        "figure_helper\t",
+        if (is.null(save_result$helper)) "none" else save_result$helper
+      ),
       paste0("kept_tip_count\t", length(tree_plot$tip.label)),
-      paste0("query_tip_count\t", length(intersect(query_ids, tree_plot$tip.label))),
+      paste0(
+        "query_tip_count\t",
+        length(intersect(query_ids, tree_plot$tip.label))
+      ),
       paste0("outgroup_ids\t", paste(outgroup_ids, collapse = ",")),
       paste0("treescale_width\t", treescale_width),
       paste0("treescale_ratio\t", treescale_ratio),

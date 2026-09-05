@@ -71,10 +71,16 @@ get_opt <- function(opts, name, default = NULL) {
 }
 
 as_flag <- function(x, name) {
-  if (is.logical(x)) return(x)
+  if (is.logical(x)) {
+    return(x)
+  }
   value <- tolower(as.character(x))
-  if (value %in% c("true", "t", "1", "yes", "y")) return(TRUE)
-  if (value %in% c("false", "f", "0", "no", "n")) return(FALSE)
+  if (value %in% c("true", "t", "1", "yes", "y")) {
+    return(TRUE)
+  }
+  if (value %in% c("false", "f", "0", "no", "n")) {
+    return(FALSE)
+  }
   stop("Option --", name, " must be TRUE or FALSE.", call. = FALSE)
 }
 
@@ -86,16 +92,37 @@ as_number <- function(x, name) {
   value
 }
 
+as_positive_number <- function(x, name) {
+  value <- as_number(x, name)
+  if (!is.finite(value) || value <= 0) {
+    stop("Option --", name, " must be a positive finite number.", call. = FALSE)
+  }
+  value
+}
+
 as_number_or_auto <- function(x, name) {
-  if (is.null(x)) return(NULL)
+  if (is.null(x)) {
+    return(NULL)
+  }
   value <- tolower(as.character(x))
-  if (value %in% c("auto", "default", "null", "none")) return(NULL)
+  if (value %in% c("auto", "default", "null", "none")) {
+    return(NULL)
+  }
   as_number(x, name)
 }
 
 as_formats <- function(x, name) {
   allowed <- c(
-    "png", "pdf", "svg", "eps", "ps", "tex", "jpeg", "jpg", "tiff", "bmp"
+    "png",
+    "pdf",
+    "svg",
+    "eps",
+    "ps",
+    "tex",
+    "jpeg",
+    "jpg",
+    "tiff",
+    "bmp"
   )
   parts <- unlist(strsplit(tolower(as.character(x)), "[,[:space:]]+"))
   parts <- sub("^\\.", "", parts[nzchar(parts)])
@@ -105,7 +132,9 @@ as_formats <- function(x, name) {
   invalid <- setdiff(parts, allowed)
   if (length(invalid)) {
     stop(
-      "Option --", name, " contains unsupported format(s): ",
+      "Option --",
+      name,
+      " contains unsupported format(s): ",
       paste(invalid, collapse = ", "),
       call. = FALSE
     )
@@ -121,57 +150,160 @@ require_package <- function(pkg) {
 
 tree_horizontal_span <- function(phy) {
   depths <- NULL
-  if (!is.null(phy$edge.length) &&
+  if (
+    !is.null(phy$edge.length) &&
       length(phy$edge.length) == nrow(phy$edge) &&
-      all(is.finite(phy$edge.length))) {
+      all(is.finite(phy$edge.length))
+  ) {
     depths <- ape::node.depth.edgelength(phy)
   }
   if (is.null(depths) || any(!is.finite(depths))) {
     depths <- ape::node.depth(phy, method = 2)
   }
   finite_depths <- depths[is.finite(depths)]
-  if (!length(finite_depths)) return(1)
+  if (!length(finite_depths)) {
+    return(1)
+  }
   span <- diff(range(finite_depths))
   if (!is.finite(span) || span <= 0) 1 else span
 }
 
 rounded_treescale_width <- function(span) {
   target <- span / 10
-  if (!is.finite(target) || target <= 0) return(1)
+  if (!is.finite(target) || target <= 0) {
+    return(1)
+  }
   signif(target, digits = 1)
 }
 
 output_paths <- function(out_path, formats) {
+  out_stem <- output_stem(out_path)
+  stats::setNames(paste0(out_stem, ".", formats), formats)
+}
+
+output_stem <- function(out_path) {
   out_ext <- tolower(tools::file_ext(out_path))
   out_stem <- out_path
   if (nzchar(out_ext)) {
-    out_stem <- sub(paste0("\\.", out_ext, "$"), "", out_path, ignore.case = TRUE)
+    out_stem <- sub(
+      paste0("\\.", out_ext, "$"),
+      "",
+      out_path,
+      ignore.case = TRUE
+    )
   }
-  paste0(out_stem, ".", formats)
+  out_stem
 }
 
 save_device_for_ext <- function(ext) {
   switch(
     ext,
     pdf = grDevices::cairo_pdf,
-    svg = grDevices::svg,
-    NULL
+    svg = svglite::svglite,
+    png = grDevices::png,
+    jpeg = grDevices::jpeg,
+    jpg = grDevices::jpeg,
+    tiff = grDevices::tiff,
+    bmp = grDevices::bmp,
+    eps = grDevices::cairo_ps,
+    ps = grDevices::cairo_ps,
+    tex = grDevices::pictex,
+    stop("No explicit graphics device is configured for: ", ext, call. = FALSE)
   )
 }
 
-if (!length(args)) usage(1)
+project_figure_helper <- function() {
+  candidate <- file.path(getwd(), "scripts", "figure-output.R")
+  if (!file.exists(candidate)) {
+    return(NULL)
+  }
+  normalizePath(candidate, mustWork = TRUE)
+}
+
+load_project_save_function <- function(path) {
+  helper_env <- new.env(parent = globalenv())
+  sys.source(path, envir = helper_env)
+  save_function <- helper_env$save_paper_figure
+  if (!is.function(save_function)) {
+    stop(
+      "Project figure helper must define save_paper_figure(): ",
+      path,
+      call. = FALSE
+    )
+  }
+  save_function
+}
+
+save_plot_outputs <- function(plot, out_path, formats, width, height, dpi) {
+  paths <- output_paths(out_path, formats)
+  out_stem <- output_stem(out_path)
+  helper_path <- project_figure_helper()
+  remaining_formats <- formats
+  backend <- "explicit-device-fallback"
+
+  if (!is.null(helper_path) && all(c("pdf", "svg") %in% formats)) {
+    save_paper_figure <- load_project_save_function(helper_path)
+    save_paper_figure(
+      plot = plot,
+      stem = out_stem,
+      width_mm = width * 25.4,
+      height_mm = height * 25.4
+    )
+    remaining_formats <- setdiff(formats, c("pdf", "svg"))
+    backend <- "project-helper"
+  }
+
+  for (format in remaining_formats) {
+    path <- paths[[format]]
+    out_dir <- dirname(path)
+    if (!dir.exists(out_dir)) {
+      dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+    }
+
+    ggplot2::ggsave(
+      filename = path,
+      plot = plot,
+      width = width,
+      height = height,
+      units = "in",
+      dpi = dpi,
+      limitsize = FALSE,
+      device = save_device_for_ext(format),
+      bg = "white"
+    )
+  }
+
+  list(paths = paths, backend = backend, helper = helper_path)
+}
+
+if (!length(args)) {
+  usage(1)
+}
 
 opts <- parse_args(args)
 
 tree_path <- get_opt(opts, "tree")
 out_path <- get_opt(opts, "out")
-if (is.null(tree_path) || is.null(out_path)) usage(1)
+if (is.null(tree_path) || is.null(out_path)) {
+  usage(1)
+}
 if (!file.exists(tree_path)) {
   stop("Tree file does not exist: ", tree_path, call. = FALSE)
 }
 formats <- as_formats(get_opt(opts, "formats", "pdf,svg"), "formats")
 
-for (pkg in c("ape", "ggplot2", "ggtree", "marquee", "ggbipartite", "stringr")) {
+if ("svg" %in% formats) {
+  require_package("svglite")
+}
+
+for (pkg in c(
+  "ape",
+  "ggplot2",
+  "ggtree",
+  "marquee",
+  "ggbipartite",
+  "stringr"
+)) {
   require_package(pkg)
 }
 
@@ -199,20 +331,29 @@ font <- get_opt(opts, "font", "Arial")
 label_size <- as_number(get_opt(opts, "label-size", "3.2"), "label-size")
 node_size <- as_number(get_opt(opts, "node-size", "2.6"), "node-size")
 offset <- as_number(get_opt(opts, "offset", "0"), "offset")
-width <- as_number(get_opt(opts, "width", "8"), "width")
-height <- as_number(get_opt(opts, "height", "6"), "height")
-dpi <- as_number(get_opt(opts, "dpi", "300"), "dpi")
+width <- as_positive_number(get_opt(opts, "width", "8"), "width")
+height <- as_positive_number(get_opt(opts, "height", "6"), "height")
+dpi <- as_positive_number(get_opt(opts, "dpi", "300"), "dpi")
 
-left_default <- if (reverse_axis) "0.30" else "0"
-right_default <- if (reverse_axis) "0" else "0.30"
-left_expand <- as_number(get_opt(opts, "left-expand", left_default), "left-expand")
-right_expand <- as_number(get_opt(opts, "right-expand", right_default), "right-expand")
+left_default <- if (reverse_axis) "0.30" else "0.15"
+right_default <- if (reverse_axis) "0.15" else "0.30"
+left_expand <- as_number(
+  get_opt(opts, "left-expand", left_default),
+  "left-expand"
+)
+right_expand <- as_number(
+  get_opt(opts, "right-expand", right_default),
+  "right-expand"
+)
 treescale <- as_flag(get_opt(opts, "treescale", "TRUE"), "treescale")
 treescale_width_user <- as_number_or_auto(
   get_opt(opts, "treescale-width", "auto"),
   "treescale-width"
 )
-treescale_x <- as_number_or_auto(get_opt(opts, "treescale-x", "auto"), "treescale-x")
+treescale_x <- as_number_or_auto(
+  get_opt(opts, "treescale-x", "auto"),
+  "treescale-x"
+)
 treescale_y <- as_number(get_opt(opts, "treescale-y", "0"), "treescale-y")
 treescale_line_size <- as_number(
   get_opt(opts, "treescale-line-size", "0.5"),
@@ -331,24 +472,13 @@ if (reverse_axis) {
   p <- p + ggplot2::scale_x_continuous(expand = scale_expand)
 }
 
-for (path in output_paths(out_path, formats)) {
-  out_dir <- dirname(path)
-  if (!dir.exists(out_dir)) {
-    dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-  }
-
-  out_ext <- tolower(tools::file_ext(path))
-  ggplot2::ggsave(
-    filename = path,
-    plot = p,
-    width = width,
-    height = height,
-    dpi = dpi,
-    limitsize = FALSE,
-    device = save_device_for_ext(out_ext)
-  )
-
+save_result <- save_plot_outputs(p, out_path, formats, width, height, dpi)
+for (path in save_result$paths) {
   message("Wrote: ", normalizePath(path, mustWork = FALSE))
+}
+message("Save backend: ", save_result$backend)
+if (!is.null(save_result$helper)) {
+  message("Project figure helper: ", save_result$helper)
 }
 if (treescale) {
   message(
@@ -360,5 +490,8 @@ if (treescale) {
   )
 }
 if (!is.null(preview_path)) {
-  message("Wrote label preview: ", normalizePath(preview_path, mustWork = FALSE))
+  message(
+    "Wrote label preview: ",
+    normalizePath(preview_path, mustWork = FALSE)
+  )
 }

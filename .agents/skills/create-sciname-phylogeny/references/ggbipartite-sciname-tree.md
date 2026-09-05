@@ -35,6 +35,8 @@ tree_pretty$tip.label <- tree_rooted$tip.label |>
   ggbipartite::style_tree_label(last_taxon_rank = "genus")
 ```
 
+When a focal OTU and its proposed name both need emphasis, keep the transformation explicit and auditable. For example, convert the scientific-name markup returned by `style_tree_label()` to bold italic only for the focal mapping, and bold only the matching OTU token. Keep the unstyled input in the label preview; do not infer focal status from typography alone.
+
 For custom handling, convert to a tibble, mutate `label`, then convert back:
 
 ```r
@@ -76,12 +78,16 @@ Interpretation details:
 - One-value labels require an explicit `single_value = "ufboot"` or `"sh_alrt"` decision.
 - `keep_na = TRUE` preserves missing labels.
 
+## Rooting diagnostics
+
+Use ordinary `geom_tiplab()` and node-number labels only in a diagnostic view used to choose or verify a root. If a node-based reroot is scientifically justified, record both the node number and position in the project script. Save any diagnostic view under a name containing `diagnostic` or `node_check`, and do not substitute it for the final marquee-rendered figure.
+
 ## Standard Left-to-Right Plot
 
 ```r
 base_tree <- ggtree::ggtree(tree_pretty) +
   ggplot2::scale_x_continuous(
-    expand = ggplot2::expansion(mult = c(0, 0.30))
+    expand = ggplot2::expansion(mult = c(0.15, 0.30))
   )
 
 p <- base_tree +
@@ -110,15 +116,15 @@ Long labels need x-axis expansion, not only `plot.margin`:
 ggtree::ggtree(tree_pretty) +
   ggbipartite::geom_tipmarquee(align = FALSE, hjust = 0) +
   ggplot2::scale_x_continuous(
-    expand = ggplot2::expansion(mult = c(0, right_expand))
+    expand = ggplot2::expansion(mult = c(left_expand, right_expand))
   ) +
   ggplot2::coord_cartesian(clip = "off")
 ```
 
 After each render, open the exported image and inspect all label edges. Do not rely on the absence of R warnings or errors: tip labels can be clipped even when `ggsave()` succeeds. Tune the label-side expansion in small steps and keep the smallest value that prevents clipping:
 
-- Normal left-to-right tree: tune the second value in `expansion(mult = c(0, right_expand))`.
-- Reversed tree: tune the first value in `expansion(mult = c(left_expand, 0))`.
+- Normal left-to-right tree: retain enough first-value expansion for root-side support, then tune the second value for tip labels.
+- Reversed tree: tune the first value for tip labels and retain enough second-value expansion for root-side support.
 - If labels still collide or crowd the edge, reduce `size`, increase `width`, or shorten nonessential accession text only after preserving a raw-to-styled label preview.
 - If labels already fit and x-axis whitespace is broad, decrease the expansion and rerender. Broad expansion is not a valid substitute for visual checking.
 
@@ -145,9 +151,13 @@ If the tree has no usable branch lengths, use `ape::node.depth(tree_pretty, meth
 
 Always open the exported figure after adding the scale bar. Check that the bar sits below the tree body, the numeric width label is legible, and the bar does not collide with branches, support labels, tip labels, or the plot edge. Adjust `y`, `x`, output height, and label-side expansion, then rerender until the placement is visually acceptable.
 
+When adapting code by hand, declare whether each text size is in points or millimetres. `geom_treescale()` uses millimetres for `fontsize`; convert point-based figure specifications explicitly with `pt_per_mm <- 72.27 / 25.4`. Do not compare or copy numeric sizes across geoms without checking their units.
+
 ## Saving
 
-Export PDF and SVG by default for manuscript and editing workflows. Use explicit devices so output is reproducible across environments:
+Load `save-publication-figure` and follow the target project's output contract. In a research-r project, source `scripts/figure-output.R` and call `save_paper_figure()` with the same completed plot and physical dimensions for the PDF/SVG pair. The bundled renderer detects this helper automatically when run from the project root.
+
+When no project helper exists, export PDF and SVG with explicit devices so output is reproducible across environments:
 
 ```r
 ggplot2::ggsave(
@@ -163,7 +173,8 @@ ggplot2::ggsave(
   p,
   width = 8,
   height = 6,
-  device = grDevices::svg
+  device = svglite::svglite,
+  bg = "white"
 )
 ```
 
@@ -189,7 +200,7 @@ ggtree::ggtree(tree_pretty) +
   ) +
   ggplot2::coord_cartesian(clip = "off") +
   ggplot2::scale_x_reverse(
-    expand = ggplot2::expansion(mult = c(0.30, 0))
+    expand = ggplot2::expansion(mult = c(0.30, 0.15))
   )
 ```
 

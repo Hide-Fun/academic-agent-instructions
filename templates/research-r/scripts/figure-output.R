@@ -37,8 +37,20 @@ check_output_arguments <- function(plot, stem, width_mm, height_mm) {
   assert_positive_number(width_mm, "width_mm")
   assert_positive_number(height_mm, "height_mm")
 
-  if (nzchar(tools::file_ext(basename(stem)))) {
-    stop("stem must not include a file extension.", call. = FALSE)
+  output_extensions <- c(
+    "pdf",
+    "svg",
+    "png",
+    "jpg",
+    "jpeg",
+    "tif",
+    "tiff",
+    "bmp",
+    "eps",
+    "ps"
+  )
+  if (tolower(tools::file_ext(basename(stem))) %in% output_extensions) {
+    stop("stem must not include an output file extension.", call. = FALSE)
   }
 
   dir.create(dirname(stem), recursive = TRUE, showWarnings = FALSE)
