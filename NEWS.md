@@ -5,15 +5,15 @@
 
 ## Unreleased
 
-- `github-issue-collaboration` の一律なPR merge禁止を、同一repo、base・作業branch、検証済みHEAD、CI、review、repoで有効なmerge方式を再確認するguard付き自律mergeへ置き換えました。HEAD SHA固定のないmerge、admin bypass、auto-merge設定変更、branch削除、local `git merge`、mainへの直接pushは引き続き許可しません。
-- `github-issue-collaboration`の初回セットアップで、manifestの専用worktree rootをCodexの`workspace-write`追加rootへ安全に登録するhelperを追加しました。既存configは退避し、approval policyやauto-review設定を変更しません。
-
 ### Added
 
+- `github-issue-collaboration`の初回セットアップで、manifestの専用worktree rootをCodexの`workspace-write`追加rootへ安全に登録するhelperを追加しました。既存configは退避し、approval policyやauto-review設定を変更しません。
 - `github-issue-collaboration` に、承認済みrepo・remote・rules hash・budgetを固定するversioned manifestと、cycle stage・operation ID・完了項目を保持する再開可能な自律runtimeを追加しました。writeの成否不明時はremote effectを照合し、確認済みabsenceだけを同じmarkerで再試行します。
+- 棒、積み上げ棒、100%積み上げ棒について、集計、分母、カテゴリ順、凡例を再現可能に管理する`reproducible-bar-plot` Skillを追加し、research-rの重複ガイドをSkillへのルーティングへ置き換えました。
 
 ### Changed
 
+- `github-issue-collaboration` の一律なPR merge禁止を、同一repo、base・作業branch、検証済みHEAD、CI、review、repoで有効なmerge方式を再確認するguard付き自律mergeへ置き換えました。HEAD SHA固定のないmerge、admin bypass、auto-merge設定変更、branch削除、local `git merge`、mainへの直接pushは引き続き許可しません。
 - `github-issue-collaboration` は、GitHub commentの時刻とcycle IDでclaim競合を決定し、承認済みbudget内で複数Issueを継続できます。dirty checkoutのworktree計画と、探索で作成した軽微なIssueの同一cycle実行もmanifestで明示的に制御します。
 
 ### Fixed
