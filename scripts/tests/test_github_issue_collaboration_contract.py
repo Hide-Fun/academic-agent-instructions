@@ -146,6 +146,27 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
             rules_text,
         )
 
+    def test_write_capable_cycles_choose_registered_worktree_before_claim(self):
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
+        setup_text = (
+            SKILL_ROOT / "references" / "setup-and-authorization.md"
+        ).read_text(encoding="utf-8")
+        prompt_text = (SKILL_ROOT / "agents" / "openai.yaml").read_text(
+            encoding="utf-8"
+        )
+
+        for text in (skill_text, reference_text, setup_text):
+            self.assertIn("source checkout", text)
+            self.assertIn("書込み境界", text)
+            self.assertIn("cycle", text)
+        self.assertIn("checkoutがcleanでも`worktree-plan`", skill_text)
+        self.assertIn("cycleの`owner.json`、`state.json`、claim本文", skill_text)
+        self.assertIn("`mkdir`、`touch`、`apply_patch`", skill_text)
+        self.assertIn("書込み確認には使わない", reference_text)
+        self.assertIn("source checkoutがcleanでも", setup_text)
+        self.assertIn("保護pathへの書込み承認を発生させず", prompt_text)
+
     def test_distributed_ignore_pattern_is_narrow_and_effective(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)

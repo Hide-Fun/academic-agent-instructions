@@ -25,7 +25,7 @@ sandbox外の再試行後も未認証・権限不足ならtoken、秘密鍵、�
 
 ## 自律runtime
 
-通常サイクルへ入るときは [自律runtimeの運用契約](references/autonomous-runtime.md) を読み、`scripts/autonomy_runtime.py` でversioned manifestを検証し、同じagentの未完了cycleを検索する。active cycleを一意に特定できれば `state.json` から再開し、新しいcycleを重複作成しない。manifest・rules hash・repo・worktreeが一致しない場合や複数cycleを安全に選べない場合は、外部状態を変更せず具体的な不一致を報告する。
+通常サイクルへ入るときは [自律runtimeの運用契約](references/autonomous-runtime.md) を読み、`scripts/autonomy_runtime.py` でversioned manifestを検証する。`git worktree list`でmanifestの専用rootにある検証済みworktreeを列挙し、現在のcheckoutと各worktreeで同じagentの未完了cycleを検索する。active cycleを一意に特定できれば、そのworktreeの`state.json`から再開し、新しいcycleを重複作成しない。manifest・rules hash・repo・worktreeが一致しない場合や複数cycleを安全に選べない場合は、外部状態を変更せず具体的な不一致を報告する。
 
 helperはGitHubやGitを直接実行しない。実際の `gh`・`git` commandは本skillの対象照合とrulesを通して個別に実行する。各副作用の前にoperation IDを記録し、comment・Issue・PRには返された非表示markerを含める。成功はremote stateの再取得後に確定し、成否不明なwriteはmarker・label state・remote refを照合するまで再送しない。cycle stageは確認済みの副作用に合わせてcompare-and-setで進め、件数・時間budgetまたは待機状態が停止を返したら新規作業を始めない。
 
@@ -34,6 +34,7 @@ helperはGitHubやGitを直接実行しない。実際の `gh`・`git` command�
 - 初回セットアップが確認済みなら、ユーザーが対象repoでこのskillによる自律作業を依頼した場合、通常サイクルを一式として実行する。Issueの選択・作成・コメント・運用ラベルの操作、作業前pull、必要なbranch・worktree作成、入力の取得・比較、編集・scripts実行・検証、commit、同じrepoの作業branchへの通常push、下記条件を満たす同一repoのPR merge、結果報告、最終確認済みIssueのcloseを含む。これらについて操作ごとの「進めてよいですか」を挟まない。
 - 今回の依頼と現在有効な運用条件を使う。前回のタスクが「Issue作成のみ」でも、後から実作業・自律実行を依頼されたなら、以前のタスク限定の条件を理由に再承認を求めない。一方、今回も「提案のみ」「投稿しない」「pushしない」などと明示されていれば、その制限を守る。継続中の禁止・上限を黙って解除しない。
 - 対象repo、作業場所、同期元、push先は、ユーザーの指定と現在のcheckout・remote・branch・repoの規約から確認する。各GitHub操作の直前に `--repo` のowner/repoとcheckoutのremoteを照合し、Git操作では実際のcwd・worktree・remoteを照合する。project-local rulesは別repoへの `--repo`、後続のforce flag、任意のworktree先を完全には制限できないため、rules一致だけを操作権限や対象確認の代わりにしない。候補が複数あり共有先や対象データを安全に特定できない場合は、その不足情報だけを尋ねる。
+- Issueの読取り調査から予定する変更先・出力先を列挙し、現在のrunが宣言するfilesystemの書込み境界と照合する。OSのpermission bitや`test -w`はsandboxの判定にならない。変更または解析出力があり、manifestに承認済み`worktree_root`がある場合は、checkoutがcleanでも`worktree-plan`で専用worktreeを選び、そこへ移ってからcycleを作成する。書込み可否を調べるための`mkdir`、`touch`、`apply_patch`、ファイル編集は実行せず、保護されたcheckoutへの書込みをsandbox escalationで進めない。
 - versioned manifestの件数・時間budget内で適格Issueを順に進める。manifest生成時の安全な既定は作業1件、探索での新規Issueは最大1件であり、ユーザーが承認済みmanifestで増やした範囲なら同じcycleを続ける。未設定の予算を無制限と解釈せず、長時間の解析や有料処理を始めない。ユーザーが依頼した定期実行でも同じ範囲を自律的に進め、巡回ごとの承認を要求しない。
 - `manual-check` による影響の大きい変更の確認と、`need_final_check` → ユーザーの `pass_check` による最終確認は維持する。main等の共有基準branchへの直接pushとlocal `git merge` は行わない。PR mergeは下記の検証済み経路だけを通常サイクルに含める。破壊的変更、公開範囲・認証・予算の拡大は含めず、ユーザーが既に指定した方針と上位の制約に従う。
 - GitHub認証、project trust、OS・sandboxの制約や組織のアクセス制御は別であり、このskillで解除しない。認証・repo権限の読取り確認は上記の限定されたsandbox外再試行を使い、それでも確認できない実際の権限不足は正式な承認手順で扱う。無人実行で解決できない場合は具体的な障害を報告する。通常サイクル中にrulesを追加・拡張して承認を回避しない。
@@ -105,7 +106,9 @@ agentは `pass_check` を自分で付けない。ユーザーによる付与を�
 
 ### 1. 現在の状態を読む
 
-初回セットアップ済みの実際のcheckout/worktreeで、rules file、project trust、専用一時pathのignore、対象repoとremote、認証主体、manifestの解決済み`worktree_root`が`workspace-write`の書込み対象であることを確認する。差異があれば通常サイクルへ入らずセットアップ手順へ戻し、worktree内の処理ごとにsandbox escalationを繰り返さない。認証済みのGitHub CLIまたは利用可能なGitHubツールを使い、対象repoを明示してIssueとコメントを取得する。最初に上記の `pass_check` によるclose処理を行う。ローカル作業に進む場合はremote、branch、未commit差分も確認する。認証情報の値は表示しない。
+初回セットアップ済みのsource checkoutで、rules file、project trust、専用一時pathのignore、対象repoとremote、認証主体、manifestの解決済み`worktree_root`が`workspace-write`の書込み対象であることを確認する。差異があれば通常サイクルへ入らずセットアップ手順へ戻し、処理ごとのsandbox escalationを繰り返さない。認証済みのGitHub CLIまたは利用可能なGitHubツールを使い、対象repoを明示してIssueとコメントを取得する。最初に上記の `pass_check` によるclose処理を行う。ローカル作業に進む場合はremote、branch、未commit差分も確認する。認証情報の値は表示しない。
+
+新しいcycleを作る前に、現在のcheckoutとmanifestの専用rootにある既存worktreeからactive cycleを検索する。変更・解析出力を伴うIssueでは、予定pathがsource checkoutの書込み境界内でも、承認済み`worktree_root`があればsource checkoutから`worktree-plan`を実行し、既存branch・destination・base commitを照合してIssue専用worktreeを選ぶ。cycleの`owner.json`、`state.json`、claim本文は、そのworktreeへ移った後に初めて作成する。専用rootが現在のrunで書込み可能でなければ、書込みを試行せずセットアップ不足として停止する。読取りだけで完結すると確認できたIssueは、cleanなsource checkoutで続行できる。
 
 openかつ `in-progress`・`memo`・`manual-check`・`need_final_check`・`pass_check` のいずれもないIssueを通常の作業候補とする。ユーザー指定のIssueや優先度があれば、この適格条件の範囲で従い、なければ、依存する作業が済んでいて現在の環境・権限・予算で進められるものを選ぶ。候補一覧がページ分割・件数制限されている場合、取得できた範囲だけで「仕事がない」と断定しない。
 
@@ -131,7 +134,7 @@ manifestの件数・時間budget内で1件ずつ進める。各件の報告後�
 
 Issueの調査・実装・解析に入る前に、実際に使うcheckoutを確認した同期元からpullする。同期対象のremote・branchを明示し、既定は `git pull --ff-only --no-rebase --no-autostash` とする。新しい作業ブランチにupstreamがまだない場合は、同期済みの基準ブランチから作成するか、確認した同期元を明示してpullする。remote名や基準ブランチを `origin`・`main` と決めつけない。
 
-既存の利用者差分と進行中の処理を保護し、未commit差分のあるcheckoutへそのままpullしない。manifestに承認済み `worktree_root` があれば `worktree-plan` でIssue固有のbranchと配置先を決め、既存worktree・branch・base commitを照合してから清潔なworktreeを用意する。既存pathを上書きせず、計画がない場合は自動作成しない。自動stash、reset、履歴改変で同期を強行しない。
+既存の利用者差分と進行中の処理を保護し、未commit差分のあるcheckoutへそのままpullしない。変更・解析出力を伴うcycleは前節で選んだ専用worktree内でpullする。既存pathを上書きせず、`worktree-plan`がない任意の配置先を作らない。自動stash、reset、履歴改変で同期を強行しない。
 
 pullが失敗した場合や同期元が不明な場合は、編集・解析を始めない。同期の障害を報告し、自分の着手ラベルを終了時の条件に従って解除する。pull後のHEADを記録して最新のコードとIssueを照合し、すでに解決した作業や `memo`・`manual-check`・`need_final_check`・`pass_check` が付いたIssueを続行しない。コードを読んで影響の大きい変更と分かった場合も、人間の確認手続きへ戻す。
 

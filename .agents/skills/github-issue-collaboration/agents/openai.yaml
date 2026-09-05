@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub Issueで自律共同作業"
   short_description: "初回認証・rulesを確認し、共有Issueの作業・PR統合・人間確認を安全に進める"
-  default_prompt: "$github-issue-collaboration を使ってください。対象repoで初回なら認証・権限・project-local rules・Git管理外のproject内一時領域を確認し、必要なセットアップは一度だけ承認を求めて再起動待ちにしてください。セットアップ済みなら通常サイクルを操作ごとの承認なしで進め、pass_check付きIssueを閉じてから候補を1件進めてください。PR運用なら同一repo・検証済みHEAD・CI・review・merge方式を照合したHEAD固定commandだけでmergeし、完了時はneed_final_check、影響の大きい変更はmanual-checkで待ってください。"
+  default_prompt: "$github-issue-collaboration を使ってください。対象repoで初回なら認証・権限・project-local rules・Git管理外のproject内一時領域を確認し、必要なセットアップは一度だけ承認を求めて再起動待ちにしてください。セットアップ済みで変更または解析出力を伴う場合は、cleanなsource checkoutでもcycle作成前に登録済みの書込み可能なIssue専用worktreeを選び、保護pathへの書込み承認を発生させず通常サイクルを進めてください。pass_check付きIssueを閉じてから候補を1件進め、PR運用なら同一repo・検証済みHEAD・CI・review・merge方式を照合したHEAD固定commandだけでmergeし、完了時はneed_final_check、影響の大きい変更はmanual-checkで待ってください。"

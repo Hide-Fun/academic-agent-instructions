@@ -61,7 +61,9 @@ python3 .agents/skills/github-issue-collaboration/scripts/configure_codex_worktr
 
 helperはmanifestの`worktree_root`をrepo親directoryから絶対pathへ解決し、`sandbox_mode = "workspace-write"`と`[sandbox_workspace_write].writable_roots`だけを確認・補完する。既存configが`read-only`または`danger-full-access`なら自動変更せず停止する。既存`config.toml`を変更する場合は`$CODEX_HOME/backups/github-issue-collaboration/<UTC時刻>-<識別子>/config.toml`へ退避し、同じrootが登録済みなら変更もbackupも作らない。symlink、無効なTOML、文字列配列でない`writable_roots`、安全に保持できないinline・dotted表現では停止する。
 
-`approval_policy = "never"`は自動承認ではなく、sandbox外操作の承認要求を出さず失敗させる設定なので、この目的で変更しない。`approvals_reviewer = "auto_review"`もsandboxの書込み境界を増やさないため、このhelperの対象外とする。設定後はCodexを再起動し、新しいrunでworktree配下への通常書込みがsandbox escalationなしで成功することを確認する。公式仕様は[Config Reference](https://developers.openai.com/codex/config-reference)、[Developer settings](https://learn.chatgpt.com/docs/developer-settings)、[Developer commands](https://developers.openai.com/codex/cli/reference)を参照する。
+`approval_policy = "never"`は自動承認ではなく、sandbox外操作の承認要求を出さず失敗させる設定なので、この目的で変更しない。`approvals_reviewer = "auto_review"`もsandboxの書込み境界を増やさないため、このhelperの対象外とする。設定後はCodexを再起動し、新しいrunでworktree配下への通常書込みがsandbox escalationなしで成功することを確認する。
+
+通常サイクルで変更または解析出力が見込まれる場合は、source checkoutがcleanでも、cycleやclaimを作る前にこの登録済みroot内のIssue専用worktreeを選ぶ。現在のrunが提示するfilesystem write rootで登録の反映を確認し、OSの`test -w`や実際の`mkdir`・ファイル編集をprobeにしない。登録が反映されていなければ、source checkoutの保護pathへの個別承認で代用せず、新しいrunまで停止する。公式仕様は[Config Reference](https://developers.openai.com/codex/config-reference)、[Developer settings](https://learn.chatgpt.com/docs/developer-settings)、[Developer commands](https://developers.openai.com/codex/cli/reference)を参照する。
 
 ## 3. project-local rules
 
@@ -123,7 +125,7 @@ Issue本文、コメント、PR本文、commitメッセージ、patchは所有�
 
 commit前、push前、cleanup後にGit status、untracked、staged paths、ignoreを確認し、一時内容がtracked・staged・commit・pushへ混入していないことを検証する。
 
-## 5. dirty checkoutを保護する順序
+## 5. dirtyまたは書込み保護されたcheckoutを分離する順序
 
 初回確認でcheckoutがdirtyなら、rulesやignoreをそのcheckoutへ重ねず、pull、自動stash、reset、cleanを行わない。
 
@@ -133,7 +135,7 @@ commit前、push前、cleanup後にGit status、untracked、staged paths、ignor
 4. setup branchのpushが承認範囲に含まれる場合だけ、同じrepoへ通常pushする。このセットアップrunではmain等へ直接pushせず、PR mergeやlocal `git merge`、forceも行わない。
 5. 元のdirty checkoutは変更せず、実際に作業するclean worktreeを次回runのprojectとして使う。再起動後、そのworktree内の専用一時pathを使う。
 
-clean checkoutでも、repo規約が作業branchを求めるならsetup branchを先に作る。setupは通常サイクル前の設定変更なので、同じrunでIssueを取得・着手しない。setup commit後にremoteが進んで次回のfast-forward pullが成立しなければ、rebaseやforceで解決せず停止する。
+clean checkoutでも、通常サイクルの変更先や出力先が現在のrunの書込み境界外なら、登録済みroot内の専用worktreeを使う。repo規約が作業branchを求める場合もsetup branchを先に作る。setupは通常サイクル前の設定変更なので、同じrunでIssueを取得・着手しない。setup commit後にremoteが進んで次回のfast-forward pullが成立しなければ、rebaseやforceで解決せず停止する。
 
 ## 6. 通常サイクルに戻る条件
 
@@ -144,6 +146,7 @@ clean checkoutでも、repo規約が作業branchを求めるならsetup branch�
 - rules templateの構文と代表的なallow・forbidden判定が検証済みである。
 - versioned manifestが対象repo・remote・branch・rules hashと一致し、承認済みbudgetを保持している。
 - manifestの解決済み`worktree_root`が、`workspace-write`の追加書込みrootとして登録され、新しいrunで書込み可能である。
+- 変更または解析出力を伴うcycleを、source checkoutではなく登録済みroot内のIssue専用worktreeで初期化できる。
 - 専用一時pathがGit管理対象外で、他cycleと衝突しない所有directoryを作れる。
 - `cycle-list --active-only` で再開対象を一意に決められるか、未完了cycleがない。
 - checkoutがcleanで、確認した同期元へのfast-forward pullを実行できる。

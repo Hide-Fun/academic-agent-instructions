@@ -19,7 +19,7 @@ python3 <skill-root>/scripts/autonomy_runtime.py manifest-init \
   --execute-created-issue-same-cycle
 ```
 
-`worktree_root` はrepoの親directoryからの相対pathである。設定しなければdirty checkoutからworktreeを自動作成しない。manifestは次を固定する。
+`worktree_root` はsource repoの親directoryからの相対pathである。`worktree-plan`はsource checkoutから実行する。設定しなければ専用worktreeを自動作成しない。manifestは次を固定する。
 
 | field | 意味 |
 | --- | --- |
@@ -28,21 +28,21 @@ python3 <skill-root>/scripts/autonomy_runtime.py manifest-init \
 | `remote`, `base_branch`, `push_remote` | pull・branch作成・pushの照合値 |
 | `rules_file`, `rules_sha256` | 承認済みrulesと内容hash |
 | `runtime_root` | worktree内の再開可能なcycle state |
-| `worktree_root` | dirty checkoutを分離するときだけ使う配置root |
+| `worktree_root` | dirtyまたはsandboxで保護されたsource checkoutから変更作業を分離する配置root |
 | `autonomy` | 最大件数、最大時間、同一cycle実行、read retry上限 |
 
-各runの最初に検証する。
+各runの最初にsource checkoutと、`git worktree list`で確認した専用root内の各worktreeを検証する。
 
 ```sh
 python3 <skill-root>/scripts/autonomy_runtime.py manifest-validate --repo-root <checkout>
 python3 <skill-root>/scripts/autonomy_runtime.py cycle-list --repo-root <checkout> --active-only --agent <public-agent-id>
 ```
 
-manifestとrulesのhashが一致しない場合は通常サイクルへ入らない。active cycleが1件なら `cycle-show` で状態を読み再開する。複数あり、対象Issue・agent・remote effectから一意に選べなければ、いずれも変更せず競合を報告する。
+manifestとrulesのhashが一致しない場合は通常サイクルへ入らない。現在のcheckoutと検証済みworktreeごとに`cycle-list`を実行し、active cycleが1件なら、そのworktreeで`cycle-show`を実行して再開する。複数あり、対象Issue・agent・remote effectから一意に選べなければ、いずれも変更せず競合を報告する。
 
 ## 2. cycle stateと遷移
 
-新規cycleはIssue番号または `explore`、公開可能なagent ID、開始時HEADで初期化する。
+変更または解析出力を伴う新規cycleは、後述の書込みworktree選択を終えてから、実際に作業するworktree内でIssue番号または `explore`、公開可能なagent ID、開始時HEADを使って初期化する。
 
 ```sh
 python3 <skill-root>/scripts/autonomy_runtime.py cycle-init \
@@ -102,9 +102,13 @@ claim commentにはcycle markerとUTC時刻を含め、投稿後に対象Issue�
 
 最も早い `created_at` をwinnerとし、同時ならcycle IDの辞書順で決める。loserは編集を始めず、自分の `in-progress` を他のactive claimが残る形で誤解除しない。予算内なら次の候補へ進む。
 
-## 5. dirty checkoutと同一cycleのIssue実行
+## 5. 書込みworktreeと同一cycleのIssue実行
 
-checkoutがdirtyでmanifestに `worktree_root` があれば、Issue番号と短いASCII slugを `worktree-plan` に渡す。返されたbranch・destinationを実際のremote、既存branch、`git worktree list` と照合する。destinationが存在すれば上書きせず、ownerとGit状態を確認して再開可能な場合だけ使う。存在しなければ、確認済みbase commitからclean worktreeを作る。
+Issueのread-only調査から、予定する変更先と解析出力先を列挙する。現在のrunが宣言したfilesystem write rootを正本とし、OSのpermission bit、ACL、`test -w`だけでsandbox内の書込み可否を判断しない。`mkdir`、`touch`、`apply_patch`、ファイル編集をprobeに使うと承認画面自体を発生させるため、書込み確認には使わない。
+
+変更または解析出力を伴い、manifestに`worktree_root`があれば、source checkoutがcleanでもcycle作成前にIssue番号と短いASCII slugを`worktree-plan`へ渡す。返されたbranch・destinationを実際のremote、既存branch、`git worktree list`、現在のsandbox write rootと照合する。destinationが存在すれば上書きせず、ownerとGit状態を確認して再開可能な場合だけ使う。存在しなければ、確認済みbase commitからclean worktreeを作る。移動後にmanifest・rules・remote・ignoreを再確認し、そのworktree内でcycleを初期化してclaimする。
+
+解決済み`worktree_root`が現在のrunの書込み対象でなければ、source checkout内の保護されたpathへの個別escalationへ切り替えず、初回セットアップと新しいrunが必要な状態として停止する。manifestに`worktree_root`がなく、予定pathが現在のcheckoutの書込み境界外なら同様に停止する。読取りだけで完結すると確認できたIssueは、cleanなsource checkoutを使える。
 
 探索で軽微なIssueを作成した場合は、投稿を再取得してから `adopt-created-issue` を実行する。`continue_same_cycle` がtrueで、`manual-check` 不要、budget内、claim winnerであれば、次回runを待たず通常の着手手順へ進む。重要変更、投稿禁止、budget超過、重複、権限不足では同一cycle実行しない。
 
