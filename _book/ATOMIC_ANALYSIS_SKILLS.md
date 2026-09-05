@@ -2,7 +2,7 @@
 
 手元の解析スクリプトを静的に調査し、再利用する処理の入力・順序・パラメータ・停止条件をSkillへまとめました。スクリプト1本につき1件ではなく、用途と処理契約が同じ範囲を一つのfamilyとして整理しています。
 
-現行の原子的解析仕様は46件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` へ、GLM・GLMM関連15件を新しい `glm-glmm-modeling` へ統合し、季節別同位体作図2件を削除し、作図用の `visualize-cophylo` と共同作業用の `github-issue-collaboration`、論文執筆用の `collective-manuscript-writing` を各1件追加したため、個人作成Skillの配布対象は計77件です。この一覧の46件は手順仕様です。統合先の2件はモデル適合から比較までを扱う実装付きSkillであり、原子的な固定仕様の件数には含めません。
+現行の原子的解析仕様は46件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` へ、GLM・GLMM関連15件を新しい `glm-glmm-modeling` へ統合し、季節別同位体作図2件を削除し、作図用の `ggbipartite-visualization`、`isotope-figure-workflow`、`save-publication-figure`、`reproducible-bar-plot`、`reproducible-jitter-plot`、`reproducible-upset-plot`、共同作業用の `github-issue-collaboration`、論文執筆用の `collective-manuscript-writing` を各1件追加したため、個人作成Skillの配布対象は計82件です。この一覧の46件は手順仕様です。統合先の2件はモデル適合から比較までを扱う実装付きSkillであり、原子的な固定仕様の件数には含めません。
 
 | 構成 | Skill数 |
 | --- | ---: |
@@ -25,7 +25,7 @@
 $two-group-welch-audit を使い、この2群データに必要な列対応と研究デザイン上の確認事項を整理してください。未確定事項を埋めるまで検定は実行しないでください。
 ```
 
-`isotope-data-processing`、`isotope-plot-delta`、`isotope-plot-epsilon` は変更していません。`isotope-statistical-processing` はLMを初期候補とするユーザー確認方式へ更新し、モデル適合・診断・emmeans比較を統合しました。動的軸の同位体Skillは、軸の決め方、入力role、描画helper、layer順などが異なる範囲です。既存Skillの単なる改名や置換ではありません。季節別同位体作図Skillは配布対象から削除しました。
+`isotope-data-processing`、`isotope-plot-delta`、`isotope-plot-epsilon`は計算と単一project描画の既存契約を維持し、汎用の量・reference表示・複数panel・保存判断は`isotope-figure-workflow`へ集約しました。`isotope-statistical-processing` はLMを初期候補とするユーザー確認方式へ更新し、モデル適合・診断・emmeans比較を統合しました。原子的仕様の動的軸同位体Skillは、入力role、描画helper、layer順などが異なる範囲です。既存Skillの単なる改名や置換ではありません。季節別同位体作図Skillは配布対象から削除しました。
 
 ## 統合した同位体統計Skill
 
