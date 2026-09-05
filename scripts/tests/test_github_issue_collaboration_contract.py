@@ -8,11 +8,27 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SKILL_ROOT = REPO_ROOT / ".agents" / "skills" / "github-issue-collaboration"
 RULE_TEMPLATE = SKILL_ROOT / "assets" / "github-issue-collaboration.rules"
 ACTIVE_RULE = REPO_ROOT / ".codex" / "rules" / "github-issue-collaboration.rules"
+AUTONOMOUS_RUNTIME = SKILL_ROOT / "scripts" / "autonomy_runtime.py"
+AUTONOMOUS_REFERENCE = SKILL_ROOT / "references" / "autonomous-runtime.md"
 CANONICAL_TEMP_ROOT = "tmp/github-issue-collaboration"
 LEGACY_PROTECTED_ROOT = ".codex/tmp/github-issue-collaboration"
 
 
 class GitHubIssueCollaborationContractTests(unittest.TestCase):
+    def test_autonomous_runtime_is_wired_without_hiding_external_commands(self):
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        runtime_text = AUTONOMOUS_RUNTIME.read_text(encoding="utf-8")
+        reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
+
+        self.assertIn(
+            "[自律runtimeの運用契約](references/autonomous-runtime.md)", skill_text
+        )
+        self.assertIn("versioned manifest", skill_text)
+        self.assertIn("prepare-operation", reference_text)
+        self.assertIn("claim-winner", reference_text)
+        self.assertNotIn("subprocess", runtime_text)
+        self.assertNotIn("import shlex", runtime_text)
+
     def test_new_cycles_stay_outside_protected_codex_config(self):
         canonical_markers = {
             SKILL_ROOT / "SKILL.md": (
@@ -79,6 +95,56 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
 
     def test_active_rule_matches_distributed_template(self):
         self.assertEqual(RULE_TEMPLATE.read_bytes(), ACTIVE_RULE.read_bytes())
+
+    def test_pr_merge_requires_runtime_verified_head_command(self):
+        rules_text = RULE_TEMPLATE.read_text(encoding="utf-8")
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
+
+        self.assertIn(
+            'pattern = ["gh", "pr", "merge", "--match-head-commit"]',
+            rules_text,
+        )
+        self.assertNotIn(
+            'pattern = ["gh", "pr", "merge"],\n    decision = "forbidden"',
+            rules_text,
+        )
+        self.assertIn("`merge-plan`", skill_text)
+        self.assertIn("--match-head-commit HEAD", skill_text)
+        self.assertIn("`--admin`", skill_text)
+        self.assertIn("## 6. 検証済みPR merge", reference_text)
+
+    def test_auth_retry_is_single_read_only_escalation(self):
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        setup_text = (
+            SKILL_ROOT / "references" / "setup-and-authorization.md"
+        ).read_text(encoding="utf-8")
+
+        for text in (skill_text, setup_text):
+            self.assertIn("同じargvとcwdの読取りcommand", text)
+            self.assertIn("sandbox外へ1回だけ", text)
+            self.assertIn("`sandbox_permissions`", text)
+            self.assertIn("`require_escalated`", text)
+            self.assertIn("`--show-token`", text)
+            self.assertIn("`gh auth token`", text)
+
+        self.assertIn("書込み操作", skill_text)
+        self.assertIn("書込みcommand", setup_text)
+
+        rules_text = RULE_TEMPLATE.read_text(encoding="utf-8")
+        self.assertIn(
+            'pattern = ["gh", "auth", "status"],\n    decision = "allow"',
+            rules_text,
+        )
+        self.assertIn(
+            'pattern = ["gh", "repo", "view"],\n    decision = "allow"',
+            rules_text,
+        )
+        self.assertIn(
+            'pattern = ["gh", "auth", ["login", "logout", "refresh", '
+            '"switch", "setup-git"]],\n    decision = "forbidden"',
+            rules_text,
+        )
 
     def test_distributed_ignore_pattern_is_narrow_and_effective(self):
         with tempfile.TemporaryDirectory() as directory:

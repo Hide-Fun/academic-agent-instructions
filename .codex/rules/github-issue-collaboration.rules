@@ -43,12 +43,25 @@ prefix_rule(
 prefix_rule(
     pattern = ["gh", "pr", ["list", "view", "create", "edit", "comment", "status", "checks", "diff"]],
     decision = "allow",
-    justification = "Allow Pull Request inspection and reporting without merge operations.",
+    justification = "Allow Pull Request inspection and reporting for the approved collaboration cycle.",
     match = [
         "gh pr view 12 --repo owner/repo",
         "gh pr create --repo owner/repo --title Work --body-file tmp/github-issue-collaboration/cycle/pr.md",
     ],
-    not_match = ["gh pr merge 12 --repo owner/repo"],
+    not_match = ["gh pr ready 12 --repo owner/repo"],
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", "merge", "--match-head-commit"],
+    decision = "allow",
+    justification = "Allow merging only through the cycle's verified-head command form; the skill also validates repository, PR state, checks, review decision, method, and every remaining flag.",
+    match = [
+        "gh pr merge --match-head-commit 0123456789012345678901234567890123456789 --squash 12 --repo owner/repo",
+    ],
+    not_match = [
+        "gh pr merge 12 --repo owner/repo",
+        "gh pr merge --admin 12 --repo owner/repo",
+    ],
 )
 
 prefix_rule(
@@ -72,9 +85,9 @@ prefix_rule(
 )
 
 prefix_rule(
-    pattern = ["gh", "pr", "merge"],
+    pattern = ["gh", "pr", "merge", ["--admin", "--auto", "--disable-auto", "--delete-branch", "-d"]],
     decision = "forbidden",
-    justification = "Merge is outside the collaboration cycle; use the repository's human-approved integration process.",
+    justification = "Administrator bypass, auto-merge changes, and branch deletion are outside the autonomous merge contract.",
 )
 
 prefix_rule(
