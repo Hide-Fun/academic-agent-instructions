@@ -17,12 +17,10 @@
 ## 既存Skill
 
 - `ggbipartite-visualization`: 二者ネットワーク、および一つまたは二つの系統樹を併置する二者ネットワーク
-- `isotope-plot-delta`: 調製済みデータから、動的軸を使う単一projectのdelta同位体図を描く
-- `isotope-plot-epsilon`: 調製済みデータから、動的軸を使う単一projectのenrichment factor同位体図を描く
+- `reproducible-bar-plot`: 棒、積み上げ棒、100%積み上げ棒の集計、分母、順序、凡例を再現可能に管理する
 
 ## 既存ガイド
 
-- `figures/bar-plot.md`: 棒グラフ、積み上げ棒グラフ、100% 積み上げ棒グラフ
 - `figures/isotope-plot.md`: 安定同位体比の 2 軸図
 - `figures/jitter.md`: jitter を使う点図
 - `figures/phylogenetic-tree.md`: 系統樹
