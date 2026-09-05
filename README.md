@@ -8,7 +8,7 @@
 
 リリースごとの主な変更と、次回リリースに向けた更新は [`NEWS.md`](NEWS.md) に記録します。
 
-解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行46 Skill一覧を参照してください。初回66件のうち同位体統計3件は [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) へ、GLM・GLMM関連15件は [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) へ統合し、季節別同位体作図2件は配布対象から削除しました。個人作成Skillは計78件です。
+解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行46 Skill一覧を参照してください。初回66件のうち同位体統計3件は [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) へ、GLM・GLMM関連15件は [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) へ統合し、季節別同位体作図2件は配布対象から削除しました。個人作成Skillは計81件です。
 
 [`collective-manuscript-writing`](.agents/skills/collective-manuscript-writing/SKILL.md) は、独立した文献サーベイ、原稿評価、文体評価と、多数決による修正採択を組み合わせます。文献サーベイは3件、初稿作成と編集は `gpt-5.6-sol / high` を既定とし、JSON manifestで設定を変更できます。
 
