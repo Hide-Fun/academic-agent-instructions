@@ -3,21 +3,33 @@ project:
   output-dir: ../_book
 
 book:
-  title: "研究用Codex指示セット"
-  subtitle: "基礎知識、PCとSSHへの導入、本リポジトリの目的と仕様"
+  title: "Codexと研究する"
+  subtitle: "最初の一歩から、ラボで共有する作業基盤へ"
   favicon: manual-favicon.svg
   chapters:
     - index.qmd
-    - basics.qmd
-    - setup.qmd
-    - repository.qmd
-    - examples.qmd
-    - collaboration.qmd
+    - part: "はじめて使う"
+      chapters:
+        - basics.qmd
+        - setup.qmd
+    - part: "ラボの基盤として使う"
+      chapters:
+        - repository.qmd
+        - collaboration.qmd
+        - operations.qmd
+        - examples.qmd
   page-navigation: true
   search: true
 
 format:
   html:
+    lang: ja
+    number-depth: 1
+    grid:
+      sidebar-width: 240px
+      body-width: 760px
+      margin-width: 210px
+      gutter-width: 1.5rem
     toc: true
     toc-location: right
     toc-title: 目次
@@ -26,7 +38,10 @@ format:
       light: [cosmo, manual-light.scss]
       dark: [darkly, manual-dark.scss]
     css: manual.css
-    code-copy: hover
+    include-after-body:
+      text: |
+        <script src="manual.js"></script>
+    code-copy: true
     code-overflow: wrap
     anchor-sections: true
-    smooth-scroll: true
+    smooth-scroll: false

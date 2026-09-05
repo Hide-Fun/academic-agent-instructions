@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1&nbsp; Codexを使うための基礎知識 – 研究用Codex指示セット</title>
+<title>1&nbsp; Codexと研究を始める – Codexと研究する</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -44,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-3f54ae512b37b4223d886ccac25a00b8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f99bd5a22aa290af5642bc25c5e2b1d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-2ca1acf93a6c2c1f983d4ad5d6732fa0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -61,20 +61,22 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="manual.css">
@@ -248,13 +250,13 @@ ul.task-list li input[type="checkbox"] {
   <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basics.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basics.html">はじめて使う</a></li><li class="breadcrumb-item"><a href="./basics.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -266,15 +268,15 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">研究用Codex指示セット</a> 
+      <a href="./">Codexと研究する</a> 
         <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="ダークモードの切り替え"><i class="bi"></i></a>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="サーチ"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -282,39 +284,67 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">このBookについて</span></a>
+ <span class="menu-text">研究を進める。手順を残す。</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">はじめて使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basics.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./setup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">ラボの基盤として使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./repository.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">実物から読むAGENTS.md、Skill、hook</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./collaboration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">導入して、日々の研究へつなぐ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">実物から理解する制御の仕組み</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -325,12 +355,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#codex-capabilities" id="toc-codex-capabilities" class="nav-link active" data-scroll-target="#codex-capabilities"><span class="header-section-number">1.1</span> Codexで何ができるか</a></li>
-  <li><a href="#product-differences" id="toc-product-differences" class="nav-link" data-scroll-target="#product-differences"><span class="header-section-number">1.2</span> Codex、ChatGPT、ChatGPT Workの違い</a></li>
-  <li><a href="#project-management" id="toc-project-management" class="nav-link" data-scroll-target="#project-management"><span class="header-section-number">1.3</span> プロジェクト単位で管理する理由</a></li>
-  <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components"><span class="header-section-number">1.4</span> Coding agentの出力を制御する</a></li>
-  <li><a href="#skill-operations" id="toc-skill-operations" class="nav-link" data-scroll-target="#skill-operations"><span class="header-section-number">1.5</span> Skillをどう運用するか</a></li>
-  <li><a href="#remote-ssh" id="toc-remote-ssh" class="nav-link" data-scroll-target="#remote-ssh"><span class="header-section-number">1.6</span> SSH接続でリモート実行する理由</a></li>
+  <li><a href="#codex-capabilities" id="toc-codex-capabilities" class="nav-link active" data-scroll-target="#codex-capabilities">依頼に応じて調べ、編集し、確かめる</a></li>
+  <li><a href="#project-management" id="toc-project-management" class="nav-link" data-scroll-target="#project-management">一つの研究を一つの作業場所にする</a></li>
+  <li><a href="#git-basics" id="toc-git-basics" class="nav-link" data-scroll-target="#git-basics">Gitで変更の前後を見られるようにする</a></li>
+  <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components">毎回の依頼と、繰り返し使う手順を分ける</a></li>
+  <li><a href="#product-differences" id="toc-product-differences" class="nav-link" data-scroll-target="#product-differences">使う画面と実行場所を選ぶ</a></li>
   </ul>
 </nav>
     </div>
@@ -338,9 +367,9 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basics.html">はじめて使う</a></li><li class="breadcrumb-item"><a href="./basics.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="foundations" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span></h1>
+<h1 class="title"><span id="foundations" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></span></h1>
 </div>
 
 
@@ -357,206 +386,132 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="section-intro">
-<p>ChatGPTからCodexへの移行は、個別のチャットで完結する対話から、<strong>プロジェクトの文脈を引き継いでPC上のファイルを変更する作業</strong>への移行です。 返答は会話欄で終わらず、リポジトリの差分やコマンドの実行結果として残ります。</p>
-<p>Codexは、調査、編集、実行、検証を一つの依頼の中で進められます。 ただし、その順序までagentへ委ねるなら、agentへ渡す<strong>裁量</strong>も大きくなります。</p>
-<p>研究では、解析の再現可能性を支えるために履歴を残してきました。 複数のファイルを編集し、コマンドを実行するagentには、その履歴が作業の<strong>監査</strong>にも必要です。 何を任せ、どの記録で確かめるのか。 Codex、Git、AGENTS.md、Skill、プロジェクト、SSH接続は、この問いにそれぞれ異なる答えを持っています。</p>
+<div class="chapter-lead">
+<p>「この図を作った処理を説明して」と頼む。 「凡例を直して、図を保存し直して」と頼む。 同じ研究フォルダに対する依頼でも、前者は理解を、後者は変更と確認を求めています。</p>
+<p>Codexを使うと、この違いがファイルと実行結果に表れます。 何を任せるかと、何を見て完了とするかを揃えることが、最初の一歩です。</p>
 </div>
-<section id="codex-capabilities" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="codex-capabilities"><span class="header-section-number">1.1</span> Codexで何ができるか</h2>
-<p>「この解析が失敗する原因を調べて」と依頼すると、Codexは<strong>説明だけで止まりません</strong>。 リポジトリを読み、必要ならファイルを編集し、コマンドを実行して結果を確かめます。</p>
-<p><strong>Codex</strong>は、既存実装の読解から変更と検証までを、一つのタスクとして進めるエージェントです。</p>
-<div class="manual-grid">
-<div class="manual-card">
-<p><span class="manual-tag">理解する</span></p>
-<section id="調査と説明" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="調査と説明">調査と説明</h3>
-<p>リポジトリの構成、処理の流れ、依存関係、差分、ログを読み、根拠となるファイルや実行結果とともに説明します。</p>
-</section>
-</div>
-<div class="manual-card">
-<p><span class="manual-tag">変更する</span></p>
-<section id="実装と編集" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="実装と編集">実装と編集</h3>
-<p>機能追加、不具合修正、リファクタリング、設定変更、文書編集を行い、既存の規約やユーザーの差分を保ちながら成果物を更新します。</p>
-</section>
-</div>
-<div class="manual-card">
-<p><span class="manual-tag">確かめる</span></p>
-<section id="実行と検証" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="実行と検証">実行と検証</h3>
-<p>テスト、lint、build、レポート生成、ブラウザ確認などを実行し、変更と直接対応する証拠を集めます。</p>
-</section>
-</div>
-<div class="manual-card">
-<p><span class="manual-tag">続ける</span></p>
-<section id="長時間作業" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="長時間作業">長時間作業</h3>
-<p>独立したタスクを並行して進め、途中経過、差分、承認待ちをタスク単位で保持できます。</p>
-</section>
-</div>
-</div>
-<p>これだけの作業ができても、CodexがPC全体を自由に操作できるわけではありません。 操作範囲は、開いたプロジェクト、OSの権限、sandbox、ネットワーク設定、ユーザーの承認で決まります。</p>
-<div class="callout callout-style-default callout-note callout-titled" title="依頼は成果と検証条件で書く">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-依頼は成果と検証条件で書く
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>「この関数を直す」だけでなく、期待する状態、変更してよい範囲、保持するもの、完了時に通す検証を伝えると、Codexは実装から確認までを一つの作業として扱えます。</p>
-</div>
-</div>
-</section>
-<section id="product-differences" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="product-differences"><span class="header-section-number">1.2</span> Codex、ChatGPT、ChatGPT Workの違い</h2>
-<p>Chat、Work、Codexは同じデスクトップアプリに統合されています。 画面の操作感が近くても、作業の終着点は異なります。</p>
+<section id="codex-capabilities" class="level2">
+<h2 class="anchored" data-anchor-id="codex-capabilities">依頼に応じて調べ、編集し、確かめる</h2>
+<p>研究用のフォルダには、スクリプトだけでなく、入力の説明、図、原稿、実行環境の設定もあります。 Codexはこうしたファイルを読み、依頼された範囲で編集し、利用できるコマンドを実行して結果を確認するエージェントです。 端末から使うCodex CLIも、プロジェクト内のファイルと実行環境を扱います。 <a href="https://developers.openai.com/codex/cli/">公式のCLI概要</a></p>
+<p>たとえば図の凡例を直す仕事なら、図を生成するコードを特定し、該当箇所を編集して再出力し、保存された図を開く、という一連の作業になります。 ただし、元データや必要なパッケージがなければ、最後まで検証できないこともあります。 完了報告では、変更したことと、確認できたことを分けて読みます。</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>モード</th>
-<th>向いている作業</th>
+<th>依頼の種類</th>
+<th>この指示セットで求める動作</th>
+<th>受け取って確認するもの</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Chat</td>
-<td>短い質問、検索、相談、発想</td>
+<td>説明、診断、レビュー</td>
+<td>対象を読み、根拠を示す。編集や再実行は明示依頼がある場合だけ</td>
+<td>参照箇所、問題の理由、未確認事項</td>
 </tr>
 <tr class="even">
-<td>Work</td>
-<td>資料をもとにした文書、表計算、スライド、レポートの作成</td>
+<td>修正、作成</td>
+<td>対象を変更し、変更に対応する検証を行う</td>
+<td>差分、成果物、検証結果</td>
 </tr>
 <tr class="odd">
-<td>Codex</td>
-<td>リポジトリ内のファイル編集、スクリプト作成、コマンド実行、テスト、レビュー</td>
+<td>解析、再生成</td>
+<td>入力と条件を確認し、指定範囲で処理する</td>
+<td>入力の版、実行条件、出力、検証の限界</td>
 </tr>
 </tbody>
 </table>
-<p>研究では、文章だけでなく、解析スクリプト、データ処理、作図、依存関係、実行環境、再現手順まで扱います。 作業の結果がファイルと実行環境へ残るため、このBookでは<strong>Codexを研究プロジェクトの標準</strong>に据えます。 短い相談ならChat、コードや実行環境を伴わない資料作成ならWorkが適しています。</p>
+<p><strong>「確認しました」という文章だけでは、成果を判断できません。</strong> 何を見たかが分かるファイル参照や実行結果まで揃うと、研究者自身が採否を判断できます。</p>
 </section>
-<section id="project-management" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="project-management"><span class="header-section-number">1.3</span> プロジェクト単位で管理する理由</h2>
-<p>期待した図が出力されても、どのデータとスクリプトから作られたのかが分からなければ再現できません。 agentの変更なら、どの依頼から生じた差分なのかも確かめる必要があります。</p>
-<p>プロジェクト単位の管理には、<strong>履歴とコンテキストの再利用</strong>、<strong>変更の監査</strong>、<strong>作業対象の限定</strong>という三つの役割があります。 研究単位と管理単位を揃えると、人間はagentへ作業を委ねながら、変更の採否とアクセス範囲を管理できます。</p>
-<div id="fig-project-git-history" class="quarto-float quarto-figure quarto-figure-center anchored" alt="RStudio Project、VS Code workspace、Codex projectの三つから同じ研究プロジェクトを開く。AGENTS.md、Skill、会話履歴、Git差分からなるプロジェクト固有の文脈をagentが作業時に参照し、更新したファイルを人間の変更とともにGit履歴へ残す。">
+<section id="project-management" class="level2">
+<h2 class="anchored" data-anchor-id="project-management">一つの研究を一つの作業場所にする</h2>
+<p>RStudio ProjectやVS Codeで既に研究フォルダを使っているなら、そのルートをCodexでも開きます。 同じスクリプトと文書を人間もCodexも参照できるため、ファイルを毎回会話へ貼り直す手間が減ります。</p>
+<p>ここでいう<strong>プロジェクト</strong>は、対象の研究フォルダと、そこで行う仕事をまとめる単位です。 一つのプロジェクトの中でも、「図の修正」と「原稿の確認」は別のタスクにできます。 別のタスクが過去の会話をすべて知っていると期待せず、継続に必要な条件はREADMEや作業記録へ残します。</p>
+<p><span id="fig-project-git-history"></span></p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-shared-project" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-project-git-history-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/project-git-agent-history.png" class="img-fluid figure-img" style="width:100.0%" alt="RStudio Project、VS Code workspace、Codex projectの三つから同じ研究プロジェクトを開く。AGENTS.md、Skill、会話履歴、Git差分からなるプロジェクト固有の文脈をagentが作業時に参照し、更新したファイルを人間の変更とともにGit履歴へ残す。">
+<div aria-describedby="fig-shared-project-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-shared-project">flowchart TB
+  accTitle: 研究フォルダと作業履歴
+  accDescr: 研究者のエディタとCodexが同じ研究フォルダを参照し、追跡対象の変更をGitへ記録する。依頼と対話はCodexのタスクにも残る。
+  Human["研究者のエディタ"] --&gt; Files["研究フォルダ&lt;br/&gt;コード、文書、設定"]
+  Codex["Codexのタスク"] --&gt; Files
+  Files --&gt; Git["Git&lt;br/&gt;ファイルの変更履歴"]
+  Codex --&gt; Chat["依頼と対話の記録"]
+</pre>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-project-git-history-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.1: 三つの作業画面が同じ研究用Gitリポジトリを開き、プロジェクト固有の文脈をagentが参照し、ファイル変更をcommitとして残す構成。
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-shared-project-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1.1: 人間とCodexが同じ研究フォルダを参照し、変更をGit履歴へ残す構成。
 </figcaption>
 </figure>
 </div>
-<section id="履歴とコンテキストを保持する" class="level3" data-number="1.3.1">
-<h3 data-number="1.3.1" class="anchored" data-anchor-id="履歴とコンテキストを保持する"><span class="header-section-number">1.3.1</span> 履歴とコンテキストを保持する</h3>
-<p>Codexでは、同じプロジェクトに属するタスクが、対象リポジトリと実行環境を共有します。 過去のタスクも同じ研究単位からたどれます。 調査から修正までを同じプロジェクトで続ければ、依頼の経緯とGit上の状態を対応づけて確認できます。</p>
-<p>一方、ChatGPTとChatGPT Workのプロジェクトには、会話、ファイル、プロジェクト指示を集められます。 プロジェクト専用メモリを選ぶと、同じプロジェクト内の会話を参照しつつ、別プロジェクトや通常の会話を参照しないコンテキスト境界を作れます。 この挙動と利用条件は<a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a>に整理されています。</p>
+</div>
+</div>
+<p>同じフォルダを使うことと、アクセス権限を制限することは別の設定です。 実際に読み書きできる範囲は、OSの権限やCodexのsandbox、承認設定で決まります。 作業対象には研究フォルダを指定し、権限はその仕事に必要な範囲で設定します。</p>
 </section>
-<section id="研究プロジェクトとgit履歴" class="level3" data-number="1.3.2">
-<h3 data-number="1.3.2" class="anchored" data-anchor-id="研究プロジェクトとgit履歴"><span class="header-section-number">1.3.2</span> 研究プロジェクトとGit履歴</h3>
-<p>研究者はすでに、RStudio ProjectやVS Code workspaceを使い、スクリプト、データの説明、文書、設定を一つの研究ディレクトリへ集めています。 そのディレクトリがGitリポジトリなら、新しい管理単位を増やす必要はありません。 Codexでも同じリポジトリのルートを登録すれば、研究者、エディタ、Codexが同じ作業単位を共有できます。</p>
-<p>Gitの作業ツリー、差分、ブランチ、コミットは、Codexがスクリプトや文書へ加えた変更を既存の版管理へ取り込みます。 研究者はCodexの変更を差分で確認し、別ブランチやworktreeへ分離し、採用した変更をコミットとして残し、必要なら以前の状態へ戻せます。 研究成果を管理してきた<strong>Git履歴</strong>は、Codexが成果物へ加えた変更を監査する記録にもなります。</p>
+<section id="git-basics" class="level2">
+<h2 class="anchored" data-anchor-id="git-basics">Gitで変更の前後を見られるようにする</h2>
+<p>図が変わったとき、図だけを見ると、凡例を直したのか、集計条件まで変えたのかは分かりません。 スクリプトの変更前後を見比べれば、その違いを確認できます。 そのための版管理が<strong>Git</strong>です。</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>管理単位</th>
-<th>保持するもの</th>
-<th>Codex作業での役割</th>
+<th>用語</th>
+<th>このBookでの意味</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>RStudio Project、VS Code workspace</td>
-<td>作業ディレクトリ、エディタ設定、実行環境への入口</td>
-<td>人間が開く研究単位を揃える</td>
+<td>リポジトリ（repo）</td>
+<td>Gitがファイルと変更履歴を管理する単位</td>
 </tr>
 <tr class="even">
-<td>Gitリポジトリ</td>
-<td>追跡対象ファイル、差分、ブランチ、コミット</td>
-<td>Codexによる成果物の変更を確認し、採否と復元を管理する</td>
+<td>作業ツリー（working tree）</td>
+<td>現在開いている、編集可能なファイル群</td>
 </tr>
 <tr class="odd">
-<td>Codexプロジェクト、タスク</td>
-<td>対象リポジトリ、依頼、応答、承認、タスクの経過</td>
-<td>変更の目的とCodexとのやり取りを保持する</td>
+<td>差分（diff）</td>
+<td>変更前後で追加、削除、修正された内容</td>
+</tr>
+<tr class="even">
+<td>stage</td>
+<td>次のcommitに含める差分を選ぶこと</td>
+</tr>
+<tr class="odd">
+<td>commit</td>
+<td>選んだ変更を、理由とともにローカル履歴へ保存すること</td>
+</tr>
+<tr class="even">
+<td>branch</td>
+<td>他の作業と分けて変更を進めるための履歴の分岐</td>
+</tr>
+<tr class="odd">
+<td>worktree</td>
+<td>同じリポジトリの別の作業ツリー。並行作業のファイルを分離できる</td>
 </tr>
 </tbody>
 </table>
-<p>ただし、<strong>GitだけでCodexの作業履歴をすべて保持できるわけではありません</strong>。 Gitはコミットされたファイル状態と変更を保持しますが、会話、判断の経緯、実行したすべてのコマンド、コミット前に破棄した試行までは通常記録しません。 Gitを成果物の変更履歴、Codexのタスクを依頼と判断の履歴として対応づけると、両者の不足を補えます。</p>
-</section>
-<section id="不要なディレクトリへのアクセスを制限する" class="level3" data-number="1.3.3">
-<h3 data-number="1.3.3" class="anchored" data-anchor-id="不要なディレクトリへのアクセスを制限する"><span class="header-section-number">1.3.3</span> 不要なディレクトリへのアクセスを制限する</h3>
-<p><strong>プロジェクト名を付けただけでは、ファイルへのアクセスは狭まりません</strong>。 Codexでリポジトリのルートを開き、sandboxと承認設定を併用すると、プロジェクト外への書き込み、ネットワーク利用、権限を要するコマンドを制限できます。 ホームディレクトリや複数の研究を含む親ディレクトリではなく、実際に変更する一つのリポジトリを選ぶと境界が明確になります。</p>
-<p>一方、ChatGPTのプロジェクト専用メモリが制限するのは会話で参照するコンテキストです。 これはOS上のファイルアクセス制御ではありません。 ChatGPT Workへローカルフォルダやアプリの利用を許可する場合は、プロジェクトのメモリ設定とは別に、選択したフォルダとアプリの権限を確認する必要があります。</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>境界</th>
-<th>制限する対象</th>
-<th>設定例</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>会話の境界</td>
-<td>他の会話やプロジェクトから持ち込むコンテキスト</td>
-<td>ChatGPTのプロジェクト専用メモリ</td>
-</tr>
-<tr class="even">
-<td>作業場所の境界</td>
-<td>Codexが主な対象とするリポジトリやフォルダ</td>
-<td>一つのリポジトリをCodexプロジェクトとして登録</td>
-</tr>
-<tr class="odd">
-<td>実行権限の境界</td>
-<td>読み書き、コマンド、ネットワーク、権限昇格</td>
-<td>OS権限、sandbox、承認規則</td>
-</tr>
-<tr class="even">
-<td>リモート環境の境界</td>
-<td>接続先で利用できるデータ、計算資源、認証情報</td>
-<td>SSHユーザー、接続先のOS権限、接続先のプロジェクト設定</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-warning callout-titled" title="プロジェクト名だけではアクセスを制限できません">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-プロジェクト名だけではアクセスを制限できません
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>アクセス範囲は、実際に開いたフォルダ、OS権限、sandbox、承認設定で決まります。 プロジェクトへ名前を付けることや、会話を同じ一覧へまとめることだけでは、ファイルシステムの境界になりません。</p>
-</div>
+<p>共同研究ではGitHubなどに共有先を置きます。 ローカルのcommitを共有先へ送る操作が <strong>push</strong>、共有先の更新を取り込む操作が <strong>pull</strong> です。 変更を確認して統合するための提案は、GitHubでは <strong>Pull Request（PR）</strong> と呼びます。</p>
+<p>Gitが保持するのは、追跡してcommitしたファイルの履歴です。 生データ、外部データベース、会話、途中の実行ログがすべて自動で保存されるわけではありません。 解析を再現するには、入力の版と実行条件も、適切な保存先で記録する必要があります。</p>
+<div class="practice-note">
+<p><strong>最初に確認する二つの表示</strong></p>
+<p><code>git status --short --branch</code> で作業中のbranchと未commitの変更を、<code>git diff</code> でまだstageしていない変更内容を確認できます。 stage済みの差分は <code>git diff --cached</code> で確認します。 いずれもファイルを変更しない読取りコマンドです。</p>
 </div>
 </section>
-</section>
-<section id="components" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="components"><span class="header-section-number">1.4</span> Coding agentの出力を制御する</h2>
-<p>すべての規則を一つの長いpromptへ書けば済むようにも見えます。 しかし、毎回守る変更境界と、特定の解析でだけ使う手順と、commit時の機械検査では、<strong>必要になる時点</strong>が違います。</p>
-<p>制御する対象は、回答だけではありません。 編集するファイル、変更の内容、実行するコマンド、検証方法まで含まれます。</p>
+<section id="components" class="level2">
+<h2 class="anchored" data-anchor-id="components">毎回の依頼と、繰り返し使う手順を分ける</h2>
+<p>「元データを上書きしない」は、図の種類が変わっても守りたい規則です。 一方、「この列を使って群ごとの平均を計算する」は、その作業に固有の手順です。 必要になる範囲が違うため、指示の置き場所も分けます。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -566,92 +521,57 @@ Figure&nbsp;1.1: 三つの作業画面が同じ研究用Gitリポジトリを開
 <thead>
 <tr class="header">
 <th>仕組み</th>
-<th>制御するもの</th>
-<th>有効になる時点</th>
+<th>担うこと</th>
+<th>例</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>AGENTS.md</strong></td>
-<td>回答方針、変更範囲、検証方法などの持続的な規則</td>
-<td>run開始時と作業場所の指示解決時</td>
+<td><strong>prompt</strong></td>
+<td>今回の目的と変更範囲を伝える</td>
+<td>図の凡例を修正し、同じ保存先へ出力する</td>
 </tr>
 <tr class="even">
-<td><strong>prompt</strong></td>
-<td>現在の依頼の目的、範囲、完了条件</td>
-<td>会話へ送信した時</td>
+<td><strong>AGENTS.md</strong></td>
+<td>継続して適用する判断規則を置く</td>
+<td>元データを守る、変更に対応する検証を行う</td>
 </tr>
 <tr class="odd">
 <td><strong>Skill</strong></td>
-<td>特定作業の入力、手順、出力、検証（例：指定データから解析図を作成し、出力形式と解像度を検証する）</td>
-<td>依頼に適用された時</td>
+<td>特定作業の入力、手順、出力、検証をまとめる</td>
+<td>既存Excelの書式を保って指定セルを編集する</td>
 </tr>
 <tr class="even">
 <td><strong>hook</strong></td>
-<td>commit前検査などの機械的な合否判定（例：commit前にコード整形とテストを実行し、失敗時はcommitを中止する）</td>
-<td>対応するGitイベントの発生時</td>
+<td>決まったイベントでプログラムを実行する</td>
+<td>commit前に特定のファイル条件を検査する</td>
 </tr>
 </tbody>
 </table>
-<p>AGENTS.mdは、グローバル、プロジェクト、下位ディレクトリの順に、作業場所へ近い規則を具体化できます。 作業中にAGENTS.mdを変更しても現在のrunへ自動的に再読込されるとは限らないため、指示の反映は新しいrunで確認します。</p>
-<p>常時適用する判断基準をSkillへ詰め込まず、作業別の手順だけを必要なときに読むことで、指示の競合と不要なコンテキストを減らせます。</p>
+<p>AGENTS.mdやSkillはCodexが読んで判断に使います。 hookはGitなどが実行するコードです。 自然言語の規則と、コマンドが判定できる条件を組み合わせることで、作業の進め方と検査を揃えます。</p>
+<section id="skill-operations" class="level3">
+<h3 class="anchored" data-anchor-id="skill-operations">Skillを呼び出す</h3>
+<p>同じ作業を繰り返すときは、名前を指定してSkillを使えます。 <code>SKILL.md</code> に書かれた対象作業や入力条件に従い、必要な参考資料や付属スクリプトを使います。</p>
+<pre class="text"><code>$edit-xlsx-preserving-format を使って、book.xlsx の Sheet1!D12 を更新してください。
+新しい値は 25 です。既存の書式と、それ以外のセルを保持してください。
+変更後はSkillの監査結果を報告してください。</code></pre>
+<p>Skillを導入しても、必要なRパッケージやアプリ、認証まで自動で揃うとは限りません。 手順の配置と実行環境の準備は別に確認します。 Skill名の指定も、それ自体が外部公開や権限拡大の許可になるわけではありません。</p>
 </section>
-<section id="skill-operations" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="skill-operations"><span class="header-section-number">1.5</span> Skillをどう運用するか</h2>
-<p>同じ解析を繰り返すたびに長いpromptを書き直せば、条件の抜けや表現の揺れが生じます。 手順を再利用できても、前回と同じ検証まで再現できるとは限りません。</p>
-<p>そこで、作業の判断基準と手順を記した <code>SKILL.md</code> に、参考資料、スクリプト、ひな型を組み合わせます。 このまとまりが<strong>Skill</strong>です。</p>
-<p>Codexは、ユーザーがSkill名を指定した場合、または依頼内容がSkillの用途と一致した場合にSkillを選びます。 選択後は <code>SKILL.md</code> を読み、対象と入力を確認し、手順を実行してから、Skillが定める方法で結果を検証します。</p>
-<div class="manual-flow" aria-label="Skillを使う流れ">
-<div>
-依頼とSkillを照合
-</div>
-<div>
-SKILL.mdを読む
-</div>
-<div>
-入力と範囲を確認
-</div>
-<div>
-実行して検証
-</div>
-</div>
-<p>Skillの配置は再利用する範囲に合わせます。</p>
-<ul>
-<li><strong>個人用Skill</strong>：複数のプロジェクトで使う個人の作業手順を置きます。</li>
-<li><strong>プロジェクト用Skill</strong>：特定リポジトリのデータ構造、コマンド、成果物に依存する手順を置きます。</li>
-<li><strong>共有Skill</strong>：チームで同じ手順と検証条件を使う場合に、リポジトリへ含めて版管理します。</li>
-</ul>
-<p>Skillには、対象作業、必要な入力、変更可能な範囲、出力、検証、停止条件を明記します。 付属スクリプトや依存パッケージを変えた場合はSkillと同じ版で管理し、代表的な入力と異常系を再検証します。</p>
-<pre class="text"><code>$skill-name を使って、対象ファイルを期待する状態へ変更してください。
-出力先は output/ とし、既存の書式を保持してください。
-変更後にSkillで定めた検証を実行してください。</code></pre>
-<p>Skillは手順を再利用する仕組みであり、<strong>権限を追加する仕組みではありません</strong>。 削除、外部公開、権限昇格などに承認が必要なら、Skillを指定しても同じ承認が必要です。</p>
 </section>
-<section id="remote-ssh" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="remote-ssh"><span class="header-section-number">1.6</span> SSH接続でリモート実行する理由</h2>
-<p>大容量データやGPU環境が研究室のサーバーにあるなら、解析のためだけにローカルPCへ複製したくはありません。 CodexはSSH設定に登録されたリモートホストへ接続し、接続先のフォルダをプロジェクトとして扱えます。 研究室のサーバー、GPUマシン、組織の開発環境で、そのまま調査、編集、実行を続けられます。</p>
-<div class="manual-grid">
-<section id="計算資源" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="計算資源">計算資源</h3>
-<p>CPU、GPU、メモリ、保存領域を備えた接続先で、ビルド、解析、長時間のテストを実行できます。</p>
-</section>
-<section id="環境の再現性" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="環境の再現性">環境の再現性</h3>
-<p>承認済みの依存関係、コンテナ、スケジューラ、OS設定を接続先で共有し、端末ごとの差を減らせます。</p>
-</section>
-<section id="データの所在" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="データの所在">データの所在</h3>
-<p>大容量データや認証情報を接続先に置いたまま処理し、作業のためだけにローカルへ複製する必要を減らせます。</p>
-</section>
-<section id="作業の継続" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="作業の継続">作業の継続</h3>
-<p>接続先で動くタスクをデスクトップや対応するモバイルクライアントから確認し、承認や追加指示を送れます。</p>
-</section>
+<section id="product-differences" class="level2">
+<h2 class="anchored" data-anchor-id="product-differences">使う画面と実行場所を選ぶ</h2>
+<p>デスクトップアプリではChatGPTとCodexを選び、ChatGPTではChatとWorkを切り替えられます。 このBookは、研究フォルダ内のコードと成果物を継続して扱うため、Codexを中心に説明します。 <a href="https://developers.openai.com/codex/app/">公式のアプリ案内</a></p>
+<p>相談から始めたい場合も、最初からすべてを自動実行する必要はありません。 研究フォルダの説明を頼み、内容を理解できたら小さな修正を一つ依頼する、という順で慣れていけます。</p>
+<section id="remote-ssh" class="level3">
+<h3 class="anchored" data-anchor-id="remote-ssh">PCと研究室のサーバー</h3>
+<p>手元のPCで処理できる仕事は、そのPCの研究フォルダで始められます。 データや計算環境が研究室のサーバーにある場合は、SSHで接続し、サーバー上でファイルを読み書きしてコマンドを実行できます。 <a href="https://developers.openai.com/codex/app/remote/#connect-to-an-ssh-host">公式のSSH接続手順</a></p>
+<p>同じ名前のフォルダが両方にあっても、中身やパッケージの版が同じとは限りません。 依頼する前に「どのホストの、どのフォルダか」を確認します。 サーバーの設定はラボの管理者と共有し、必要な計算資源と実行時間も先に決めておきます。</p>
+<div class="chapter-next">
+<p><a href="./setup.html">最初のプロジェクトを動かす →</a></p>
 </div>
-<p><strong>SSH接続そのものは、Codexのアクセスを安全な範囲へ自動的に狭めません</strong>。 実際の境界は、SSHユーザーの権限、接続先で開いたプロジェクト、sandbox、接続先の秘密情報管理で決まります。 管理者権限のあるユーザーを避け、対象リポジトリを直接開き、接続先にもプロジェクト固有の指示を置く構成が扱いやすくなります。</p>
-<p>PCへの導入とSSH接続の全体像は<a href="./setup.html">CodexをPCとリモート環境で使う</a>で説明します。 現行仕様の詳細はOpenAI公式の<a href="https://developers.openai.com/codex/app/remote/">Remote connections</a>で確認できます。</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -693,12 +613,12 @@ SKILL.mdを読む
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "コピーしました");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "コピーしました");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1069,20 +989,20 @@ SKILL.mdを読む
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="このBookについて">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">このBookについて</span>
+      <a href="./index.html" class="pagination-link" aria-label="研究を進める。手順を残す。">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">研究を進める。手順を残す。</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./setup.html" class="pagination-link" aria-label="CodexをPCとリモート環境で使う">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./setup.html" class="pagination-link" aria-label="最初のプロジェクトを動かす">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<script src="manual.js"></script>
 
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

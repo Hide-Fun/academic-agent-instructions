@@ -1,65 +1,83 @@
-# このBookについて {.unnumbered}
+---
+toc: false
+body-classes: manual-home
+---
 
-::: {.section-intro}
-Codexに研究作業を任せると、返答だけでなく、PC上のファイル、Git差分、実行結果まで変化します。
-会話だけを見ていては、何を変更し、どこまで確認したのかを追い切れません。
+# 研究を進める。手順を残す。 {.unnumbered}
 
-このBookは、**Codexへ渡す裁量**と、**作業を後から確かめる仕組み**を一続きに扱います。
+::: {.manual-hero}
+<span class="manual-kicker">ACADEMIC AGENT INSTRUCTIONS</span>
+
+Codexと研究するための、ラボの共通基盤。
+
+解析スクリプトを直す。
+図を整える。
+原稿を推敲する。
+その仕事を別の人や次のCodexへ渡すとき、必要になるのは、使った入力と手順、変更の理由、そして確かめた結果です。
+
+このBookは、Codexを初めて使う研究者の入口と、共同研究を支える指示セットの運用ガイドを一つにまとめています。
 :::
 
-:::: {.manual-grid}
-::: {.manual-card}
-<span class="manual-tag">第1章</span>
+:::: {.reading-paths}
+::: {.reading-path}
+<span class="manual-tag">はじめて使う方へ</span>
 
-## 基礎知識
+## 一つの研究フォルダから始める {.unnumbered .unlisted}
 
-回答を得る対話から、ファイルを変更する作業へ移ると何が変わるのか。
-Codex、プロジェクト、Git、Skill、SSHの関係から考えます。
+Codexが扱うものを知り、研究フォルダを開いて、小さな仕事を依頼します。
+GitやSSHも、必要になる場面から理解できます。
 
-[基礎知識を読む](basics.qmd){.btn .btn-outline-primary}
+[1章から読む](basics.qmd){.btn .btn-primary}
 :::
 
-::: {.manual-card}
-<span class="manual-tag">第2章</span>
+::: {.reading-path}
+<span class="manual-tag">共同研究者とラボの管理者へ</span>
 
-## PCとSSHへの導入
+## 判断と手順を共有する {.unnumbered .unlisted}
 
-作業場所がPCから研究室のサーバーへ移っても、同じ研究プロジェクトとして扱えるのでしょうか。
-デスクトップアプリ、Codex CLI、SSH接続の構成を示します。
+共通の規則、作業別のSkill、研究ごとの設定をどう分けるか。
+設計の全体像から、共同作業と導入後の運用へ進みます。
 
-[導入の概要を読む](setup.qmd){.btn .btn-outline-primary}
-:::
-
-::: {.manual-card}
-<span class="manual-tag">第3章</span>
-
-## 本リポジトリ
-
-すべての規則を一つのAGENTS.mdへ集めると、関係のない指示まで毎回読み込まれます。
-このリポジトリが規則と手順を分けて配布する理由を示します。
-
-[目的、仕様、導入を読む](repository.qmd){.btn .btn-outline-primary}
-:::
-
-::: {.manual-card}
-<span class="manual-tag">第4章</span>
-
-## 制御の実装例
-
-AGENTS.md、Skill、Git hookを実際に開くと、中身は同じ「指示文」ではありません。
-実物の文章とコードから、その違いを確かめます。
-
-[実装例を読む](examples.qmd){.btn .btn-outline-primary}
-:::
-
-::: {.manual-card}
-<span class="manual-tag">第5章</span>
-
-## 共同作業のアーキテクチャ
-
-GitHub Issueを介した仕事の共有と、一つの仕事を分解して検証する仕組みを模式図で説明します。
-状態の保存先、競合の扱い、中断後の再開、人間の確認段階を比較できます。
-
-[2つのSkillの構成を読む](collaboration.qmd){.btn .btn-outline-primary}
+[3章から読む](repository.qmd){.btn .btn-outline-primary}
 :::
 ::::
+
+## 読む順序を選ぶ {.unnumbered}
+
+::: {.chapter-map}
+<span class="manual-kicker">はじめて使う</span>
+
+1. [Codexと研究を始める](basics.qmd)\
+   何を任せ、何を人間が確かめるか。
+プロジェクト、Git、指示の基本。
+2. [最初のプロジェクトを動かす](setup.qmd)\
+   アプリの導入から最初の依頼へ。
+必要な場合は研究室のサーバーへ接続。
+
+<span class="manual-kicker">ラボの基盤として使う</span>
+
+3. [ラボで共有する基盤の設計](repository.qmd)\
+   共通規則、Skill、研究用テンプレートの責務と正本の所在。
+4. [共同作業のアーキテクチャ](collaboration.qmd)\
+   Issueで仕事を共有し、作業を分解して検証し、次の実行へ引き継ぐ。
+5. [導入して、日々の研究へつなぐ](operations.qmd)\
+   導入先の選択、動作確認、更新、復元、困ったときの調べ方。
+6. [実物から理解する制御の仕組み](examples.qmd)\
+   AGENTS.md、Skill、hookの実際の文章とコードを読む。
+:::
+
+## 必要な場所へ直接進む {.unnumbered}
+
+| やりたいこと | 参照先 |
+|---|---|
+| 最初の依頼を試す | [読取りから始める](setup.qmd#first-task) |
+| PCとサーバーの違いを確認する | [実行場所を選ぶ](setup.qmd#remote-ssh-setup) |
+| この指示セットを導入する | [導入するものを選ぶ](operations.qmd#choose-installation) |
+| 使えるSkillを探す | [目的からSkillを選ぶ](repository.qmd#skills) |
+| Issueの確認待ちを理解する | [人間の確認とclose](collaboration.qmd#human-checks) |
+| 導入や更新が止まった | [症状から調べる](operations.qmd#troubleshooting) |
+
+::: {.manual-footer}
+本文は使い方を理解するための案内です。
+導入条件は[INSTALL.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md)、配布するSkillは[SKILLS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)、変更履歴は[NEWS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/NEWS.md)で確認できます。
+:::

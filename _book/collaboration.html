@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; 共同作業のアーキテクチャ – 研究用Codex指示セット</title>
+<title>4&nbsp; 共同作業のアーキテクチャ – Codexと研究する</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,7 +30,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./examples.html" rel="prev">
+<link href="./operations.html" rel="next">
+<link href="./repository.html" rel="prev">
 <link href="./manual-favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -43,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-3f54ae512b37b4223d886ccac25a00b8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f99bd5a22aa290af5642bc25c5e2b1d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-2ca1acf93a6c2c1f983d4ad5d6732fa0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -60,20 +61,19 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 <script src="site_libs/quarto-diagram/mermaid.min.js"></script>
 <script src="site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
@@ -250,13 +250,13 @@ ul.task-list li input[type="checkbox"] {
   <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./collaboration.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./repository.html">ラボの基盤として使う</a></li><li class="breadcrumb-item"><a href="./collaboration.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -268,15 +268,15 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">研究用Codex指示セット</a> 
+      <a href="./">Codexと研究する</a> 
         <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="ダークモードの切り替え"><i class="bi"></i></a>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="サーチ"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -284,39 +284,67 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">このBookについて</span></a>
+ <span class="menu-text">研究を進める。手順を残す。</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">はじめて使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./setup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">ラボの基盤として使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./repository.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">実物から読むAGENTS.md、Skill、hook</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./collaboration.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">導入して、日々の研究へつなぐ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">実物から理解する制御の仕組み</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -327,10 +355,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#二つのskillが扱う範囲" id="toc-二つのskillが扱う範囲" class="nav-link active" data-scroll-target="#二つのskillが扱う範囲"><span class="header-section-number">5.1</span> 二つのSkillが扱う範囲</a></li>
-  <li><a href="#issue-architecture" id="toc-issue-architecture" class="nav-link" data-scroll-target="#issue-architecture"><span class="header-section-number">5.2</span> GitHub Issue Collaboration</a></li>
-  <li><a href="#collective-architecture" id="toc-collective-architecture" class="nav-link" data-scroll-target="#collective-architecture"><span class="header-section-number">5.3</span> Collective Orchestrator</a></li>
-  <li><a href="#併用時の境界と読み方" id="toc-併用時の境界と読み方" class="nav-link" data-scroll-target="#併用時の境界と読み方"><span class="header-section-number">5.4</span> 併用時の境界と読み方</a></li>
+  <li><a href="#二つのskillが扱う範囲" id="toc-二つのskillが扱う範囲" class="nav-link active" data-scroll-target="#二つのskillが扱う範囲">二つのSkillが扱う範囲</a></li>
+  <li><a href="#issue-architecture" id="toc-issue-architecture" class="nav-link" data-scroll-target="#issue-architecture">GitHub Issue Collaboration</a></li>
+  <li><a href="#collective-architecture" id="toc-collective-architecture" class="nav-link" data-scroll-target="#collective-architecture">Collective Orchestrator</a></li>
+  <li><a href="#併用時の境界と読み方" id="toc-併用時の境界と読み方" class="nav-link" data-scroll-target="#併用時の境界と読み方">併用時の境界と読み方</a></li>
   </ul>
 </nav>
     </div>
@@ -338,9 +366,9 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./repository.html">ラボの基盤として使う</a></li><li class="breadcrumb-item"><a href="./collaboration.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="collaboration" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></h1>
+<h1 class="title"><span id="collaboration" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></h1>
 </div>
 
 
@@ -357,12 +385,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="section-intro">
-<p><strong><code>github-issue-collaboration</code> は、共有Issueから仕事を取得し、成果を共有して人間の確認へ戻す手順です。<code>collective-orchestrator</code> は、受け取った仕事を作業単位へ分解し、証拠と検証結果を記録しながら進める手順です。</strong></p>
-<p>どちらもCodexが読むSkillと補助スクリプトで構成されます。実際のツール実行やagentの起動は、その手順を読んだCodexが担います。</p>
+<div class="chapter-lead">
+<p>共同研究では、誰かが作業を始めたことと、その結果が確かめられたことを、別の人も分かるようにしておく必要があります。 Codexを複数の仕事に使う場合も、同時着手を調整し、根拠と成果を次の実行へ戻す仕組みが必要です。</p>
+<p><strong>GitHub Issue Collaborationは仕事の取得と共有を、Collective Orchestratorは一つの仕事の分解と検証を担います。</strong> どちらもCodexが読むSkillと補助スクリプトで構成され、実際のツール実行やagentの起動はCodexが行います。</p>
 </div>
-<section id="二つのskillが扱う範囲" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="二つのskillが扱う範囲"><span class="header-section-number">5.1</span> 二つのSkillが扱う範囲</h2>
+<section id="二つのskillが扱う範囲" class="level2">
+<h2 class="anchored" data-anchor-id="二つのskillが扱う範囲">二つのSkillが扱う範囲</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -389,52 +417,84 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>調整の仕組み</td>
-<td>Issueラベル、marker付きコメント、Git・PR</td>
-<td>依存関係、期限付きlease、証拠・主張・検証の記録</td>
+<td>Issueラベル、marker付きコメント、Git、PR</td>
+<td>依存関係、期限付きlease、証拠、主張、検証の記録</td>
 </tr>
 <tr class="even">
 <td>継続に使う状態</td>
 <td>GitHub上の成果とローカルcycle state</td>
-<td>Gitで共有するworkflow・checkpointとローカルSQLite</td>
+<td>Gitで共有するworkflow、checkpointとローカルSQLite</td>
 </tr>
 <tr class="odd">
 <td>完了の判定</td>
-<td>検証・共有・必要な統合の後に人間が最終確認</td>
+<td>検証、共有、必要な統合の後に人間が最終確認</td>
 <td>目標と検証契約を満たし、未解決事項を区別して統合</td>
 </tr>
 </tbody>
 </table>
-<p>両Skillは単独でも使えます。下図は、<strong>複雑なIssueの実作業にCollectiveを明示的に併用する場合の構成例</strong>です。自動連携や共通データベースを示すものではありません。</p>
+<p>両Skillは単独でも使えます。 下図は、<strong>複雑なIssueの実作業にCollectiveを明示的に併用する場合の構成例</strong>です。 自動連携や共通データベースを示すものではありません。</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
+<div id="fig-combined-workflow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-combined-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">flowchart TB
-  User["ユーザー：目的・範囲・最終確認"]
-  Queue["GitHub：Issue・ラベル・コメント・PR"]
-  Cycle["Codex：Issue選択・claim・pull"]
-  Root["Root Codex：operationを計画・統合"]
-  Ops["必要時だけoperatorを起動：実行・独立検証"]
-  State["Collective：証拠・主張・成果物・checkpoint"]
-  Share["Codex：commit・push・必要なPR merge・結果報告"]
+<pre class="mermaid mermaid-js" data-label="fig-combined-workflow">flowchart TB
+  accTitle: 二つのSkillを併用する構成
+  accDescr: ユーザーの依頼をIssueで共有し、取得した仕事を必要に応じてCollectiveで分解する。検証した成果をGitHubへ戻して人間が確認する。
+  User["ユーザー&lt;br/&gt;目的と範囲、最終確認"]
+  Queue["GitHub&lt;br/&gt;Issueと成果の共有"]
+  Cycle["Codex&lt;br/&gt;仕事を取得して同期"]
+  Root["Root Codex&lt;br/&gt;作業を計画して統合"]
+  Ops["必要時にoperatorを起動&lt;br/&gt;実行と独立検証"]
+  State["証拠と主張を記録"]
+  Share["Codex&lt;br/&gt;変更と検証結果を共有"]
   User --&gt; Queue --&gt; Cycle --&gt; Root
   Root --&gt; Ops --&gt; State --&gt; Root
   Root --&gt; Share --&gt; Queue
   Queue --&gt;|"need_final_check"| User
 </pre>
 </div>
-<p></p><figcaption> 併用時の構成例。Issueの取得と共有の間で、必要な作業をCollectiveへ分解する。</figcaption> </figure><p></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-combined-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;4.1: 併用時の構成例。Issueの取得と共有の間で、必要な作業をCollectiveへ分解する。
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
 </section>
-<section id="issue-architecture" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="issue-architecture"><span class="header-section-number">5.2</span> GitHub Issue Collaboration</h2>
-<section id="構成と保存先" class="level3" data-number="5.2.1">
-<h3 data-number="5.2.1" class="anchored" data-anchor-id="構成と保存先"><span class="header-section-number">5.2.1</span> 構成と保存先</h3>
-<p>外部スケジューラーまたはユーザーがCodexを起動し、Codexが1回の作業サイクルを進めます。Skillの呼び出しだけでは、定期実行やGitHub認証は設定されません。初回は認証・repo権限・rules・trust・書込み対象・一時領域を確認し、必要なセットアップを済ませます。</p>
-<p><code>autonomy_runtime.py</code> は、manifestとcycle stateを検査・更新し、実行可否やcommand案を返すhelperです。<strong>helper自身はGitHub APIやGit commandを実行しません。</strong> Codexが対象を照合し、通常のrules・sandbox・承認経路を通して <code>gh</code> と <code>git</code> を実行します。</p>
+<section id="issue-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="issue-architecture">GitHub Issue Collaboration</h2>
+<section id="issue-example" class="level3">
+<h3 class="anchored" data-anchor-id="issue-example">実際のIssue一覧を読む</h3>
+<p>このリポジトリ自身も、改善したいことをIssueへ書き出して管理しています。 下の画面は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/issues?q=is%3Aissue">実際のIssue一覧</a>を2026年9月5日に撮影したものです。 検索欄を <code>is:issue</code> にして、OpenとClosedの両方を表示しています。</p>
+<div id="fig-github-issues" class="screen-capture quarto-float quarto-figure quarto-figure-center anchored" alt="実際のIssue一覧。先頭の26番はOpenでmanual-check付き。続く18番、15番、14番はClosedでpass_check付き。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-github-issues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/github-issues-2026-09-05.png" class="screen-capture img-fluid figure-img" alt="実際のIssue一覧。先頭の26番はOpenでmanual-check付き。続く18番、15番、14番はClosedでpass_check付き。">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-github-issues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;4.2: 本リポジトリのIssue一覧の一部。2026年9月5日撮影。画像を開くと拡大できる。
+</figcaption>
+</figure>
+</div>
+<p>画面では、次の三つを分けて読みます。</p>
+<ol type="1">
+<li><strong>タイトルは仕事の範囲。</strong> <a href="https://github.com/Hide-Fun/academic-agent-instructions/issues/26">#26「完了済み共同作業worktreeを安全に整理する」</a>なら、整理対象と安全条件を本文で確認します。</li>
+<li><strong>Open / ClosedはIssueの状態。</strong> #26はOpenですが、<code>manual-check</code> があるため、そのまま自動着手する候補には入りません。先に人間が範囲を確認する仕事です。</li>
+<li><strong>ラベルは次に進める条件。</strong> <a href="https://github.com/Hide-Fun/academic-agent-instructions/issues/18">#18「github-issue-collaboration skill更新」</a>には、撮影時点で <code>pass_check</code> が残り、IssueはClosedです。最終確認と終了の記録を、個別の履歴でたどれます。</li>
+</ol>
+<p>一覧は入口です。 実際の判断では本文、コメント、最新ラベルを読み、途中で条件が変わっていないか確認します。 画面の件数と状態は撮影時点のもので、現在の状況はリンク先で確認できます。</p>
+</section>
+<section id="構成と保存先" class="level3">
+<h3 class="anchored" data-anchor-id="構成と保存先">構成と保存先</h3>
+<p>外部スケジューラーまたはユーザーがCodexを起動し、Codexが1回の作業サイクルを進めます。 Skillの呼び出しだけでは、定期実行やGitHub認証は設定されません。 初回は認証、repo権限、rules、trust、書込み対象、一時領域を確認し、必要なセットアップを済ませます。</p>
+<p><code>autonomy_runtime.py</code> は、manifestとcycle stateを検査、更新し、実行可否やcommand案を返すhelperです。 <strong>helper自身はGitHub APIやGit commandを実行しません。</strong> Codexが対象を照合し、通常のrules、sandbox、承認経路を通して <code>gh</code> と <code>git</code> を実行します。</p>
+<details>
+<summary>
+構成要素とファイルの保存先を見る
+</summary>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -449,19 +509,19 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>.github/github-issue-collaboration.json</code></td>
-<td>Git管理する運用manifest。repo、remote、基準branch、rules hash、worktree配置、件数・時間budgetを固定</td>
+<td>Git管理する運用manifest。repo、remote、基準branch、rules hash、worktree配置、件数、時間budgetを固定</td>
 </tr>
 <tr class="even">
-<td>GitHub Issue・コメント・ラベル</td>
+<td>GitHub Issue、コメント、ラベル</td>
 <td>作業候補、着手claim、結果、人間の確認状態を共有</td>
 </tr>
 <tr class="odd">
-<td>作業branch・worktree・PR</td>
-<td>編集を分離し、検証したcommitを共有・統合</td>
+<td>作業branch、worktree、PR</td>
+<td>編集を分離し、検証したcommitを共有、統合</td>
 </tr>
 <tr class="even">
 <td><code>tmp/github-issue-collaboration/&lt;cycle-id&gt;/owner.json</code></td>
-<td>実際に作業するworktree内で、cycleの所有者・対象repo・Issueなどを識別</td>
+<td>実際に作業するworktree内で、cycleの所有者、対象repo、Issueなどを識別</td>
 </tr>
 <tr class="odd">
 <td>同ディレクトリの <code>state.json</code></td>
@@ -469,50 +529,55 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>一時領域はworktree内に置き、cycleごとに分離します。中断や投稿成否不明の場合は回復に必要な状態を残し、再開時に所有者・repo・worktreeを照合します。別のcheckoutにGitをcloneするだけでは、このローカルcycle stateは復元されません。</p>
+</details>
+<p>一時領域はworktree内に置き、cycleごとに分離します。 中断や投稿成否不明の場合は回復に必要な状態を残し、再開時に所有者、repo、worktreeを照合します。 別のcheckoutにGitをcloneするだけでは、このローカルcycle stateは復元されません。</p>
+<p>変更や解析出力を伴い、承認済みの専用worktree rootがある場合は、元のcheckoutがcleanでもIssue専用worktreeを選びます。 予定する出力先と書込み境界を照合し、そのworktreeへ移ってからcycleを作成します。 再開時は、現在のcheckoutに加えて、検証済みの専用worktreeにある未完了cycleも確認します。</p>
 </section>
-<section id="回のサイクル" class="level3" data-number="5.2.2">
-<h3 data-number="5.2.2" class="anchored" data-anchor-id="回のサイクル"><span class="header-section-number">5.2.2</span> 1回のサイクル</h3>
+<section id="回のサイクル" class="level3">
+<h3 class="anchored" data-anchor-id="回のサイクル">1回のサイクル</h3>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
+<div id="fig-issue-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-issue-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">flowchart TB
-  Start["起動：manifest検証・未完了cycleの再開判定"]
-  Pass["有効なユーザーのpass_checkを先に確認・close"]
-  Pick{"budget内に適格Issueがある？"}
-  Claim["in-progressとclaim投稿・再取得して競合判定"]
-  Winner{"自分がclaim winner？"}
-  Pull["清潔な作業場所でpull・状態を再確認"]
-  Work["作業・検証 → 変更をcommit・push"]
-  Merge["PR運用なら条件照合 → 検証済みHEADを固定してmerge"]
-  Report["結果報告 → need_final_check・自分のin-progress解除"]
-  Wait["人間の最終確認待ち"]
-  Explore["pull後にrepoを読み取り調査・重複のない課題を提案／作成"]
-  End["budget・待機条件に従って終了または次の候補へ"]
-  Start --&gt; Pass --&gt; Pick
-  Pick --&gt;|"あり"| Claim --&gt; Winner
-  Winner --&gt;|"はい"| Pull --&gt; Work --&gt; Merge --&gt; Report --&gt; Wait
-  Winner --&gt;|"いいえ"| End
+<pre class="mermaid mermaid-js" data-label="fig-issue-cycle">flowchart TB
+  accTitle: Issueから作業を進めるサイクル
+  accDescr: 状態確認後、予算内の適格Issueに着手を共有する。競合判定に勝った場合だけpullして作業と検証、共有へ進み、人間の確認を待つ。候補がなければ読み取りで課題を探索する。
+  Start["起動して状態を確認&lt;br/&gt;有効なpass_checkを先に処理"]
+  Pick{"予算内に&lt;br/&gt;適格Issueがある？"}
+  Claim["作業場所を選び&lt;br/&gt;着手を共有して競合判定"]
+  Pull["winnerだけがpull&lt;br/&gt;作業と検証を実行"]
+  Share["変更をcommitしてpush&lt;br/&gt;PR運用なら条件付きmerge"]
+  Report["結果を共有&lt;br/&gt;need_final_checkで人間を待つ"]
+  Explore["pull後に読取り調査&lt;br/&gt;重複のない課題を提案"]
+  End["予算内で次の候補へ&lt;br/&gt;または状態を残して終了"]
+  Start --&gt; Pick
+  Pick --&gt;|"あり"| Claim
+  Claim --&gt;|"winner"| Pull --&gt; Share --&gt; Report
+  Claim --&gt;|"競合に負けた"| End
   Pick --&gt;|"なし"| Explore --&gt; End
 </pre>
 </div>
-<p></p><figcaption> 初回セットアップ確認後の作業フロー。各段階は実際の操作結果を確認してから進む。</figcaption> </figure><p></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-issue-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;4.3: 初回セットアップ確認後の作業フロー。各段階は実際の操作結果を確認してから進む。
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p>適格候補はopenかつ <code>in-progress</code>・<code>memo</code>・<code>manual-check</code>・<code>need_final_check</code>・<code>pass_check</code> がないIssueです。変更前に影響を判定し、重要な変更には人間の事前確認を求めます。作業中もラベルや依頼範囲の変更を再確認します。</p>
-<p>図のcommit・pushは変更がある場合の経路です。調査だけなら空commitを作りません。PR運用では同一repo、base・head branch、検証済みHEAD、非draft、merge可否、review、check、merge方式を確認します。queue待ちは <code>waiting_ci</code> として持ち越し、未統合を完了扱いしません。PRの自動closeキーワードも使いません。</p>
-<p>候補がない回は、既定で新規Issueを最大1件作成します。軽微な課題で、manifestが同一cycle実行を許可しbudgetが残る場合だけ、claim手順を経て続行できます。実行件数・時間の上限や待機状態は、新たな仕事を始める前に確認します。</p>
+<p>適格候補はopenかつ <code>in-progress</code>、<code>memo</code>、<code>manual-check</code>、<code>need_final_check</code>、<code>pass_check</code> がないIssueです。 変更前に影響を判定し、重要な変更には人間の事前確認を求めます。 作業中もラベルや依頼範囲の変更を再確認します。</p>
+<p>図のcommit、pushは変更がある場合の経路です。 調査だけなら空commitを作りません。 PR運用では同一repo、base、head branch、検証済みHEAD、非draft、merge可否、review、check、merge方式を確認します。 queue待ちは <code>waiting_ci</code> として持ち越し、未統合を完了扱いしません。 PRの自動closeキーワードも使いません。</p>
+<p>候補がない回は、既定で新規Issueを最大1件作成します。 軽微な課題で、manifestが同一cycle実行を許可しbudgetが残る場合だけ、claim手順を経て続行できます。 実行件数、時間の上限や待機状態は、新たな仕事を始める前に確認します。</p>
 </section>
-<section id="同時着手と通信失敗をどう扱うか" class="level3" data-number="5.2.3">
-<h3 data-number="5.2.3" class="anchored" data-anchor-id="同時着手と通信失敗をどう扱うか"><span class="header-section-number">5.2.3</span> 同時着手と通信失敗をどう扱うか</h3>
-<p><strong>claimはコメントによる競合判定です。</strong> 投稿後にmarker付きclaimを再取得し、GitHubの <code>createdAt</code> が最古のもの、同時ならcycle IDの辞書順でwinnerを決めます。winnerだけが作業を始めます。サーバー側の排他ロックではなく、各agentがこの手順を守ることが前提です。古いclaimを期限だけで自動横取りする仕組みもありません。</p>
-<p>外部状態を変更する前にはoperation IDを記録し、Issue・コメント・PR本文には非表示markerを付けます。成功は応答だけで決めず、marker・ラベル状態・remote refなどを再取得して確認します。応答が不明なら先に照合し、未実行を確認してから同じIDで限定的に再試行するため、二重投稿や二重実行を抑えられます。</p>
+<section id="同時着手と通信失敗をどう扱うか" class="level3">
+<h3 class="anchored" data-anchor-id="同時着手と通信失敗をどう扱うか">同時着手と通信失敗をどう扱うか</h3>
+<p><strong>claimはコメントによる競合判定です。</strong> 投稿後にmarker付きclaimを再取得し、GitHubの <code>createdAt</code> が最古のもの、同時ならcycle IDの辞書順でwinnerを決めます。 winnerだけが作業を始めます。 サーバー側の排他ロックではなく、各agentがこの手順を守ることが前提です。 古いclaimを期限だけで自動横取りする仕組みもありません。</p>
+<p>外部状態を変更する前にはoperation IDを記録し、Issue、コメント、PR本文には非表示markerを付けます。 成功は応答だけで決めず、marker、ラベル状態、remote refなどを再取得して確認します。 応答が不明なら先に照合し、未実行を確認してから同じIDで限定的に再試行するため、二重投稿や二重実行を抑えられます。</p>
 </section>
-<section id="人間が判断する二つの段階" class="level3" data-number="5.2.4">
-<h3 data-number="5.2.4" class="anchored" data-anchor-id="人間が判断する二つの段階"><span class="header-section-number">5.2.4</span> 人間が判断する二つの段階</h3>
+<section id="human-checks" class="level3">
+<h3 class="anchored" data-anchor-id="human-checks">人間が判断する二つの段階</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -531,55 +596,82 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><code>need_final_check</code></td>
-<td>完了条件・検証・必要な共有と統合を満たした後の確認待ち。Issueはopenのまま</td>
+<td>完了条件、検証、必要な共有と統合を満たした後の確認待ち。Issueはopenのまま</td>
 </tr>
 <tr class="odd">
 <td><code>pass_check</code></td>
-<td>現在の成果へのユーザーの最終確認。次回巡回で出所・時点・状態を確認してcloseし、成功後に <code>need_final_check</code> を外す</td>
+<td>現在の成果へのユーザーの最終確認。次回巡回で出所、時点、状態を確認してcloseし、成功後に <code>need_final_check</code> を外す</td>
 </tr>
 </tbody>
 </table>
-<p>agentは <code>pass_check</code> を付与しません。作業結果ができたこと、PRがmergeされたこと、人間が最終確認したことを別々に記録します。</p>
+<p>agentは <code>pass_check</code> を付与しません。 作業結果ができたこと、PRがmergeされたこと、人間が最終確認したことを別々に記録します。</p>
+</section>
+<section id="一つのissueで成果までたどる" class="level3">
+<h3 class="anchored" data-anchor-id="一つのissueで成果までたどる">一つのIssueで成果までたどる</h3>
+<p>先ほどのIssue #18は、作業が一往復で終わらなかった例でもあります。 <a href="https://github.com/Hide-Fun/academic-agent-instructions/issues/18#issuecomment-5549950245">着手コメント</a>で担当、時刻、対象範囲を共有し、修正をPR #19へまとめた後、追加の報告を受けて同じcycleを再開しました。 <a href="https://github.com/Hide-Fun/academic-agent-instructions/issues/18#issuecomment-5551170265">最後の結果コメント</a>には、追加修正の理由、実施した検証、commitとPR #24への参照、新しいrunで確認してほしい点が残っています。</p>
+<div id="fig-github-completion" class="screen-capture quarto-float quarto-figure quarto-figure-center anchored" alt="Issue 18番の結果コメント末尾と履歴。commitとPR 24番への参照、最終確認の依頼、need_final_checkとpass_checkのラベル変更、completedとしてのCloseが見える。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-github-completion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/github-issue-18-completion-2026-09-05.png" class="screen-capture img-fluid figure-img" alt="Issue 18番の結果コメント末尾と履歴。commitとPR 24番への参照、最終確認の依頼、need_final_checkとpass_checkのラベル変更、completedとしてのCloseが見える。">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-github-completion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;4.4: Issue #18の成果記録と終了の履歴。2026年9月5日撮影。GitHubは近接したラベル変更を一行にまとめて表示している。
+</figcaption>
+</figure>
+</div>
+<p>上段のcommitとPRは、<strong>どの変更を確認すればよいか</strong>を特定するための情報です。 その下の最終確認の依頼は、<strong>人間が何を試す必要があるか</strong>を示します。 末尾のラベル変更とCloseは、仕事がその後どこまで進んだかを記録しています。 「完了しました」だけの報告よりも、共同研究者が追試し、問題があれば同じIssueへ戻りやすくなります。</p>
+<p>画面では人間の操作もagent経由の操作も同じGitHubアカウント名で表示されることがあります。 名前やラベルの見た目だけで人間の承認を判定せず、Skillの規則に沿って出所と時点を照合します。</p>
 </section>
 </section>
-<section id="collective-architecture" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="collective-architecture"><span class="header-section-number">5.3</span> Collective Orchestrator</h2>
-<section id="作業仕様と実行者を分ける" class="level3" data-number="5.3.1">
-<h3 data-number="5.3.1" class="anchored" data-anchor-id="作業仕様と実行者を分ける"><span class="header-section-number">5.3.1</span> 作業仕様と実行者を分ける</h3>
-<p>Root Codexが目標をoperationへ分解し、依存関係と必要な能力に基づいて実行対象を選びます。operationは「該当するコード経路を調べる」「結果を一次資料から再現する」など、目的・証拠・完了条件を持つ作業仕様です。instanceは、その仕様を実行する一時的な試行です。</p>
-<p>operationには、目的、必要なcapability、証拠要件、検証方法、依存先、並列実行の可否、実行区分、停止条件、出力契約を記述します。固定の分析担当・批判担当などを常設せず、実行可能なoperationにだけoperatorを割り当てます。小さく完結した作業はRootが単独で進められます。</p>
+<section id="collective-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="collective-architecture">Collective Orchestrator</h2>
+<section id="作業仕様と実行者を分ける" class="level3">
+<h3 class="anchored" data-anchor-id="作業仕様と実行者を分ける">作業仕様と実行者を分ける</h3>
+<p>仕事全体を受け持つCodexを <strong>Root</strong>、必要な作業のために起動する実行者を <strong>operator</strong> と呼びます。 Rootは実行者を増やす前に、どの作業を、何を根拠に完了とするかを定めます。</p>
+<p>Root Codexが目標をoperationへ分解し、依存関係と必要な能力に基づいて実行対象を選びます。 operationは「該当するコード経路を調べる」「結果を一次資料から再現する」など、目的、証拠、完了条件を持つ作業仕様です。 instanceは、その仕様を実行する一時的な試行です。</p>
+<p>operationには、目的、必要なcapability、証拠要件、検証方法、依存先、並列実行の可否、実行区分、停止条件、出力契約を記述します。 固定の分析担当、批判担当などを常設せず、実行可能なoperationにだけoperatorを割り当てます。 小さく完結した作業はRootが単独で進められます。</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
+<div id="fig-operation-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-operation-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">flowchart TB
-  Goal["Root Codex：目標・制約を確認"]
-  Plan["workflow.json：operationと依存関係を定義"]
-  Valid["validate_plan → select_runnable"]
-  Lease["期限付きleaseでclaim・実行契約をcompile"]
-  Run["必要な能力のoperatorを起動"]
-  Record["証拠・主張・成果をruntimeへ記録"]
-  Check["契約に応じた独立検証／決定的な検証"]
-  Decision{"目標と検証要件を満たす？"}
-  Export["checkpointをexport・状態検証・成果を統合"]
-  Diagnose["停滞時：continue／fork／stop／askを診断"]
-  Goal --&gt; Plan --&gt; Valid --&gt; Lease --&gt; Run --&gt; Record --&gt; Check --&gt; Decision
+<pre class="mermaid mermaid-js" data-label="fig-operation-cycle">flowchart TB
+  accTitle: 作業を分解して検証するフロー
+  accDescr: Rootがoperationを定義して計画を検証する。実行可能な作業を期限付きで取得し、必要なoperatorを起動する。証拠を記録して契約に沿って検証し、達成時はcheckpointを出力する。停滞時は診断する。
+  Plan["目標からoperationを定義&lt;br/&gt;依存関係と計画を検証"]
+  Valid["実行可能な作業を選ぶ"]
+  Lease["期限付きでclaim&lt;br/&gt;実行契約を渡す"]
+  Run["必要なoperatorが実行"]
+  Check["証拠と主張を記録&lt;br/&gt;契約に沿って検証"]
+  Decision{"目標と検証要件を&lt;br/&gt;満たした？"}
+  Export["checkpointへ保存&lt;br/&gt;状態を検証して成果を統合"]
+  Diagnose["停滞を診断&lt;br/&gt;continue / fork / stop / ask"]
+  Plan --&gt; Valid --&gt; Lease --&gt; Run --&gt; Check --&gt; Decision
   Decision --&gt;|"はい"| Export
   Decision --&gt;|"残作業あり"| Valid
-  Run --&gt;|"新証拠のない失敗が規定回数続く"| Diagnose
+  Run --&gt;|"同じ失敗が続く"| Diagnose
   Diagnose --&gt;|"継続・別の方法"| Plan
 </pre>
 </div>
-<p></p><figcaption> operationを中心とする実行フロー。検証結果や停止診断を踏まえて計画を更新する。</figcaption> </figure><p></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-operation-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;4.5: operationを中心とする実行フロー。検証結果や停止診断を踏まえて計画を更新する。
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p><code>collective_readonly</code> と <code>collective_workspace</code> は、読取りとworkspace変更に対応する能力プロファイルです。新しく起動するoperatorの既定は <code>gpt-5.6-sol / medium</code> で、明示されたモデル指定を優先します。既に動いているRootのモデルは変更しません。</p>
-<p>並列実行するのは、依存関係上実行可能で <code>parallel_safe</code> の作業です。同じファイルへ重なる書込みは、worktreeなどで分離できなければ並列化しません。実行中はleaseをheartbeatで更新し、完了時にfinishします。</p>
+<p><code>collective_readonly</code> と <code>collective_workspace</code> は、読取りとworkspace変更に対応する能力プロファイルです。 新しく起動するoperatorの既定は <code>gpt-5.6-sol / medium</code> で、明示されたモデル指定を優先します。 既に動いているRootのモデルは変更しません。</p>
+<p>並列実行するのは、依存関係上実行可能で <code>parallel_safe</code> の作業です。 同じファイルへ重なる書込みは、worktreeなどで分離できなければ並列化しません。 実行中はleaseをheartbeatで更新し、完了時にfinishします。</p>
 </section>
-<section id="状態をどこへ残すか" class="level3" data-number="5.3.2">
-<h3 data-number="5.3.2" class="anchored" data-anchor-id="状態をどこへ残すか"><span class="header-section-number">5.3.2</span> 状態をどこへ残すか</h3>
+<section id="状態をどこへ残すか" class="level3">
+<h3 class="anchored" data-anchor-id="状態をどこへ残すか">状態をどこへ残すか</h3>
+<p>目標と作業仕様、引継ぎ用のcheckpointはGitで共有し、実行中のleaseや生ログはローカルに残します。 この分離によって、別のcheckoutへ引き継いだときに、前の実行者がまだ動いていると誤認するのを防ぎます。</p>
+<details>
+<summary>
+共有するファイルとローカル状態の対応を見る
+</summary>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -597,17 +689,17 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><code>.collective/workflow.json</code></td>
 <td>Gitで共有</td>
-<td>目標・制約・予算、operation仕様と依存関係の正本</td>
+<td>目標、制約、予算、operation仕様と依存関係の正本</td>
 </tr>
 <tr class="even">
 <td><code>.collective/checkpoint.json</code></td>
 <td>Gitで共有</td>
-<td>operation状態、証拠・主張、試行・診断などの検証可能なsnapshot</td>
+<td>operation状態、証拠、主張、試行、診断などの検証可能なsnapshot</td>
 </tr>
 <tr class="odd">
 <td><code>.collective/evidence-index.jsonl</code></td>
 <td>Gitで共有</td>
-<td>証拠ID・hash・参照先を絞った索引。生ログは入れない</td>
+<td>証拠ID、hash、参照先を絞った索引。生ログは入れない</td>
 </tr>
 <tr class="even">
 <td><code>.collective/artifacts/accepted/</code></td>
@@ -616,20 +708,21 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td><code>.collective/runtime/state.sqlite3</code></td>
-<td>ローカル・Git管理外</td>
-<td>実行状態、instance、lease・heartbeat、処理中の証拠と主張を保持するcache</td>
+<td>ローカル、Git管理外</td>
+<td>実行状態、instance、lease、heartbeat、処理中の証拠と主張を保持するcache</td>
 </tr>
 <tr class="even">
 <td><code>.collective/artifacts/temporary/</code></td>
-<td>ローカル・Git管理外</td>
+<td>ローカル、Git管理外</td>
 <td>生ログ、中間ファイル、環境固有の作業物</td>
 </tr>
 </tbody>
 </table>
-<p>SQLiteはローカルの実行cacheです。証拠や主張は <code>record_runtime.py</code> 経由で記録し、引継ぎや最終出力の前に <code>export_checkpoint.py</code> で可搬状態へ書き出します。SQLiteファイル自体をコピー・mergeして引き継ぐ運用にはしません。</p>
+</details>
+<p>SQLiteはローカルの実行cacheです。 証拠や主張は <code>record_runtime.py</code> 経由で記録し、引継ぎや最終出力の前に <code>export_checkpoint.py</code> で可搬状態へ書き出します。 SQLiteファイル自体をコピー、mergeして引き継ぐ運用にはしません。</p>
 </section>
-<section id="証拠から主張を検証する" class="level3" data-number="5.3.3">
-<h3 data-number="5.3.3" class="anchored" data-anchor-id="証拠から主張を検証する"><span class="header-section-number">5.3.3</span> 証拠から主張を検証する</h3>
+<section id="証拠から主張を検証する" class="level3">
+<h3 class="anchored" data-anchor-id="証拠から主張を検証する">証拠から主張を検証する</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -656,29 +749,74 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>複数agentが同じ意見を繰り返しても独立した証拠は増えません。独立検証が必要な場合は、生成者の思考経路を引き継がない新しいoperatorへ、対象の主張と証拠要件を渡します。決定的な検証で十分と契約に明記した場合は、テストや再計算などの証拠を参照できます。</p>
-<p>同じ障害で新しい証拠のない失敗が続いたら、試行を記録したうえで、別の方法を試す・分岐する・停止する・ユーザーに尋ねる、のいずれかを診断します。意見の多数決や試行回数だけを成功の根拠にはしません。</p>
+<p>複数agentが同じ意見を繰り返しても独立した証拠は増えません。 独立検証が必要な場合は、生成者の思考経路を引き継がない新しいoperatorへ、対象の主張と証拠要件を渡します。 決定的な検証で十分と契約に明記した場合は、テストや再計算などの証拠を参照できます。</p>
+<p>同じ障害で新しい証拠のない失敗が続いたら、試行を記録したうえで、別の方法を試す、分岐する、停止する、ユーザーに尋ねる、のいずれかを診断します。 意見の多数決や試行回数だけを成功の根拠にはしません。</p>
 </section>
-<section id="rootの交代と再開" class="level3" data-number="5.3.4">
-<h3 data-number="5.3.4" class="anchored" data-anchor-id="rootの交代と再開"><span class="header-section-number">5.3.4</span> Rootの交代と再開</h3>
-<p>同じworkspaceでRootが交代した場合は、workspaceを検証し、期限切れleaseを解放して、実行可能なoperationを選び直します。期限切れの <code>RUNNING</code> は <code>INTERRUPTED</code> となり、再び実行候補になります。</p>
-<p>新しいcheckoutでは、initializerが共有されたworkflowとcheckpointからSQLiteを再構築します。checkpointにはleaseやheartbeatを含めず、export時の <code>RUNNING</code> を <code>INTERRUPTED</code> として記録するため、以前のoperatorが今も稼働中だとは判断しません。再開には、必要な成果物と証拠参照先も利用できることが必要です。</p>
+<section id="研究での例解析結果を別の環境で再現する" class="level3">
+<h3 class="anchored" data-anchor-id="研究での例解析結果を別の環境で再現する">研究での例：解析結果を別の環境で再現する</h3>
+<p>ここからは、仕組みを研究へ置き換えた説明用の例です。 共同研究者から「この図と統計値を、保存された入力とスクリプトから再現できるか確かめてほしい」と依頼されたとします。 Rootは、単に複数のagentへ同じ問いを送るのではなく、たとえば次の作業仕様を定めます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>operation</th>
+<th>先に必要なもの</th>
+<th>残す証拠と完了条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>入力と環境を確認する</td>
+<td>対象のcommit、入力ファイル</td>
+<td>入力のhash、パッケージのversion、欠けている依存関係を記録する</td>
+</tr>
+<tr class="even">
+<td>保存された手順で再計算する</td>
+<td>入力と環境の確認</td>
+<td>実行command、終了状態、生成した表と図を残す</td>
+</tr>
+<tr class="odd">
+<td>数値と図を独立に照合する</td>
+<td>再計算した成果と元の成果</td>
+<td>指定した許容差で数値を比較し、図の軸、群、凡例が一致するか確認する</td>
+</tr>
+<tr class="even">
+<td>結果を統合する</td>
+<td>照合結果と未解決事項</td>
+<td>再現できた範囲、差が残った箇所、次に必要な確認をまとめる</td>
+</tr>
+</tbody>
+</table>
+<p>この例の再計算と照合には順序があり、最初から並列にはできません。 一方、互いに独立した入力ファイルの確認は、書込みが重ならず契約上も許されるなら並行して進められます。</p>
+<p>「スクリプトが終了した」と「結果が再現した」も別の主張です。 たとえば入力hashと数値の一致が確かめられても、図の文字が欠けているなら、図の受入条件は未達のままです。 どの証拠がどの主張を支えるかを残すことで、次の担当者は未解決の箇所から再開できます。</p>
+</section>
+<section id="rootの交代と再開" class="level3">
+<h3 class="anchored" data-anchor-id="rootの交代と再開">Rootの交代と再開</h3>
+<p>同じworkspaceでRootが交代した場合は、workspaceを検証し、期限切れleaseを解放して、実行可能なoperationを選び直します。 期限切れの <code>RUNNING</code> は <code>INTERRUPTED</code> となり、再び実行候補になります。</p>
+<p>新しいcheckoutでは、initializerが共有されたworkflowとcheckpointからSQLiteを再構築します。 checkpointにはleaseやheartbeatを含めず、export時の <code>RUNNING</code> を <code>INTERRUPTED</code> として記録するため、以前のoperatorが今も稼働中だとは判断しません。 再開には、必要な成果物と証拠参照先も利用できることが必要です。</p>
 </section>
 </section>
-<section id="併用時の境界と読み方" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="併用時の境界と読み方"><span class="header-section-number">5.4</span> 併用時の境界と読み方</h2>
-<p>たとえば「ある解析結果が再現できるか」というIssueでは、Issue側が対象範囲と着手を共有し、Collective側が入力確認・再計算・独立検証をoperationとして管理できます。検証した成果をRootが統合した後、Issue側のcommit・push・必要なPR merge・結果報告へ戻ります。</p>
-<p>このとき、<strong>GitHub上のclaimとCollectiveのleaseは別の仕組み</strong>です。前者はIssueへの同時着手を調整し、後者はローカルoperationの実行中の試行を管理します。Collectiveのlease期限が切れても、他agentのIssueを取得する根拠にはなりません。両者のoperation IDも、それぞれ外部操作と内部作業を表す別の識別子です。</p>
-<p>共通する原則は、調整の仕組みと操作権限を分けることです。Skillやhelper、他agentの判断は権限を付与しません。Codexのsandbox、承認規則、ユーザーの許可が実行範囲を決めます。説明を求めてSkillを参照しただけで、Issue投稿や自律サイクルが始まることもありません。</p>
-<section id="仕様の参照先" class="level3" data-number="5.4.1">
-<h3 data-number="5.4.1" class="anchored" data-anchor-id="仕様の参照先"><span class="header-section-number">5.4.1</span> 仕様の参照先</h3>
-<p>本章はこのリポジトリのSkillと参照文書に基づく概説です。実行時の条件とcommandは、次の正本を確認してください。</p>
+<section id="併用時の境界と読み方" class="level2">
+<h2 class="anchored" data-anchor-id="併用時の境界と読み方">併用時の境界と読み方</h2>
+<p>たとえば「ある解析結果が再現できるか」というIssueでは、Issue側が対象範囲と着手を共有し、Collective側が入力確認、再計算、独立検証をoperationとして管理できます。 検証した成果をRootが統合した後、Issue側のcommit、push、必要なPR merge、結果報告へ戻ります。</p>
+<p>このとき、<strong>GitHub上のclaimとCollectiveのleaseは別の仕組み</strong>です。 前者はIssueへの同時着手を調整し、後者はローカルoperationの実行中の試行を管理します。 Collectiveのlease期限が切れても、他agentのIssueを取得する根拠にはなりません。 両者のoperation IDも、それぞれ外部操作と内部作業を表す別の識別子です。</p>
+<p>共通する原則は、調整の仕組みと操作権限を分けることです。 Skillやhelper、他agentの判断は権限を付与しません。 Codexのsandbox、承認規則、ユーザーの許可が実行範囲を決めます。 説明を求めてSkillを参照しただけで、Issue投稿や自律サイクルが始まることもありません。</p>
+<section id="仕様の参照先" class="level3">
+<h3 class="anchored" data-anchor-id="仕様の参照先">仕様の参照先</h3>
+<p>本章はこのリポジトリのSkillと参照文書に基づく概説です。 実行時の条件とcommandは、次の正本を確認してください。</p>
 <ul>
-<li><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/SKILL.md">GitHub Issue Collaboration — SKILL.md</a></li>
+<li><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/SKILL.md">GitHub Issue Collaborationの正本</a></li>
 <li><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/autonomous-runtime.md">自律runtimeの運用契約</a></li>
-<li><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/SKILL.md">Collective Orchestrator — SKILL.md</a></li>
+<li><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/SKILL.md">Collective Orchestratorの正本</a></li>
 <li><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/references/operation-model.md">Operation Model</a>、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/references/state-schema.md">Shared State Schema</a>、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/references/evidence-model.md">Evidence Model</a>、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/references/safety-contract.md">Safety Contract</a></li>
 </ul>
+<div class="chapter-next">
+<p><a href="./operations.html">導入して、日々の研究へつなぐ →</a></p>
+</div>
 
 
 </section>
@@ -723,12 +861,12 @@ ul.task-list li input[type="checkbox"] {
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "コピーしました");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "コピーしました");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1099,17 +1237,20 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./examples.html" class="pagination-link" aria-label="実物から読むAGENTS.md、Skill、hook">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">実物から読むAGENTS.md、Skill、hook</span></span>
+      <a href="./repository.html" class="pagination-link" aria-label="ラボで共有する基盤の設計">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./operations.html" class="pagination-link" aria-label="導入して、日々の研究へつなぐ">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">導入して、日々の研究へつなぐ</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<script src="manual.js"></script>
 
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

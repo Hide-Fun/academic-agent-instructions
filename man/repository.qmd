@@ -1,503 +1,156 @@
-# 本リポジトリの目的、仕様、導入 {#repository}
+# ラボで共有する基盤の設計 {#repository}
 
-::: {.section-intro}
-規則を増やせば、agentの挙動が安定するように思えるかもしれません。
-しかし、Rを使わない作業へR固有の規則を読み込ませても、判断に不要な条件が増えるだけです。
+::: {.chapter-lead}
+共同研究者が増えると、同じ解析手順を使うだけでは足りなくなります。
+どの入力を使ってよいか、何を変更したら確認を求めるか、どの検証を通して成果を渡すかも揃える必要があります。
 
-`academic-agent-instructions` は、**学術作業に共通する規則**の量を抑え、**専門的な指示**を必要な作業だけへ届けます。
+`academic-agent-instructions` は、その判断基準と作業手順を、研究をまたいで再利用するための配布リポジトリです。
+研究ごとの条件を保ちながら、共有できる部分を一つの正本で管理します。
 :::
 
-## 目的と配布単位 {#overview}
+## 共通化するものを四つに分ける {#overview}
 
-配布単位は、規則が必要になる範囲に合わせて四つに分かれます。
+生データの保護は、RでもPythonでも必要です。
+Rコードの整形はRを使うプロジェクトにだけ必要で、特定のサンプルを除外する判断はその研究に属します。
+この違いを保つため、共通指示、詳細文書、Skill、研究用テンプレートを分けています。
 
-:::: {.manual-grid}
-::: {.manual-card}
-<span class="manual-tag">常時適用</span>
-
-### グローバルAGENTS {.unnumbered}
-
-日本語出力、批判的検討、安全な変更、基本的な研究作法を定めます。
-
-[global/AGENTS.md.in](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in){.manual-path}
-:::
-
-::: {.manual-card}
-<span class="manual-tag">条件付き参照</span>
-
-### 詳細文書 {.unnumbered}
-
-文献、解析、執筆、図表、Gitなどの詳細を、該当タスクでだけ参照します。
-
-[global/docs/README.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/README.md){.manual-path}
-:::
-
-::: {.manual-card}
-<span class="manual-tag">作業別</span>
-
-### 個人作成Skill {.unnumbered}
-
-導入管理、文書編集、学術執筆、系統解析、投稿前監査などの手順を提供します。
-
-[.agents/skills/](https://github.com/Hide-Fun/academic-agent-instructions/tree/main/.agents/skills){.manual-path}
-:::
-
-::: {.manual-card}
-<span class="manual-tag">Rプロジェクト限定</span>
-
-### research-r {#overview-research-r .unnumbered}
-
-R、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめます。
-
-[templates/research-r/](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md){.manual-path}
-:::
-::::
-
-<div class="manual-flow" aria-label="指示が適用される流れ">
-  <div>Codex run開始</div>
-  <div>AGENTSを読む</div>
-  <div>Skillと詳細文書を選ぶ</div>
-  <div>実行して検証する</div>
-</div>
-
-この分離によって、Codexは共通規則を常に守りながら、現在の作業に関係する詳細だけを追加で読めます。
-
-### Codexプロジェクトとの対応
-
-配布物を導入しても、**CodexやChatGPT Workのプロジェクトは自動作成されません**。
-利用者が研究リポジトリを一つのプロジェクトとして登録し、必要な指示とSkillをその環境へ配置するための配布物です。
-
-| 基礎章の概念 | このリポジトリが提供するもの | 利用者が設定するもの |
+| 配布単位 | 共有する内容 | 正本 |
 |---|---|---|
-| 作業場所の境界 | プロジェクト用AGENTSと研究用Rテンプレート | Codexで開くリポジトリのルート、sandbox、承認規則 |
-| 履歴とコンテキスト | 一貫した判断基準、再利用可能な手順、意味的に原子的なcommitの規則 | CodexまたはChatGPT Workのプロジェクト分け、プロジェクト専用メモリ、Gitのbranchとcommit |
-| Skillの運用 | 個人作成Skillの正本、固定した外部Skill、導入と検証のスクリプト | 利用するSkillの選択、入力、変更範囲、実行承認 |
-| SSH経由の作業 | 接続先にも導入できるグローバル指示とプロジェクト資材 | SSH接続、接続先のOS権限、接続先ごとの導入と検証 |
+| グローバルAGENTS | 学術的な検討、変更範囲、検証、既存作業の保護 | `global/AGENTS.md.in` |
+| 詳細文書 | 必要な作業でだけ参照する、言語に依存しない規範 | `global/docs/` |
+| 個人作成Skill | 入力と出力が定まった作業の手順、参考資料、helper | `.agents/skills/` |
+| 研究用Rテンプレート | R、Quarto、作図、整形などのプロジェクト規則 | `templates/research-r/` |
 
-### 主要ディレクトリ
+この配布物で「個人作成Skill」と呼ぶものは、このリポジトリに正本を持つSkillの区分です。
+ラボで共有して使う場合も、正本の所在は同じです。
 
-```text
-academic-agent-instructions/
-├── global/                 # グローバル指示の正本と詳細文書
-├── templates/research-r/   # Rプロジェクト用テンプレートとhook
-├── prompts/                # Codexへ渡す定型プロンプト
-├── .agents/skills/         # 個人作成Skillの正本
-├── scripts/                # 導入、検証、ロールバック
-├── AGENTS.md               # この配布リポジトリを保守する指示
-├── INSTALL.md              # 導入仕様
-├── README.md               # 概要
-├── man/                    # Quarto Bookの正本と表示資材
-│   ├── index.qmd           # Bookの入口
-│   ├── basics.qmd          # 基礎知識の章
-│   ├── setup.qmd           # PCとSSHへの導入
-│   ├── repository.qmd      # 本リポジトリ固有の章
-│   ├── examples.qmd        # AGENTS.md、Skill、hookの実例
-│   ├── _quarto.yml         # Book構成
-│   ├── manual-light.scss   # ライトテーマのQuarto変数
-│   ├── manual-dark.scss    # ダークテーマのQuarto変数
-│   ├── manual.css          # 共通レイアウトと表示調整
-│   └── manual-favicon.svg  # マニュアル用favicon
-└── _book/                  # Quartoで生成する閲覧用Book
+### 研究側に残す条件
+
+対象サンプル、採用する統計モデル、データの列名やID、成果物の保存先は、研究プロジェクトで定めます。
+一つの研究で正しかった条件をグローバル指示へ入れると、別の研究にも誤って適用されかねません。
+共通手順へ渡す入力条件として明示する方が、再利用と検証を両立できます。
+
+## 正本から利用環境へ届ける {#architecture}
+
+配布リポジトリは、研究データを置く場所とは別に保ちます。
+管理スクリプトは、配布物ごとの方法で利用環境へ配置します。
+個人Skillは正本へのリンク、グローバル指示は生成した実体、Rテンプレートは研究側へ適合させる資材です。
+
+```{mermaid}
+%%| label: fig-distribution
+%%| fig-cap: "三つの配置方法。研究データやプロジェクトごとの条件は、研究側で管理する。"
+flowchart TB
+  accTitle: 配布物の正本と配置先
+  accDescr: グローバル指示は管理スクリプトで利用環境へ生成し、個人Skillは正本へリンクする。Rテンプレートは研究プロジェクトへ個別導入する。
+  G["global/<br/>共通規則と詳細文書"] -->|"生成して配置"| Home["利用ホストのCODEX_HOME<br/>AGENTS.mdと詳細文書"]
+  S[".agents/skills/<br/>個人Skillの正本"] -->|"リンクで参照"| Link["CODEX_HOME/skills/<br/>同じ正本を利用"]
+  R["templates/research-r/<br/>R用の規則と補助資材"] -->|"既存規約と照合して導入"| Project["各研究リポジトリ<br/>AGENTS.md、設定、helper"]
 ```
 
-## 配布構成と適用の流れ {#architecture}
+`CODEX_HOME` はCodexの設定やSkillを置くディレクトリで、未設定時の既定は `~/.codex` です。
+PC、SSH接続先、WSL、native Windowsは、それぞれ実際にCodexを動かす環境で導入先を確認します。
+配布物を配置しても、Codex上のプロジェクト登録やGitHubの認証は自動では作成されません。
 
-指示を分けただけでは、導入先まで分かれるとは限りません。
-管理スクリプトは、グローバル指示、個人作成Skill、プロジェクト固有の資材を**別々の境界**へ配置します。
+### 共通規則は小さく保つ {#global-spec}
 
-```{=html}
-<div class="manual-architecture" role="figure" aria-describedby="architecture-caption">
-  <div class="architecture-scope">
-    <strong>配布元リポジトリ</strong>
-    <div class="architecture-node">
-      <strong>グローバル配布物</strong>
-      <code>global/AGENTS.md.in</code><br>
-      <code>global/docs/</code>
-    </div>
-    <div class="architecture-node">
-      <strong>導入の制御</strong>
-      <code>prompts/</code><br>
-      <code>manage-academic-agent-instructions</code><br>
-      <code>scripts/manage-global.*</code>
-    </div>
-    <div class="architecture-node optional">
-      <strong>Skillと任意資材</strong>
-      <code>.agents/skills/</code><br>
-      <code>templates/research-r/</code>
-    </div>
-  </div>
-  <div class="architecture-transfer" aria-label="導入方法">
-    <span>管理スクリプトで導入</span>
-    <span>正本へのリンクまたは個別配置</span>
-  </div>
-  <div class="architecture-scope">
-    <strong>利用環境</strong>
-    <div class="architecture-node">
-      <strong>グローバル指示</strong>
-      <code>$CODEX_HOME/AGENTS.md</code><br>
-      <code>$CODEX_HOME/academic-agent-instructions/</code>
-    </div>
-    <div class="architecture-node optional">
-      <strong>個人作成Skillのリンク</strong>
-      <code>$CODEX_HOME/skills/&lt;skill-name&gt;</code>
-    </div>
-    <div class="architecture-node optional">
-      <strong>研究プロジェクト固有</strong>
-      <code>project/AGENTS.md</code><br>
-      <code>project/.agents/skills/</code><br>
-      <code>project/.git/hooks/pre-commit</code>
-    </div>
-  </div>
-  <p class="architecture-caption" id="architecture-caption">新しいCodex runでは、グローバルAGENTS、プロジェクトAGENTS、該当Skillがそれぞれの境界から解決されます。</p>
-</div>
-```
+生成後のグローバルAGENTSは8 KiB以下に収め、R固有の規則を含めません。
+詳細文書は必要な作業でだけ読みます。
+リンクがあるだけでは全文を自動読込みした扱いにせず、何を参照したかを明確にします。
 
-::: {.callout-warning title="グローバル導入の境界"}
-`manage-global` が導入するのはグローバルAGENTSと詳細文書です。
-個人作成Skillは `manage-personal-skills` でリンクし、研究用RテンプレートとGit hookは対象プロジェクトへ別に配置します。
-:::
+実行時の指示はCodexが構築したinstruction chainに従います。
+AGENTS.mdや配線を変えた場合は、新しいrunで反映を確認します。
+このBookの読了や、Skillのリンク作成だけを読込み確認の代わりにはできません。
 
-## グローバル指示の仕様 {#global-spec}
+### Skillの更新方法を混ぜない
 
-Rの整形規則や特定誌の投稿要件までグローバル指示へ入れると、無関係な作業にも同じ規則が付いて回ります。
-[global/AGENTS.md.in](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in) には、**全プロジェクトで必要になる方針だけ**を置き、生成後のグローバルAGENTSを8 KiB以下に保ちます。
-
-- 主張を論理、方法、再現性、代替説明から検討する。
-- 読み取り、診断、変更を区別し、依頼範囲を不必要に広げない。
-- 学術的な根拠、解析、執筆、図表の詳細は必要時にだけ読む。
-- R固有の規則や個別研究の条件をグローバル指示へ混ぜない。
-
-[global/docs/README.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/README.md) は、必要な詳細文書を選ぶ索引です。
-学術的姿勢、意思決定、安全、再現性、解析ワークフロー、研究根拠、Git、科学執筆、色、図表、instruction wiringを分類し、作業に直接関係する文書だけを選べるようにしています。
-
-## Skillの配布と利用 {#skills}
-
-::: {.section-intro}
-個人作成Skillと外部配布Skillを同じ方法で更新すると、正本の所在と更新元が曖昧になります。
-**個人作成Skill**は `.agents/skills/` を正本としてリンクし、**公式または第三者のstandalone Skill**は `skills.lock.json` で取得元を固定します。
-:::
-
-個人作成Skillは名前を明示して確認、導入します。
-名前を省略する全件操作は、全件導入を意図するときだけ使います。
-
-```sh
-bash scripts/manage-personal-skills.sh inspect --skill <skill-name>
-bash scripts/manage-personal-skills.sh dry-run --skill <skill-name>
-bash scripts/manage-personal-skills.sh install --skill <skill-name>
-bash scripts/manage-personal-skills.sh validate --skill <skill-name>
-```
-
-個人作成Skillのリンクと、commit固定した公式または第三者のstandalone Skillをまとめて確認する場合は統合スクリプトを使います。
-
-```sh
-bash scripts/setup-skills.sh inspect
-bash scripts/setup-skills.sh dry-run
-bash scripts/setup-skills.sh install
-bash scripts/setup-skills.sh validate
-```
-
-:::: {.manual-grid}
-::: {.manual-card}
-### [manage-academic-agent-instructions](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/manage-academic-agent-instructions/SKILL.md) {.unnumbered}
-
-OSと導入先を判定し、inspect、dry-run、install、validate、rollbackを安全に案内します。
-:::
-
-::: {.manual-card}
-### [edit-xlsx-preserving-format](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/edit-xlsx-preserving-format/SKILL.md) {.unnumbered}
-
-既存XLSXの書式と構造を保ちながら、指定セルや範囲を局所編集し、変更を監査します。
-:::
-
-::: {.manual-card}
-### [create-docx-redline-diff](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/create-docx-redline-diff/SKILL.md) {.unnumbered}
-
-2つのWord原稿を比較し、細粒度の変更履歴を含むDOCXを作成します。
-:::
-
-::: {.manual-card}
-### 投稿前監査Skills {.unnumbered}
-
-[New Phytologist](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/new-phytologist-submission-check/SKILL.md)、[Mycorrhiza](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/mycorrhiza-submission-check/SKILL.md)、[Annals of Botany](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/annals-of-botany-submission-check/SKILL.md)、[BMC Plant Biology](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/bmc-plant-biology-submission-check/SKILL.md)の原稿と投稿パッケージを誌別に監査します。
-:::
-
-::: {.manual-card}
-### [解析用Skill一覧](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/ATOMIC_ANALYSIS_SKILLS.md) {.unnumbered}
-
-解析スクリプトから抽出した再利用可能な手順仕様、入力契約、未確定条件、静的検証の限界を確認できます。
-:::
-
-::: {.manual-card}
-### [Skill配布構成](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md) {.unnumbered}
-
-個人作成Skill、公式または第三者のstandalone Skill、Plugin由来Skillの配布元と安全境界を確認できます。
-:::
-::::
-
-### 依頼例
-
-共同作業を支える `github-issue-collaboration` と `collective-orchestrator` の動作は、[共同作業のアーキテクチャ](collaboration.qmd)で模式図とともに説明します。
-
-```text
-$edit-xlsx-preserving-format を使って、book.xlsx の Sheet1!D12 を更新して。
-
-$create-docx-redline-diff で original.docx と revised.docx を比較して。
-
-$new-phytologist-submission-check で投稿パッケージを監査して。
-```
-
-## 研究用Rテンプレート {#research-r}
-
-::: {.section-intro}
-R固有の規則は、Rを使わないプロジェクトには不要です。
-研究用Rテンプレートは、コード整形、再現可能な入出力、Quarto、作図、Git hookを**対象プロジェクトの中だけ**へ加えます。
-:::
-
-:::: {.manual-grid}
-::: {.manual-card}
-### コード {.unnumbered}
-
-tidyverseの書き方、Airによる整形、再現可能な入出力、解析スクリプトの構造を定めます。
-:::
-
-::: {.manual-card}
-### レポート {.unnumbered}
-
-Quarto、表、文献、実行環境、結果の記述をプロジェクトローカル文書へ分離します。
-:::
-
-::: {.manual-card}
-### 作図 {.unnumbered}
-
-PDFとSVGを併記し、同一寸法と明示的なgraphics deviceで保存する補助関数を提供します。
-:::
-
-::: {.manual-card}
-### Git {.unnumbered}
-
-同名SVGに差分がないPDFだけをcommit対象から外す、任意のpre-commit hookを提供します。
-:::
-::::
-
-### 導入後の代表的な確認
-
-```sh
-air format . --check
-Rscript scripts/check-figure-output.R --all
-Rscript scripts/check-figure-output.R --staged
-git status --short
-```
-
-既存のAGENTS.md、設定、hookとの競合は、配置前に確認します。
-完全な配置手順とチェック項目の正本は [research-r README](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md) です。
-
-## Git hookと作図補助 {#hooks}
-
-::: {.section-intro}
-PDFは、図の見た目が変わっていなくてもメタデータによる差分を持つことがあります。
-**作図補助関数**が出力形式を揃え、**Git hook**がcommit直前の差分を選別します。
-同じ図を扱っていても、解いている問題は別です。
-:::
-
-:::: {.manual-grid}
-::: {.manual-card}
-### [pre-commit](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit) {.unnumbered}
-
-staged PDFと同名SVGの状態を調べ、SVG差分のないPDFをunstageします。
-作業ファイルは削除しません。
-:::
-
-::: {.manual-card}
-### [figure-output.R](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/figure-output.R) {.unnumbered}
-
-同じplotを `cairo_pdf` と `svglite` で同寸法出力します。
-対象はPDFとSVGだけです。
-:::
-
-::: {.manual-card}
-### [check-figure-output.R](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/check-figure-output.R) {.unnumbered}
-
-`ggsave()` や直接device呼び出しなど、統一経路を回避するコードを構文的に検出します。
-:::
-
-::: {.manual-card}
-### [hook installer](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/install-pdf-svg-hook.sh) {.unnumbered}
-
-既存pre-commitや `core.hooksPath` を検出した場合に停止し、無断上書きを防ぎます。
-:::
-::::
-
-| staged状態 | hookの動作 |
-|---|---|
-| PDFと同名SVGの両方に差分がある | PDFをstagedのまま維持する |
-| PDFだけに差分があり、同名SVGは追跡済みで差分がない | PDFだけをunstageする |
-| PDFに同名SVGがない | PDFを変更しない |
-| PDFだけに差分があり、同名SVGは未追跡 | PDFだけをunstageする |
-
-::: {.callout-warning title="視覚的一致の検査ではありません"}
-hookはGit差分の有無を見ます。
-PDFとSVGが視覚的に同じ内容か、フォントが正しいか、図として妥当かは別途確認してください。
-:::
-
-### hookを有効化する
-
-```sh
-bash scripts/install-pdf-svg-hook.sh
-git config --get core.hooksPath
-git status --short
-```
-
-詳しい仕様は [git-pdf-svg-hook.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/git-pdf-svg-hook.md) を参照してください。
-
-## グローバル指示を導入する {#quickstart}
-
-::: {.section-intro}
-**グローバル指示の導入は、現在使っているCodexの判断基準を変更します**。
-管理スクリプトは導入先を検査し、dry runで変更予定を表示してからファイルを配置します。
-導入元のcommitを記録できるよう、dry runとinstallの前にはこのリポジトリをcleanにします。
-:::
-
-::: {.callout-warning title="先に確認"}
-未commitの編集がある場合は、commitするか別の安全な場所へ退避します。
-既存ファイルを無断で上書きする導入経路はありません。
-:::
-
-### macOS、Linux、WSL
-
-```sh
-bash scripts/manage-global.sh inspect
-bash scripts/manage-global.sh dry-run
-bash scripts/manage-global.sh install
-```
-
-### Native Windows
-
-```powershell
-& .\scripts\manage-global.ps1 -Mode Inspect
-& .\scripts\manage-global.ps1 -Mode DryRun
-& .\scripts\manage-global.ps1 -Mode Install
-```
-
-既定の導入先は `$CODEX_HOME`、未設定時は `~/.codex` です。
-WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。
-導入後は新しいCodex runを開始してください。
-
-### SSH接続先へ導入する
-
-Remote SSHで動くCodexは接続先のファイル、コマンド、環境を使います。
-そのため、ローカル端末へ導入したグローバル指示や個人作成Skillが、接続先でも自動的に利用できるとは限りません。
-
-接続先でこのリポジトリを取得し、接続先の `CODEX_HOME` を確認してから、同じinspect、dry-run、install、validateの順に導入します。
-研究プロジェクト固有のAGENTS.mdとSkillは、接続先の対象リポジトリへ配置します。
-ローカルと接続先を別の実行環境として検証することで、意図しないユーザーやディレクトリへの導入を避けられます。
-
-### Codexに導入を任せる
-
-このリポジトリをCodexで開き、用意済みの[導入、更新プロンプト](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/prompts/install-or-update-global-instructions.md)を参照させます。
-Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の `CODEX_HOME` を示して承認を求めます。
-
-```text
-prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。
-```
-
-## 検証とロールバック {#safety}
-
-::: {.section-intro}
-**backupがあっても、どの導入操作に対応するか分からなければ安全には戻せません**。
-管理スクリプトは、検査、変更予定の表示、導入、検証、復元を別のmodeとして記録します。
-symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では停止します。
-:::
-
-| 操作 | ファイル変更 | 用途 |
+| Skillの由来 | 管理方法 | 更新時に確認すること |
 |---|---|---|
-| `inspect` | なし | 環境、導入先、既存ファイルの確認 |
-| `dry-run` | なし | 実際の導入で何が起きるか確認 |
-| `install` | あり | 退避を作り、グローバル指示と文書を導入 |
-| `validate` | なし | 導入物、サイズ、参照、manifestを確認 |
-| `rollback` | あり | 対応するbackupから導入前の状態へ復元 |
+| このリポジトリの個人作成Skill | 正本へのリンク | 正本の変更と対応する検証。リンク先が同じなら再コピー不要 |
+| 公式または第三者のstandalone Skill | `skills.lock.json` でcommitと内容hashを固定し、実体を配置 | 配布元、ライセンス、差分、hash、退避と復元 |
+| Plugin由来のSkill | CodexのPlugin管理機構 | Pluginの導入状態と必要な接続や認証 |
+| Codex system Skill | Codexの同梱物 | 存在を確認し、配布用コピーとして取り込まない |
 
-```sh
-bash scripts/manage-global.sh validate
-bash scripts/manage-global.sh rollback
-```
+正本へのリンクは、正本を編集すると参照内容も変わります。
+そのため、ラボで使うcheckoutの更新方針を決め、変更を検証してから共有します。
+第三者Skillはmutableなbranchへ自動追従せず、完全なcommit SHAと内容hashの組で版を識別します。
 
-installとrollbackは利用者の状態を変更します。
-Codexに実行させる場合は、対象パスと操作内容を確認してから明示的に許可してください。
-backupの場所、カスタム `CODEX_HOME`、OS別の完全な手順は [INSTALL.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md) にあります。
+## 目的からSkillを選ぶ {#skills}
 
-## リポジトリを変更するときの確認 {#maintenance}
+Skillの一覧を暗記する必要はありません。
+研究者は今回の入力と期待する成果を伝え、Skillの用途が一致するかを確認します。
+以下は入口となる例です。
+現行の配布構成と移行情報は[SKILLS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)を参照してください。
 
-::: {.section-intro}
-Quarto Bookがrenderできても、導入スクリプトが既存ファイルを上書きしない保証にはなりません。
-変更した境界ごとに検査を選び、確認済みの差分だけを意味的に原子的な単位でcommitします。
-:::
+| 仕事 | 入口となるSkillや一覧 | 選ぶときの確認 |
+|---|---|---|
+| 既存Excelを局所編集する | [edit-xlsx-preserving-format](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/edit-xlsx-preserving-format/SKILL.md) | 保持する書式と変更セル |
+| Word原稿の変更を比較する | [create-docx-redline-diff](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/create-docx-redline-diff/SKILL.md) | 比較する二つの版 |
+| 準備済みの群集データなどを解析する | [原子的解析Skill一覧](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/ATOMIC_ANALYSIS_SKILLS.md) | 入力契約と未確定パラメータ |
+| GLMやGLMMを組み立てる | [glm-glmm-modeling](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/glm-glmm-modeling/SKILL.md) | 研究デザインとモデルの人間確認 |
+| 同位体図を設計する | [isotope-figure-workflow](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/isotope-figure-workflow/SKILL.md) | 表示する量、参照群、不確実性 |
+| 完成した図を保存する | [save-publication-figure](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/save-publication-figure/SKILL.md) | 対象プロジェクトの保存helperと出力要件 |
+| 論文執筆を複数の検討へ分ける | [collective-manuscript-writing](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-manuscript-writing/SKILL.md) | 入力資料、評価条件、反復上限 |
+| Issueから仕事を共有する | [GitHub Issue Collaboration](collaboration.qmd#issue-architecture) | 対象repoと初回セットアップ |
 
-| 変更対象 | 最低限の確認 |
+入力条件の整合性を調べる検査と、科学的な妥当性の検討は別です。
+たとえば、列名や型の検査が通っても、その研究で採用すべき正規化や統計モデルまで確定したことにはなりません。
+Skillは必要な条件を揃える手順を共有し、正式な研究判断はその根拠とともに人間が確認します。
+
+## Rの研究プロジェクトへ適合させる {#research-r}
+
+<span id="overview-research-r"></span>
+
+Rテンプレートは、既存の研究リポジトリへ組み込むための入口です。
+Rコードの整形、再現可能な入出力、Quarto、表、作図に関する規則と、任意のGit hookを含みます。
+既存のAGENTS.md、README、CI、formatter設定を確認し、研究側の規約と競合しないように導入します。
+
+図を保存する場合は、研究プロジェクトにある保存helperを共通の呼出先にします。
+図を作るSkillが増えても、寸法や形式などのプロジェクト要件を一か所で実装できます。
+Rテンプレートの `figure-output.R` は、そのためのhelperを提供します。
+
+<span id="hooks"></span>
+
+同じ基底名でPDFとSVGを併記するプロジェクトでは、SVGにstage済みの差分がないPDFをcommit対象から外すhookを選べます。
+このhookはファイルを削除せず、見た目の一致も判定しません。
+保存処理、Git上の選別、実際の図の確認を分けて行います。
+動作の詳細は[実装例](examples.qmd#hook-example)、配置条件は[RテンプレートのREADME](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md)にあります。
+
+## ラボとして何を揃えるか {#lab-agreement}
+
+共通の指示セットを導入しても、研究責任者の判断やラボの資源配分までは決まりません。
+運用を始める前に、共有先、採用する版、確認する人、実行できる範囲を揃えます。
+次の表は、ラボ内で決めておく事項の整理です。
+
+| 決めること | 残す場所の例 |
 |---|---|
-| グローバルAGENTS、global/docs | `scripts/check-global-distribution.sh` |
-| 研究用Rテンプレート | `templates/research-r/README.md` の検査一式 |
-| 導入スクリプト | Bash版とPowerShell版のインターフェース、仮のCODEX_HOMEで導入と復元 |
-| Skill | `SKILL.md` の整合性、付属スクリプトのテスト、代表的な入力と異常系 |
-| Quarto Book | `quarto render man`、章間リンク、相対リンク、レスポンシブ表示 |
+| 研究の対象、データの由来、解析の完了条件 | 研究リポジトリのREADMEや解析計画 |
+| 利用する指示セットの版と更新窓口 | ラボの導入記録 |
+| 出力先、共通helper、検証コマンド | 研究プロジェクトの設定とAGENTS.md |
+| GitHubの対象repo、branch運用、確認する人 | 共同作業の運用記録とmanifest |
+| 計算時間、容量、費用、公開可能なデータ範囲 | 研究計画と実行環境の設定 |
 
-```sh
-quarto render man
-bash scripts/check-global-distribution.sh
-git diff --check
-git status --short
-```
+Codexへ渡すのは、この範囲内で手順を進める裁量です。
+サンプル除外や主要な解釈などの判断を変更するときは、結果だけでなく、変更の根拠と影響を確認します。
+共同作業のSkillは、その確認待ちを次の実行にも伝える仕組みを持っています。
 
-完了報告には、変更内容、実行した検証、残る制約、新しいCodex runで確認すべき項目を含めます。
-commitメッセージは作業手順ではなく、変更が必要だった理由を短く表します。
+### 導入と保守の参照
 
-## よくある停止理由 {#troubleshooting}
+<span id="quickstart"></span>
 
-<details>
-<summary>dry-runやinstallがdirty worktreeで停止する</summary>
+配置するものを選ぶ場合は[導入手順](operations.qmd#choose-installation)へ進んでください。
 
-配布元commitを正確に記録するための停止です。
-対象差分を確認し、必要なものだけcommitしてから再実行します。
-未追跡ファイルも確認してください。
-</details>
+<span id="safety"></span>
 
-<details>
-<summary>別プロジェクトでSkillが見つからない</summary>
+更新前の確認と復元は[更新とロールバック](operations.qmd#updates)にまとめています。
 
-`scripts/manage-personal-skills.*` の `inspect` と `validate` でリンクを確認します。
-checkoutを移動した場合は新しい場所から再導入し、新しいCodex runを開始します。
-</details>
+<span id="maintenance"></span>
 
-<details>
-<summary>hook installerが既存pre-commitを理由に停止する</summary>
+正本を変更する場合は[保守時の検証](operations.qmd#maintenance)を参照してください。
 
-上書き事故を防ぐ正常な挙動です。
-既存hookの責務を確認し、必要なら内容を手動で統合します。
-自動的に置き換えないでください。
-</details>
+<span id="troubleshooting"></span>
 
-<details>
-<summary>check-figure-output.Rが直接保存を検出する</summary>
+導入が止まった場合は[症状から調べる](operations.qmd#troubleshooting)で確認できます。
 
-PDFとSVGの統一出力を回避する呼び出しが存在します。
-通常は `figure-output.R` の補助関数へ寄せます。
-構文的な検査なので、動的呼び出しや視覚品質までは保証しません。
-</details>
-
-<details>
-<summary>Excel編集Skillの監査がstatus 1になる</summary>
-
-書式、数式、結合セル、定義名など、許可していない差分が検出された可能性があります。
-成果物を採用せず、監査結果から差分範囲を特定してください。
-</details>
-
-<details>
-<summary>導入した指示が現在の会話に反映されない</summary>
-
-instruction chainはrun開始時に読み込まれます。
-validateを通した後、新しいCodex runを開始して確認してください。
-</details>
-
-::: {.manual-footer}
-挙動を最終的に決めるのは、各AGENTS.md、SKILL.md、README、導入スクリプトです。
-説明と実装に差がある場合は、正本の内容を確認してください。
+::: {.chapter-next}
+[共同作業のアーキテクチャ →](collaboration.qmd)
 :::

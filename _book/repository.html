@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; 本リポジトリの目的、仕様、導入 – 研究用Codex指示セット</title>
+<title>3&nbsp; ラボで共有する基盤の設計 – Codexと研究する</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,41 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -65,7 +30,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./examples.html" rel="next">
+<link href="./collaboration.html" rel="next">
 <link href="./setup.html" rel="prev">
 <link href="./manual-favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -79,9 +44,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-3f54ae512b37b4223d886ccac25a00b8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f99bd5a22aa290af5642bc25c5e2b1d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-2ca1acf93a6c2c1f983d4ad5d6732fa0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -96,20 +61,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="manual.css">
@@ -283,13 +250,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./repository.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./repository.html">ラボの基盤として使う</a></li><li class="breadcrumb-item"><a href="./repository.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -301,15 +268,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">研究用Codex指示セット</a> 
+      <a href="./">Codexと研究する</a> 
         <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="ダークモードの切り替え"><i class="bi"></i></a>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="サーチ"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -317,39 +284,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">このBookについて</span></a>
+ <span class="menu-text">研究を進める。手順を残す。</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">はじめて使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./setup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">ラボの基盤として使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./repository.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">実物から読むAGENTS.md、Skill、hook</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./collaboration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">導入して、日々の研究へつなぐ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">実物から理解する制御の仕組み</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -360,16 +355,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">3.1</span> 目的と配布単位</a></li>
-  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture"><span class="header-section-number">3.2</span> 配布構成と適用の流れ</a></li>
-  <li><a href="#global-spec" id="toc-global-spec" class="nav-link" data-scroll-target="#global-spec"><span class="header-section-number">3.3</span> グローバル指示の仕様</a></li>
-  <li><a href="#skills" id="toc-skills" class="nav-link" data-scroll-target="#skills"><span class="header-section-number">3.4</span> Skillの配布と利用</a></li>
-  <li><a href="#research-r" id="toc-research-r" class="nav-link" data-scroll-target="#research-r"><span class="header-section-number">3.5</span> 研究用Rテンプレート</a></li>
-  <li><a href="#hooks" id="toc-hooks" class="nav-link" data-scroll-target="#hooks"><span class="header-section-number">3.6</span> Git hookと作図補助</a></li>
-  <li><a href="#quickstart" id="toc-quickstart" class="nav-link" data-scroll-target="#quickstart"><span class="header-section-number">3.7</span> グローバル指示を導入する</a></li>
-  <li><a href="#safety" id="toc-safety" class="nav-link" data-scroll-target="#safety"><span class="header-section-number">3.8</span> 検証とロールバック</a></li>
-  <li><a href="#maintenance" id="toc-maintenance" class="nav-link" data-scroll-target="#maintenance"><span class="header-section-number">3.9</span> リポジトリを変更するときの確認</a></li>
-  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">3.10</span> よくある停止理由</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">共通化するものを四つに分ける</a></li>
+  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">正本から利用環境へ届ける</a></li>
+  <li><a href="#skills" id="toc-skills" class="nav-link" data-scroll-target="#skills">目的からSkillを選ぶ</a></li>
+  <li><a href="#research-r" id="toc-research-r" class="nav-link" data-scroll-target="#research-r">Rの研究プロジェクトへ適合させる</a></li>
+  <li><a href="#lab-agreement" id="toc-lab-agreement" class="nav-link" data-scroll-target="#lab-agreement">ラボとして何を揃えるか</a></li>
   </ul>
 </nav>
     </div>
@@ -377,9 +367,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./repository.html">ラボの基盤として使う</a></li><li class="breadcrumb-item"><a href="./repository.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="repository" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></span></h1>
+<h1 class="title"><span id="repository" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></span></h1>
 </div>
 
 
@@ -396,65 +386,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="section-intro">
-<p>規則を増やせば、agentの挙動が安定するように思えるかもしれません。 しかし、Rを使わない作業へR固有の規則を読み込ませても、判断に不要な条件が増えるだけです。</p>
-<p><code>academic-agent-instructions</code> は、<strong>学術作業に共通する規則</strong>の量を抑え、<strong>専門的な指示</strong>を必要な作業だけへ届けます。</p>
+<div class="chapter-lead">
+<p>共同研究者が増えると、同じ解析手順を使うだけでは足りなくなります。 どの入力を使ってよいか、何を変更したら確認を求めるか、どの検証を通して成果を渡すかも揃える必要があります。</p>
+<p><code>academic-agent-instructions</code> は、その判断基準と作業手順を、研究をまたいで再利用するための配布リポジトリです。 研究ごとの条件を保ちながら、共有できる部分を一つの正本で管理します。</p>
 </div>
-<section id="overview" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">3.1</span> 目的と配布単位</h2>
-<p>配布単位は、規則が必要になる範囲に合わせて四つに分かれます。</p>
-<div class="manual-grid">
-<div class="manual-card">
-<p><span class="manual-tag">常時適用</span></p>
-<section id="グローバルagents" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="グローバルagents">グローバルAGENTS</h3>
-<p>日本語出力、批判的検討、安全な変更、基本的な研究作法を定めます。</p>
-<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in" class="manual-path">global/AGENTS.md.in</a></p>
-</section>
-</div>
-<div class="manual-card">
-<p><span class="manual-tag">条件付き参照</span></p>
-<section id="詳細文書" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="詳細文書">詳細文書</h3>
-<p>文献、解析、執筆、図表、Gitなどの詳細を、該当タスクでだけ参照します。</p>
-<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/README.md" class="manual-path">global/docs/README.md</a></p>
-</section>
-</div>
-<div class="manual-card">
-<p><span class="manual-tag">作業別</span></p>
-<section id="個人作成skill" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="個人作成skill">個人作成Skill</h3>
-<p>導入管理、文書編集、学術執筆、系統解析、投稿前監査などの手順を提供します。</p>
-<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/tree/main/.agents/skills" class="manual-path">.agents/skills/</a></p>
-</section>
-</div>
-<div class="manual-card">
-<p><span class="manual-tag">Rプロジェクト限定</span></p>
-<section id="overview-research-r" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="overview-research-r">research-r</h3>
-<p>R、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめます。</p>
-<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md" class="manual-path">templates/research-r/</a></p>
-</section>
-</div>
-</div>
-<div class="manual-flow" aria-label="指示が適用される流れ">
-<div>
-Codex run開始
-</div>
-<div>
-AGENTSを読む
-</div>
-<div>
-Skillと詳細文書を選ぶ
-</div>
-<div>
-実行して検証する
-</div>
-</div>
-<p>この分離によって、Codexは共通規則を常に守りながら、現在の作業に関係する詳細だけを追加で読めます。</p>
-<section id="codexプロジェクトとの対応" class="level3" data-number="3.1.1">
-<h3 data-number="3.1.1" class="anchored" data-anchor-id="codexプロジェクトとの対応"><span class="header-section-number">3.1.1</span> Codexプロジェクトとの対応</h3>
-<p>配布物を導入しても、<strong>CodexやChatGPT Workのプロジェクトは自動作成されません</strong>。 利用者が研究リポジトリを一つのプロジェクトとして登録し、必要な指示とSkillをその環境へ配置するための配布物です。</p>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">共通化するものを四つに分ける</h2>
+<p>生データの保護は、RでもPythonでも必要です。 Rコードの整形はRを使うプロジェクトにだけ必要で、特定のサンプルを除外する判断はその研究に属します。 この違いを保つため、共通指示、詳細文書、Skill、研究用テンプレートを分けています。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -463,464 +401,230 @@ Skillと詳細文書を選ぶ
 </colgroup>
 <thead>
 <tr class="header">
-<th>基礎章の概念</th>
-<th>このリポジトリが提供するもの</th>
-<th>利用者が設定するもの</th>
+<th>配布単位</th>
+<th>共有する内容</th>
+<th>正本</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>作業場所の境界</td>
-<td>プロジェクト用AGENTSと研究用Rテンプレート</td>
-<td>Codexで開くリポジトリのルート、sandbox、承認規則</td>
+<td>グローバルAGENTS</td>
+<td>学術的な検討、変更範囲、検証、既存作業の保護</td>
+<td><code>global/AGENTS.md.in</code></td>
 </tr>
 <tr class="even">
-<td>履歴とコンテキスト</td>
-<td>一貫した判断基準、再利用可能な手順、意味的に原子的なcommitの規則</td>
-<td>CodexまたはChatGPT Workのプロジェクト分け、プロジェクト専用メモリ、Gitのbranchとcommit</td>
+<td>詳細文書</td>
+<td>必要な作業でだけ参照する、言語に依存しない規範</td>
+<td><code>global/docs/</code></td>
 </tr>
 <tr class="odd">
-<td>Skillの運用</td>
-<td>個人作成Skillの正本、固定した外部Skill、導入と検証のスクリプト</td>
-<td>利用するSkillの選択、入力、変更範囲、実行承認</td>
-</tr>
-<tr class="even">
-<td>SSH経由の作業</td>
-<td>接続先にも導入できるグローバル指示とプロジェクト資材</td>
-<td>SSH接続、接続先のOS権限、接続先ごとの導入と検証</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="主要ディレクトリ" class="level3" data-number="3.1.2">
-<h3 data-number="3.1.2" class="anchored" data-anchor-id="主要ディレクトリ"><span class="header-section-number">3.1.2</span> 主要ディレクトリ</h3>
-<pre class="text"><code>academic-agent-instructions/
-├── global/                 # グローバル指示の正本と詳細文書
-├── templates/research-r/   # Rプロジェクト用テンプレートとhook
-├── prompts/                # Codexへ渡す定型プロンプト
-├── .agents/skills/         # 個人作成Skillの正本
-├── scripts/                # 導入、検証、ロールバック
-├── AGENTS.md               # この配布リポジトリを保守する指示
-├── INSTALL.md              # 導入仕様
-├── README.md               # 概要
-├── man/                    # Quarto Bookの正本と表示資材
-│   ├── index.qmd           # Bookの入口
-│   ├── basics.qmd          # 基礎知識の章
-│   ├── setup.qmd           # PCとSSHへの導入
-│   ├── repository.qmd      # 本リポジトリ固有の章
-│   ├── examples.qmd        # AGENTS.md、Skill、hookの実例
-│   ├── _quarto.yml         # Book構成
-│   ├── manual-light.scss   # ライトテーマのQuarto変数
-│   ├── manual-dark.scss    # ダークテーマのQuarto変数
-│   ├── manual.css          # 共通レイアウトと表示調整
-│   └── manual-favicon.svg  # マニュアル用favicon
-└── _book/                  # Quartoで生成する閲覧用Book</code></pre>
-</section>
-</section>
-<section id="architecture" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="architecture"><span class="header-section-number">3.2</span> 配布構成と適用の流れ</h2>
-<p>指示を分けただけでは、導入先まで分かれるとは限りません。 管理スクリプトは、グローバル指示、個人作成Skill、プロジェクト固有の資材を<strong>別々の境界</strong>へ配置します。</p>
-<div class="manual-architecture" role="figure" aria-describedby="architecture-caption">
-  <div class="architecture-scope">
-    <strong>配布元リポジトリ</strong>
-    <div class="architecture-node">
-      <strong>グローバル配布物</strong>
-      <code>global/AGENTS.md.in</code><br>
-      <code>global/docs/</code>
-    </div>
-    <div class="architecture-node">
-      <strong>導入の制御</strong>
-      <code>prompts/</code><br>
-      <code>manage-academic-agent-instructions</code><br>
-      <code>scripts/manage-global.*</code>
-    </div>
-    <div class="architecture-node optional">
-      <strong>Skillと任意資材</strong>
-      <code>.agents/skills/</code><br>
-      <code>templates/research-r/</code>
-    </div>
-  </div>
-  <div class="architecture-transfer" aria-label="導入方法">
-    <span>管理スクリプトで導入</span>
-    <span>正本へのリンクまたは個別配置</span>
-  </div>
-  <div class="architecture-scope">
-    <strong>利用環境</strong>
-    <div class="architecture-node">
-      <strong>グローバル指示</strong>
-      <code>$CODEX_HOME/AGENTS.md</code><br>
-      <code>$CODEX_HOME/academic-agent-instructions/</code>
-    </div>
-    <div class="architecture-node optional">
-      <strong>個人作成Skillのリンク</strong>
-      <code>$CODEX_HOME/skills/&lt;skill-name&gt;</code>
-    </div>
-    <div class="architecture-node optional">
-      <strong>研究プロジェクト固有</strong>
-      <code>project/AGENTS.md</code><br>
-      <code>project/.agents/skills/</code><br>
-      <code>project/.git/hooks/pre-commit</code>
-    </div>
-  </div>
-  <p class="architecture-caption" id="architecture-caption">新しいCodex runでは、グローバルAGENTS、プロジェクトAGENTS、該当Skillがそれぞれの境界から解決されます。</p>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled" title="グローバル導入の境界">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-グローバル導入の境界
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>manage-global</code> が導入するのはグローバルAGENTSと詳細文書です。 個人作成Skillは <code>manage-personal-skills</code> でリンクし、研究用RテンプレートとGit hookは対象プロジェクトへ別に配置します。</p>
-</div>
-</div>
-</section>
-<section id="global-spec" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="global-spec"><span class="header-section-number">3.3</span> グローバル指示の仕様</h2>
-<p>Rの整形規則や特定誌の投稿要件までグローバル指示へ入れると、無関係な作業にも同じ規則が付いて回ります。 <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in">global/AGENTS.md.in</a> には、<strong>全プロジェクトで必要になる方針だけ</strong>を置き、生成後のグローバルAGENTSを8 KiB以下に保ちます。</p>
-<ul>
-<li>主張を論理、方法、再現性、代替説明から検討する。</li>
-<li>読み取り、診断、変更を区別し、依頼範囲を不必要に広げない。</li>
-<li>学術的な根拠、解析、執筆、図表の詳細は必要時にだけ読む。</li>
-<li>R固有の規則や個別研究の条件をグローバル指示へ混ぜない。</li>
-</ul>
-<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/README.md">global/docs/README.md</a> は、必要な詳細文書を選ぶ索引です。 学術的姿勢、意思決定、安全、再現性、解析ワークフロー、研究根拠、Git、科学執筆、色、図表、instruction wiringを分類し、作業に直接関係する文書だけを選べるようにしています。</p>
-</section>
-<section id="skills" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="skills"><span class="header-section-number">3.4</span> Skillの配布と利用</h2>
-<div class="section-intro">
-<p>個人作成Skillと外部配布Skillを同じ方法で更新すると、正本の所在と更新元が曖昧になります。 <strong>個人作成Skill</strong>は <code>.agents/skills/</code> を正本としてリンクし、<strong>公式または第三者のstandalone Skill</strong>は <code>skills.lock.json</code> で取得元を固定します。</p>
-</div>
-<p>個人作成Skillは名前を明示して確認、導入します。 名前を省略する全件操作は、全件導入を意図するときだけ使います。</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh inspect <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh dry-run <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh install <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh validate <span class="at">--skill</span> <span class="op">&lt;</span>skill-name<span class="op">&gt;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>個人作成Skillのリンクと、commit固定した公式または第三者のstandalone Skillをまとめて確認する場合は統合スクリプトを使います。</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh inspect</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh dry-run</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh install</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/setup-skills.sh validate</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="manual-grid">
-<section id="manage-academic-agent-instructions" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="manage-academic-agent-instructions"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/manage-academic-agent-instructions/SKILL.md">manage-academic-agent-instructions</a></h3>
-<p>OSと導入先を判定し、inspect、dry-run、install、validate、rollbackを安全に案内します。</p>
-</section>
-<section id="edit-xlsx-preserving-format" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="edit-xlsx-preserving-format"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/edit-xlsx-preserving-format/SKILL.md">edit-xlsx-preserving-format</a></h3>
-<p>既存XLSXの書式と構造を保ちながら、指定セルや範囲を局所編集し、変更を監査します。</p>
-</section>
-<section id="create-docx-redline-diff" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="create-docx-redline-diff"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/create-docx-redline-diff/SKILL.md">create-docx-redline-diff</a></h3>
-<p>2つのWord原稿を比較し、細粒度の変更履歴を含むDOCXを作成します。</p>
-</section>
-<section id="投稿前監査skills" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="投稿前監査skills">投稿前監査Skills</h3>
-<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/new-phytologist-submission-check/SKILL.md">New Phytologist</a>、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/mycorrhiza-submission-check/SKILL.md">Mycorrhiza</a>、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/annals-of-botany-submission-check/SKILL.md">Annals of Botany</a>、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/bmc-plant-biology-submission-check/SKILL.md">BMC Plant Biology</a>の原稿と投稿パッケージを誌別に監査します。</p>
-</section>
-<section id="解析用skill一覧" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="解析用skill一覧"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/ATOMIC_ANALYSIS_SKILLS.md">解析用Skill一覧</a></h3>
-<p>解析スクリプトから抽出した再利用可能な手順仕様、入力契約、未確定条件、静的検証の限界を確認できます。</p>
-</section>
-<section id="skill配布構成" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="skill配布構成"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">Skill配布構成</a></h3>
-<p>個人作成Skill、公式または第三者のstandalone Skill、Plugin由来Skillの配布元と安全境界を確認できます。</p>
-</section>
-</div>
-<section id="依頼例" class="level3" data-number="3.4.1">
-<h3 data-number="3.4.1" class="anchored" data-anchor-id="依頼例"><span class="header-section-number">3.4.1</span> 依頼例</h3>
-<p>共同作業を支える <code>github-issue-collaboration</code> と <code>collective-orchestrator</code> の動作は、<a href="./collaboration.html">共同作業のアーキテクチャ</a>で模式図とともに説明します。</p>
-<pre class="text"><code>$edit-xlsx-preserving-format を使って、book.xlsx の Sheet1!D12 を更新して。
-
-$create-docx-redline-diff で original.docx と revised.docx を比較して。
-
-$new-phytologist-submission-check で投稿パッケージを監査して。</code></pre>
-</section>
-</section>
-<section id="research-r" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="research-r"><span class="header-section-number">3.5</span> 研究用Rテンプレート</h2>
-<div class="section-intro">
-<p>R固有の規則は、Rを使わないプロジェクトには不要です。 研究用Rテンプレートは、コード整形、再現可能な入出力、Quarto、作図、Git hookを<strong>対象プロジェクトの中だけ</strong>へ加えます。</p>
-</div>
-<div class="manual-grid">
-<section id="コード" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="コード">コード</h3>
-<p>tidyverseの書き方、Airによる整形、再現可能な入出力、解析スクリプトの構造を定めます。</p>
-</section>
-<section id="レポート" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="レポート">レポート</h3>
-<p>Quarto、表、文献、実行環境、結果の記述をプロジェクトローカル文書へ分離します。</p>
-</section>
-<section id="作図" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="作図">作図</h3>
-<p>PDFとSVGを併記し、同一寸法と明示的なgraphics deviceで保存する補助関数を提供します。</p>
-</section>
-<section id="git" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="git">Git</h3>
-<p>同名SVGに差分がないPDFだけをcommit対象から外す、任意のpre-commit hookを提供します。</p>
-</section>
-</div>
-<section id="導入後の代表的な確認" class="level3" data-number="3.5.1">
-<h3 data-number="3.5.1" class="anchored" data-anchor-id="導入後の代表的な確認"><span class="header-section-number">3.5.1</span> 導入後の代表的な確認</h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">air</span> format . <span class="at">--check</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check-figure-output.R <span class="at">--all</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check-figure-output.R <span class="at">--staged</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>既存のAGENTS.md、設定、hookとの競合は、配置前に確認します。 完全な配置手順とチェック項目の正本は <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">research-r README</a> です。</p>
-</section>
-</section>
-<section id="hooks" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="hooks"><span class="header-section-number">3.6</span> Git hookと作図補助</h2>
-<div class="section-intro">
-<p>PDFは、図の見た目が変わっていなくてもメタデータによる差分を持つことがあります。 <strong>作図補助関数</strong>が出力形式を揃え、<strong>Git hook</strong>がcommit直前の差分を選別します。 同じ図を扱っていても、解いている問題は別です。</p>
-</div>
-<div class="manual-grid">
-<section id="pre-commit" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="pre-commit"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit">pre-commit</a></h3>
-<p>staged PDFと同名SVGの状態を調べ、SVG差分のないPDFをunstageします。 作業ファイルは削除しません。</p>
-</section>
-<section id="figure-output.r" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="figure-output.r"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/figure-output.R">figure-output.R</a></h3>
-<p>同じplotを <code>cairo_pdf</code> と <code>svglite</code> で同寸法出力します。 対象はPDFとSVGだけです。</p>
-</section>
-<section id="check-figure-output.r" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="check-figure-output.r"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/check-figure-output.R">check-figure-output.R</a></h3>
-<p><code>ggsave()</code> や直接device呼び出しなど、統一経路を回避するコードを構文的に検出します。</p>
-</section>
-<section id="hook-installer" class="level3 unnumbered manual-card">
-<h3 class="unnumbered anchored" data-anchor-id="hook-installer"><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/install-pdf-svg-hook.sh">hook installer</a></h3>
-<p>既存pre-commitや <code>core.hooksPath</code> を検出した場合に停止し、無断上書きを防ぎます。</p>
-</section>
-</div>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>staged状態</th>
-<th>hookの動作</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>PDFと同名SVGの両方に差分がある</td>
-<td>PDFをstagedのまま維持する</td>
-</tr>
-<tr class="even">
-<td>PDFだけに差分があり、同名SVGは追跡済みで差分がない</td>
-<td>PDFだけをunstageする</td>
-</tr>
-<tr class="odd">
-<td>PDFに同名SVGがない</td>
-<td>PDFを変更しない</td>
-</tr>
-<tr class="even">
-<td>PDFだけに差分があり、同名SVGは未追跡</td>
-<td>PDFだけをunstageする</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-warning callout-titled" title="視覚的一致の検査ではありません">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-視覚的一致の検査ではありません
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>hookはGit差分の有無を見ます。 PDFとSVGが視覚的に同じ内容か、フォントが正しいか、図として妥当かは別途確認してください。</p>
-</div>
-</div>
-<section id="hookを有効化する" class="level3" data-number="3.6.1">
-<h3 data-number="3.6.1" class="anchored" data-anchor-id="hookを有効化する"><span class="header-section-number">3.6.1</span> hookを有効化する</h3>
-<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/install-pdf-svg-hook.sh</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--get</span> core.hooksPath</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>詳しい仕様は <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/git-pdf-svg-hook.md">git-pdf-svg-hook.md</a> を参照してください。</p>
-</section>
-</section>
-<section id="quickstart" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="quickstart"><span class="header-section-number">3.7</span> グローバル指示を導入する</h2>
-<div class="section-intro">
-<p><strong>グローバル指示の導入は、現在使っているCodexの判断基準を変更します</strong>。 管理スクリプトは導入先を検査し、dry runで変更予定を表示してからファイルを配置します。 導入元のcommitを記録できるよう、dry runとinstallの前にはこのリポジトリをcleanにします。</p>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled" title="先に確認">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-先に確認
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>未commitの編集がある場合は、commitするか別の安全な場所へ退避します。 既存ファイルを無断で上書きする導入経路はありません。</p>
-</div>
-</div>
-<section id="macoslinuxwsl" class="level3" data-number="3.7.1">
-<h3 data-number="3.7.1" class="anchored" data-anchor-id="macoslinuxwsl"><span class="header-section-number">3.7.1</span> macOS、Linux、WSL</h3>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh inspect</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh dry-run</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh install</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="native-windows" class="level3" data-number="3.7.2">
-<h3 data-number="3.7.2" class="anchored" data-anchor-id="native-windows"><span class="header-section-number">3.7.2</span> Native Windows</h3>
-<div class="sourceCode" id="cb8"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Inspect</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode DryRun</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Install</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>既定の導入先は <code>$CODEX_HOME</code>、未設定時は <code>~/.codex</code> です。 WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。 導入後は新しいCodex runを開始してください。</p>
-</section>
-<section id="ssh接続先へ導入する" class="level3" data-number="3.7.3">
-<h3 data-number="3.7.3" class="anchored" data-anchor-id="ssh接続先へ導入する"><span class="header-section-number">3.7.3</span> SSH接続先へ導入する</h3>
-<p>Remote SSHで動くCodexは接続先のファイル、コマンド、環境を使います。 そのため、ローカル端末へ導入したグローバル指示や個人作成Skillが、接続先でも自動的に利用できるとは限りません。</p>
-<p>接続先でこのリポジトリを取得し、接続先の <code>CODEX_HOME</code> を確認してから、同じinspect、dry-run、install、validateの順に導入します。 研究プロジェクト固有のAGENTS.mdとSkillは、接続先の対象リポジトリへ配置します。 ローカルと接続先を別の実行環境として検証することで、意図しないユーザーやディレクトリへの導入を避けられます。</p>
-</section>
-<section id="codexに導入を任せる" class="level3" data-number="3.7.4">
-<h3 data-number="3.7.4" class="anchored" data-anchor-id="codexに導入を任せる"><span class="header-section-number">3.7.4</span> Codexに導入を任せる</h3>
-<p>このリポジトリをCodexで開き、用意済みの<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/prompts/install-or-update-global-instructions.md">導入、更新プロンプト</a>を参照させます。 Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の <code>CODEX_HOME</code> を示して承認を求めます。</p>
-<pre class="text"><code>prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。</code></pre>
-</section>
-</section>
-<section id="safety" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="safety"><span class="header-section-number">3.8</span> 検証とロールバック</h2>
-<div class="section-intro">
-<p><strong>backupがあっても、どの導入操作に対応するか分からなければ安全には戻せません</strong>。 管理スクリプトは、検査、変更予定の表示、導入、検証、復元を別のmodeとして記録します。 symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では停止します。</p>
-</div>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>操作</th>
-<th>ファイル変更</th>
-<th>用途</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>inspect</code></td>
-<td>なし</td>
-<td>環境、導入先、既存ファイルの確認</td>
-</tr>
-<tr class="even">
-<td><code>dry-run</code></td>
-<td>なし</td>
-<td>実際の導入で何が起きるか確認</td>
-</tr>
-<tr class="odd">
-<td><code>install</code></td>
-<td>あり</td>
-<td>退避を作り、グローバル指示と文書を導入</td>
-</tr>
-<tr class="even">
-<td><code>validate</code></td>
-<td>なし</td>
-<td>導入物、サイズ、参照、manifestを確認</td>
-</tr>
-<tr class="odd">
-<td><code>rollback</code></td>
-<td>あり</td>
-<td>対応するbackupから導入前の状態へ復元</td>
-</tr>
-</tbody>
-</table>
-<div class="sourceCode" id="cb10"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh validate</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh rollback</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>installとrollbackは利用者の状態を変更します。 Codexに実行させる場合は、対象パスと操作内容を確認してから明示的に許可してください。 backupの場所、カスタム <code>CODEX_HOME</code>、OS別の完全な手順は <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md">INSTALL.md</a> にあります。</p>
-</section>
-<section id="maintenance" class="level2" data-number="3.9">
-<h2 data-number="3.9" class="anchored" data-anchor-id="maintenance"><span class="header-section-number">3.9</span> リポジトリを変更するときの確認</h2>
-<div class="section-intro">
-<p>Quarto Bookがrenderできても、導入スクリプトが既存ファイルを上書きしない保証にはなりません。 変更した境界ごとに検査を選び、確認済みの差分だけを意味的に原子的な単位でcommitします。</p>
-</div>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>変更対象</th>
-<th>最低限の確認</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>グローバルAGENTS、global/docs</td>
-<td><code>scripts/check-global-distribution.sh</code></td>
+<td>個人作成Skill</td>
+<td>入力と出力が定まった作業の手順、参考資料、helper</td>
+<td><code>.agents/skills/</code></td>
 </tr>
 <tr class="even">
 <td>研究用Rテンプレート</td>
-<td><code>templates/research-r/README.md</code> の検査一式</td>
-</tr>
-<tr class="odd">
-<td>導入スクリプト</td>
-<td>Bash版とPowerShell版のインターフェース、仮のCODEX_HOMEで導入と復元</td>
-</tr>
-<tr class="even">
-<td>Skill</td>
-<td><code>SKILL.md</code> の整合性、付属スクリプトのテスト、代表的な入力と異常系</td>
-</tr>
-<tr class="odd">
-<td>Quarto Book</td>
-<td><code>quarto render man</code>、章間リンク、相対リンク、レスポンシブ表示</td>
+<td>R、Quarto、作図、整形などのプロジェクト規則</td>
+<td><code>templates/research-r/</code></td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb11"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render man</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/check-global-distribution.sh</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>完了報告には、変更内容、実行した検証、残る制約、新しいCodex runで確認すべき項目を含めます。 commitメッセージは作業手順ではなく、変更が必要だった理由を短く表します。</p>
+<p>この配布物で「個人作成Skill」と呼ぶものは、このリポジトリに正本を持つSkillの区分です。 ラボで共有して使う場合も、正本の所在は同じです。</p>
+<section id="研究側に残す条件" class="level3">
+<h3 class="anchored" data-anchor-id="研究側に残す条件">研究側に残す条件</h3>
+<p>対象サンプル、採用する統計モデル、データの列名やID、成果物の保存先は、研究プロジェクトで定めます。 一つの研究で正しかった条件をグローバル指示へ入れると、別の研究にも誤って適用されかねません。 共通手順へ渡す入力条件として明示する方が、再利用と検証を両立できます。</p>
 </section>
-<section id="troubleshooting" class="level2" data-number="3.10">
-<h2 data-number="3.10" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">3.10</span> よくある停止理由</h2>
-<details>
-<summary>
-dry-runやinstallがdirty worktreeで停止する
-</summary>
-配布元commitを正確に記録するための停止です。 対象差分を確認し、必要なものだけcommitしてから再実行します。 未追跡ファイルも確認してください。
-</details>
-<details>
-<summary>
-別プロジェクトでSkillが見つからない
-</summary>
-<code>scripts/manage-personal-skills.*</code> の <code>inspect</code> と <code>validate</code> でリンクを確認します。 checkoutを移動した場合は新しい場所から再導入し、新しいCodex runを開始します。
-</details>
-<details>
-<summary>
-hook installerが既存pre-commitを理由に停止する
-</summary>
-上書き事故を防ぐ正常な挙動です。 既存hookの責務を確認し、必要なら内容を手動で統合します。 自動的に置き換えないでください。
-</details>
-<details>
-<summary>
-check-figure-output.Rが直接保存を検出する
-</summary>
-PDFとSVGの統一出力を回避する呼び出しが存在します。 通常は <code>figure-output.R</code> の補助関数へ寄せます。 構文的な検査なので、動的呼び出しや視覚品質までは保証しません。
-</details>
-<details>
-<summary>
-Excel編集Skillの監査がstatus 1になる
-</summary>
-書式、数式、結合セル、定義名など、許可していない差分が検出された可能性があります。 成果物を採用せず、監査結果から差分範囲を特定してください。
-</details>
-<details>
-<summary>
-導入した指示が現在の会話に反映されない
-</summary>
-instruction chainはrun開始時に読み込まれます。 validateを通した後、新しいCodex runを開始して確認してください。
-</details>
-<div class="manual-footer">
-<p>挙動を最終的に決めるのは、各AGENTS.md、SKILL.md、README、導入スクリプトです。 説明と実装に差がある場合は、正本の内容を確認してください。</p>
+</section>
+<section id="architecture" class="level2">
+<h2 class="anchored" data-anchor-id="architecture">正本から利用環境へ届ける</h2>
+<p>配布リポジトリは、研究データを置く場所とは別に保ちます。 管理スクリプトは、配布物ごとの方法で利用環境へ配置します。 個人Skillは正本へのリンク、グローバル指示は生成した実体、Rテンプレートは研究側へ適合させる資材です。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-distribution">flowchart TB
+  accTitle: 配布物の正本と配置先
+  accDescr: グローバル指示は管理スクリプトで利用環境へ生成し、個人Skillは正本へリンクする。Rテンプレートは研究プロジェクトへ個別導入する。
+  G["global/&lt;br/&gt;共通規則と詳細文書"] --&gt;|"生成して配置"| Home["利用ホストのCODEX_HOME&lt;br/&gt;AGENTS.mdと詳細文書"]
+  S[".agents/skills/&lt;br/&gt;個人Skillの正本"] --&gt;|"リンクで参照"| Link["CODEX_HOME/skills/&lt;br/&gt;同じ正本を利用"]
+  R["templates/research-r/&lt;br/&gt;R用の規則と補助資材"] --&gt;|"既存規約と照合して導入"| Project["各研究リポジトリ&lt;br/&gt;AGENTS.md、設定、helper"]
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;3.1: 三つの配置方法。研究データやプロジェクトごとの条件は、研究側で管理する。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><code>CODEX_HOME</code> はCodexの設定やSkillを置くディレクトリで、未設定時の既定は <code>~/.codex</code> です。 PC、SSH接続先、WSL、native Windowsは、それぞれ実際にCodexを動かす環境で導入先を確認します。 配布物を配置しても、Codex上のプロジェクト登録やGitHubの認証は自動では作成されません。</p>
+<section id="global-spec" class="level3">
+<h3 class="anchored" data-anchor-id="global-spec">共通規則は小さく保つ</h3>
+<p>生成後のグローバルAGENTSは8 KiB以下に収め、R固有の規則を含めません。 詳細文書は必要な作業でだけ読みます。 リンクがあるだけでは全文を自動読込みした扱いにせず、何を参照したかを明確にします。</p>
+<p>実行時の指示はCodexが構築したinstruction chainに従います。 AGENTS.mdや配線を変えた場合は、新しいrunで反映を確認します。 このBookの読了や、Skillのリンク作成だけを読込み確認の代わりにはできません。</p>
+</section>
+<section id="skillの更新方法を混ぜない" class="level3">
+<h3 class="anchored" data-anchor-id="skillの更新方法を混ぜない">Skillの更新方法を混ぜない</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Skillの由来</th>
+<th>管理方法</th>
+<th>更新時に確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>このリポジトリの個人作成Skill</td>
+<td>正本へのリンク</td>
+<td>正本の変更と対応する検証。リンク先が同じなら再コピー不要</td>
+</tr>
+<tr class="even">
+<td>公式または第三者のstandalone Skill</td>
+<td><code>skills.lock.json</code> でcommitと内容hashを固定し、実体を配置</td>
+<td>配布元、ライセンス、差分、hash、退避と復元</td>
+</tr>
+<tr class="odd">
+<td>Plugin由来のSkill</td>
+<td>CodexのPlugin管理機構</td>
+<td>Pluginの導入状態と必要な接続や認証</td>
+</tr>
+<tr class="even">
+<td>Codex system Skill</td>
+<td>Codexの同梱物</td>
+<td>存在を確認し、配布用コピーとして取り込まない</td>
+</tr>
+</tbody>
+</table>
+<p>正本へのリンクは、正本を編集すると参照内容も変わります。 そのため、ラボで使うcheckoutの更新方針を決め、変更を検証してから共有します。 第三者Skillはmutableなbranchへ自動追従せず、完全なcommit SHAと内容hashの組で版を識別します。</p>
+</section>
+</section>
+<section id="skills" class="level2">
+<h2 class="anchored" data-anchor-id="skills">目的からSkillを選ぶ</h2>
+<p>Skillの一覧を暗記する必要はありません。 研究者は今回の入力と期待する成果を伝え、Skillの用途が一致するかを確認します。 以下は入口となる例です。 現行の配布構成と移行情報は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>を参照してください。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>仕事</th>
+<th>入口となるSkillや一覧</th>
+<th>選ぶときの確認</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>既存Excelを局所編集する</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/edit-xlsx-preserving-format/SKILL.md">edit-xlsx-preserving-format</a></td>
+<td>保持する書式と変更セル</td>
+</tr>
+<tr class="even">
+<td>Word原稿の変更を比較する</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/create-docx-redline-diff/SKILL.md">create-docx-redline-diff</a></td>
+<td>比較する二つの版</td>
+</tr>
+<tr class="odd">
+<td>準備済みの群集データなどを解析する</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/ATOMIC_ANALYSIS_SKILLS.md">原子的解析Skill一覧</a></td>
+<td>入力契約と未確定パラメータ</td>
+</tr>
+<tr class="even">
+<td>GLMやGLMMを組み立てる</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/glm-glmm-modeling/SKILL.md">glm-glmm-modeling</a></td>
+<td>研究デザインとモデルの人間確認</td>
+</tr>
+<tr class="odd">
+<td>同位体図を設計する</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/isotope-figure-workflow/SKILL.md">isotope-figure-workflow</a></td>
+<td>表示する量、参照群、不確実性</td>
+</tr>
+<tr class="even">
+<td>完成した図を保存する</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/save-publication-figure/SKILL.md">save-publication-figure</a></td>
+<td>対象プロジェクトの保存helperと出力要件</td>
+</tr>
+<tr class="odd">
+<td>論文執筆を複数の検討へ分ける</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-manuscript-writing/SKILL.md">collective-manuscript-writing</a></td>
+<td>入力資料、評価条件、反復上限</td>
+</tr>
+<tr class="even">
+<td>Issueから仕事を共有する</td>
+<td><a href="./collaboration.html#issue-architecture">GitHub Issue Collaboration</a></td>
+<td>対象repoと初回セットアップ</td>
+</tr>
+</tbody>
+</table>
+<p>入力条件の整合性を調べる検査と、科学的な妥当性の検討は別です。 たとえば、列名や型の検査が通っても、その研究で採用すべき正規化や統計モデルまで確定したことにはなりません。 Skillは必要な条件を揃える手順を共有し、正式な研究判断はその根拠とともに人間が確認します。</p>
+</section>
+<section id="research-r" class="level2">
+<h2 class="anchored" data-anchor-id="research-r">Rの研究プロジェクトへ適合させる</h2>
+<p><span id="overview-research-r"></span></p>
+<p>Rテンプレートは、既存の研究リポジトリへ組み込むための入口です。 Rコードの整形、再現可能な入出力、Quarto、表、作図に関する規則と、任意のGit hookを含みます。 既存のAGENTS.md、README、CI、formatter設定を確認し、研究側の規約と競合しないように導入します。</p>
+<p>図を保存する場合は、研究プロジェクトにある保存helperを共通の呼出先にします。 図を作るSkillが増えても、寸法や形式などのプロジェクト要件を一か所で実装できます。 Rテンプレートの <code>figure-output.R</code> は、そのためのhelperを提供します。</p>
+<p><span id="hooks"></span></p>
+<p>同じ基底名でPDFとSVGを併記するプロジェクトでは、SVGにstage済みの差分がないPDFをcommit対象から外すhookを選べます。 このhookはファイルを削除せず、見た目の一致も判定しません。 保存処理、Git上の選別、実際の図の確認を分けて行います。 動作の詳細は<a href="./examples.html#hook-example">実装例</a>、配置条件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">RテンプレートのREADME</a>にあります。</p>
+</section>
+<section id="lab-agreement" class="level2">
+<h2 class="anchored" data-anchor-id="lab-agreement">ラボとして何を揃えるか</h2>
+<p>共通の指示セットを導入しても、研究責任者の判断やラボの資源配分までは決まりません。 運用を始める前に、共有先、採用する版、確認する人、実行できる範囲を揃えます。 次の表は、ラボ内で決めておく事項の整理です。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>決めること</th>
+<th>残す場所の例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>研究の対象、データの由来、解析の完了条件</td>
+<td>研究リポジトリのREADMEや解析計画</td>
+</tr>
+<tr class="even">
+<td>利用する指示セットの版と更新窓口</td>
+<td>ラボの導入記録</td>
+</tr>
+<tr class="odd">
+<td>出力先、共通helper、検証コマンド</td>
+<td>研究プロジェクトの設定とAGENTS.md</td>
+</tr>
+<tr class="even">
+<td>GitHubの対象repo、branch運用、確認する人</td>
+<td>共同作業の運用記録とmanifest</td>
+</tr>
+<tr class="odd">
+<td>計算時間、容量、費用、公開可能なデータ範囲</td>
+<td>研究計画と実行環境の設定</td>
+</tr>
+</tbody>
+</table>
+<p>Codexへ渡すのは、この範囲内で手順を進める裁量です。 サンプル除外や主要な解釈などの判断を変更するときは、結果だけでなく、変更の根拠と影響を確認します。 共同作業のSkillは、その確認待ちを次の実行にも伝える仕組みを持っています。</p>
+<section id="導入と保守の参照" class="level3">
+<h3 class="anchored" data-anchor-id="導入と保守の参照">導入と保守の参照</h3>
+<p><span id="quickstart"></span></p>
+<p>配置するものを選ぶ場合は<a href="./operations.html#choose-installation">導入手順</a>へ進んでください。</p>
+<p><span id="safety"></span></p>
+<p>更新前の確認と復元は<a href="./operations.html#updates">更新とロールバック</a>にまとめています。</p>
+<p><span id="maintenance"></span></p>
+<p>正本を変更する場合は<a href="./operations.html#maintenance">保守時の検証</a>を参照してください。</p>
+<p><span id="troubleshooting"></span></p>
+<p>導入が止まった場合は<a href="./operations.html#troubleshooting">症状から調べる</a>で確認できます。</p>
+<div class="chapter-next">
+<p><a href="./collaboration.html">共同作業のアーキテクチャ →</a></p>
 </div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -962,12 +666,12 @@ instruction chainはrun開始時に読み込まれます。 validateを通した
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "コピーしました");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "コピーしました");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1338,20 +1042,20 @@ instruction chainはrun開始時に読み込まれます。 validateを通した
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./setup.html" class="pagination-link" aria-label="CodexをPCとリモート環境で使う">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></span>
+      <a href="./setup.html" class="pagination-link" aria-label="最初のプロジェクトを動かす">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./examples.html" class="pagination-link" aria-label="実物から読むAGENTS.md、Skill、hook">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">実物から読むAGENTS.md、Skill、hook</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./collaboration.html" class="pagination-link" aria-label="共同作業のアーキテクチャ">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<script src="manual.js"></script>
 
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

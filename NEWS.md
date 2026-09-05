@@ -19,6 +19,7 @@
 
 ### Changed
 
+- Quarto Book全編を、初心者向けの導入2章と、ラボの基盤を理解する4章へ再構成しました。最初の依頼、導入後の動作確認、日常の引継ぎ、更新と復元を加え、本リポジトリのIssue画面と解析の再現確認の例を通して共同作業を説明しました。図、章間の導線、画面幅に応じた表示も整えました。
 - research-rの可視化文書を、研究上の判断、project-local実装、Skillへのルーティングへ絞り、一般的なggplot2・patchwork APIと重複する実装例を公式正本への導線へ置き換えました。
 - 可視化Skill移行の受入確認で、Quarto Bookに残っていたSkill配布文書3件を正本の82件構成へ同期しました。
 - 系統樹Skillの保存経路をproject-local helper優先のPDF/SVGへ統一し、`unite-taxon-phylogeny`のPNGを明示指定へ変更しました。research-rの重複する系統樹ガイドは、固有規則をSkillへ移してルーターから除去しました。

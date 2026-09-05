@@ -2,381 +2,447 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "研究用Codex指示セット",
+    "title": "Codexと研究する",
     "section": "",
-    "text": "このBookについて",
+    "text": "研究を進める。手順を残す。",
     "crumbs": [
-      "このBookについて"
+      "研究を進める。手順を残す。"
     ]
   },
   {
-    "objectID": "index.html#基礎知識",
-    "href": "index.html#基礎知識",
-    "title": "研究用Codex指示セット",
-    "section": "基礎知識",
-    "text": "基礎知識\n回答を得る対話から、ファイルを変更する作業へ移ると何が変わるのか。 Codex、プロジェクト、Git、Skill、SSHの関係から考えます。\n基礎知識を読む",
+    "objectID": "index.html#一つの研究フォルダから始める",
+    "href": "index.html#一つの研究フォルダから始める",
+    "title": "Codexと研究する",
+    "section": "一つの研究フォルダから始める",
+    "text": "一つの研究フォルダから始める\nCodexが扱うものを知り、研究フォルダを開いて、小さな仕事を依頼します。 GitやSSHも、必要になる場面から理解できます。\n1章から読む",
     "crumbs": [
-      "このBookについて"
+      "研究を進める。手順を残す。"
     ]
   },
   {
-    "objectID": "index.html#pcとsshへの導入",
-    "href": "index.html#pcとsshへの導入",
-    "title": "研究用Codex指示セット",
-    "section": "PCとSSHへの導入",
-    "text": "PCとSSHへの導入\n作業場所がPCから研究室のサーバーへ移っても、同じ研究プロジェクトとして扱えるのでしょうか。 デスクトップアプリ、Codex CLI、SSH接続の構成を示します。\n導入の概要を読む",
+    "objectID": "index.html#判断と手順を共有する",
+    "href": "index.html#判断と手順を共有する",
+    "title": "Codexと研究する",
+    "section": "判断と手順を共有する",
+    "text": "判断と手順を共有する\n共通の規則、作業別のSkill、研究ごとの設定をどう分けるか。 設計の全体像から、共同作業と導入後の運用へ進みます。\n3章から読む",
     "crumbs": [
-      "このBookについて"
+      "研究を進める。手順を残す。"
     ]
   },
   {
-    "objectID": "index.html#本リポジトリ",
-    "href": "index.html#本リポジトリ",
-    "title": "研究用Codex指示セット",
-    "section": "本リポジトリ",
-    "text": "本リポジトリ\nすべての規則を一つのAGENTS.mdへ集めると、関係のない指示まで毎回読み込まれます。 このリポジトリが規則と手順を分けて配布する理由を示します。\n目的、仕様、導入を読む",
+    "objectID": "index.html#読む順序を選ぶ",
+    "href": "index.html#読む順序を選ぶ",
+    "title": "Codexと研究する",
+    "section": "読む順序を選ぶ",
+    "text": "読む順序を選ぶ\n\nはじめて使う\n\nCodexと研究を始める\n何を任せ、何を人間が確かめるか。 プロジェクト、Git、指示の基本。\n最初のプロジェクトを動かす\nアプリの導入から最初の依頼へ。 必要な場合は研究室のサーバーへ接続。\n\nラボの基盤として使う\n\nラボで共有する基盤の設計\n共通規則、Skill、研究用テンプレートの責務と正本の所在。\n共同作業のアーキテクチャ\nIssueで仕事を共有し、作業を分解して検証し、次の実行へ引き継ぐ。\n導入して、日々の研究へつなぐ\n導入先の選択、動作確認、更新、復元、困ったときの調べ方。\n実物から理解する制御の仕組み\nAGENTS.md、Skill、hookの実際の文章とコードを読む。",
     "crumbs": [
-      "このBookについて"
+      "研究を進める。手順を残す。"
     ]
   },
   {
-    "objectID": "index.html#制御の実装例",
-    "href": "index.html#制御の実装例",
-    "title": "研究用Codex指示セット",
-    "section": "制御の実装例",
-    "text": "制御の実装例\nAGENTS.md、Skill、Git hookを実際に開くと、中身は同じ「指示文」ではありません。 実物の文章とコードから、その違いを確かめます。\n実装例を読む",
+    "objectID": "index.html#必要な場所へ直接進む",
+    "href": "index.html#必要な場所へ直接進む",
+    "title": "Codexと研究する",
+    "section": "必要な場所へ直接進む",
+    "text": "必要な場所へ直接進む\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
     "crumbs": [
-      "このBookについて"
-    ]
-  },
-  {
-    "objectID": "index.html#共同作業のアーキテクチャ",
-    "href": "index.html#共同作業のアーキテクチャ",
-    "title": "研究用Codex指示セット",
-    "section": "共同作業のアーキテクチャ",
-    "text": "共同作業のアーキテクチャ\nGitHub Issueを介した仕事の共有と、一つの仕事を分解して検証する仕組みを模式図で説明します。 状態の保存先、競合の扱い、中断後の再開、人間の確認段階を比較できます。\n2つのSkillの構成を読む",
-    "crumbs": [
-      "このBookについて"
+      "研究を進める。手順を残す。"
     ]
   },
   {
     "objectID": "basics.html",
     "href": "basics.html",
-    "title": "1  Codexを使うための基礎知識",
+    "title": "1  Codexと研究を始める",
     "section": "",
-    "text": "1.1 Codexで何ができるか\n「この解析が失敗する原因を調べて」と依頼すると、Codexは説明だけで止まりません。 リポジトリを読み、必要ならファイルを編集し、コマンドを実行して結果を確かめます。\nCodexは、既存実装の読解から変更と検証までを、一つのタスクとして進めるエージェントです。\nこれだけの作業ができても、CodexがPC全体を自由に操作できるわけではありません。 操作範囲は、開いたプロジェクト、OSの権限、sandbox、ネットワーク設定、ユーザーの承認で決まります。",
+    "text": "依頼に応じて調べ、編集し、確かめる\n研究用のフォルダには、スクリプトだけでなく、入力の説明、図、原稿、実行環境の設定もあります。 Codexはこうしたファイルを読み、依頼された範囲で編集し、利用できるコマンドを実行して結果を確認するエージェントです。 端末から使うCodex CLIも、プロジェクト内のファイルと実行環境を扱います。 公式のCLI概要\nたとえば図の凡例を直す仕事なら、図を生成するコードを特定し、該当箇所を編集して再出力し、保存された図を開く、という一連の作業になります。 ただし、元データや必要なパッケージがなければ、最後まで検証できないこともあります。 完了報告では、変更したことと、確認できたことを分けて読みます。\n「確認しました」という文章だけでは、成果を判断できません。 何を見たかが分かるファイル参照や実行結果まで揃うと、研究者自身が採否を判断できます。",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexと研究を始める</span>"
     ]
   },
   {
     "objectID": "basics.html#codex-capabilities",
     "href": "basics.html#codex-capabilities",
-    "title": "1  Codexを使うための基礎知識",
+    "title": "1  Codexと研究を始める",
     "section": "",
-    "text": "理解する\n\n調査と説明\nリポジトリの構成、処理の流れ、依存関係、差分、ログを読み、根拠となるファイルや実行結果とともに説明します。\n\n\n\n変更する\n\n実装と編集\n機能追加、不具合修正、リファクタリング、設定変更、文書編集を行い、既存の規約やユーザーの差分を保ちながら成果物を更新します。\n\n\n\n確かめる\n\n実行と検証\nテスト、lint、build、レポート生成、ブラウザ確認などを実行し、変更と直接対応する証拠を集めます。\n\n\n\n続ける\n\n長時間作業\n独立したタスクを並行して進め、途中経過、差分、承認待ちをタスク単位で保持できます。\n\n\n\n\n\n\n\n\n\n\n依頼は成果と検証条件で書く\n\n\n\n「この関数を直す」だけでなく、期待する状態、変更してよい範囲、保持するもの、完了時に通す検証を伝えると、Codexは実装から確認までを一つの作業として扱えます。",
+    "text": "依頼の種類\nこの指示セットで求める動作\n受け取って確認するもの\n\n\n\n\n説明、診断、レビュー\n対象を読み、根拠を示す。編集や再実行は明示依頼がある場合だけ\n参照箇所、問題の理由、未確認事項\n\n\n修正、作成\n対象を変更し、変更に対応する検証を行う\n差分、成果物、検証結果\n\n\n解析、再生成\n入力と条件を確認し、指定範囲で処理する\n入力の版、実行条件、出力、検証の限界",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
-    ]
-  },
-  {
-    "objectID": "basics.html#product-differences",
-    "href": "basics.html#product-differences",
-    "title": "1  Codexを使うための基礎知識",
-    "section": "1.2 Codex、ChatGPT、ChatGPT Workの違い",
-    "text": "1.2 Codex、ChatGPT、ChatGPT Workの違い\nChat、Work、Codexは同じデスクトップアプリに統合されています。 画面の操作感が近くても、作業の終着点は異なります。\n\n\n\n\n\n\n\nモード\n向いている作業\n\n\n\n\nChat\n短い質問、検索、相談、発想\n\n\nWork\n資料をもとにした文書、表計算、スライド、レポートの作成\n\n\nCodex\nリポジトリ内のファイル編集、スクリプト作成、コマンド実行、テスト、レビュー\n\n\n\n研究では、文章だけでなく、解析スクリプト、データ処理、作図、依存関係、実行環境、再現手順まで扱います。 作業の結果がファイルと実行環境へ残るため、このBookではCodexを研究プロジェクトの標準に据えます。 短い相談ならChat、コードや実行環境を伴わない資料作成ならWorkが適しています。",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexと研究を始める</span>"
     ]
   },
   {
     "objectID": "basics.html#project-management",
     "href": "basics.html#project-management",
-    "title": "1  Codexを使うための基礎知識",
-    "section": "1.3 プロジェクト単位で管理する理由",
-    "text": "1.3 プロジェクト単位で管理する理由\n期待した図が出力されても、どのデータとスクリプトから作られたのかが分からなければ再現できません。 agentの変更なら、どの依頼から生じた差分なのかも確かめる必要があります。\nプロジェクト単位の管理には、履歴とコンテキストの再利用、変更の監査、作業対象の限定という三つの役割があります。 研究単位と管理単位を揃えると、人間はagentへ作業を委ねながら、変更の採否とアクセス範囲を管理できます。\n\n\n\n\n\n\nFigure 1.1: 三つの作業画面が同じ研究用Gitリポジトリを開き、プロジェクト固有の文脈をagentが参照し、ファイル変更をcommitとして残す構成。\n\n\n\n\n1.3.1 履歴とコンテキストを保持する\nCodexでは、同じプロジェクトに属するタスクが、対象リポジトリと実行環境を共有します。 過去のタスクも同じ研究単位からたどれます。 調査から修正までを同じプロジェクトで続ければ、依頼の経緯とGit上の状態を対応づけて確認できます。\n一方、ChatGPTとChatGPT Workのプロジェクトには、会話、ファイル、プロジェクト指示を集められます。 プロジェクト専用メモリを選ぶと、同じプロジェクト内の会話を参照しつつ、別プロジェクトや通常の会話を参照しないコンテキスト境界を作れます。 この挙動と利用条件はProjects in ChatGPTに整理されています。\n\n\n1.3.2 研究プロジェクトとGit履歴\n研究者はすでに、RStudio ProjectやVS Code workspaceを使い、スクリプト、データの説明、文書、設定を一つの研究ディレクトリへ集めています。 そのディレクトリがGitリポジトリなら、新しい管理単位を増やす必要はありません。 Codexでも同じリポジトリのルートを登録すれば、研究者、エディタ、Codexが同じ作業単位を共有できます。\nGitの作業ツリー、差分、ブランチ、コミットは、Codexがスクリプトや文書へ加えた変更を既存の版管理へ取り込みます。 研究者はCodexの変更を差分で確認し、別ブランチやworktreeへ分離し、採用した変更をコミットとして残し、必要なら以前の状態へ戻せます。 研究成果を管理してきたGit履歴は、Codexが成果物へ加えた変更を監査する記録にもなります。\n\n\n\n\n\n\n\n\n管理単位\n保持するもの\nCodex作業での役割\n\n\n\n\nRStudio Project、VS Code workspace\n作業ディレクトリ、エディタ設定、実行環境への入口\n人間が開く研究単位を揃える\n\n\nGitリポジトリ\n追跡対象ファイル、差分、ブランチ、コミット\nCodexによる成果物の変更を確認し、採否と復元を管理する\n\n\nCodexプロジェクト、タスク\n対象リポジトリ、依頼、応答、承認、タスクの経過\n変更の目的とCodexとのやり取りを保持する\n\n\n\nただし、GitだけでCodexの作業履歴をすべて保持できるわけではありません。 Gitはコミットされたファイル状態と変更を保持しますが、会話、判断の経緯、実行したすべてのコマンド、コミット前に破棄した試行までは通常記録しません。 Gitを成果物の変更履歴、Codexのタスクを依頼と判断の履歴として対応づけると、両者の不足を補えます。\n\n\n1.3.3 不要なディレクトリへのアクセスを制限する\nプロジェクト名を付けただけでは、ファイルへのアクセスは狭まりません。 Codexでリポジトリのルートを開き、sandboxと承認設定を併用すると、プロジェクト外への書き込み、ネットワーク利用、権限を要するコマンドを制限できます。 ホームディレクトリや複数の研究を含む親ディレクトリではなく、実際に変更する一つのリポジトリを選ぶと境界が明確になります。\n一方、ChatGPTのプロジェクト専用メモリが制限するのは会話で参照するコンテキストです。 これはOS上のファイルアクセス制御ではありません。 ChatGPT Workへローカルフォルダやアプリの利用を許可する場合は、プロジェクトのメモリ設定とは別に、選択したフォルダとアプリの権限を確認する必要があります。\n\n\n\n\n\n\n\n\n境界\n制限する対象\n設定例\n\n\n\n\n会話の境界\n他の会話やプロジェクトから持ち込むコンテキスト\nChatGPTのプロジェクト専用メモリ\n\n\n作業場所の境界\nCodexが主な対象とするリポジトリやフォルダ\n一つのリポジトリをCodexプロジェクトとして登録\n\n\n実行権限の境界\n読み書き、コマンド、ネットワーク、権限昇格\nOS権限、sandbox、承認規則\n\n\nリモート環境の境界\n接続先で利用できるデータ、計算資源、認証情報\nSSHユーザー、接続先のOS権限、接続先のプロジェクト設定\n\n\n\n\n\n\n\n\n\nプロジェクト名だけではアクセスを制限できません\n\n\n\nアクセス範囲は、実際に開いたフォルダ、OS権限、sandbox、承認設定で決まります。 プロジェクトへ名前を付けることや、会話を同じ一覧へまとめることだけでは、ファイルシステムの境界になりません。",
+    "title": "1  Codexと研究を始める",
+    "section": "一つの研究を一つの作業場所にする",
+    "text": "一つの研究を一つの作業場所にする\nRStudio ProjectやVS Codeで既に研究フォルダを使っているなら、そのルートをCodexでも開きます。 同じスクリプトと文書を人間もCodexも参照できるため、ファイルを毎回会話へ貼り直す手間が減ります。\nここでいうプロジェクトは、対象の研究フォルダと、そこで行う仕事をまとめる単位です。 一つのプロジェクトの中でも、「図の修正」と「原稿の確認」は別のタスクにできます。 別のタスクが過去の会話をすべて知っていると期待せず、継続に必要な条件はREADMEや作業記録へ残します。\n\n\n\n\n\n\n\nflowchart TB\n  accTitle: 研究フォルダと作業履歴\n  accDescr: 研究者のエディタとCodexが同じ研究フォルダを参照し、追跡対象の変更をGitへ記録する。依頼と対話はCodexのタスクにも残る。\n  Human[\"研究者のエディタ\"] --&gt; Files[\"研究フォルダ&lt;br/&gt;コード、文書、設定\"]\n  Codex[\"Codexのタスク\"] --&gt; Files\n  Files --&gt; Git[\"Git&lt;br/&gt;ファイルの変更履歴\"]\n  Codex --&gt; Chat[\"依頼と対話の記録\"]\n\n\n\n\n図 1.1: 人間とCodexが同じ研究フォルダを参照し、変更をGit履歴へ残す構成。\n\n\n\n\n\n同じフォルダを使うことと、アクセス権限を制限することは別の設定です。 実際に読み書きできる範囲は、OSの権限やCodexのsandbox、承認設定で決まります。 作業対象には研究フォルダを指定し、権限はその仕事に必要な範囲で設定します。",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexと研究を始める</span>"
+    ]
+  },
+  {
+    "objectID": "basics.html#git-basics",
+    "href": "basics.html#git-basics",
+    "title": "1  Codexと研究を始める",
+    "section": "Gitで変更の前後を見られるようにする",
+    "text": "Gitで変更の前後を見られるようにする\n図が変わったとき、図だけを見ると、凡例を直したのか、集計条件まで変えたのかは分かりません。 スクリプトの変更前後を見比べれば、その違いを確認できます。 そのための版管理がGitです。\n\n\n\n\n\n\n\n用語\nこのBookでの意味\n\n\n\n\nリポジトリ（repo）\nGitがファイルと変更履歴を管理する単位\n\n\n作業ツリー（working tree）\n現在開いている、編集可能なファイル群\n\n\n差分（diff）\n変更前後で追加、削除、修正された内容\n\n\nstage\n次のcommitに含める差分を選ぶこと\n\n\ncommit\n選んだ変更を、理由とともにローカル履歴へ保存すること\n\n\nbranch\n他の作業と分けて変更を進めるための履歴の分岐\n\n\nworktree\n同じリポジトリの別の作業ツリー。並行作業のファイルを分離できる\n\n\n\n共同研究ではGitHubなどに共有先を置きます。 ローカルのcommitを共有先へ送る操作が push、共有先の更新を取り込む操作が pull です。 変更を確認して統合するための提案は、GitHubでは Pull Request（PR） と呼びます。\nGitが保持するのは、追跡してcommitしたファイルの履歴です。 生データ、外部データベース、会話、途中の実行ログがすべて自動で保存されるわけではありません。 解析を再現するには、入力の版と実行条件も、適切な保存先で記録する必要があります。\n\n最初に確認する二つの表示\ngit status --short --branch で作業中のbranchと未commitの変更を、git diff でまだstageしていない変更内容を確認できます。 stage済みの差分は git diff --cached で確認します。 いずれもファイルを変更しない読取りコマンドです。",
+    "crumbs": [
+      "はじめて使う",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexと研究を始める</span>"
     ]
   },
   {
     "objectID": "basics.html#components",
     "href": "basics.html#components",
-    "title": "1  Codexを使うための基礎知識",
-    "section": "1.4 Coding agentの出力を制御する",
-    "text": "1.4 Coding agentの出力を制御する\nすべての規則を一つの長いpromptへ書けば済むようにも見えます。 しかし、毎回守る変更境界と、特定の解析でだけ使う手順と、commit時の機械検査では、必要になる時点が違います。\n制御する対象は、回答だけではありません。 編集するファイル、変更の内容、実行するコマンド、検証方法まで含まれます。\n\n\n\n\n\n\n\n\n仕組み\n制御するもの\n有効になる時点\n\n\n\n\nAGENTS.md\n回答方針、変更範囲、検証方法などの持続的な規則\nrun開始時と作業場所の指示解決時\n\n\nprompt\n現在の依頼の目的、範囲、完了条件\n会話へ送信した時\n\n\nSkill\n特定作業の入力、手順、出力、検証（例：指定データから解析図を作成し、出力形式と解像度を検証する）\n依頼に適用された時\n\n\nhook\ncommit前検査などの機械的な合否判定（例：commit前にコード整形とテストを実行し、失敗時はcommitを中止する）\n対応するGitイベントの発生時\n\n\n\nAGENTS.mdは、グローバル、プロジェクト、下位ディレクトリの順に、作業場所へ近い規則を具体化できます。 作業中にAGENTS.mdを変更しても現在のrunへ自動的に再読込されるとは限らないため、指示の反映は新しいrunで確認します。\n常時適用する判断基準をSkillへ詰め込まず、作業別の手順だけを必要なときに読むことで、指示の競合と不要なコンテキストを減らせます。",
+    "title": "1  Codexと研究を始める",
+    "section": "毎回の依頼と、繰り返し使う手順を分ける",
+    "text": "毎回の依頼と、繰り返し使う手順を分ける\n「元データを上書きしない」は、図の種類が変わっても守りたい規則です。 一方、「この列を使って群ごとの平均を計算する」は、その作業に固有の手順です。 必要になる範囲が違うため、指示の置き場所も分けます。\n\n\n\n\n\n\n\n\n仕組み\n担うこと\n例\n\n\n\n\nprompt\n今回の目的と変更範囲を伝える\n図の凡例を修正し、同じ保存先へ出力する\n\n\nAGENTS.md\n継続して適用する判断規則を置く\n元データを守る、変更に対応する検証を行う\n\n\nSkill\n特定作業の入力、手順、出力、検証をまとめる\n既存Excelの書式を保って指定セルを編集する\n\n\nhook\n決まったイベントでプログラムを実行する\ncommit前に特定のファイル条件を検査する\n\n\n\nAGENTS.mdやSkillはCodexが読んで判断に使います。 hookはGitなどが実行するコードです。 自然言語の規則と、コマンドが判定できる条件を組み合わせることで、作業の進め方と検査を揃えます。\n\nSkillを呼び出す\n同じ作業を繰り返すときは、名前を指定してSkillを使えます。 SKILL.md に書かれた対象作業や入力条件に従い、必要な参考資料や付属スクリプトを使います。\n$edit-xlsx-preserving-format を使って、book.xlsx の Sheet1!D12 を更新してください。\n新しい値は 25 です。既存の書式と、それ以外のセルを保持してください。\n変更後はSkillの監査結果を報告してください。\nSkillを導入しても、必要なRパッケージやアプリ、認証まで自動で揃うとは限りません。 手順の配置と実行環境の準備は別に確認します。 Skill名の指定も、それ自体が外部公開や権限拡大の許可になるわけではありません。",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexと研究を始める</span>"
     ]
   },
   {
-    "objectID": "basics.html#skill-operations",
-    "href": "basics.html#skill-operations",
-    "title": "1  Codexを使うための基礎知識",
-    "section": "1.5 Skillをどう運用するか",
-    "text": "1.5 Skillをどう運用するか\n同じ解析を繰り返すたびに長いpromptを書き直せば、条件の抜けや表現の揺れが生じます。 手順を再利用できても、前回と同じ検証まで再現できるとは限りません。\nそこで、作業の判断基準と手順を記した SKILL.md に、参考資料、スクリプト、ひな型を組み合わせます。 このまとまりがSkillです。\nCodexは、ユーザーがSkill名を指定した場合、または依頼内容がSkillの用途と一致した場合にSkillを選びます。 選択後は SKILL.md を読み、対象と入力を確認し、手順を実行してから、Skillが定める方法で結果を検証します。\n\n\n依頼とSkillを照合\n\n\nSKILL.mdを読む\n\n\n入力と範囲を確認\n\n\n実行して検証\n\n\nSkillの配置は再利用する範囲に合わせます。\n\n個人用Skill：複数のプロジェクトで使う個人の作業手順を置きます。\nプロジェクト用Skill：特定リポジトリのデータ構造、コマンド、成果物に依存する手順を置きます。\n共有Skill：チームで同じ手順と検証条件を使う場合に、リポジトリへ含めて版管理します。\n\nSkillには、対象作業、必要な入力、変更可能な範囲、出力、検証、停止条件を明記します。 付属スクリプトや依存パッケージを変えた場合はSkillと同じ版で管理し、代表的な入力と異常系を再検証します。\n$skill-name を使って、対象ファイルを期待する状態へ変更してください。\n出力先は output/ とし、既存の書式を保持してください。\n変更後にSkillで定めた検証を実行してください。\nSkillは手順を再利用する仕組みであり、権限を追加する仕組みではありません。 削除、外部公開、権限昇格などに承認が必要なら、Skillを指定しても同じ承認が必要です。",
+    "objectID": "basics.html#product-differences",
+    "href": "basics.html#product-differences",
+    "title": "1  Codexと研究を始める",
+    "section": "使う画面と実行場所を選ぶ",
+    "text": "使う画面と実行場所を選ぶ\nデスクトップアプリではChatGPTとCodexを選び、ChatGPTではChatとWorkを切り替えられます。 このBookは、研究フォルダ内のコードと成果物を継続して扱うため、Codexを中心に説明します。 公式のアプリ案内\n相談から始めたい場合も、最初からすべてを自動実行する必要はありません。 研究フォルダの説明を頼み、内容を理解できたら小さな修正を一つ依頼する、という順で慣れていけます。\n\nPCと研究室のサーバー\n手元のPCで処理できる仕事は、そのPCの研究フォルダで始められます。 データや計算環境が研究室のサーバーにある場合は、SSHで接続し、サーバー上でファイルを読み書きしてコマンドを実行できます。 公式のSSH接続手順\n同じ名前のフォルダが両方にあっても、中身やパッケージの版が同じとは限りません。 依頼する前に「どのホストの、どのフォルダか」を確認します。 サーバーの設定はラボの管理者と共有し、必要な計算資源と実行時間も先に決めておきます。\n\n最初のプロジェクトを動かす →",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
-    ]
-  },
-  {
-    "objectID": "basics.html#remote-ssh",
-    "href": "basics.html#remote-ssh",
-    "title": "1  Codexを使うための基礎知識",
-    "section": "1.6 SSH接続でリモート実行する理由",
-    "text": "1.6 SSH接続でリモート実行する理由\n大容量データやGPU環境が研究室のサーバーにあるなら、解析のためだけにローカルPCへ複製したくはありません。 CodexはSSH設定に登録されたリモートホストへ接続し、接続先のフォルダをプロジェクトとして扱えます。 研究室のサーバー、GPUマシン、組織の開発環境で、そのまま調査、編集、実行を続けられます。\n\n\n計算資源\nCPU、GPU、メモリ、保存領域を備えた接続先で、ビルド、解析、長時間のテストを実行できます。\n\n\n環境の再現性\n承認済みの依存関係、コンテナ、スケジューラ、OS設定を接続先で共有し、端末ごとの差を減らせます。\n\n\nデータの所在\n大容量データや認証情報を接続先に置いたまま処理し、作業のためだけにローカルへ複製する必要を減らせます。\n\n\n作業の継続\n接続先で動くタスクをデスクトップや対応するモバイルクライアントから確認し、承認や追加指示を送れます。\n\n\nSSH接続そのものは、Codexのアクセスを安全な範囲へ自動的に狭めません。 実際の境界は、SSHユーザーの権限、接続先で開いたプロジェクト、sandbox、接続先の秘密情報管理で決まります。 管理者権限のあるユーザーを避け、対象リポジトリを直接開き、接続先にもプロジェクト固有の指示を置く構成が扱いやすくなります。\nPCへの導入とSSH接続の全体像はCodexをPCとリモート環境で使うで説明します。 現行仕様の詳細はOpenAI公式のRemote connectionsで確認できます。",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexを使うための基礎知識</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Codexと研究を始める</span>"
     ]
   },
   {
     "objectID": "setup.html",
     "href": "setup.html",
-    "title": "2  CodexをPCとリモート環境で使う",
+    "title": "2  最初のプロジェクトを動かす",
     "section": "",
-    "text": "2.1 PCへ導入する\n現在のChatGPTデスクトップアプリには、Chat、Work、Codexが統合されています。 研究用のコード、ファイル、ターミナル、Gitリポジトリを扱うときは、ChatGPTアカウントでサインインし、左上の切り替えからCodexを選びます。\n最初に開くフォルダが広すぎると、別の研究や個人ファイルまで作業範囲に入りえます。 ホームディレクトリ全体ではなく、一つの研究を構成するGitリポジトリのルートをプロジェクトとして開きます。 RStudio ProjectやVS Code workspaceと同じディレクトリを選べば、人間とCodexが同じスクリプト、文書、設定、Git履歴を共有できます。",
+    "text": "アプリを入れて研究フォルダを開く\nデスクトップアプリを使う場合は、OpenAIの配布ページから利用するOS向けの手順を確認し、インストールしてChatGPTアカウントへサインインします。 Codexを選び、対象の研究フォルダをプロジェクトとして開きます。 アプリの名称や画面配置、利用できる機能は更新されるため、導入時の公式案内を優先してください。\nターミナル中心で作業する場合は、Codex CLIの公式手順で導入し、研究フォルダへ移動して codex を起動します。 初回は利用可能な方式でサインインします。 このBookではデスクトップアプリを入口にしますが、指示セットの正本やGitでの記録はCLIでも共通です。",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>CodexをPCとリモート環境で使う</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>最初のプロジェクトを動かす</span>"
     ]
   },
   {
     "objectID": "setup.html#desktop-setup",
     "href": "setup.html#desktop-setup",
-    "title": "2  CodexをPCとリモート環境で使う",
+    "title": "2  最初のプロジェクトを動かす",
     "section": "",
-    "text": "推奨\n\nデスクトップアプリ\n研究プロジェクト、タスク、Git差分、ターミナル、承認を一つの画面で管理できます。 まずはChatGPT desktop appから現在のOS向けアプリを導入します。\n\n\n\n必要に応じて\n\nCodex CLI\nターミナル中心で作業する場合や、SSH接続先でCodexのサーバープロセスを動かす場合に使います。 導入方法と対応環境はCodex CLIで確認します。\n\n\n\n\n\n\nアプリを導入\n\n\nアカウントへサインイン\n\n\nCodexを選択\n\n\nリポジトリを開く",
+    "text": "開く場所を確かめる\n共同研究者から渡されたリポジトリがあるなら、その作業用checkoutを開きます。 既にRStudio Projectを使っている場合は、同じルートを選ぶとファイルを対応づけやすくなります。 既存の作業を保護するため、最初に次を読取りで確認します。\npwd\ngit status --short --branch\ngit remote -v\npwd は現在の場所、git status はbranchと差分、git remote -v は共有先を表示します。 Git管理外ならGitのコマンドはエラーになるため、既存リポジトリの場所をラボ内で確認するか、新しくGit管理する方針を決めます。 未commitの変更がある場合は、その差分が誰の仕事かを確かめてから編集を依頼します。",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>CodexをPCとリモート環境で使う</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>最初のプロジェクトを動かす</span>"
+    ]
+  },
+  {
+    "objectID": "setup.html#first-task",
+    "href": "setup.html#first-task",
+    "title": "2  最初のプロジェクトを動かす",
+    "section": "最初の依頼は読取りから",
+    "text": "最初の依頼は読取りから\n次の依頼は、手元の研究フォルダを理解するための例です。 外部サービスへの投稿や解析の実行は含めません。\nこの研究フォルダの構成を説明してください。\n入力データ、解析スクリプト、成果物、実行手順の所在を調べ、\n根拠となるファイルを示してください。\nファイルの変更、解析の再実行、外部への投稿は行わないでください。\n分からない点は推測で埋めず、未確認事項として挙げてください。\n返答にあるファイルを一つ開き、説明と実物が対応しているかを確認します。 「このスクリプトが図を作る」と書かれていれば、入力と出力の指定まで辿れるかを見ると、次に依頼できる範囲が分かります。\n\n小さな修正を一つ試す\n編集の練習には、実在するREADMEの誤記など、確認しやすい変更を選びます。 下の角括弧は、実際の対象と文言へ置き換えます。\nREADME.md の［現在の文言］を［修正後の文言］へ変更してください。\n変更はこの箇所に限り、既存の別の差分を保持してください。\n変更後に差分を確認し、実行した検証を報告してください。\n今回はpushや外部への投稿は行わないでください。\nこの指示セットを導入している環境では、変更後に関連する検証を行い、安全に分離できる差分はローカルcommitします。 commitした場合は、そのcommitの差分を開いて確認します。 未commitなら、作業ツリーとstage済みの差分を確認します。\n\n\n\n確認する点\n完了と判断するための材料\n\n\n\n\n依頼した変更になったか\n対象ファイルの変更前後\n\n\n無関係な変更が混ざっていないか\n変更されたファイルと差分の一覧\n\n\n何を検証したか\n実行した検査と、その結果\n\n\n共有まで済んでいるか\nローカルcommit、push、PRの状態を区別した報告",
+    "crumbs": [
+      "はじめて使う",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>最初のプロジェクトを動かす</span>"
     ]
   },
   {
     "objectID": "setup.html#remote-ssh-setup",
     "href": "setup.html#remote-ssh-setup",
-    "title": "2  CodexをPCとリモート環境で使う",
-    "section": "2.2 SSH接続先をCodexで使う",
-    "text": "2.2 SSH接続先をCodexで使う\nターミナルからSSH接続できても、そのホスト上でCodexが動く準備まで整っているとは限りません。 ChatGPTデスクトップアプリはPCのSSH設定からホストを見つけ、そのホスト上のCodexを起動します。 ファイルの読み書きとコマンド実行はリモート側で行われるため、データ、依存関係、認証情報、計算資源をリモート環境に置いたまま作業できます。\nこの仕組みには、三つの前提があります。\n\n\n\n\n\n\n\n前提\n概要\n\n\n\n\nSSH接続\nアプリを動かすPCから、名前を付けたSSHホストへ通常どおり接続できる\n\n\nリモート側のCodex\n接続先にCodex CLIが導入、認証され、ログインシェルから実行できる\n\n\nプロジェクト\n接続先に作業対象のリポジトリまたはフォルダがあり、SSHユーザーに必要な権限がある\n\n\n\n三つの前提が揃ったら、アプリの Settings &gt; Connections &gt; SSH でホストを有効にし、リモート側のプロジェクトフォルダを選びます。 ~/.ssh/config の書き方、接続確認、リモート側へのCodex導入を含む詳細な手順は、OpenAI公式のRemote connectionsを参照してください。\n\n\n\n\n\n\nSSH接続は権限の境界そのものではありません\n\n\n\nCodexが使える範囲は、SSHユーザーの権限と、アプリで開いたリモートフォルダによって決まります。 研究用には管理者アカウントを避け、対象リポジトリを直接開き、通常のSSHと同じく鍵、最小権限、ネットワーク境界を管理します。",
+    "title": "2  最初のプロジェクトを動かす",
+    "section": "必要な場合はサーバーへ接続する",
+    "text": "必要な場合はサーバーへ接続する\n大きなデータや解析環境がサーバーにあるなら、その場所でCodexを動かします。 SSHは、PCから別のコンピューターへ接続する仕組みです。 アプリでリモートのプロジェクトを開いた場合、ファイル操作とコマンド実行は接続先で行われます。\n\n\n\n\n\n\nflowchart TB\n  accTitle: PCから研究室のサーバーを使う\n  accDescr: PC上のアプリがSSH設定のlab-serverへ接続し、サーバー上のCodexが研究フォルダと解析環境を使う。\n  App[\"手元のPC&lt;br/&gt;デスクトップアプリ\"] --&gt;|\"SSH接続\"| Host[\"lab-server&lt;br/&gt;接続先のCodex\"]\n  Host --&gt; Files[\"サーバー上の研究フォルダ\"]\n  Host --&gt; Tools[\"サーバー上の解析環境\"]\n\n\n\n\n図 2.1: 操作するPCと、実際に処理するホストを分けた構成。ホスト名は説明用の例。\n\n\n\n\n\n接続には、PCから通常のSSHが使えること、接続先でCodexを起動して認証できること、対象フォルダを利用できることが必要です。 アプリはPCのSSH設定からホストを見つけ、接続先のログインシェルでCodexを起動します。 設定画面の Settings &gt; Connections でSSHホストを追加または有効にし、リモートのプロジェクトを選びます。 公式のSSH接続手順\n接続名、アカウント、鍵の設定はラボの管理者から案内されたものを使います。 ここでの lab-server は例示用の名前です。 接続できたら、ホスト、フォルダ、Gitの状態を確認し、PCで試した読取りの依頼をもう一度行います。\n\n同じ画面でも環境は別\nPC側にSkillがあっても、接続先に同じものがあるとは限りません。 Rやパッケージ、コマンド、認証、グローバル指示は、実際に処理するホストで確認します。 SSH接続自体もCodexへ追加の権限を与えるものではなく、接続先のOS権限と実行制約が適用されます。",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>CodexをPCとリモート環境で使う</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>最初のプロジェクトを動かす</span>"
     ]
   },
   {
-    "objectID": "setup.html#current-remote-example",
-    "href": "setup.html#current-remote-example",
-    "title": "2  CodexをPCとリモート環境で使う",
-    "section": "2.3 現在のアプリを例にした構成",
-    "text": "2.3 現在のアプリを例にした構成\n現在使用中のアプリでは、ローカルPCに加えて slab がSSHホストとして登録されています。 両方のプロジェクトが同じ画面に並ぶため、プロジェクト名だけを見て実行場所を判断するわけにはいきません。 接続先のIPアドレスや秘密鍵をCodexのプロジェクトへ保存するのではなく、アプリはPC側のSSH設定にある slab という名前を利用します。\n\n\n\n\n\n\n\n\n実行場所\nアプリ上のプロジェクト例\n用途と管理\n\n\n\n\nローカル\nacademic-agent-instructions\nGit管理。文書と指示セットを編集する\n\n\nSSH: slab\ncoralloid_rhizome_in_opatens\nGit管理。リモート側のデータと解析環境を使う\n\n\nSSH: slab\ntmp_codex_workspace\nGit管理外。一時作業だけに使う\n\n\n\nこの構成では、アプリの操作感を変えずに実行場所をローカルと slab へ分けられます。 しかし、履歴管理の単位は実行場所ではなくリポジトリです。 研究成果を扱うリモートプロジェクトもGitリポジトリとして保存し、タスクの依頼履歴とGit差分の両方を確認できる状態にします。\n接続後は、選択中のホスト、開いているプロジェクトフォルダ、Gitの状態を確認します。 三点が同じ研究単位を指していることを確かめてから、編集や長時間の解析を依頼します。",
+    "objectID": "setup.html#ready-to-use",
+    "href": "setup.html#ready-to-use",
+    "title": "2  最初のプロジェクトを動かす",
+    "section": "基本動作が確認できたら",
+    "text": "基本動作が確認できたら\n研究フォルダを説明でき、小さな変更の差分を確認できれば、Codexを使うための基本動作は揃っています。 ラボで同じ判断基準や作業手順を使うには、共通指示と必要なSkillを、各ホストの利用環境へ導入します。\nすぐに配置手順へ進む場合は導入して、日々の研究へつなぐを参照してください。 何を共有する仕組みなのかから理解する場合は、次の設計章へ進めます。\n\nラボで共有する基盤の設計 →",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>CodexをPCとリモート環境で使う</span>"
+      "はじめて使う",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>最初のプロジェクトを動かす</span>"
     ]
   },
   {
     "objectID": "repository.html",
     "href": "repository.html",
-    "title": "3  本リポジトリの目的、仕様、導入",
+    "title": "3  ラボで共有する基盤の設計",
     "section": "",
-    "text": "3.1 目的と配布単位\n配布単位は、規則が必要になる範囲に合わせて四つに分かれます。\nこの分離によって、Codexは共通規則を常に守りながら、現在の作業に関係する詳細だけを追加で読めます。",
+    "text": "共通化するものを四つに分ける\n生データの保護は、RでもPythonでも必要です。 Rコードの整形はRを使うプロジェクトにだけ必要で、特定のサンプルを除外する判断はその研究に属します。 この違いを保つため、共通指示、詳細文書、Skill、研究用テンプレートを分けています。\nこの配布物で「個人作成Skill」と呼ぶものは、このリポジトリに正本を持つSkillの区分です。 ラボで共有して使う場合も、正本の所在は同じです。",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
     ]
   },
   {
     "objectID": "repository.html#overview",
     "href": "repository.html#overview",
-    "title": "3  本リポジトリの目的、仕様、導入",
+    "title": "3  ラボで共有する基盤の設計",
     "section": "",
-    "text": "常時適用\n\nグローバルAGENTS\n日本語出力、批判的検討、安全な変更、基本的な研究作法を定めます。\nglobal/AGENTS.md.in\n\n\n\n条件付き参照\n\n詳細文書\n文献、解析、執筆、図表、Gitなどの詳細を、該当タスクでだけ参照します。\nglobal/docs/README.md\n\n\n\n作業別\n\n個人作成Skill\n導入管理、文書編集、学術執筆、系統解析、投稿前監査などの手順を提供します。\n.agents/skills/\n\n\n\nRプロジェクト限定\n\nresearch-r\nR、tidyverse、Quarto、Air、ggplot2、PDFとSVGの管理規則をまとめます。\ntemplates/research-r/\n\n\n\n\n\nCodex run開始\n\n\nAGENTSを読む\n\n\nSkillと詳細文書を選ぶ\n\n\n実行して検証する\n\n\n\n\n3.1.1 Codexプロジェクトとの対応\n配布物を導入しても、CodexやChatGPT Workのプロジェクトは自動作成されません。 利用者が研究リポジトリを一つのプロジェクトとして登録し、必要な指示とSkillをその環境へ配置するための配布物です。\n\n\n\n\n\n\n\n\n基礎章の概念\nこのリポジトリが提供するもの\n利用者が設定するもの\n\n\n\n\n作業場所の境界\nプロジェクト用AGENTSと研究用Rテンプレート\nCodexで開くリポジトリのルート、sandbox、承認規則\n\n\n履歴とコンテキスト\n一貫した判断基準、再利用可能な手順、意味的に原子的なcommitの規則\nCodexまたはChatGPT Workのプロジェクト分け、プロジェクト専用メモリ、Gitのbranchとcommit\n\n\nSkillの運用\n個人作成Skillの正本、固定した外部Skill、導入と検証のスクリプト\n利用するSkillの選択、入力、変更範囲、実行承認\n\n\nSSH経由の作業\n接続先にも導入できるグローバル指示とプロジェクト資材\nSSH接続、接続先のOS権限、接続先ごとの導入と検証\n\n\n\n\n\n3.1.2 主要ディレクトリ\nacademic-agent-instructions/\n├── global/                 # グローバル指示の正本と詳細文書\n├── templates/research-r/   # Rプロジェクト用テンプレートとhook\n├── prompts/                # Codexへ渡す定型プロンプト\n├── .agents/skills/         # 個人作成Skillの正本\n├── scripts/                # 導入、検証、ロールバック\n├── AGENTS.md               # この配布リポジトリを保守する指示\n├── INSTALL.md              # 導入仕様\n├── README.md               # 概要\n├── man/                    # Quarto Bookの正本と表示資材\n│   ├── index.qmd           # Bookの入口\n│   ├── basics.qmd          # 基礎知識の章\n│   ├── setup.qmd           # PCとSSHへの導入\n│   ├── repository.qmd      # 本リポジトリ固有の章\n│   ├── examples.qmd        # AGENTS.md、Skill、hookの実例\n│   ├── _quarto.yml         # Book構成\n│   ├── manual-light.scss   # ライトテーマのQuarto変数\n│   ├── manual-dark.scss    # ダークテーマのQuarto変数\n│   ├── manual.css          # 共通レイアウトと表示調整\n│   └── manual-favicon.svg  # マニュアル用favicon\n└── _book/                  # Quartoで生成する閲覧用Book",
+    "text": "配布単位\n共有する内容\n正本\n\n\n\n\nグローバルAGENTS\n学術的な検討、変更範囲、検証、既存作業の保護\nglobal/AGENTS.md.in\n\n\n詳細文書\n必要な作業でだけ参照する、言語に依存しない規範\nglobal/docs/\n\n\n個人作成Skill\n入力と出力が定まった作業の手順、参考資料、helper\n.agents/skills/\n\n\n研究用Rテンプレート\nR、Quarto、作図、整形などのプロジェクト規則\ntemplates/research-r/\n\n\n\n\n\n研究側に残す条件\n対象サンプル、採用する統計モデル、データの列名やID、成果物の保存先は、研究プロジェクトで定めます。 一つの研究で正しかった条件をグローバル指示へ入れると、別の研究にも誤って適用されかねません。 共通手順へ渡す入力条件として明示する方が、再利用と検証を両立できます。",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
     ]
   },
   {
     "objectID": "repository.html#architecture",
     "href": "repository.html#architecture",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.2 配布構成と適用の流れ",
-    "text": "3.2 配布構成と適用の流れ\n指示を分けただけでは、導入先まで分かれるとは限りません。 管理スクリプトは、グローバル指示、個人作成Skill、プロジェクト固有の資材を別々の境界へ配置します。\n\n  \n    配布元リポジトリ\n    \n      グローバル配布物\n      global/AGENTS.md.in\n      global/docs/\n    \n    \n      導入の制御\n      prompts/\n      manage-academic-agent-instructions\n      scripts/manage-global.*\n    \n    \n      Skillと任意資材\n      .agents/skills/\n      templates/research-r/\n    \n  \n  \n    管理スクリプトで導入\n    正本へのリンクまたは個別配置\n  \n  \n    利用環境\n    \n      グローバル指示\n      $CODEX_HOME/AGENTS.md\n      $CODEX_HOME/academic-agent-instructions/\n    \n    \n      個人作成Skillのリンク\n      $CODEX_HOME/skills/&lt;skill-name&gt;\n    \n    \n      研究プロジェクト固有\n      project/AGENTS.md\n      project/.agents/skills/\n      project/.git/hooks/pre-commit\n    \n  \n  新しいCodex runでは、グローバルAGENTS、プロジェクトAGENTS、該当Skillがそれぞれの境界から解決されます。\n\n\n\n\n\n\n\nグローバル導入の境界\n\n\n\nmanage-global が導入するのはグローバルAGENTSと詳細文書です。 個人作成Skillは manage-personal-skills でリンクし、研究用RテンプレートとGit hookは対象プロジェクトへ別に配置します。",
+    "title": "3  ラボで共有する基盤の設計",
+    "section": "正本から利用環境へ届ける",
+    "text": "正本から利用環境へ届ける\n配布リポジトリは、研究データを置く場所とは別に保ちます。 管理スクリプトは、配布物ごとの方法で利用環境へ配置します。 個人Skillは正本へのリンク、グローバル指示は生成した実体、Rテンプレートは研究側へ適合させる資材です。\n\n\n\n\n\n\nflowchart TB\n  accTitle: 配布物の正本と配置先\n  accDescr: グローバル指示は管理スクリプトで利用環境へ生成し、個人Skillは正本へリンクする。Rテンプレートは研究プロジェクトへ個別導入する。\n  G[\"global/&lt;br/&gt;共通規則と詳細文書\"] --&gt;|\"生成して配置\"| Home[\"利用ホストのCODEX_HOME&lt;br/&gt;AGENTS.mdと詳細文書\"]\n  S[\".agents/skills/&lt;br/&gt;個人Skillの正本\"] --&gt;|\"リンクで参照\"| Link[\"CODEX_HOME/skills/&lt;br/&gt;同じ正本を利用\"]\n  R[\"templates/research-r/&lt;br/&gt;R用の規則と補助資材\"] --&gt;|\"既存規約と照合して導入\"| Project[\"各研究リポジトリ&lt;br/&gt;AGENTS.md、設定、helper\"]\n\n\n\n\n図 3.1: 三つの配置方法。研究データやプロジェクトごとの条件は、研究側で管理する。\n\n\n\n\n\nCODEX_HOME はCodexの設定やSkillを置くディレクトリで、未設定時の既定は ~/.codex です。 PC、SSH接続先、WSL、native Windowsは、それぞれ実際にCodexを動かす環境で導入先を確認します。 配布物を配置しても、Codex上のプロジェクト登録やGitHubの認証は自動では作成されません。\n\n共通規則は小さく保つ\n生成後のグローバルAGENTSは8 KiB以下に収め、R固有の規則を含めません。 詳細文書は必要な作業でだけ読みます。 リンクがあるだけでは全文を自動読込みした扱いにせず、何を参照したかを明確にします。\n実行時の指示はCodexが構築したinstruction chainに従います。 AGENTS.mdや配線を変えた場合は、新しいrunで反映を確認します。 このBookの読了や、Skillのリンク作成だけを読込み確認の代わりにはできません。\n\n\nSkillの更新方法を混ぜない\n\n\n\n\n\n\n\n\nSkillの由来\n管理方法\n更新時に確認すること\n\n\n\n\nこのリポジトリの個人作成Skill\n正本へのリンク\n正本の変更と対応する検証。リンク先が同じなら再コピー不要\n\n\n公式または第三者のstandalone Skill\nskills.lock.json でcommitと内容hashを固定し、実体を配置\n配布元、ライセンス、差分、hash、退避と復元\n\n\nPlugin由来のSkill\nCodexのPlugin管理機構\nPluginの導入状態と必要な接続や認証\n\n\nCodex system Skill\nCodexの同梱物\n存在を確認し、配布用コピーとして取り込まない\n\n\n\n正本へのリンクは、正本を編集すると参照内容も変わります。 そのため、ラボで使うcheckoutの更新方針を決め、変更を検証してから共有します。 第三者Skillはmutableなbranchへ自動追従せず、完全なcommit SHAと内容hashの組で版を識別します。",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
-    ]
-  },
-  {
-    "objectID": "repository.html#global-spec",
-    "href": "repository.html#global-spec",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.3 グローバル指示の仕様",
-    "text": "3.3 グローバル指示の仕様\nRの整形規則や特定誌の投稿要件までグローバル指示へ入れると、無関係な作業にも同じ規則が付いて回ります。 global/AGENTS.md.in には、全プロジェクトで必要になる方針だけを置き、生成後のグローバルAGENTSを8 KiB以下に保ちます。\n\n主張を論理、方法、再現性、代替説明から検討する。\n読み取り、診断、変更を区別し、依頼範囲を不必要に広げない。\n学術的な根拠、解析、執筆、図表の詳細は必要時にだけ読む。\nR固有の規則や個別研究の条件をグローバル指示へ混ぜない。\n\nglobal/docs/README.md は、必要な詳細文書を選ぶ索引です。 学術的姿勢、意思決定、安全、再現性、解析ワークフロー、研究根拠、Git、科学執筆、色、図表、instruction wiringを分類し、作業に直接関係する文書だけを選べるようにしています。",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
     ]
   },
   {
     "objectID": "repository.html#skills",
     "href": "repository.html#skills",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.4 Skillの配布と利用",
-    "text": "3.4 Skillの配布と利用\n\n個人作成Skillと外部配布Skillを同じ方法で更新すると、正本の所在と更新元が曖昧になります。 個人作成Skillは .agents/skills/ を正本としてリンクし、公式または第三者のstandalone Skillは skills.lock.json で取得元を固定します。\n\n個人作成Skillは名前を明示して確認、導入します。 名前を省略する全件操作は、全件導入を意図するときだけ使います。\nbash scripts/manage-personal-skills.sh inspect --skill &lt;skill-name&gt;\nbash scripts/manage-personal-skills.sh dry-run --skill &lt;skill-name&gt;\nbash scripts/manage-personal-skills.sh install --skill &lt;skill-name&gt;\nbash scripts/manage-personal-skills.sh validate --skill &lt;skill-name&gt;\n個人作成Skillのリンクと、commit固定した公式または第三者のstandalone Skillをまとめて確認する場合は統合スクリプトを使います。\nbash scripts/setup-skills.sh inspect\nbash scripts/setup-skills.sh dry-run\nbash scripts/setup-skills.sh install\nbash scripts/setup-skills.sh validate\n\n\nmanage-academic-agent-instructions\nOSと導入先を判定し、inspect、dry-run、install、validate、rollbackを安全に案内します。\n\n\nedit-xlsx-preserving-format\n既存XLSXの書式と構造を保ちながら、指定セルや範囲を局所編集し、変更を監査します。\n\n\ncreate-docx-redline-diff\n2つのWord原稿を比較し、細粒度の変更履歴を含むDOCXを作成します。\n\n\n投稿前監査Skills\nNew Phytologist、Mycorrhiza、Annals of Botany、BMC Plant Biologyの原稿と投稿パッケージを誌別に監査します。\n\n\n解析用Skill一覧\n解析スクリプトから抽出した再利用可能な手順仕様、入力契約、未確定条件、静的検証の限界を確認できます。\n\n\nSkill配布構成\n個人作成Skill、公式または第三者のstandalone Skill、Plugin由来Skillの配布元と安全境界を確認できます。\n\n\n\n3.4.1 依頼例\n共同作業を支える github-issue-collaboration と collective-orchestrator の動作は、共同作業のアーキテクチャで模式図とともに説明します。\n$edit-xlsx-preserving-format を使って、book.xlsx の Sheet1!D12 を更新して。\n\n$create-docx-redline-diff で original.docx と revised.docx を比較して。\n\n$new-phytologist-submission-check で投稿パッケージを監査して。",
+    "title": "3  ラボで共有する基盤の設計",
+    "section": "目的からSkillを選ぶ",
+    "text": "目的からSkillを選ぶ\nSkillの一覧を暗記する必要はありません。 研究者は今回の入力と期待する成果を伝え、Skillの用途が一致するかを確認します。 以下は入口となる例です。 現行の配布構成と移行情報はSKILLS.mdを参照してください。\n\n\n\n仕事\n入口となるSkillや一覧\n選ぶときの確認\n\n\n\n\n既存Excelを局所編集する\nedit-xlsx-preserving-format\n保持する書式と変更セル\n\n\nWord原稿の変更を比較する\ncreate-docx-redline-diff\n比較する二つの版\n\n\n準備済みの群集データなどを解析する\n原子的解析Skill一覧\n入力契約と未確定パラメータ\n\n\nGLMやGLMMを組み立てる\nglm-glmm-modeling\n研究デザインとモデルの人間確認\n\n\n同位体図を設計する\nisotope-figure-workflow\n表示する量、参照群、不確実性\n\n\n完成した図を保存する\nsave-publication-figure\n対象プロジェクトの保存helperと出力要件\n\n\n論文執筆を複数の検討へ分ける\ncollective-manuscript-writing\n入力資料、評価条件、反復上限\n\n\nIssueから仕事を共有する\nGitHub Issue Collaboration\n対象repoと初回セットアップ\n\n\n\n入力条件の整合性を調べる検査と、科学的な妥当性の検討は別です。 たとえば、列名や型の検査が通っても、その研究で採用すべき正規化や統計モデルまで確定したことにはなりません。 Skillは必要な条件を揃える手順を共有し、正式な研究判断はその根拠とともに人間が確認します。",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
     ]
   },
   {
     "objectID": "repository.html#research-r",
     "href": "repository.html#research-r",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.5 研究用Rテンプレート",
-    "text": "3.5 研究用Rテンプレート\n\nR固有の規則は、Rを使わないプロジェクトには不要です。 研究用Rテンプレートは、コード整形、再現可能な入出力、Quarto、作図、Git hookを対象プロジェクトの中だけへ加えます。\n\n\n\nコード\ntidyverseの書き方、Airによる整形、再現可能な入出力、解析スクリプトの構造を定めます。\n\n\nレポート\nQuarto、表、文献、実行環境、結果の記述をプロジェクトローカル文書へ分離します。\n\n\n作図\nPDFとSVGを併記し、同一寸法と明示的なgraphics deviceで保存する補助関数を提供します。\n\n\nGit\n同名SVGに差分がないPDFだけをcommit対象から外す、任意のpre-commit hookを提供します。\n\n\n\n3.5.1 導入後の代表的な確認\nair format . --check\nRscript scripts/check-figure-output.R --all\nRscript scripts/check-figure-output.R --staged\ngit status --short\n既存のAGENTS.md、設定、hookとの競合は、配置前に確認します。 完全な配置手順とチェック項目の正本は research-r README です。",
+    "title": "3  ラボで共有する基盤の設計",
+    "section": "Rの研究プロジェクトへ適合させる",
+    "text": "Rの研究プロジェクトへ適合させる\n\nRテンプレートは、既存の研究リポジトリへ組み込むための入口です。 Rコードの整形、再現可能な入出力、Quarto、表、作図に関する規則と、任意のGit hookを含みます。 既存のAGENTS.md、README、CI、formatter設定を確認し、研究側の規約と競合しないように導入します。\n図を保存する場合は、研究プロジェクトにある保存helperを共通の呼出先にします。 図を作るSkillが増えても、寸法や形式などのプロジェクト要件を一か所で実装できます。 Rテンプレートの figure-output.R は、そのためのhelperを提供します。\n\n同じ基底名でPDFとSVGを併記するプロジェクトでは、SVGにstage済みの差分がないPDFをcommit対象から外すhookを選べます。 このhookはファイルを削除せず、見た目の一致も判定しません。 保存処理、Git上の選別、実際の図の確認を分けて行います。 動作の詳細は実装例、配置条件はRテンプレートのREADMEにあります。",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
     ]
   },
   {
-    "objectID": "repository.html#hooks",
-    "href": "repository.html#hooks",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.6 Git hookと作図補助",
-    "text": "3.6 Git hookと作図補助\n\nPDFは、図の見た目が変わっていなくてもメタデータによる差分を持つことがあります。 作図補助関数が出力形式を揃え、Git hookがcommit直前の差分を選別します。 同じ図を扱っていても、解いている問題は別です。\n\n\n\npre-commit\nstaged PDFと同名SVGの状態を調べ、SVG差分のないPDFをunstageします。 作業ファイルは削除しません。\n\n\nfigure-output.R\n同じplotを cairo_pdf と svglite で同寸法出力します。 対象はPDFとSVGだけです。\n\n\ncheck-figure-output.R\nggsave() や直接device呼び出しなど、統一経路を回避するコードを構文的に検出します。\n\n\nhook installer\n既存pre-commitや core.hooksPath を検出した場合に停止し、無断上書きを防ぎます。\n\n\n\n\n\n\n\n\n\nstaged状態\nhookの動作\n\n\n\n\nPDFと同名SVGの両方に差分がある\nPDFをstagedのまま維持する\n\n\nPDFだけに差分があり、同名SVGは追跡済みで差分がない\nPDFだけをunstageする\n\n\nPDFに同名SVGがない\nPDFを変更しない\n\n\nPDFだけに差分があり、同名SVGは未追跡\nPDFだけをunstageする\n\n\n\n\n\n\n\n\n\n視覚的一致の検査ではありません\n\n\n\nhookはGit差分の有無を見ます。 PDFとSVGが視覚的に同じ内容か、フォントが正しいか、図として妥当かは別途確認してください。\n\n\n\n3.6.1 hookを有効化する\nbash scripts/install-pdf-svg-hook.sh\ngit config --get core.hooksPath\ngit status --short\n詳しい仕様は git-pdf-svg-hook.md を参照してください。",
+    "objectID": "repository.html#lab-agreement",
+    "href": "repository.html#lab-agreement",
+    "title": "3  ラボで共有する基盤の設計",
+    "section": "ラボとして何を揃えるか",
+    "text": "ラボとして何を揃えるか\n共通の指示セットを導入しても、研究責任者の判断やラボの資源配分までは決まりません。 運用を始める前に、共有先、採用する版、確認する人、実行できる範囲を揃えます。 次の表は、ラボ内で決めておく事項の整理です。\n\n\n\n\n\n\n\n決めること\n残す場所の例\n\n\n\n\n研究の対象、データの由来、解析の完了条件\n研究リポジトリのREADMEや解析計画\n\n\n利用する指示セットの版と更新窓口\nラボの導入記録\n\n\n出力先、共通helper、検証コマンド\n研究プロジェクトの設定とAGENTS.md\n\n\nGitHubの対象repo、branch運用、確認する人\n共同作業の運用記録とmanifest\n\n\n計算時間、容量、費用、公開可能なデータ範囲\n研究計画と実行環境の設定\n\n\n\nCodexへ渡すのは、この範囲内で手順を進める裁量です。 サンプル除外や主要な解釈などの判断を変更するときは、結果だけでなく、変更の根拠と影響を確認します。 共同作業のSkillは、その確認待ちを次の実行にも伝える仕組みを持っています。\n\n導入と保守の参照\n\n配置するものを選ぶ場合は導入手順へ進んでください。\n\n更新前の確認と復元は更新とロールバックにまとめています。\n\n正本を変更する場合は保守時の検証を参照してください。\n\n導入が止まった場合は症状から調べるで確認できます。\n\n共同作業のアーキテクチャ →",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
-    ]
-  },
-  {
-    "objectID": "repository.html#quickstart",
-    "href": "repository.html#quickstart",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.7 グローバル指示を導入する",
-    "text": "3.7 グローバル指示を導入する\n\nグローバル指示の導入は、現在使っているCodexの判断基準を変更します。 管理スクリプトは導入先を検査し、dry runで変更予定を表示してからファイルを配置します。 導入元のcommitを記録できるよう、dry runとinstallの前にはこのリポジトリをcleanにします。\n\n\n\n\n\n\n\n先に確認\n\n\n\n未commitの編集がある場合は、commitするか別の安全な場所へ退避します。 既存ファイルを無断で上書きする導入経路はありません。\n\n\n\n3.7.1 macOS、Linux、WSL\nbash scripts/manage-global.sh inspect\nbash scripts/manage-global.sh dry-run\nbash scripts/manage-global.sh install\n\n\n3.7.2 Native Windows\n& .\\scripts\\manage-global.ps1 -Mode Inspect\n& .\\scripts\\manage-global.ps1 -Mode DryRun\n& .\\scripts\\manage-global.ps1 -Mode Install\n既定の導入先は $CODEX_HOME、未設定時は ~/.codex です。 WSLとnative Windowsは別環境なので、Codexを実際に使う側へ導入します。 導入後は新しいCodex runを開始してください。\n\n\n3.7.3 SSH接続先へ導入する\nRemote SSHで動くCodexは接続先のファイル、コマンド、環境を使います。 そのため、ローカル端末へ導入したグローバル指示や個人作成Skillが、接続先でも自動的に利用できるとは限りません。\n接続先でこのリポジトリを取得し、接続先の CODEX_HOME を確認してから、同じinspect、dry-run、install、validateの順に導入します。 研究プロジェクト固有のAGENTS.mdとSkillは、接続先の対象リポジトリへ配置します。 ローカルと接続先を別の実行環境として検証することで、意図しないユーザーやディレクトリへの導入を避けられます。\n\n\n3.7.4 Codexに導入を任せる\nこのリポジトリをCodexで開き、用意済みの導入、更新プロンプトを参照させます。 Skillの選択、環境判定、inspect、dry-runまではCodexが進め、実際の変更直前に対象の CODEX_HOME を示して承認を求めます。\nprompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
-    ]
-  },
-  {
-    "objectID": "repository.html#safety",
-    "href": "repository.html#safety",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.8 検証とロールバック",
-    "text": "3.8 検証とロールバック\n\nbackupがあっても、どの導入操作に対応するか分からなければ安全には戻せません。 管理スクリプトは、検査、変更予定の表示、導入、検証、復元を別のmodeとして記録します。 symlink、junction、既存override、dirtyな配布元など、所有関係が曖昧な状態では停止します。\n\n\n\n\n操作\nファイル変更\n用途\n\n\n\n\ninspect\nなし\n環境、導入先、既存ファイルの確認\n\n\ndry-run\nなし\n実際の導入で何が起きるか確認\n\n\ninstall\nあり\n退避を作り、グローバル指示と文書を導入\n\n\nvalidate\nなし\n導入物、サイズ、参照、manifestを確認\n\n\nrollback\nあり\n対応するbackupから導入前の状態へ復元\n\n\n\nbash scripts/manage-global.sh validate\nbash scripts/manage-global.sh rollback\ninstallとrollbackは利用者の状態を変更します。 Codexに実行させる場合は、対象パスと操作内容を確認してから明示的に許可してください。 backupの場所、カスタム CODEX_HOME、OS別の完全な手順は INSTALL.md にあります。",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
-    ]
-  },
-  {
-    "objectID": "repository.html#maintenance",
-    "href": "repository.html#maintenance",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.9 リポジトリを変更するときの確認",
-    "text": "3.9 リポジトリを変更するときの確認\n\nQuarto Bookがrenderできても、導入スクリプトが既存ファイルを上書きしない保証にはなりません。 変更した境界ごとに検査を選び、確認済みの差分だけを意味的に原子的な単位でcommitします。\n\n\n\n\n\n\n\n\n変更対象\n最低限の確認\n\n\n\n\nグローバルAGENTS、global/docs\nscripts/check-global-distribution.sh\n\n\n研究用Rテンプレート\ntemplates/research-r/README.md の検査一式\n\n\n導入スクリプト\nBash版とPowerShell版のインターフェース、仮のCODEX_HOMEで導入と復元\n\n\nSkill\nSKILL.md の整合性、付属スクリプトのテスト、代表的な入力と異常系\n\n\nQuarto Book\nquarto render man、章間リンク、相対リンク、レスポンシブ表示\n\n\n\nquarto render man\nbash scripts/check-global-distribution.sh\ngit diff --check\ngit status --short\n完了報告には、変更内容、実行した検証、残る制約、新しいCodex runで確認すべき項目を含めます。 commitメッセージは作業手順ではなく、変更が必要だった理由を短く表します。",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
-    ]
-  },
-  {
-    "objectID": "repository.html#troubleshooting",
-    "href": "repository.html#troubleshooting",
-    "title": "3  本リポジトリの目的、仕様、導入",
-    "section": "3.10 よくある停止理由",
-    "text": "3.10 よくある停止理由\n\n\ndry-runやinstallがdirty worktreeで停止する\n\n配布元commitを正確に記録するための停止です。 対象差分を確認し、必要なものだけcommitしてから再実行します。 未追跡ファイルも確認してください。\n\n\n\n別プロジェクトでSkillが見つからない\n\nscripts/manage-personal-skills.* の inspect と validate でリンクを確認します。 checkoutを移動した場合は新しい場所から再導入し、新しいCodex runを開始します。\n\n\n\nhook installerが既存pre-commitを理由に停止する\n\n上書き事故を防ぐ正常な挙動です。 既存hookの責務を確認し、必要なら内容を手動で統合します。 自動的に置き換えないでください。\n\n\n\ncheck-figure-output.Rが直接保存を検出する\n\nPDFとSVGの統一出力を回避する呼び出しが存在します。 通常は figure-output.R の補助関数へ寄せます。 構文的な検査なので、動的呼び出しや視覚品質までは保証しません。\n\n\n\nExcel編集Skillの監査がstatus 1になる\n\n書式、数式、結合セル、定義名など、許可していない差分が検出された可能性があります。 成果物を採用せず、監査結果から差分範囲を特定してください。\n\n\n\n導入した指示が現在の会話に反映されない\n\ninstruction chainはrun開始時に読み込まれます。 validateを通した後、新しいCodex runを開始して確認してください。\n\n\n挙動を最終的に決めるのは、各AGENTS.md、SKILL.md、README、導入スクリプトです。 説明と実装に差がある場合は、正本の内容を確認してください。",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>本リポジトリの目的、仕様、導入</span>"
-    ]
-  },
-  {
-    "objectID": "examples.html",
-    "href": "examples.html",
-    "title": "4  実物から読むAGENTS.md、Skill、hook",
-    "section": "",
-    "text": "4.1 AGENTS.mdの判断規則\n最初に開くファイルは、特別な設定形式ではありません。 AGENTS.mdは、見出しと箇条書きで構成されたMarkdown文書です。 ただし、そこに書かれた一行が、Codexの判断基準になります。\n次の例は、global/AGENTS.md.in にある変更権限の節を短く抜粋したものです。\n一つ目は「状況報告なら変更しない」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。 条件と行動が一文の中で対応しています。\nもし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。 この抜粋は、慎重さを依頼の種類ごとの行動へ変換しています。\n行動の境界が決まっても、変更後に何を検査するかは残ります。 この配布リポジトリ自身の AGENTS.md では、変更対象と検査を次のように対応づけています。\n番号は単なる説明順ではありません。 この対応は、変更したファイルに必要な検査とコマンドをCodexが選ぶための判断材料になります。\n配布リポジトリの保守規則を、研究データの解析へそのまま持ち込むことはできません。 研究用Rテンプレートの AGENTS.md には、解析データとRコードに対する規則が入っています。\n「再現可能にする」という目的だけでは、何を残せばよいかが曖昧です。 この規則は、上書き禁止、記録するパラメータ、実行するコマンド、確認する成果物まで指定します。 その結果、Codexの作業は編集で止まらず、整形と出力確認まで進みます。",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>実物から読むAGENTS.md、Skill、hook</span>"
-    ]
-  },
-  {
-    "objectID": "examples.html#agents-example",
-    "href": "examples.html#agents-example",
-    "title": "4  実物から読むAGENTS.md、Skill、hook",
-    "section": "",
-    "text": "## 依頼範囲と変更権限\n\n- 回答、説明、レビュー、診断、状況報告では、変更や再実行を\n  明示的に求められていない限り、ファイル、成果物、外部状態を変更しない。\n- 変更または構築を依頼された場合は、依頼範囲の変更を実装し、\n  リスクに見合う検証まで行う。\n- ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、\n  無関係な変更を修正、削除、commitに混入しない。\n\n\n\n## 変更時の確認\n\n1. 配布構成と導入方法は `README.md` と `INSTALL.md` で確認する。\n2. グローバル配線を変更した場合は\n   `scripts/check-global-distribution.sh` を実行する。\n3. Rテンプレートを変更した場合は\n   `templates/research-r/README.md` の確認手順に従う。\n\n\n## 最小規則\n\n- 生データを上書きせず、加工手順、除外条件、因子順、乱数seed、\n  主要パラメータをコードから追跡可能にする。\n- Rコードを変更したら、変更した各Rファイルへ\n  `air format &lt;file&gt;` と `air format &lt;file&gt; --check` を実行する。\n- 最終図は下流制約がなければ同じ内容をPDFとSVGで保存し、\n  実際の出力を開いて確認する。",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>実物から読むAGENTS.md、Skill、hook</span>"
-    ]
-  },
-  {
-    "objectID": "examples.html#skill-example",
-    "href": "examples.html#skill-example",
-    "title": "4  実物から読むAGENTS.md、Skill、hook",
-    "section": "4.2 Skillの作業契約",
-    "text": "4.2 Skillの作業契約\nAGENTS.mdは、生データを上書きしないことまでは決められます。 しかし、同位体データへどの参照群を割り当て、どの数値を検査するかは、個別の解析手順です。\nSkillの中心もMarkdownですが、冒頭に名前と選択条件を示すfrontmatterがあります。 その後に続くのは、入力条件、処理の順序、付属スクリプト、検証条件です。\n次の例は、isotope-data-processing/SKILL.md の冒頭です。\n---\nname: isotope-data-processing\ndescription: Normalize isotope data, assign an explicit autotrophic or\n  peloton reference profile, calculate e13c and e15n within\n  project-by-plot groups, and create descriptive group summaries.\n  Use when preparing isotope data before plotting or modelling;\n  do not use it for file I/O, inferential statistics, or visualization.\n---\n\n# isotope_data_processing\n\nPrepare isotope observations deterministically without performing\ninference or plotting.\nname はSkillを指定するときの名前です。 description には対象作業と、ファイル入出力、推測統計、作図を行わないという境界が並びます。 Codexはこの記述を使い、依頼とSkillが一致するかを判断します。\n選択条件だけでは、処理は再現できません。 同じ SKILL.md のworkflowは、参照する資料と実行する処理を番号付きで指定しています。\n## Workflow\n\n1. `references/workflow.md` で科学的な処理順と除外条件を読み、\n   `references/parameters.json` を固定パラメータとして扱う。\n2. 適用する参照profileを確認する。\n3. 列を対応づける場合は `references/input-contract.md` を読む。\n4. `scripts/isotope_data_processing.R` を対象projectへコピーする。\n   内容の異なる既存ファイルは上書きしない。\n5. スクリプトをsourceし、`isotope_data_processing()` を呼び出す。\n付属するR関数の呼び出し方もSkill内に実例として書かれています。\nsource(\"scripts/isotope_data_processing.R\")\nprocessed &lt;- isotope_data_processing(\n  input_data,\n  reference_profile = \"autotrophic_reference\",\n  create_summary = TRUE\n)\n関数がエラーなく終了しても、科学的な前提が満たされたとは限りません。 そこで手順の末尾に、処理後に成立していなければならない条件を置きます。\n## Required checks\n\n- 選択したすべての `project × plot` groupに有効な参照がある。\n- 参照groupの平均epsilonが、両同位体で `1e-10` 以内のゼロになる。\n- summaryのkeyが一意で、要素数1の標準偏差は `NA` になる。\n- 検証に失敗した行を削除したり、欠損値を黙って置換したりしない。\n「同位体データを処理する」という短い依頼が、参照資料、固定パラメータ、実行コード、数値検査を含む仕様へ変わりました。 作業を止める条件も書かれているため、入力の意味が不明なときに推測で進めない基準になります。",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>実物から読むAGENTS.md、Skill、hook</span>"
-    ]
-  },
-  {
-    "objectID": "examples.html#hook-example",
-    "href": "examples.html#hook-example",
-    "title": "4  実物から読むAGENTS.md、Skill、hook",
-    "section": "4.3 pre-commit hookの条件分岐",
-    "text": "4.3 pre-commit hookの条件分岐\nAGENTS.mdに規則を書いても、Gitがその日本語を読んでstage状態を変えるわけではありません。 commitのたびに同じ条件を機械的に判定するには、実行コードが必要です。\nhookは、Gitイベントから実行されるプログラムです。 このリポジトリの templates/research-r/hooks/pre-commit はBashで実装されています。\n#!/usr/bin/env bash\n\nset -euo pipefail\n\nunstaged_any=false\n\nwhile IFS= read -r -d '' pdf_path; do\n  svg_path=\"${pdf_path%.pdf}.svg\"\n\n  if [[ ! -e \"$svg_path\" ]] &&\n     ! git ls-files --error-unmatch -- \"$svg_path\" &gt;/dev/null 2&gt;&1; then\n    continue\n  fi\n\n  if git diff --cached --quiet -- \"$svg_path\"; then\n    if git rev-parse --verify HEAD &gt;/dev/null 2&gt;&1; then\n      git restore --staged -- \"$pdf_path\"\n    else\n      git rm --cached --quiet -- \"$pdf_path\"\n    fi\n    printf 'pre-commit: unstaged %s because %s has no staged change.\\n' \\\n      \"$pdf_path\" \"$svg_path\"\n    unstaged_any=true\n  fi\ndone &lt; &lt;(git diff --cached --name-only --diff-filter=ACMR -z -- '*.pdf')\n最初の git diff --cached は、commit対象になっているPDFだけを列挙します。 loop内では同じ基底名のSVGを組み立てます。 対応するSVGが存在も追跡もされていなければ、そのPDFは処理対象から外れます。\n対応するSVGがある場合は、もう一度 git diff --cached --quiet を使ってSVGのstage済み差分を調べます。 SVGに差分がなければ、git restore --staged でPDFだけをstageから外します。 最初のcommitでは HEAD がないため、同じ結果になるよう git rm --cached を使っています。\nここで変わるのはGitのindexだけです。 作業ツリーにあるPDFとSVGは削除せず、処理したファイル名をterminalへ表示します。 PDFとSVGの見た目が同一かどうかを判定するコードは含まれていません。\n導入スクリプトの install-pdf-svg-hook.sh にも、安全性を担う具体的な分岐があります。\nif [[ -n \"$configured_hooks_path\" ]]; then\n  printf 'core.hooksPath is already configured: %s\\n' \\\n    \"$configured_hooks_path\" &gt;&2\n  exit 3\nfi\n\nif [[ -e \"$target_hook\" || -L \"$target_hook\" ]]; then\n  if cmp -s \"$source_hook\" \"$target_hook\"; then\n    chmod +x \"$target_hook\"\n    exit 0\n  fi\n\n  printf 'Existing pre-commit hook was not overwritten: %s\\n' \\\n    \"$target_hook\" &gt;&2\n  exit 2\nfi\n同じhookが導入済みなら、実行権限を整えて正常終了します。 内容の異なるhookがある場合は、上書きせず終了します。 core.hooksPath による別のhook管理がある場合も、自動的に結合せず終了します。 AGENTS.mdの「既存の利用者ファイルを保護する」という文章が、導入スクリプトでは条件分岐として実装されています。",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>実物から読むAGENTS.md、Skill、hook</span>"
-    ]
-  },
-  {
-    "objectID": "examples.html#compare-concrete-files",
-    "href": "examples.html#compare-concrete-files",
-    "title": "4  実物から読むAGENTS.md、Skill、hook",
-    "section": "4.4 自然言語から実行コードまで",
-    "text": "4.4 自然言語から実行コードまで\n冒頭の三つは、同じ種類の指示文ではありませんでした。 AGENTS.mdは自然言語による判断規則、Skillはfrontmatterと作業契約を持つMarkdown、hookはGitが直接実行するプログラムです。\n\n\n\n\n\n\n\n実物\n中に書かれているもの\n\n\n\n\nAGENTS.md\n条件、許可する行動、禁止事項、変更後の確認項目\n\n\nSKILL.mdと付属ファイル\n選択条件、入力契約、処理手順、固定パラメータ、実装、必須検査\n\n\npre-commit hook\nstage済みファイルを取得し、条件を判定してGitのindexを変更するコード\n\n\n\n研究者が「同位体データを処理して」と依頼したとき、AGENTS.mdは生データを守り、Skillは計算と検査を定め、hookはcommitへ入るファイルを選別します。 三つが連携することで、短い依頼を、実行できて後から監査できる作業へつなげられます。",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>実物から読むAGENTS.md、Skill、hook</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
     ]
   },
   {
     "objectID": "collaboration.html",
     "href": "collaboration.html",
-    "title": "5  共同作業のアーキテクチャ",
+    "title": "4  共同作業のアーキテクチャ",
     "section": "",
-    "text": "5.1 二つのSkillが扱う範囲\n両Skillは単独でも使えます。下図は、複雑なIssueの実作業にCollectiveを明示的に併用する場合の構成例です。自動連携や共通データベースを示すものではありません。\nflowchart TB\n  User[\"ユーザー：目的・範囲・最終確認\"]\n  Queue[\"GitHub：Issue・ラベル・コメント・PR\"]\n  Cycle[\"Codex：Issue選択・claim・pull\"]\n  Root[\"Root Codex：operationを計画・統合\"]\n  Ops[\"必要時だけoperatorを起動：実行・独立検証\"]\n  State[\"Collective：証拠・主張・成果物・checkpoint\"]\n  Share[\"Codex：commit・push・必要なPR merge・結果報告\"]\n  User --&gt; Queue --&gt; Cycle --&gt; Root\n  Root --&gt; Ops --&gt; State --&gt; Root\n  Root --&gt; Share --&gt; Queue\n  Queue --&gt;|\"need_final_check\"| User\n\n\n 併用時の構成例。Issueの取得と共有の間で、必要な作業をCollectiveへ分解する。",
+    "text": "二つのSkillが扱う範囲\n両Skillは単独でも使えます。 下図は、複雑なIssueの実作業にCollectiveを明示的に併用する場合の構成例です。 自動連携や共通データベースを示すものではありません。\nflowchart TB\n  accTitle: 二つのSkillを併用する構成\n  accDescr: ユーザーの依頼をIssueで共有し、取得した仕事を必要に応じてCollectiveで分解する。検証した成果をGitHubへ戻して人間が確認する。\n  User[\"ユーザー&lt;br/&gt;目的と範囲、最終確認\"]\n  Queue[\"GitHub&lt;br/&gt;Issueと成果の共有\"]\n  Cycle[\"Codex&lt;br/&gt;仕事を取得して同期\"]\n  Root[\"Root Codex&lt;br/&gt;作業を計画して統合\"]\n  Ops[\"必要時にoperatorを起動&lt;br/&gt;実行と独立検証\"]\n  State[\"証拠と主張を記録\"]\n  Share[\"Codex&lt;br/&gt;変更と検証結果を共有\"]\n  User --&gt; Queue --&gt; Cycle --&gt; Root\n  Root --&gt; Ops --&gt; State --&gt; Root\n  Root --&gt; Share --&gt; Queue\n  Queue --&gt;|\"need_final_check\"| User\n\n\n\n\n図 4.1: 併用時の構成例。Issueの取得と共有の間で、必要な作業をCollectiveへ分解する。",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
     ]
   },
   {
     "objectID": "collaboration.html#二つのskillが扱う範囲",
     "href": "collaboration.html#二つのskillが扱う範囲",
-    "title": "5  共同作業のアーキテクチャ",
+    "title": "4  共同作業のアーキテクチャ",
     "section": "",
-    "text": "観点\nGitHub Issue Collaboration\nCollective Orchestrator\n\n\n\n\n管理する単位\nIssueと1回の作業サイクル（cycle）\n作業仕様（operation）と実行の試行（instance）\n\n\n主な問い\n次に何を進め、誰が着手し、何を共有したか\nどの作業が実行可能で、何が証拠に支えられているか\n\n\n調整の仕組み\nIssueラベル、marker付きコメント、Git・PR\n依存関係、期限付きlease、証拠・主張・検証の記録\n\n\n継続に使う状態\nGitHub上の成果とローカルcycle state\nGitで共有するworkflow・checkpointとローカルSQLite\n\n\n完了の判定\n検証・共有・必要な統合の後に人間が最終確認\n目標と検証契約を満たし、未解決事項を区別して統合",
+    "text": "観点\nGitHub Issue Collaboration\nCollective Orchestrator\n\n\n\n\n管理する単位\nIssueと1回の作業サイクル（cycle）\n作業仕様（operation）と実行の試行（instance）\n\n\n主な問い\n次に何を進め、誰が着手し、何を共有したか\nどの作業が実行可能で、何が証拠に支えられているか\n\n\n調整の仕組み\nIssueラベル、marker付きコメント、Git、PR\n依存関係、期限付きlease、証拠、主張、検証の記録\n\n\n継続に使う状態\nGitHub上の成果とローカルcycle state\nGitで共有するworkflow、checkpointとローカルSQLite\n\n\n完了の判定\n検証、共有、必要な統合の後に人間が最終確認\n目標と検証契約を満たし、未解決事項を区別して統合",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
     ]
   },
   {
     "objectID": "collaboration.html#issue-architecture",
     "href": "collaboration.html#issue-architecture",
-    "title": "5  共同作業のアーキテクチャ",
-    "section": "5.2 GitHub Issue Collaboration",
-    "text": "5.2 GitHub Issue Collaboration\n\n5.2.1 構成と保存先\n外部スケジューラーまたはユーザーがCodexを起動し、Codexが1回の作業サイクルを進めます。Skillの呼び出しだけでは、定期実行やGitHub認証は設定されません。初回は認証・repo権限・rules・trust・書込み対象・一時領域を確認し、必要なセットアップを済ませます。\nautonomy_runtime.py は、manifestとcycle stateを検査・更新し、実行可否やcommand案を返すhelperです。helper自身はGitHub APIやGit commandを実行しません。 Codexが対象を照合し、通常のrules・sandbox・承認経路を通して gh と git を実行します。\n\n\n\n\n\n\n\n構成要素\n保存する情報と役割\n\n\n\n\n.github/github-issue-collaboration.json\nGit管理する運用manifest。repo、remote、基準branch、rules hash、worktree配置、件数・時間budgetを固定\n\n\nGitHub Issue・コメント・ラベル\n作業候補、着手claim、結果、人間の確認状態を共有\n\n\n作業branch・worktree・PR\n編集を分離し、検証したcommitを共有・統合\n\n\ntmp/github-issue-collaboration/&lt;cycle-id&gt;/owner.json\n実際に作業するworktree内で、cycleの所有者・対象repo・Issueなどを識別\n\n\n同ディレクトリの state.json\nstage、budget、operation ID、完了項目、再開履歴を保持。Git管理外\n\n\n\n一時領域はworktree内に置き、cycleごとに分離します。中断や投稿成否不明の場合は回復に必要な状態を残し、再開時に所有者・repo・worktreeを照合します。別のcheckoutにGitをcloneするだけでは、このローカルcycle stateは復元されません。\n\n\n5.2.2 1回のサイクル\n\n\n\n\n\nflowchart TB\n  Start[\"起動：manifest検証・未完了cycleの再開判定\"]\n  Pass[\"有効なユーザーのpass_checkを先に確認・close\"]\n  Pick{\"budget内に適格Issueがある？\"}\n  Claim[\"in-progressとclaim投稿・再取得して競合判定\"]\n  Winner{\"自分がclaim winner？\"}\n  Pull[\"清潔な作業場所でpull・状態を再確認\"]\n  Work[\"作業・検証 → 変更をcommit・push\"]\n  Merge[\"PR運用なら条件照合 → 検証済みHEADを固定してmerge\"]\n  Report[\"結果報告 → need_final_check・自分のin-progress解除\"]\n  Wait[\"人間の最終確認待ち\"]\n  Explore[\"pull後にrepoを読み取り調査・重複のない課題を提案／作成\"]\n  End[\"budget・待機条件に従って終了または次の候補へ\"]\n  Start --&gt; Pass --&gt; Pick\n  Pick --&gt;|\"あり\"| Claim --&gt; Winner\n  Winner --&gt;|\"はい\"| Pull --&gt; Work --&gt; Merge --&gt; Report --&gt; Wait\n  Winner --&gt;|\"いいえ\"| End\n  Pick --&gt;|\"なし\"| Explore --&gt; End\n\n\n 初回セットアップ確認後の作業フロー。各段階は実際の操作結果を確認してから進む。 \n\n\n\n適格候補はopenかつ in-progress・memo・manual-check・need_final_check・pass_check がないIssueです。変更前に影響を判定し、重要な変更には人間の事前確認を求めます。作業中もラベルや依頼範囲の変更を再確認します。\n図のcommit・pushは変更がある場合の経路です。調査だけなら空commitを作りません。PR運用では同一repo、base・head branch、検証済みHEAD、非draft、merge可否、review、check、merge方式を確認します。queue待ちは waiting_ci として持ち越し、未統合を完了扱いしません。PRの自動closeキーワードも使いません。\n候補がない回は、既定で新規Issueを最大1件作成します。軽微な課題で、manifestが同一cycle実行を許可しbudgetが残る場合だけ、claim手順を経て続行できます。実行件数・時間の上限や待機状態は、新たな仕事を始める前に確認します。\n\n\n5.2.3 同時着手と通信失敗をどう扱うか\nclaimはコメントによる競合判定です。 投稿後にmarker付きclaimを再取得し、GitHubの createdAt が最古のもの、同時ならcycle IDの辞書順でwinnerを決めます。winnerだけが作業を始めます。サーバー側の排他ロックではなく、各agentがこの手順を守ることが前提です。古いclaimを期限だけで自動横取りする仕組みもありません。\n外部状態を変更する前にはoperation IDを記録し、Issue・コメント・PR本文には非表示markerを付けます。成功は応答だけで決めず、marker・ラベル状態・remote refなどを再取得して確認します。応答が不明なら先に照合し、未実行を確認してから同じIDで限定的に再試行するため、二重投稿や二重実行を抑えられます。\n\n\n5.2.4 人間が判断する二つの段階\n\n\n\n\n\n\n\nラベル\n意味と次の処理\n\n\n\n\nmanual-check\n重要な変更の実行前に確認待ち。人間が範囲をコメントで承認し、ラベルを解除した後に候補へ戻る\n\n\nneed_final_check\n完了条件・検証・必要な共有と統合を満たした後の確認待ち。Issueはopenのまま\n\n\npass_check\n現在の成果へのユーザーの最終確認。次回巡回で出所・時点・状態を確認してcloseし、成功後に need_final_check を外す\n\n\n\nagentは pass_check を付与しません。作業結果ができたこと、PRがmergeされたこと、人間が最終確認したことを別々に記録します。",
+    "title": "4  共同作業のアーキテクチャ",
+    "section": "GitHub Issue Collaboration",
+    "text": "GitHub Issue Collaboration\n\n実際のIssue一覧を読む\nこのリポジトリ自身も、改善したいことをIssueへ書き出して管理しています。 下の画面は、実際のIssue一覧を2026年9月5日に撮影したものです。 検索欄を is:issue にして、OpenとClosedの両方を表示しています。\n\n\n\n\n\n\n図 4.2: 本リポジトリのIssue一覧の一部。2026年9月5日撮影。画像を開くと拡大できる。\n\n\n\n画面では、次の三つを分けて読みます。\n\nタイトルは仕事の範囲。 #26「完了済み共同作業worktreeを安全に整理する」なら、整理対象と安全条件を本文で確認します。\nOpen / ClosedはIssueの状態。 #26はOpenですが、manual-check があるため、そのまま自動着手する候補には入りません。先に人間が範囲を確認する仕事です。\nラベルは次に進める条件。 #18「github-issue-collaboration skill更新」には、撮影時点で pass_check が残り、IssueはClosedです。最終確認と終了の記録を、個別の履歴でたどれます。\n\n一覧は入口です。 実際の判断では本文、コメント、最新ラベルを読み、途中で条件が変わっていないか確認します。 画面の件数と状態は撮影時点のもので、現在の状況はリンク先で確認できます。\n\n\n構成と保存先\n外部スケジューラーまたはユーザーがCodexを起動し、Codexが1回の作業サイクルを進めます。 Skillの呼び出しだけでは、定期実行やGitHub認証は設定されません。 初回は認証、repo権限、rules、trust、書込み対象、一時領域を確認し、必要なセットアップを済ませます。\nautonomy_runtime.py は、manifestとcycle stateを検査、更新し、実行可否やcommand案を返すhelperです。 helper自身はGitHub APIやGit commandを実行しません。 Codexが対象を照合し、通常のrules、sandbox、承認経路を通して gh と git を実行します。\n\n\n構成要素とファイルの保存先を見る\n\n\n\n\n\n\n\n\n構成要素\n保存する情報と役割\n\n\n\n\n.github/github-issue-collaboration.json\nGit管理する運用manifest。repo、remote、基準branch、rules hash、worktree配置、件数、時間budgetを固定\n\n\nGitHub Issue、コメント、ラベル\n作業候補、着手claim、結果、人間の確認状態を共有\n\n\n作業branch、worktree、PR\n編集を分離し、検証したcommitを共有、統合\n\n\ntmp/github-issue-collaboration/&lt;cycle-id&gt;/owner.json\n実際に作業するworktree内で、cycleの所有者、対象repo、Issueなどを識別\n\n\n同ディレクトリの state.json\nstage、budget、operation ID、完了項目、再開履歴を保持。Git管理外\n\n\n\n\n一時領域はworktree内に置き、cycleごとに分離します。 中断や投稿成否不明の場合は回復に必要な状態を残し、再開時に所有者、repo、worktreeを照合します。 別のcheckoutにGitをcloneするだけでは、このローカルcycle stateは復元されません。\n変更や解析出力を伴い、承認済みの専用worktree rootがある場合は、元のcheckoutがcleanでもIssue専用worktreeを選びます。 予定する出力先と書込み境界を照合し、そのworktreeへ移ってからcycleを作成します。 再開時は、現在のcheckoutに加えて、検証済みの専用worktreeにある未完了cycleも確認します。\n\n\n1回のサイクル\n\n\n\n\n\n\nflowchart TB\n  accTitle: Issueから作業を進めるサイクル\n  accDescr: 状態確認後、予算内の適格Issueに着手を共有する。競合判定に勝った場合だけpullして作業と検証、共有へ進み、人間の確認を待つ。候補がなければ読み取りで課題を探索する。\n  Start[\"起動して状態を確認&lt;br/&gt;有効なpass_checkを先に処理\"]\n  Pick{\"予算内に&lt;br/&gt;適格Issueがある？\"}\n  Claim[\"作業場所を選び&lt;br/&gt;着手を共有して競合判定\"]\n  Pull[\"winnerだけがpull&lt;br/&gt;作業と検証を実行\"]\n  Share[\"変更をcommitしてpush&lt;br/&gt;PR運用なら条件付きmerge\"]\n  Report[\"結果を共有&lt;br/&gt;need_final_checkで人間を待つ\"]\n  Explore[\"pull後に読取り調査&lt;br/&gt;重複のない課題を提案\"]\n  End[\"予算内で次の候補へ&lt;br/&gt;または状態を残して終了\"]\n  Start --&gt; Pick\n  Pick --&gt;|\"あり\"| Claim\n  Claim --&gt;|\"winner\"| Pull --&gt; Share --&gt; Report\n  Claim --&gt;|\"競合に負けた\"| End\n  Pick --&gt;|\"なし\"| Explore --&gt; End\n\n\n\n\n図 4.3: 初回セットアップ確認後の作業フロー。各段階は実際の操作結果を確認してから進む。\n\n\n\n\n\n適格候補はopenかつ in-progress、memo、manual-check、need_final_check、pass_check がないIssueです。 変更前に影響を判定し、重要な変更には人間の事前確認を求めます。 作業中もラベルや依頼範囲の変更を再確認します。\n図のcommit、pushは変更がある場合の経路です。 調査だけなら空commitを作りません。 PR運用では同一repo、base、head branch、検証済みHEAD、非draft、merge可否、review、check、merge方式を確認します。 queue待ちは waiting_ci として持ち越し、未統合を完了扱いしません。 PRの自動closeキーワードも使いません。\n候補がない回は、既定で新規Issueを最大1件作成します。 軽微な課題で、manifestが同一cycle実行を許可しbudgetが残る場合だけ、claim手順を経て続行できます。 実行件数、時間の上限や待機状態は、新たな仕事を始める前に確認します。\n\n\n同時着手と通信失敗をどう扱うか\nclaimはコメントによる競合判定です。 投稿後にmarker付きclaimを再取得し、GitHubの createdAt が最古のもの、同時ならcycle IDの辞書順でwinnerを決めます。 winnerだけが作業を始めます。 サーバー側の排他ロックではなく、各agentがこの手順を守ることが前提です。 古いclaimを期限だけで自動横取りする仕組みもありません。\n外部状態を変更する前にはoperation IDを記録し、Issue、コメント、PR本文には非表示markerを付けます。 成功は応答だけで決めず、marker、ラベル状態、remote refなどを再取得して確認します。 応答が不明なら先に照合し、未実行を確認してから同じIDで限定的に再試行するため、二重投稿や二重実行を抑えられます。\n\n\n人間が判断する二つの段階\n\n\n\n\n\n\n\nラベル\n意味と次の処理\n\n\n\n\nmanual-check\n重要な変更の実行前に確認待ち。人間が範囲をコメントで承認し、ラベルを解除した後に候補へ戻る\n\n\nneed_final_check\n完了条件、検証、必要な共有と統合を満たした後の確認待ち。Issueはopenのまま\n\n\npass_check\n現在の成果へのユーザーの最終確認。次回巡回で出所、時点、状態を確認してcloseし、成功後に need_final_check を外す\n\n\n\nagentは pass_check を付与しません。 作業結果ができたこと、PRがmergeされたこと、人間が最終確認したことを別々に記録します。\n\n\n一つのIssueで成果までたどる\n先ほどのIssue #18は、作業が一往復で終わらなかった例でもあります。 着手コメントで担当、時刻、対象範囲を共有し、修正をPR #19へまとめた後、追加の報告を受けて同じcycleを再開しました。 最後の結果コメントには、追加修正の理由、実施した検証、commitとPR #24への参照、新しいrunで確認してほしい点が残っています。\n\n\n\n\n\n\n図 4.4: Issue #18の成果記録と終了の履歴。2026年9月5日撮影。GitHubは近接したラベル変更を一行にまとめて表示している。\n\n\n\n上段のcommitとPRは、どの変更を確認すればよいかを特定するための情報です。 その下の最終確認の依頼は、人間が何を試す必要があるかを示します。 末尾のラベル変更とCloseは、仕事がその後どこまで進んだかを記録しています。 「完了しました」だけの報告よりも、共同研究者が追試し、問題があれば同じIssueへ戻りやすくなります。\n画面では人間の操作もagent経由の操作も同じGitHubアカウント名で表示されることがあります。 名前やラベルの見た目だけで人間の承認を判定せず、Skillの規則に沿って出所と時点を照合します。",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
     ]
   },
   {
     "objectID": "collaboration.html#collective-architecture",
     "href": "collaboration.html#collective-architecture",
-    "title": "5  共同作業のアーキテクチャ",
-    "section": "5.3 Collective Orchestrator",
-    "text": "5.3 Collective Orchestrator\n\n5.3.1 作業仕様と実行者を分ける\nRoot Codexが目標をoperationへ分解し、依存関係と必要な能力に基づいて実行対象を選びます。operationは「該当するコード経路を調べる」「結果を一次資料から再現する」など、目的・証拠・完了条件を持つ作業仕様です。instanceは、その仕様を実行する一時的な試行です。\noperationには、目的、必要なcapability、証拠要件、検証方法、依存先、並列実行の可否、実行区分、停止条件、出力契約を記述します。固定の分析担当・批判担当などを常設せず、実行可能なoperationにだけoperatorを割り当てます。小さく完結した作業はRootが単独で進められます。\n\n\n\n\n\nflowchart TB\n  Goal[\"Root Codex：目標・制約を確認\"]\n  Plan[\"workflow.json：operationと依存関係を定義\"]\n  Valid[\"validate_plan → select_runnable\"]\n  Lease[\"期限付きleaseでclaim・実行契約をcompile\"]\n  Run[\"必要な能力のoperatorを起動\"]\n  Record[\"証拠・主張・成果をruntimeへ記録\"]\n  Check[\"契約に応じた独立検証／決定的な検証\"]\n  Decision{\"目標と検証要件を満たす？\"}\n  Export[\"checkpointをexport・状態検証・成果を統合\"]\n  Diagnose[\"停滞時：continue／fork／stop／askを診断\"]\n  Goal --&gt; Plan --&gt; Valid --&gt; Lease --&gt; Run --&gt; Record --&gt; Check --&gt; Decision\n  Decision --&gt;|\"はい\"| Export\n  Decision --&gt;|\"残作業あり\"| Valid\n  Run --&gt;|\"新証拠のない失敗が規定回数続く\"| Diagnose\n  Diagnose --&gt;|\"継続・別の方法\"| Plan\n\n\n operationを中心とする実行フロー。検証結果や停止診断を踏まえて計画を更新する。 \n\n\n\ncollective_readonly と collective_workspace は、読取りとworkspace変更に対応する能力プロファイルです。新しく起動するoperatorの既定は gpt-5.6-sol / medium で、明示されたモデル指定を優先します。既に動いているRootのモデルは変更しません。\n並列実行するのは、依存関係上実行可能で parallel_safe の作業です。同じファイルへ重なる書込みは、worktreeなどで分離できなければ並列化しません。実行中はleaseをheartbeatで更新し、完了時にfinishします。\n\n\n5.3.2 状態をどこへ残すか\n\n\n\n\n\n\n\n\n保存先\n区分\n役割\n\n\n\n\n.collective/workflow.json\nGitで共有\n目標・制約・予算、operation仕様と依存関係の正本\n\n\n.collective/checkpoint.json\nGitで共有\noperation状態、証拠・主張、試行・診断などの検証可能なsnapshot\n\n\n.collective/evidence-index.jsonl\nGitで共有\n証拠ID・hash・参照先を絞った索引。生ログは入れない\n\n\n.collective/artifacts/accepted/\n依頼成果に必要ならGitで共有\n選別した可搬な成果物\n\n\n.collective/runtime/state.sqlite3\nローカル・Git管理外\n実行状態、instance、lease・heartbeat、処理中の証拠と主張を保持するcache\n\n\n.collective/artifacts/temporary/\nローカル・Git管理外\n生ログ、中間ファイル、環境固有の作業物\n\n\n\nSQLiteはローカルの実行cacheです。証拠や主張は record_runtime.py 経由で記録し、引継ぎや最終出力の前に export_checkpoint.py で可搬状態へ書き出します。SQLiteファイル自体をコピー・mergeして引き継ぐ運用にはしません。\n\n\n5.3.3 証拠から主張を検証する\n\n\n\n主張の状態\n意味\n\n\n\n\nUNVERIFIED\n提案されたが十分な確認がない\n\n\nSUPPORTED\n証拠が支えるが、独立検証は未完了または不要\n\n\nVERIFIED\n証拠を参照し、定めた検証契約を満たした\n\n\nREJECTED\n反証された、再現できない、または証拠が不適切\n\n\n\n複数agentが同じ意見を繰り返しても独立した証拠は増えません。独立検証が必要な場合は、生成者の思考経路を引き継がない新しいoperatorへ、対象の主張と証拠要件を渡します。決定的な検証で十分と契約に明記した場合は、テストや再計算などの証拠を参照できます。\n同じ障害で新しい証拠のない失敗が続いたら、試行を記録したうえで、別の方法を試す・分岐する・停止する・ユーザーに尋ねる、のいずれかを診断します。意見の多数決や試行回数だけを成功の根拠にはしません。\n\n\n5.3.4 Rootの交代と再開\n同じworkspaceでRootが交代した場合は、workspaceを検証し、期限切れleaseを解放して、実行可能なoperationを選び直します。期限切れの RUNNING は INTERRUPTED となり、再び実行候補になります。\n新しいcheckoutでは、initializerが共有されたworkflowとcheckpointからSQLiteを再構築します。checkpointにはleaseやheartbeatを含めず、export時の RUNNING を INTERRUPTED として記録するため、以前のoperatorが今も稼働中だとは判断しません。再開には、必要な成果物と証拠参照先も利用できることが必要です。",
+    "title": "4  共同作業のアーキテクチャ",
+    "section": "Collective Orchestrator",
+    "text": "Collective Orchestrator\n\n作業仕様と実行者を分ける\n仕事全体を受け持つCodexを Root、必要な作業のために起動する実行者を operator と呼びます。 Rootは実行者を増やす前に、どの作業を、何を根拠に完了とするかを定めます。\nRoot Codexが目標をoperationへ分解し、依存関係と必要な能力に基づいて実行対象を選びます。 operationは「該当するコード経路を調べる」「結果を一次資料から再現する」など、目的、証拠、完了条件を持つ作業仕様です。 instanceは、その仕様を実行する一時的な試行です。\noperationには、目的、必要なcapability、証拠要件、検証方法、依存先、並列実行の可否、実行区分、停止条件、出力契約を記述します。 固定の分析担当、批判担当などを常設せず、実行可能なoperationにだけoperatorを割り当てます。 小さく完結した作業はRootが単独で進められます。\n\n\n\n\n\n\nflowchart TB\n  accTitle: 作業を分解して検証するフロー\n  accDescr: Rootがoperationを定義して計画を検証する。実行可能な作業を期限付きで取得し、必要なoperatorを起動する。証拠を記録して契約に沿って検証し、達成時はcheckpointを出力する。停滞時は診断する。\n  Plan[\"目標からoperationを定義&lt;br/&gt;依存関係と計画を検証\"]\n  Valid[\"実行可能な作業を選ぶ\"]\n  Lease[\"期限付きでclaim&lt;br/&gt;実行契約を渡す\"]\n  Run[\"必要なoperatorが実行\"]\n  Check[\"証拠と主張を記録&lt;br/&gt;契約に沿って検証\"]\n  Decision{\"目標と検証要件を&lt;br/&gt;満たした？\"}\n  Export[\"checkpointへ保存&lt;br/&gt;状態を検証して成果を統合\"]\n  Diagnose[\"停滞を診断&lt;br/&gt;continue / fork / stop / ask\"]\n  Plan --&gt; Valid --&gt; Lease --&gt; Run --&gt; Check --&gt; Decision\n  Decision --&gt;|\"はい\"| Export\n  Decision --&gt;|\"残作業あり\"| Valid\n  Run --&gt;|\"同じ失敗が続く\"| Diagnose\n  Diagnose --&gt;|\"継続・別の方法\"| Plan\n\n\n\n\n図 4.5: operationを中心とする実行フロー。検証結果や停止診断を踏まえて計画を更新する。\n\n\n\n\n\ncollective_readonly と collective_workspace は、読取りとworkspace変更に対応する能力プロファイルです。 新しく起動するoperatorの既定は gpt-5.6-sol / medium で、明示されたモデル指定を優先します。 既に動いているRootのモデルは変更しません。\n並列実行するのは、依存関係上実行可能で parallel_safe の作業です。 同じファイルへ重なる書込みは、worktreeなどで分離できなければ並列化しません。 実行中はleaseをheartbeatで更新し、完了時にfinishします。\n\n\n状態をどこへ残すか\n目標と作業仕様、引継ぎ用のcheckpointはGitで共有し、実行中のleaseや生ログはローカルに残します。 この分離によって、別のcheckoutへ引き継いだときに、前の実行者がまだ動いていると誤認するのを防ぎます。\n\n\n共有するファイルとローカル状態の対応を見る\n\n\n\n\n\n\n\n\n\n保存先\n区分\n役割\n\n\n\n\n.collective/workflow.json\nGitで共有\n目標、制約、予算、operation仕様と依存関係の正本\n\n\n.collective/checkpoint.json\nGitで共有\noperation状態、証拠、主張、試行、診断などの検証可能なsnapshot\n\n\n.collective/evidence-index.jsonl\nGitで共有\n証拠ID、hash、参照先を絞った索引。生ログは入れない\n\n\n.collective/artifacts/accepted/\n依頼成果に必要ならGitで共有\n選別した可搬な成果物\n\n\n.collective/runtime/state.sqlite3\nローカル、Git管理外\n実行状態、instance、lease、heartbeat、処理中の証拠と主張を保持するcache\n\n\n.collective/artifacts/temporary/\nローカル、Git管理外\n生ログ、中間ファイル、環境固有の作業物\n\n\n\n\nSQLiteはローカルの実行cacheです。 証拠や主張は record_runtime.py 経由で記録し、引継ぎや最終出力の前に export_checkpoint.py で可搬状態へ書き出します。 SQLiteファイル自体をコピー、mergeして引き継ぐ運用にはしません。\n\n\n証拠から主張を検証する\n\n\n\n主張の状態\n意味\n\n\n\n\nUNVERIFIED\n提案されたが十分な確認がない\n\n\nSUPPORTED\n証拠が支えるが、独立検証は未完了または不要\n\n\nVERIFIED\n証拠を参照し、定めた検証契約を満たした\n\n\nREJECTED\n反証された、再現できない、または証拠が不適切\n\n\n\n複数agentが同じ意見を繰り返しても独立した証拠は増えません。 独立検証が必要な場合は、生成者の思考経路を引き継がない新しいoperatorへ、対象の主張と証拠要件を渡します。 決定的な検証で十分と契約に明記した場合は、テストや再計算などの証拠を参照できます。\n同じ障害で新しい証拠のない失敗が続いたら、試行を記録したうえで、別の方法を試す、分岐する、停止する、ユーザーに尋ねる、のいずれかを診断します。 意見の多数決や試行回数だけを成功の根拠にはしません。\n\n\n研究での例：解析結果を別の環境で再現する\nここからは、仕組みを研究へ置き換えた説明用の例です。 共同研究者から「この図と統計値を、保存された入力とスクリプトから再現できるか確かめてほしい」と依頼されたとします。 Rootは、単に複数のagentへ同じ問いを送るのではなく、たとえば次の作業仕様を定めます。\n\n\n\n\n\n\n\n\noperation\n先に必要なもの\n残す証拠と完了条件\n\n\n\n\n入力と環境を確認する\n対象のcommit、入力ファイル\n入力のhash、パッケージのversion、欠けている依存関係を記録する\n\n\n保存された手順で再計算する\n入力と環境の確認\n実行command、終了状態、生成した表と図を残す\n\n\n数値と図を独立に照合する\n再計算した成果と元の成果\n指定した許容差で数値を比較し、図の軸、群、凡例が一致するか確認する\n\n\n結果を統合する\n照合結果と未解決事項\n再現できた範囲、差が残った箇所、次に必要な確認をまとめる\n\n\n\nこの例の再計算と照合には順序があり、最初から並列にはできません。 一方、互いに独立した入力ファイルの確認は、書込みが重ならず契約上も許されるなら並行して進められます。\n「スクリプトが終了した」と「結果が再現した」も別の主張です。 たとえば入力hashと数値の一致が確かめられても、図の文字が欠けているなら、図の受入条件は未達のままです。 どの証拠がどの主張を支えるかを残すことで、次の担当者は未解決の箇所から再開できます。\n\n\nRootの交代と再開\n同じworkspaceでRootが交代した場合は、workspaceを検証し、期限切れleaseを解放して、実行可能なoperationを選び直します。 期限切れの RUNNING は INTERRUPTED となり、再び実行候補になります。\n新しいcheckoutでは、initializerが共有されたworkflowとcheckpointからSQLiteを再構築します。 checkpointにはleaseやheartbeatを含めず、export時の RUNNING を INTERRUPTED として記録するため、以前のoperatorが今も稼働中だとは判断しません。 再開には、必要な成果物と証拠参照先も利用できることが必要です。",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
     ]
   },
   {
     "objectID": "collaboration.html#併用時の境界と読み方",
     "href": "collaboration.html#併用時の境界と読み方",
-    "title": "5  共同作業のアーキテクチャ",
-    "section": "5.4 併用時の境界と読み方",
-    "text": "5.4 併用時の境界と読み方\nたとえば「ある解析結果が再現できるか」というIssueでは、Issue側が対象範囲と着手を共有し、Collective側が入力確認・再計算・独立検証をoperationとして管理できます。検証した成果をRootが統合した後、Issue側のcommit・push・必要なPR merge・結果報告へ戻ります。\nこのとき、GitHub上のclaimとCollectiveのleaseは別の仕組みです。前者はIssueへの同時着手を調整し、後者はローカルoperationの実行中の試行を管理します。Collectiveのlease期限が切れても、他agentのIssueを取得する根拠にはなりません。両者のoperation IDも、それぞれ外部操作と内部作業を表す別の識別子です。\n共通する原則は、調整の仕組みと操作権限を分けることです。Skillやhelper、他agentの判断は権限を付与しません。Codexのsandbox、承認規則、ユーザーの許可が実行範囲を決めます。説明を求めてSkillを参照しただけで、Issue投稿や自律サイクルが始まることもありません。\n\n5.4.1 仕様の参照先\n本章はこのリポジトリのSkillと参照文書に基づく概説です。実行時の条件とcommandは、次の正本を確認してください。\n\nGitHub Issue Collaboration — SKILL.md\n自律runtimeの運用契約\nCollective Orchestrator — SKILL.md\nOperation Model、Shared State Schema、Evidence Model、Safety Contract",
+    "title": "4  共同作業のアーキテクチャ",
+    "section": "併用時の境界と読み方",
+    "text": "併用時の境界と読み方\nたとえば「ある解析結果が再現できるか」というIssueでは、Issue側が対象範囲と着手を共有し、Collective側が入力確認、再計算、独立検証をoperationとして管理できます。 検証した成果をRootが統合した後、Issue側のcommit、push、必要なPR merge、結果報告へ戻ります。\nこのとき、GitHub上のclaimとCollectiveのleaseは別の仕組みです。 前者はIssueへの同時着手を調整し、後者はローカルoperationの実行中の試行を管理します。 Collectiveのlease期限が切れても、他agentのIssueを取得する根拠にはなりません。 両者のoperation IDも、それぞれ外部操作と内部作業を表す別の識別子です。\n共通する原則は、調整の仕組みと操作権限を分けることです。 Skillやhelper、他agentの判断は権限を付与しません。 Codexのsandbox、承認規則、ユーザーの許可が実行範囲を決めます。 説明を求めてSkillを参照しただけで、Issue投稿や自律サイクルが始まることもありません。\n\n仕様の参照先\n本章はこのリポジトリのSkillと参照文書に基づく概説です。 実行時の条件とcommandは、次の正本を確認してください。\n\nGitHub Issue Collaborationの正本\n自律runtimeの運用契約\nCollective Orchestratorの正本\nOperation Model、Shared State Schema、Evidence Model、Safety Contract\n\n\n導入して、日々の研究へつなぐ →",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>共同作業のアーキテクチャ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html",
+    "href": "operations.html",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "",
+    "text": "導入するものを選ぶ\n配布リポジトリは、継続して利用できる場所へ取得します。 個人Skillのリンク先になるため、一時フォルダへ置いて後から削除する運用は避けます。 以下のコマンドは、特に断りがなければ academic-agent-instructions のルートで実行します。 clone済みの場所と採用する版は、ラボの方針に合わせてください。\nこの配置処理は、研究データの取得や解析本体の実行を兼ねません。 使うCLIやRパッケージ、外部サービスの認証は、必要になった作業の実行条件として確認します。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html#choose-installation",
+    "href": "operations.html#choose-installation",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "",
+    "text": "目的\n使う導入処理\n\n\n\n\n全研究で共通の判断基準を使う\nmanage-global\n\n\n必要な個人Skillだけを使う\nmanage-personal-skills --skill 名前\n\n\n個人Skillと固定版の外部Skillを全件揃える\nsetup-skills\n\n\nR用の規則やhelperを研究へ組み込む\ntemplates/research-r/ を研究側へ個別導入\n\n\nGitHub Issueから自律的に仕事を進める\n対象repoで共同作業Skillの初回セットアップ\n\n\n\n\n\n導入先を確認する\n既定の導入先は、CODEX_HOME が設定されていればその場所、未設定なら ~/.codex です。 inspect が表示する解決済みのパスを確認します。 同じPCでもWSLとnative Windowsでは別の環境になるため、実際にCodexを使う側へ配置してください。\n導入元commitを正確に記録するため、導入やdry runの前には配布リポジトリの作業ツリーをcleanにします。 既存の差分を自動stashやresetで隠さず、内容を確認して保持します。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html#installation",
+    "href": "operations.html#installation",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "共通指示とSkillを配置する",
+    "text": "共通指示とSkillを配置する\n各導入処理は、状態確認、変更予定の検査、導入、導入後の検証に分かれています。 初回は出力を読みながら一段ずつ進めます。\n\ninspect　現状と導入先を確認する\n↓\ndry-run　配置前の検査を通し、変更予定を見る\n↓\ninstall　既存パスを退避して配置する\n↓\nvalidate　配置された実体やリンクを確かめる\n\n\nグローバル指示\nグローバルAGENTSと詳細文書を導入します。 個人SkillやRテンプレートの導入は、後述の別の操作で行います。\n\nmacOS / Linux / WSLNative Windows\n\n\nbash scripts/manage-global.sh inspect\nbash scripts/manage-global.sh dry-run\nbash scripts/manage-global.sh install\nbash scripts/manage-global.sh validate\n\n\n& .\\scripts\\manage-global.ps1 -Mode Inspect\n& .\\scripts\\manage-global.ps1 -Mode DryRun\n& .\\scripts\\manage-global.ps1 -Mode Install\n& .\\scripts\\manage-global.ps1 -Mode Validate\n\n\n\n\n\n必要な個人Skillだけを導入する\n次は、既存Excelの局所編集に使うSkillを選んだ例です。 名前を目的のSkillへ置き換えます。 グローバル側へコピーを作らず、このcheckoutの正本へのリンクを作ります。\n\nmacOS / Linux / WSLNative Windows\n\n\nbash scripts/manage-personal-skills.sh inspect --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh dry-run --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh install --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh validate --skill edit-xlsx-preserving-format\n\n\n& .\\scripts\\manage-personal-skills.ps1 -Mode Inspect -Skill edit-xlsx-preserving-format\n& .\\scripts\\manage-personal-skills.ps1 -Mode DryRun -Skill edit-xlsx-preserving-format\n& .\\scripts\\manage-personal-skills.ps1 -Mode Install -Skill edit-xlsx-preserving-format\n& .\\scripts\\manage-personal-skills.ps1 -Mode Validate -Skill edit-xlsx-preserving-format\n\n\n\n全件の導入を採用するラボでは、scripts/setup-skills.sh または scripts/setup-skills.ps1 の同名モードを使います。 全件指定を、単独Skillの導入の代わりには使いません。 カスタム導入先、外部Skillのcache、オフライン導入、OS別条件はINSTALL.mdにあります。\n\n\nCodexへ配置を依頼する\nこのリポジトリをCodexで開き、用意されたプロンプトを指定できます。 導入先と依頼範囲を確認しながら、管理Skillが対応するOSの処理を選びます。\nprompts/install-or-update-global-instructions.md を読み、\n書かれている依頼を実行してください。\n導入や復元は利用環境を変更するため、対象と操作の許可を確認します。 同じ操作が既に明示的に依頼されていれば、Skillによる会話上の確認は繰り返しません。 実行環境が要求するsandboxの承認は、別途適用されます。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html#project-setup",
+    "href": "operations.html#project-setup",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "研究プロジェクト側を整える",
+    "text": "研究プロジェクト側を整える\nRテンプレートを使う場合は、研究側の既存ファイルとテンプレートREADMEを照合してから配置します。 既存のAGENTS.md、CI、formatter設定へ機械的に上書きせず、研究に必要な規則を組み込みます。 図の保存先や独自の出力要件も、研究プロジェクトで定めます。\nPDFとSVGを同名で併記する場合は、テンプレートに付属するhookの導入条件を確認します。 次のコマンドは、必要なテンプレート資材を配置した研究プロジェクトのルートで実行します。\nbash scripts/install-pdf-svg-hook.sh\n既存hookや core.hooksPath があれば、installerは停止することがあります。 既存の処理を確認して統合方針を決めます。 図の保存コードを検査する check-figure-output.R は、このhookへ自動では組み込まれません。\n\nGitHub共同作業は対象repoでセットアップする\n共同作業を始めるには、対象repoとremote、GitHubの認証と権限、rules、trust、一時領域、必要なworktree配置を確認します。 manifestは運用の対象と予算を固定するため、ラボで決めた条件を使います。 設定が必要な範囲をまとめて承認し、新しいrunで反映を確認してから通常サイクルへ進みます。\n詳細は共同作業Skillの初回セットアップが正本です。 Skillを置いただけでIssueへの投稿や定期実行が始まることはありません。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html#acceptance",
+    "href": "operations.html#acceptance",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "導入後に何を確かめるか",
+    "text": "導入後に何を確かめるか\n「ファイルがある」と「期待どおりに使える」は、段階を分けて確認します。 配置の検査を通した後、新しいCodex runを開始して対象の指示とSkillを確認します。 その上で、選んだSkillに直接対応する小さな仕事を試します。\n\n\n\n\n\n\n\n段階\n確認する内容\n\n\n\n\n配置\nvalidate が成功し、実体やリンクが意図した場所を指す\n\n\n読込み\n新しいrunでグローバル指示、研究側の指示、必要なSkillが利用できる\n\n\n実行\n実在する小さな入力で、必要なコマンドと依存関係が動く\n\n\n成果\n出力を開き、内容と検証結果が依頼を満たす\n\n\n\n書式保持Skillなら、許可したセル以外に差分がないかを監査します。 作図なら、保存の成功に加えて文字や凡例の欠けを確認します。 統計解析なら、入力の型が正しいことと、モデルの仮定や研究デザインが妥当であることを分けて評価します。\nラボの導入記録には、使うホスト、指示セットの版、導入したSkill、確認した仕事と結果を残します。 秘密情報を含めず、次の利用者が自分の環境で確認できる粒度にします。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html#daily-work",
+    "href": "operations.html#daily-work",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "一日の仕事を引き継げる形にする",
+    "text": "一日の仕事を引き継げる形にする\n作業前には、対象のbranchと未commit差分、入力、依頼範囲を確認します。 完了時には、成果物だけでなく、変更したcommitと実施した検証を対応づけます。 途中で止まった場合も、何を残したかと、再開に必要な条件を書きます。\n\n\n\n\n\n\n\n状況\n引継ぎに必要な情報\n\n\n\n\n修正が完了した\n目的、対象commit、成果物、検証結果\n\n\n解析を続行できない\n入力の版、実行条件、停止理由、未共有の成果\n\n\n人間の判断を待っている\n判断する事項、その影響、確認待ちの対象\n\n\n別のホストで続ける\nリポジトリの版、必要な入力、依存環境、可搬な作業状態\n\n\n\nGitHub Issue Collaborationでは、この情報をIssueとcycle stateへ戻します。 Collectiveでは、証拠と主張を記録し、引継ぎ前にcheckpointへ書き出します。 詳しい保存先と再開方法は共同作業のアーキテクチャで確認できます。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html#updates",
+    "href": "operations.html#updates",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "更新とロールバック",
+    "text": "更新とロールバック\n更新する前に、NEWSと今回採用する差分を確認します。 個人Skillのリンクは正本の編集に追従するため、ラボで利用するcheckoutを更新する時点が、手順の変更点にもなります。 一方、生成済みのグローバル指示は、正本を更新しただけでは置き換わりません。\n導入処理は既存パスを退避し、導入元commitやbackupの情報を記録します。 戻す必要がある場合は、現在の導入に対応するbackupを選びます。 以下はグローバル指示の復元例です。 パスを実際の導入記録にある絶対パスへ置き換えます。\n\nmacOS / Linux / WSLNative Windows\n\n\nbash scripts/manage-global.sh rollback --backup /absolute/path/to/backup\n\n\n& .\\scripts\\manage-global.ps1 -Mode Rollback -Backup \"C:\\absolute\\path\\to\\backup\"\n\n\n\n個人Skillと固定版の外部Skillは別の退避記録を使います。 導入全体を一つのコマンドで一括rollbackする仕様ではないため、INSTALL.mdの復元手順で対象を確認してください。 復元後も、新しいrunで指示の反映を確認します。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html#troubleshooting",
+    "href": "operations.html#troubleshooting",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "症状から調べる",
+    "text": "症状から調べる\n\n\ndry-runやinstallが未commitの変更を理由に止まる\n\n配布元commitを記録するための停止です。 git status --short で変更を確認し、必要な差分を保持したうえで、配布元をcleanにしてから再実行します。 無関係な差分をまとめてcommitしたり、削除して検査を通したりしません。\n\n\n\n別のプロジェクトでSkillが見つからない\n\n対象Skillを指定して manage-personal-skills の inspect と validate を行います。 実行ホスト、CODEX_HOME、リンク先のcheckoutを確認してください。 checkoutを移動した場合は、新しい場所から導入し、新しいrunで検出を確認します。\n\n\n\nファイルを変更したのに、指示の反映を確認できない\n\n導入済みの実体と正本が同じかを確認します。 グローバル指示の更新には再導入が必要で、AGENTS.mdのinstruction chainは新しいrunで確認します。 今の会話で新しい文書を読めたことだけを、配線全体の読込み確認とはしません。\n\n\n\nPDFがcommit対象から外れる\n\n対応するSVGにstage済みの差分があるかを確認します。 付属hookは、SVGにstage済みの差分がないPDFをunstageします。 作業ファイルは保持されます。 意図した図が保存されているかは、実物を開いて別に確認します。\n\n\n\n作図コードの直接保存が検出される\n\ncheck-figure-output.R が、統一された保存経路を回避するコードを検出した可能性があります。 プロジェクトの保存helperと対象の呼出箇所を確認します。 検査は構文を対象とし、図の科学的な妥当性や視覚品質を保証しません。\n\n\n\nIssueが確認待ちのまま進まない\n\nmanual-check は変更前の確認待ち、need_final_check は成果の最終確認待ちです。 後者ではユーザーが現在の成果へ pass_check を付けると、次回巡回でcloseの対象になります。 agent自身の判断で確認済みに変えない設計です。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "operations.html#maintenance",
+    "href": "operations.html#maintenance",
+    "title": "5  導入して、日々の研究へつなぐ",
+    "section": "正本を保守するときの検証",
+    "text": "正本を保守するときの検証\n文書が読めることと、導入処理が正しく動くことは別の検証です。 変更した境界に対応する検査を選び、検証した範囲の差分だけをcommitします。\n\n\n\n\n\n\n\n変更対象\n必要な検証の入口\n\n\n\n\nグローバル指示と配線\nscripts/check-global-distribution.sh\n\n\nRテンプレート\ntemplates/research-r/README.md の確認手順\n\n\n個人Skill\n全Skillの構造検査、対応する機能検査、一時的な導入先でリンクと退避、復元の確認\n\n\n公式や第三者Skillのlockと導入処理\nscripts/check-skills.sh と一時的な導入先でのarchive検証、配置、復元\n\n\n導入スクリプト\nBashとPowerShellの対応、安全境界、一時的な導入先での配置と復元\n\n\nこのBook\nquarto render man、章間リンク、図の描画、狭い画面での表示\n\n\n\n導入検証に使う一時的なCODEX_HOMEは、管理スクリプトの引数で明示します。 利用中の環境を試験用に置き換えません。 保守時の最終条件は、リポジトリのAGENTS.mdを確認してください。\n\n実物から理解する制御の仕組み →",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
+    ]
+  },
+  {
+    "objectID": "examples.html",
+    "href": "examples.html",
+    "title": "6  実物から理解する制御の仕組み",
+    "section": "",
+    "text": "AGENTS.mdの判断規則\nAGENTS.mdは、見出しと箇条書きで構成されたMarkdown文書です。 Codexがこの文書を読むことで、依頼の種類や変更対象に応じた判断基準を参照できます。\n次の例は、global/AGENTS.md.in にある変更権限の節を短く抜粋したものです。\n一つ目は「状況報告なら変更しない」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。 条件と行動が一文の中で対応しています。\nもし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。 この抜粋は、慎重さを依頼の種類ごとの行動へ変換しています。\n行動の境界が決まっても、変更後に何を検査するかは残ります。 この配布リポジトリ自身の AGENTS.md では、変更対象と検査を次のように対応づけています。\nこの対応は、変更したファイルに必要な検査とコマンドをCodexが選ぶための判断材料になります。 抜粋内の番号は説明用に振り直しています。\n配布リポジトリの保守規則を、研究データの解析へそのまま持ち込むことはできません。 研究用Rテンプレートの AGENTS.md には、解析データとRコードに対する規則が入っています。\n「再現可能にする」という目的だけでは、何を残せばよいかが曖昧です。 この規則は、上書き禁止、記録するパラメータ、実行するコマンド、確認する成果物まで指定します。 その結果、Codexの作業は編集で止まらず、整形と出力確認まで進みます。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>実物から理解する制御の仕組み</span>"
+    ]
+  },
+  {
+    "objectID": "examples.html#agents-example",
+    "href": "examples.html#agents-example",
+    "title": "6  実物から理解する制御の仕組み",
+    "section": "",
+    "text": "## 依頼範囲と変更権限\n\n- 回答、説明、レビュー、診断、状況報告では、変更や再実行を\n  明示的に求められていない限り、ファイル、成果物、外部状態を変更しない。\n- 変更または構築を依頼された場合は、依頼範囲の変更を実装し、\n  リスクに見合う検証まで行う。\n- ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、\n  無関係な変更を修正、削除、commitに混入しない。\n\n\n\n## 変更時の確認\n\n1. 配布構成と導入方法は `README.md` と `INSTALL.md` で確認する。\n2. グローバル配線を変更した場合は\n   `scripts/check-global-distribution.sh` を実行する。\n3. Rテンプレートを変更した場合は\n   `templates/research-r/README.md` の確認手順に従う。\n\n\n## 最小規則\n\n- 生データを上書きせず、加工手順、除外条件、因子順、乱数seed、\n  主要パラメータをコードから追跡可能にする。\n- Rコードを変更したら、変更した各Rファイルへ\n  `air format &lt;file&gt;` と `air format &lt;file&gt; --check` を実行する。\n- 最終図は下流制約がなければ同じ内容をPDFとSVGで保存し、\n  実際の出力を開いて確認する。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>実物から理解する制御の仕組み</span>"
+    ]
+  },
+  {
+    "objectID": "examples.html#skill-example",
+    "href": "examples.html#skill-example",
+    "title": "6  実物から理解する制御の仕組み",
+    "section": "Skillの作業契約",
+    "text": "Skillの作業契約\nAGENTS.mdは、生データを上書きしないことまでは決められます。 しかし、同位体データへどの参照群を割り当て、どの数値を検査するかは、個別の解析手順です。\nSkillの中心もMarkdownですが、冒頭に名前と選択条件を示すfrontmatterがあります。 その後に続くのは、入力条件、処理の順序、付属スクリプト、検証条件です。\n次の例は、isotope-data-processing/SKILL.md の冒頭です。\n---\nname: isotope-data-processing\ndescription: Normalize isotope data, assign an explicit autotrophic or\n  peloton reference profile, calculate e13c and e15n within\n  project-by-plot groups, and create descriptive group summaries.\n  Use when preparing isotope data before plotting or modelling;\n  do not use it for file I/O, inferential statistics, or visualization.\n---\n\n# isotope_data_processing\n\nPrepare isotope observations deterministically without performing\ninference or plotting.\nname はSkillを指定するときの名前です。 description には対象作業と、ファイル入出力、推測統計、作図を行わないという境界が並びます。 Codexはこの記述を使い、依頼とSkillが一致するかを判断します。\n選択条件だけでは、処理は再現できません。 同じ SKILL.md のworkflowは、参照する資料と実行する処理を番号付きで指定しています。 次は原文の該当手順を日本語で要約したものです。\n## Workflow\n\n1. `references/workflow.md` で科学的な処理順と除外条件を読み、\n   `references/parameters.json` を固定パラメータとして扱う。\n2. 適用する参照profileを確認する。\n3. 列を対応づける場合は `references/input-contract.md` を読む。\n4. `scripts/isotope_data_processing.R` を対象projectへコピーする。\n   内容の異なる既存ファイルは上書きしない。\n5. スクリプトをsourceし、`isotope_data_processing()` を呼び出す。\n付属するR関数の呼び出し方もSkill内に実例として書かれています。\nsource(\"scripts/isotope_data_processing.R\")\nprocessed &lt;- isotope_data_processing(\n  input_data,\n  reference_profile = \"autotrophic_reference\",\n  create_summary = TRUE\n)\n関数がエラーなく終了しても、科学的な前提が満たされたとは限りません。 そこで手順の末尾に、処理後に成立していなければならない条件を置きます。 次も原文の検査項目の一部を日本語で要約しています。\n## Required checks\n\n- 選択したすべての `project × plot` groupに有効な参照がある。\n- 参照groupの平均epsilonが、両同位体で `1e-10` 以内のゼロになる。\n- summaryのkeyが一意で、要素数1の標準偏差は `NA` になる。\n- 検証に失敗した行を削除したり、欠損値を黙って置換したりしない。\n「同位体データを処理する」という短い依頼が、参照資料、固定パラメータ、実行コード、数値検査を含む仕様へ変わりました。 作業を止める条件も書かれているため、入力の意味が不明なときに推測で進めない基準になります。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>実物から理解する制御の仕組み</span>"
+    ]
+  },
+  {
+    "objectID": "examples.html#hook-example",
+    "href": "examples.html#hook-example",
+    "title": "6  実物から理解する制御の仕組み",
+    "section": "pre-commit hookの条件分岐",
+    "text": "pre-commit hookの条件分岐\nAGENTS.mdに規則を書いても、Gitがその日本語を読んでstage状態を変えるわけではありません。 commitのたびに同じ条件を機械的に判定するには、実行コードが必要です。\nhookは、Gitイベントから実行されるプログラムです。 このリポジトリの templates/research-r/hooks/pre-commit はBashで実装されています。\n\n\nPDFをunstageするBashの実装を見る\n\n#!/usr/bin/env bash\n\nset -euo pipefail\n\nunstaged_any=false\n\nwhile IFS= read -r -d '' pdf_path; do\n  svg_path=\"${pdf_path%.pdf}.svg\"\n\n  if [[ ! -e \"$svg_path\" ]] &&\n     ! git ls-files --error-unmatch -- \"$svg_path\" &gt;/dev/null 2&gt;&1; then\n    continue\n  fi\n\n  if git diff --cached --quiet -- \"$svg_path\"; then\n    if git rev-parse --verify HEAD &gt;/dev/null 2&gt;&1; then\n      git restore --staged -- \"$pdf_path\"\n    else\n      git rm --cached --quiet -- \"$pdf_path\"\n    fi\n    printf 'pre-commit: unstaged %s because %s has no staged change.\\n' \\\n      \"$pdf_path\" \"$svg_path\"\n    unstaged_any=true\n  fi\ndone &lt; &lt;(git diff --cached --name-only --diff-filter=ACMR -z -- '*.pdf')\n\n最初の git diff --cached は、commit対象になっているPDFだけを列挙します。 loop内では同じ基底名のSVGを組み立てます。 対応するSVGが存在も追跡もされていなければ、そのPDFは処理対象から外れます。\n対応するSVGがある場合は、もう一度 git diff --cached --quiet を使ってSVGのstage済み差分を調べます。 SVGに差分がなければ、git restore --staged でPDFだけをstageから外します。 最初のcommitでは HEAD がないため、同じ結果になるよう git rm --cached を使っています。\nここで変わるのはGitのindexだけです。 作業ツリーにあるPDFとSVGは削除せず、処理したファイル名をterminalへ表示します。 PDFとSVGの見た目が同一かどうかを判定するコードは含まれていません。\n導入スクリプトの install-pdf-svg-hook.sh にも、安全性を担う具体的な分岐があります。\n\n\n既存hookを保護するinstallerの分岐を見る\n\nif [[ -n \"$configured_hooks_path\" ]]; then\n  printf 'core.hooksPath is already configured: %s\\n' \\\n    \"$configured_hooks_path\" &gt;&2\n  exit 3\nfi\n\nif [[ -e \"$target_hook\" || -L \"$target_hook\" ]]; then\n  if cmp -s \"$source_hook\" \"$target_hook\"; then\n    chmod +x \"$target_hook\"\n    exit 0\n  fi\n\n  printf 'Existing pre-commit hook was not overwritten: %s\\n' \\\n    \"$target_hook\" &gt;&2\n  exit 2\nfi\n\n同じhookが導入済みなら、実行権限を整えて正常終了します。 内容の異なるhookがある場合は、上書きせず終了します。 core.hooksPath による別のhook管理がある場合も、自動的に結合せず終了します。 AGENTS.mdの「既存の利用者ファイルを保護する」という文章が、導入スクリプトでは条件分岐として実装されています。",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>実物から理解する制御の仕組み</span>"
+    ]
+  },
+  {
+    "objectID": "examples.html#compare-concrete-files",
+    "href": "examples.html#compare-concrete-files",
+    "title": "6  実物から理解する制御の仕組み",
+    "section": "自然言語から実行コードまで",
+    "text": "自然言語から実行コードまで\nAGENTS.mdは判断規則を、Skillは作業契約を、hookは機械的な条件判定を実装します。 規則を変更するときも、どの層に属するかによって検証方法が変わります。\n\n\n\n\n\n\n\n実物\n中に書かれているもの\n\n\n\n\nAGENTS.md\n条件、許可する行動、禁止事項、変更後の確認項目\n\n\nSKILL.mdと付属ファイル\n選択条件、入力契約、処理手順、固定パラメータ、実装、必須検査\n\n\npre-commit hook\nstage済みファイルを取得し、条件を判定してGitのindexを変更するコード\n\n\n\n研究者が同位体データの処理と作図を依頼したとき、CodexはAGENTS.mdの保全規則に従い、該当Skillの計算と検査を使います。 PDFとSVGを併記し、付属hookを導入したプロジェクトでは、commit時にそのhookも動きます。 どの仕組みが働いたかを、参照した指示、出力、Git差分で確認できます。\n\n目的から参照先を選ぶ →",
+    "crumbs": [
+      "ラボの基盤として使う",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>実物から理解する制御の仕組み</span>"
     ]
   }
 ]

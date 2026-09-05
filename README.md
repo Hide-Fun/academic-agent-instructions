@@ -4,7 +4,7 @@
 
 すべてのプロジェクトに共通する学術的な判断基準を、軽量なグローバル指示として提供します。R、tidyverse、Quarto、Air、ggplot2 に固有の規則は研究用 R プロジェクトテンプレートへ分離しているため、必要な環境でだけ有効化できます。
 
-グローバルAGENTS、Rテンプレート、hookの詳細はQuarto Bookの [`_book/index.html`](_book/index.html)、現在のSkill配布構成は [`SKILLS.md`](SKILLS.md) で確認できます。Bookの正本と表示資材は [`man/`](man/) にあります。
+Quarto Bookの [`_book/index.html`](_book/index.html) は、初心者向けの「はじめて使う」2章と、共同研究者向けの「ラボの基盤として使う」4章で構成しています。基礎と最初の依頼から、基盤の設計、共同作業、導入と日常運用、実装例へ進めます。現在のSkill配布構成は [`SKILLS.md`](SKILLS.md)、Bookの正本と表示資材は [`man/`](man/) にあります。
 
 リリースごとの主な変更と、次回リリースに向けた更新は [`NEWS.md`](NEWS.md) に記録します。
 

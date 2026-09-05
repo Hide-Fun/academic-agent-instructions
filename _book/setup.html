@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; CodexをPCとリモート環境で使う – 研究用Codex指示セット</title>
+<title>2&nbsp; 最初のプロジェクトを動かす – Codexと研究する</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +19,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -44,9 +79,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-3f54ae512b37b4223d886ccac25a00b8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f99bd5a22aa290af5642bc25c5e2b1d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5480f0d1f3d88d39d6b36a9263828dbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-2ca1acf93a6c2c1f983d4ad5d6732fa0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -61,20 +96,22 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="manual.css">
@@ -248,13 +285,13 @@ ul.task-list li input[type="checkbox"] {
   <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./setup.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basics.html">はじめて使う</a></li><li class="breadcrumb-item"><a href="./setup.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -266,15 +303,15 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">研究用Codex指示セット</a> 
+      <a href="./">Codexと研究する</a> 
         <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="ダークモードの切り替え"><i class="bi"></i></a>
 </div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="サーチ"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -282,39 +319,67 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">このBookについて</span></a>
+ <span class="menu-text">研究を進める。手順を残す。</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">はじめて使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./setup.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">ラボの基盤として使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./repository.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">実物から読むAGENTS.md、Skill、hook</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./collaboration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">導入して、日々の研究へつなぐ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">実物から理解する制御の仕組み</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -325,9 +390,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#desktop-setup" id="toc-desktop-setup" class="nav-link active" data-scroll-target="#desktop-setup"><span class="header-section-number">2.1</span> PCへ導入する</a></li>
-  <li><a href="#remote-ssh-setup" id="toc-remote-ssh-setup" class="nav-link" data-scroll-target="#remote-ssh-setup"><span class="header-section-number">2.2</span> SSH接続先をCodexで使う</a></li>
-  <li><a href="#current-remote-example" id="toc-current-remote-example" class="nav-link" data-scroll-target="#current-remote-example"><span class="header-section-number">2.3</span> 現在のアプリを例にした構成</a></li>
+  <li><a href="#desktop-setup" id="toc-desktop-setup" class="nav-link active" data-scroll-target="#desktop-setup">アプリを入れて研究フォルダを開く</a></li>
+  <li><a href="#first-task" id="toc-first-task" class="nav-link" data-scroll-target="#first-task">最初の依頼は読取りから</a></li>
+  <li><a href="#remote-ssh-setup" id="toc-remote-ssh-setup" class="nav-link" data-scroll-target="#remote-ssh-setup">必要な場合はサーバーへ接続する</a></li>
+  <li><a href="#ready-to-use" id="toc-ready-to-use" class="nav-link" data-scroll-target="#ready-to-use">基本動作が確認できたら</a></li>
   </ul>
 </nav>
     </div>
@@ -335,9 +401,9 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./basics.html">はじめて使う</a></li><li class="breadcrumb-item"><a href="./setup.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="setup" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">CodexをPCとリモート環境で使う</span></span></h1>
+<h1 class="title"><span id="setup" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></span></h1>
 </div>
 
 
@@ -354,126 +420,107 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="section-intro">
-<p>アプリをインストールできても、どのフォルダを開き、どのコンピューターでコマンドを実行するかはまだ決まっていません。 Codexの画面が同じでも、<strong>ローカルPCとSSH接続先</strong>では、使うファイル、依存関係、権限が異なります。</p>
-<p>研究リポジトリと実行場所を対応づけると、Codexが読むファイルとコマンドを動かす環境が明確になります。 OS別の操作やSSH鍵の設定は変わりうるため、詳細はOpenAIの公式資料で確認します。</p>
+<div class="chapter-lead">
+<p>最初の目標は、一つの研究フォルダを開き、その内容をCodexに説明してもらうことです。 その後で小さな修正を一つ試せば、依頼、差分、成果物の関係を実際に確かめられます。</p>
+<p>ラボ共通の指示セットや自律的な共同作業の導入は、この基本動作が確認できてから進められます。</p>
 </div>
-<section id="desktop-setup" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="desktop-setup"><span class="header-section-number">2.1</span> PCへ導入する</h2>
-<p>現在のChatGPTデスクトップアプリには、Chat、Work、Codexが統合されています。 研究用のコード、ファイル、ターミナル、Gitリポジトリを扱うときは、ChatGPTアカウントでサインインし、左上の切り替えからCodexを選びます。</p>
-<div class="manual-grid">
-<div class="manual-card">
-<p><span class="manual-tag">推奨</span></p>
-<section id="デスクトップアプリ" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="デスクトップアプリ">デスクトップアプリ</h3>
-<p>研究プロジェクト、タスク、Git差分、ターミナル、承認を一つの画面で管理できます。 まずは<a href="https://developers.openai.com/codex/app/">ChatGPT desktop app</a>から現在のOS向けアプリを導入します。</p>
+<section id="desktop-setup" class="level2">
+<h2 class="anchored" data-anchor-id="desktop-setup">アプリを入れて研究フォルダを開く</h2>
+<p>デスクトップアプリを使う場合は、<a href="https://developers.openai.com/codex/app/">OpenAIの配布ページ</a>から利用するOS向けの手順を確認し、インストールしてChatGPTアカウントへサインインします。 Codexを選び、対象の研究フォルダをプロジェクトとして開きます。 アプリの名称や画面配置、利用できる機能は更新されるため、導入時の公式案内を優先してください。</p>
+<p>ターミナル中心で作業する場合は、<a href="https://developers.openai.com/codex/cli/">Codex CLIの公式手順</a>で導入し、研究フォルダへ移動して <code>codex</code> を起動します。 初回は利用可能な方式でサインインします。 このBookではデスクトップアプリを入口にしますが、指示セットの正本やGitでの記録はCLIでも共通です。</p>
+<section id="開く場所を確かめる" class="level3">
+<h3 class="anchored" data-anchor-id="開く場所を確かめる">開く場所を確かめる</h3>
+<p>共同研究者から渡されたリポジトリがあるなら、その作業用checkoutを開きます。 既にRStudio Projectを使っている場合は、同じルートを選ぶとファイルを対応づけやすくなります。 既存の作業を保護するため、最初に次を読取りで確認します。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span> <span class="at">--branch</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>pwd</code> は現在の場所、<code>git status</code> はbranchと差分、<code>git remote -v</code> は共有先を表示します。 Git管理外ならGitのコマンドはエラーになるため、既存リポジトリの場所をラボ内で確認するか、新しくGit管理する方針を決めます。 未commitの変更がある場合は、その差分が誰の仕事かを確かめてから編集を依頼します。</p>
 </section>
-</div>
-<div class="manual-card">
-<p><span class="manual-tag">必要に応じて</span></p>
-<section id="codex-cli" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="codex-cli">Codex CLI</h3>
-<p>ターミナル中心で作業する場合や、SSH接続先でCodexのサーバープロセスを動かす場合に使います。 導入方法と対応環境は<a href="https://developers.openai.com/codex/cli/">Codex CLI</a>で確認します。</p>
 </section>
-</div>
-</div>
-<p>最初に開くフォルダが広すぎると、別の研究や個人ファイルまで作業範囲に入りえます。 ホームディレクトリ全体ではなく、<strong>一つの研究を構成するGitリポジトリのルート</strong>をプロジェクトとして開きます。 RStudio ProjectやVS Code workspaceと同じディレクトリを選べば、人間とCodexが同じスクリプト、文書、設定、Git履歴を共有できます。</p>
-<div class="manual-flow" aria-label="PCへCodexを導入する流れ">
-<div>
-アプリを導入
-</div>
-<div>
-アカウントへサインイン
-</div>
-<div>
-Codexを選択
-</div>
-<div>
-リポジトリを開く
-</div>
-</div>
-</section>
-<section id="remote-ssh-setup" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="remote-ssh-setup"><span class="header-section-number">2.2</span> SSH接続先をCodexで使う</h2>
-<p>ターミナルからSSH接続できても、そのホスト上でCodexが動く準備まで整っているとは限りません。 ChatGPTデスクトップアプリはPCのSSH設定からホストを見つけ、そのホスト上のCodexを起動します。 ファイルの読み書きとコマンド実行はリモート側で行われるため、データ、依存関係、認証情報、計算資源をリモート環境に置いたまま作業できます。</p>
-<p>この仕組みには、<strong>三つの前提</strong>があります。</p>
+<section id="first-task" class="level2">
+<h2 class="anchored" data-anchor-id="first-task">最初の依頼は読取りから</h2>
+<p>次の依頼は、手元の研究フォルダを理解するための例です。 外部サービスへの投稿や解析の実行は含めません。</p>
+<pre class="text"><code>この研究フォルダの構成を説明してください。
+入力データ、解析スクリプト、成果物、実行手順の所在を調べ、
+根拠となるファイルを示してください。
+ファイルの変更、解析の再実行、外部への投稿は行わないでください。
+分からない点は推測で埋めず、未確認事項として挙げてください。</code></pre>
+<p>返答にあるファイルを一つ開き、説明と実物が対応しているかを確認します。 「このスクリプトが図を作る」と書かれていれば、入力と出力の指定まで辿れるかを見ると、次に依頼できる範囲が分かります。</p>
+<section id="小さな修正を一つ試す" class="level3">
+<h3 class="anchored" data-anchor-id="小さな修正を一つ試す">小さな修正を一つ試す</h3>
+<p>編集の練習には、実在するREADMEの誤記など、確認しやすい変更を選びます。 下の角括弧は、実際の対象と文言へ置き換えます。</p>
+<pre class="text"><code>README.md の［現在の文言］を［修正後の文言］へ変更してください。
+変更はこの箇所に限り、既存の別の差分を保持してください。
+変更後に差分を確認し、実行した検証を報告してください。
+今回はpushや外部への投稿は行わないでください。</code></pre>
+<p>この指示セットを導入している環境では、変更後に関連する検証を行い、安全に分離できる差分はローカルcommitします。 commitした場合は、そのcommitの差分を開いて確認します。 未commitなら、作業ツリーとstage済みの差分を確認します。</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>前提</th>
-<th>概要</th>
+<th>確認する点</th>
+<th>完了と判断するための材料</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>SSH接続</td>
-<td>アプリを動かすPCから、名前を付けたSSHホストへ通常どおり接続できる</td>
+<td>依頼した変更になったか</td>
+<td>対象ファイルの変更前後</td>
 </tr>
 <tr class="even">
-<td>リモート側のCodex</td>
-<td>接続先にCodex CLIが導入、認証され、ログインシェルから実行できる</td>
+<td>無関係な変更が混ざっていないか</td>
+<td>変更されたファイルと差分の一覧</td>
 </tr>
 <tr class="odd">
-<td>プロジェクト</td>
-<td>接続先に作業対象のリポジトリまたはフォルダがあり、SSHユーザーに必要な権限がある</td>
+<td>何を検証したか</td>
+<td>実行した検査と、その結果</td>
+</tr>
+<tr class="even">
+<td>共有まで済んでいるか</td>
+<td>ローカルcommit、push、PRの状態を区別した報告</td>
 </tr>
 </tbody>
 </table>
-<p>三つの前提が揃ったら、アプリの <strong>Settings &gt; Connections &gt; SSH</strong> でホストを有効にし、リモート側のプロジェクトフォルダを選びます。 <code>~/.ssh/config</code> の書き方、接続確認、リモート側へのCodex導入を含む詳細な手順は、OpenAI公式の<a href="https://developers.openai.com/codex/app/remote/">Remote connections</a>を参照してください。</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="SSH接続は権限の境界そのものではありません">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-SSH接続は権限の境界そのものではありません
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Codexが使える範囲は、SSHユーザーの権限と、アプリで開いたリモートフォルダによって決まります。 研究用には管理者アカウントを避け、対象リポジトリを直接開き、通常のSSHと同じく鍵、最小権限、ネットワーク境界を管理します。</p>
-</div>
-</div>
 </section>
-<section id="current-remote-example" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="current-remote-example"><span class="header-section-number">2.3</span> 現在のアプリを例にした構成</h2>
-<p>現在使用中のアプリでは、ローカルPCに加えて <code>slab</code> がSSHホストとして登録されています。 両方のプロジェクトが同じ画面に並ぶため、プロジェクト名だけを見て実行場所を判断するわけにはいきません。 接続先のIPアドレスや秘密鍵をCodexのプロジェクトへ保存するのではなく、アプリはPC側のSSH設定にある <code>slab</code> という名前を利用します。</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>実行場所</th>
-<th>アプリ上のプロジェクト例</th>
-<th>用途と管理</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>ローカル</td>
-<td><code>academic-agent-instructions</code></td>
-<td>Git管理。文書と指示セットを編集する</td>
-</tr>
-<tr class="even">
-<td>SSH: <code>slab</code></td>
-<td><code>coralloid_rhizome_in_opatens</code></td>
-<td>Git管理。リモート側のデータと解析環境を使う</td>
-</tr>
-<tr class="odd">
-<td>SSH: <code>slab</code></td>
-<td><code>tmp_codex_workspace</code></td>
-<td>Git管理外。一時作業だけに使う</td>
-</tr>
-</tbody>
-</table>
-<p>この構成では、アプリの操作感を変えずに実行場所をローカルと <code>slab</code> へ分けられます。 しかし、<strong>履歴管理の単位は実行場所ではなくリポジトリ</strong>です。 研究成果を扱うリモートプロジェクトもGitリポジトリとして保存し、タスクの依頼履歴とGit差分の両方を確認できる状態にします。</p>
-<p>接続後は、<strong>選択中のホスト</strong>、<strong>開いているプロジェクトフォルダ</strong>、<strong>Gitの状態</strong>を確認します。 三点が同じ研究単位を指していることを確かめてから、編集や長時間の解析を依頼します。</p>
+</section>
+<section id="remote-ssh-setup" class="level2">
+<h2 class="anchored" data-anchor-id="remote-ssh-setup">必要な場合はサーバーへ接続する</h2>
+<p>大きなデータや解析環境がサーバーにあるなら、その場所でCodexを動かします。 SSHは、PCから別のコンピューターへ接続する仕組みです。 アプリでリモートのプロジェクトを開いた場合、ファイル操作とコマンド実行は接続先で行われます。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-remote-workspace" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-remote-workspace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-remote-workspace">flowchart TB
+  accTitle: PCから研究室のサーバーを使う
+  accDescr: PC上のアプリがSSH設定のlab-serverへ接続し、サーバー上のCodexが研究フォルダと解析環境を使う。
+  App["手元のPC&lt;br/&gt;デスクトップアプリ"] --&gt;|"SSH接続"| Host["lab-server&lt;br/&gt;接続先のCodex"]
+  Host --&gt; Files["サーバー上の研究フォルダ"]
+  Host --&gt; Tools["サーバー上の解析環境"]
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-remote-workspace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;2.1: 操作するPCと、実際に処理するホストを分けた構成。ホスト名は説明用の例。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>接続には、PCから通常のSSHが使えること、接続先でCodexを起動して認証できること、対象フォルダを利用できることが必要です。 アプリはPCのSSH設定からホストを見つけ、接続先のログインシェルでCodexを起動します。 設定画面の <strong>Settings &gt; Connections</strong> でSSHホストを追加または有効にし、リモートのプロジェクトを選びます。 <a href="https://developers.openai.com/codex/app/remote/#connect-to-an-ssh-host">公式のSSH接続手順</a></p>
+<p>接続名、アカウント、鍵の設定はラボの管理者から案内されたものを使います。 ここでの <code>lab-server</code> は例示用の名前です。 接続できたら、ホスト、フォルダ、Gitの状態を確認し、PCで試した読取りの依頼をもう一度行います。</p>
+<section id="current-remote-example" class="level3">
+<h3 class="anchored" data-anchor-id="current-remote-example">同じ画面でも環境は別</h3>
+<p>PC側にSkillがあっても、接続先に同じものがあるとは限りません。 Rやパッケージ、コマンド、認証、グローバル指示は、実際に処理するホストで確認します。 SSH接続自体もCodexへ追加の権限を与えるものではなく、接続先のOS権限と実行制約が適用されます。</p>
+</section>
+</section>
+<section id="ready-to-use" class="level2">
+<h2 class="anchored" data-anchor-id="ready-to-use">基本動作が確認できたら</h2>
+<p>研究フォルダを説明でき、小さな変更の差分を確認できれば、Codexを使うための基本動作は揃っています。 ラボで同じ判断基準や作業手順を使うには、共通指示と必要なSkillを、各ホストの利用環境へ導入します。</p>
+<p>すぐに配置手順へ進む場合は<a href="./operations.html#choose-installation">導入して、日々の研究へつなぐ</a>を参照してください。 何を共有する仕組みなのかから理解する場合は、次の設計章へ進めます。</p>
+<div class="chapter-next">
+<p><a href="./repository.html">ラボで共有する基盤の設計 →</a></p>
+</div>
 
 
 </section>
@@ -517,12 +564,12 @@ SSH接続は権限の境界そのものではありません
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "コピーしました");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "コピーしました");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -893,20 +940,20 @@ SSH接続は権限の境界そのものではありません
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./basics.html" class="pagination-link" aria-label="Codexを使うための基礎知識">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexを使うための基礎知識</span></span>
+      <a href="./basics.html" class="pagination-link" aria-label="Codexと研究を始める">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./repository.html" class="pagination-link" aria-label="本リポジトリの目的、仕様、導入">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">本リポジトリの目的、仕様、導入</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./repository.html" class="pagination-link" aria-label="ラボで共有する基盤の設計">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<script src="manual.js"></script>
 
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
