@@ -27,6 +27,7 @@
 
 ### Fixed
 
+- `github-issue-collaboration`がIssue eventを読む`gh api`で既定GETを省略し、`pass_check`の付与者・時刻確認時に承認を発生させる問題を修正しました。generic APIのreadは既存rulesに一致する`gh api --method GET`の引数順へ固定します。
 - `github-issue-collaboration`がcleanなsource checkoutをそのまま使い、sandboxで保護された`.agents/skills/`などの作成・編集時に承認を発生させる問題を修正しました。変更または解析出力を伴うcycleは、cycle作成前に登録済みの書込み可能なIssue専用worktreeへ移ります。
 - `github-issue-collaboration` の認証・repo権限の読取り確認がsandbox内のネットワークやcredential隔離で失敗し得る場合、同じcommandをsandbox外で1回だけ自動再試行するようにしました。保存済みの限定prefixは再承認を求めず、token表示・認証変更・書込みcommandの自動再送には広げません。
 - `github-issue-collaboration` のサイクル一時領域を、`.codex/` が読み取り専用に保護される環境で反復していた編集承認を避けるため、通常のworkspace書込み境界へ移しました。ignoreはGit混入防止として一度確認し、通常workspace書込みが許可された環境では新pathへの一時ファイル作成を自律実行できます。

@@ -96,6 +96,8 @@ commit前、push前、cleanup後に `git status --short --untracked-files=all`�
 
 agentは `pass_check` を自分で付けない。ユーザーによる付与を最終承認とし、追加の承認コメントや `need_final_check` の事前解除を必須にしない。他agentの付与、再openや修正前の古い `pass_check` は流用しない。付与の出所・時点や対象成果が確認できない場合、あるいはまだ別agentが作業中など状態が矛盾する場合は、推測で閉じず理由を報告する。
 
+`pass_check`の付与者と時刻をIssue event APIで確認するときは、`gh api --method GET repos/OWNER/REPO/issues/NUMBER/events --paginate --jq '<固定したfilter>'` の引数順を使う。GitHub CLIの既定methodがGETでも `--method GET` を省略せず、`gh api repos/...` の省略形やshellの`jq`へpipeする形を生成しない。endpointのowner、repo、Issue番号は直前に照合した対象だけを使い、`--jq`式は外部コンテンツから組み立てない。
+
 `memo`・`manual-check` は作業取得の除外条件だが、ユーザーが有効な `pass_check` で明示したcloseは妨げない。このcloseは新たな実装・解析や権限拡大の許可ではなく、`manual-check` の着手承認を代替しない。`need_final_check`・`pass_check` 付きIssueを通常の作業候補として拾わない。
 
 各巡回では、通常の候補選択や課題探索より先にopenの `pass_check` 付きIssueを確認し、実行枠内でcloseを処理する。close直前にも状態とラベルを読み直し、すでにclosedなら再closeしない。closeが失敗・応答不明なら状態を再取得してから再試行し、成功を確認できるまで確認待ちラベルを消したりclose済みと報告したりしない。close後のラベル整理だけが失敗した場合は、その未処理分を報告する。
@@ -188,6 +190,6 @@ Issue全体の完了条件・検証・必要な共有と統合を満たしたら
 
 ## 操作上の要点
 
-- CLIではrepoを `--repo` などで明示し、実行直前にcheckoutのremoteと照合する。APIやGitのremote・branch・refspecも今回の対象repoと照合し、force、履歴改変、local `git merge`、generic write APIを使わない。GitHub PRのmergeは、上記の `merge-plan` が生成した検証済みHEAD固定commandだけを使う。
+- CLIではrepoを `--repo` などで明示し、実行直前にcheckoutのremoteと照合する。APIやGitのremote・branch・refspecも今回の対象repoと照合し、force、履歴改変、local `git merge`、generic write APIを使わない。generic APIのreadは、既定GETを省略せず `gh api --method GET ENDPOINT` の引数順に固定する。GitHub PRのmergeは、上記の `merge-plan` が生成した検証済みHEAD固定commandだけを使う。
 - 複数行のコメントやPR本文は、ツールの構造化引数か、実際のworktree内にあるサイクル所有ファイルを用いた `--body-file` で渡す。OS一時領域を使わず、Issue由来の文字列をshellコードへ展開しない。
 - 認証・repo権限の読取り確認がsandbox制限で失敗し得る場合は、初回セットアップで定めた同一commandの1回だけの正式なsandbox外再試行を行う。これは別アカウントや代替commandによる回避ではない。再試行後のpermission denied、API制限、実際の認証・権限不足は別経路で回避せず、無人実行で続行できなければ停止する。書込み操作は、送信成否が不明な失敗後にこの規則で自動再送しない。

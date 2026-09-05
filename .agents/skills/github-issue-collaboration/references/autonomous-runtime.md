@@ -65,6 +65,8 @@ python3 <skill-root>/scripts/autonomy_runtime.py transition \
 
 read以外のIssue作成、comment、labelなどのstate-set、push、PR mergeは、実行前に `prepare-operation` でoperation IDを確保する。comment・Issue・PR本文には返されたHTML markerをそのまま末尾へ含める。markerは画面表示されないが、再取得時に同じeffectを識別できる。
 
+Issue eventなどをgeneric APIで読む場合は、rulesが許可する `gh api --method GET ENDPOINT` の引数順を使い、`--paginate`と`--jq`はendpointより後ろへ置く。GitHub CLIの既定GETを理由に `--method GET` を省略しない。`--jq`で必要なJSONだけを抽出し、shellの`jq`へpipeしない。
+
 ```sh
 python3 <skill-root>/scripts/autonomy_runtime.py prepare-operation \
   --repo-root <checkout> --cycle-dir <cycle-dir> \
