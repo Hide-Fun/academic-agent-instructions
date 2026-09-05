@@ -10,7 +10,7 @@
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
-Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。
+Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。plot・保存系Skillを一括Plugin化する案は[設計評価](docs/design/plot-save-plugin.md)に整理し、正本、namespace、移行・rollbackの条件が未確定な現段階では保留しています。
 
 個人作成82件の内訳は、従来の27件（同位体統計Skillを更新）、現行の原子的解析仕様46件、[`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) 1件、[`ggbipartite-visualization`](.agents/skills/ggbipartite-visualization/SKILL.md) 1件、[`isotope-figure-workflow`](.agents/skills/isotope-figure-workflow/SKILL.md) 1件、[`save-publication-figure`](.agents/skills/save-publication-figure/SKILL.md) 1件、[`reproducible-bar-plot`](.agents/skills/reproducible-bar-plot/SKILL.md) 1件、[`reproducible-jitter-plot`](.agents/skills/reproducible-jitter-plot/SKILL.md) 1件、[`reproducible-upset-plot`](.agents/skills/reproducible-upset-plot/SKILL.md) 1件、[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) 1件、[`collective-manuscript-writing`](.agents/skills/collective-manuscript-writing/SKILL.md) 1件です。初回66件のうち同位体統計3件を `isotope-statistical-processing` へ、GLM・GLMM関連15件を `glm-glmm-modeling` へ統合し、季節別同位体作図2件は配布対象から削除しました。現行一覧は [`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md)、統合内容は [同位体統計の移行記録](.agents/skills/isotope-statistical-processing/references/migration.md) と [GLM・GLMMの移行記録](.agents/skills/glm-glmm-modeling/references/migration.md) を参照してください。元の研究データは同梱していません。
 
