@@ -40,11 +40,11 @@ starting point, not a journal-wide rule. Retina output can double pixel
 dimensions; inspect the generated image rather than inferring quality from a
 YAML number alone. The source site uses `fig-format: retina`, `fig-dpi: 350`.
 
-Pass the composed `figure` to `ggsave()`. Do not export `network_plot` alone.
-Use the project's output directory and avoid overwriting unrelated files.
-Check that the requested font and device are available. For a PDF, use
-`device = grDevices::cairo_pdf` when Cairo is available; otherwise explain the
-chosen alternative. DPI does not increase vector line resolution.
+Use `$save-publication-figure` to save the composed `figure`; do not export
+`network_plot` alone. Pass the explicit output stem, dimensions, formats, and
+the target project's requirements to that Skill. The project's helper and
+output contract take precedence over a direct `ggsave()` or device call.
+DPI does not increase vector line resolution.
 
 For layout changes, verify these observable properties:
 
