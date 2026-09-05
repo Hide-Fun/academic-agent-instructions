@@ -42,16 +42,18 @@ By default the script writes both `path/to/tree.pdf` and `path/to/tree.svg`. Add
 5. Format labels with `ggbipartite::style_tree_label()` for mixed tree labels or `ggbipartite::style_sciname()` for pure scientific names.
 6. Format node support with fixed thresholds, usually `format_node_support(sh_alrt_cutoff = 80, boot_cutoff = 95)`, so figures remain comparable.
 7. Draw labels with `geom_tipmarquee()` and `geom_nodemarquee()` so Markdown italics render correctly. Tip labels are not aligned by default; set `--align TRUE` only when the user explicitly wants aligned labels and dotted guide lines.
-8. Prevent clipping with the smallest sufficient x-axis expansion, plus `coord_cartesian(clip = "off")`. Start from modest values such as `scale_x_continuous(expand = expansion(mult = c(0, 0.30)))` for normal trees or `scale_x_reverse(expand = expansion(mult = c(0.30, 0)))` for reversed panels, then tune only as far as needed for the longest labels.
+8. Prevent clipping with the smallest sufficient x-axis expansion, plus `coord_cartesian(clip = "off")`. Start from modest values such as `scale_x_continuous(expand = expansion(mult = c(0.15, 0.30)))` for normal trees or `scale_x_reverse(expand = expansion(mult = c(0.30, 0.15)))` for reversed panels, then tune only as far as needed for the longest labels and root-side support.
 9. Add a lower scale bar with `ggtree::geom_treescale()`. Set its width to a rounded value close to one tenth of the tree body's horizontal branch-length span; the script's `--treescale-width auto` does this with one significant digit.
-10. Open the rendered image every time and visually inspect it. Do not treat a successful `Rscript` or `ggsave()` run as sufficient validation.
+10. Load `save-publication-figure` before export and follow the target project's output contract. Open every rendered format and visually inspect it; do not treat a successful `Rscript` or save call as sufficient validation.
 11. If any tip label is clipped, truncated, or too close to the figure edge, increase the label-side expansion (`--right-expand` for normal trees, `--left-expand` for reversed trees), rerender, and inspect again. If labels fit with broad empty x-axis space, decrease the expansion and rerender; the accepted value must be necessary and sufficient, not merely conservative.
 12. Check the lower scale bar position against the tree body. If it overlaps branches, labels, or the plot edge, adjust `--treescale-y`, `--treescale-x`, output height, or label expansion, then rerender and inspect again.
 13. Verify the final image: all tip labels are fully visible, the scale bar is readable and unobtrusive, node supports are interpretable, italics rendered, optional alignment lines are not visually dominant, and root orientation is documented.
 
 ## Script
 
-Use the project-local saved script for repeatable rendering. The bundled script lives at `scripts/render_sciname_phylogeny.R` inside this skill directory, but each run must save the exact script used into the current project before execution. The script reads a tree file, optionally roots it by outgroup, styles tip and node labels, and writes PDF plus SVG by default. PDF output uses `grDevices::cairo_pdf`; SVG output uses `grDevices::svg`. Use `--formats` to request other formats.
+Use the project-local saved script for repeatable rendering. The bundled script lives at `scripts/render_sciname_phylogeny.R` inside this skill directory, but each run must save the exact script used into the current project before execution. The script reads a tree file, optionally roots it by outgroup, styles tip and node labels, and writes PDF plus SVG by default. Use `--formats` to request other formats.
+
+When the current project has `scripts/figure-output.R` with `save_paper_figure()`, the bundled script automatically uses it for a requested PDF/SVG pair and converts the existing inch-based `--width` and `--height` values to millimetres without changing physical size. Additional requested formats use an explicit fallback device. When no project helper is present, PDF uses `grDevices::cairo_pdf` and SVG uses `svglite::svglite`; dimensions, background, completed plot object, and device remain explicit. If a project helper has another contract, adapt the project-local script rather than bypassing it.
 
 Common options:
 
@@ -82,8 +84,10 @@ Read `references/ggbipartite-sciname-tree.md` when adapting code by hand, debugg
 - Always perform a visual check of the exported figure before reporting completion; tip-label clipping is a common failure mode.
 - Do not leave x-axis whitespace simply as a safety buffer. Distinguish true plot expansion from branch-length geometry: expansion should be just enough to show labels, while long branches should only be altered when the user explicitly accepts a non-branch-length layout or another biologically justified transformation.
 - Always inspect the lower `geom_treescale()` bar; its default position may need adjustment after label expansion, reversing, or changes in figure height.
+- Use ordinary `geom_tiplab()` and node-number labels only for diagnostic views. Name saved diagnostics explicitly, and keep the final marquee-rendered figure separate.
+- Record a node and position when rooting by node. Preserve bold OTU and focal-label markup, and define text-size units explicitly when adapting the script by hand; the reference contains the retained patterns from the former research-r tree guide.
 - Do not reroot without an explicit outgroup or node rationale.
 - Be cautious with support labels after rerooting because node order and interpretation can change.
 - Verify whether one-value support labels should be interpreted as UFBoot or SH-aLRT before applying thresholds.
 - Keep raw labels available in a preview table or sidecar file so styling errors remain auditable.
-- Export PDF and SVG unless the user requests otherwise. Use `cairo_pdf` for PDF and `svg` for SVG, not an implicit device guess.
+- Export PDF and SVG unless the user requests otherwise. Use the project helper when available; otherwise use `cairo_pdf` for PDF and `svglite` for SVG, not an implicit device guess.

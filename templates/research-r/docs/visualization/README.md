@@ -24,7 +24,9 @@
 - `reproducible-jitter-plot`: jitterを使う点図の再現可能なseed、移動方向、移動幅、表示上の歪みの確認
 - `reproducible-upset-plot`: 集合membership、intersectionの選択・順序・省略条件を明示するUpSet plot
 - `save-publication-figure`: 完成済みのR図をprojectの出力契約で保存し、実出力を検証する
+- `create-sciname-phylogeny`: 推定済みtreeから学名、support、scale barを備えた系統樹図を作成し、保存Skillへ渡す
+- `unite-taxon-phylogeny`: UNITEを用いるITS taxon screeningから、出典・生態区分付きのfull／focused treeまでを扱う
 
 ## 既存ガイド
 
-- `figures/phylogenetic-tree.md`: 系統樹
+対応するSkillがない図種だけを `figures/` に置きます。系統樹の具体的手順は上記2つのSkillを正本とし、このテンプレートへ複製しません。

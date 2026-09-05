@@ -20,14 +20,14 @@ description: Screen whether query fungal ITS sequences may belong to a specified
 - Prefer fewer high-confidence references over many redundant or weakly annotated records, but do not undersample relevant ErM, EcM, or OrM comparison lineages when they are available and biologically relevant.
 - Use species-forward labels for named references and outgroups. For unresolved taxa, use `Genus sp.` rather than pretending to have species-level certainty.
 - When `ecology_mode` is defensible, include it directly in `display_label` as a compact suffix such as `[EcM]`, `[ErM]`, `[OrM]`, `[endophyte]`, or `[unknown]`. Do not leave ecology information only in a metadata column.
-- Do not accept a plotted result until the exported PDF or PNG has a visible, non-clipped legend whose entries match the actual `source` categories shown in the tree.
+- Do not accept a plotted result until the exported PDF and SVG, plus PNG when requested, have a visible, non-clipped legend whose entries match the actual `source` categories shown in the tree.
 - State clearly when the result is unresolved because support is low, references conflict, or the marker lacks resolution.
 - If the current plotting script fails to show the legend correctly or drops required label information, treat that as an unfinished workflow and fix the plotting inputs or script before delivering the result.
 
 ## Required tools
 
 - Local executables: `makeblastdb`, `blastn`, `mafft`, `trimAl`, `prank`, `iqtree3`, `Rscript`
-- R packages for plotting: `ape`, `ggtree`, `ggplot2`, `treeio`, `readr`, `dplyr`, `tibble`
+- R packages for plotting: `ape`, `ggtree`, `ggplot2`, `treeio`, `readr`, `dplyr`, `tibble`, `svglite`
 - Optional but recommended R packages for label styling: `ggbipartite`, `marquee`
 
 ## Workflow
@@ -120,6 +120,8 @@ python scripts/build_phylogeny.py \
   - adds `geom_treescale()` with width auto-calculated from the rooted tree width, using about 1/10 of total width rounded to a nice scale value
   - formats and displays branch support labels in the style of the cited ggbipartite vignette
   - styles labels in the spirit of the cited ggbipartite vignette at `https://hide-fun.github.io/viz_cophylo/ggbipartite-sciname-tree-ja.html`
+- Load `save-publication-figure` before export. When the current project provides `scripts/figure-output.R::save_paper_figure()`, the plotting script uses it for the PDF/SVG pair and converts the existing inch-based width and height without changing physical size. Without a project helper, it uses explicit `cairo_pdf` and `svglite` devices.
+- The default output changed from PDF/PNG to PDF/SVG. Existing `--treefile`, metadata, focus, width, height, prefix, rooting, and support behavior remain unchanged. Request PNG explicitly with `--formats pdf,svg,png`; the PNG keeps the same physical dimensions and uses `--dpi 300` unless overridden.
 - Use the full tree as the primary basis for interpretation. The focus view is only a readability aid and must not override the full tree.
 - The standard label style for named references and outgroups is species-first, with accession or stable ID retained after the taxon name and ecology tags appended when defensible.
 - Check the exported figure itself, not only the code path. A correct run still fails the workflow if the legend is absent, clipped, duplicated, or inconsistent with the plotted tip colors.
@@ -135,8 +137,11 @@ Rscript scripts/focus_plot_tree.R \
   --outgroup-ids results/curation/outgroup_ids.txt \
   --out-prefix results/plots/hyaloscypha \
   --focus-mode nearest \
-  --neighbors-per-query 15
+  --neighbors-per-query 15 \
+  --formats pdf,svg
 ```
+
+The output names remain `<out-prefix>.<focus-mode>.<extension>`. The tips sidecar remains `<out-prefix>.<focus-mode>.tips.tsv`. Runs that previously consumed the implicit PNG must add `--formats pdf,svg,png` and update downstream expectations only if they relied on PNG being created without an explicit request.
 
 ## Interpretation checklist
 
@@ -167,3 +172,4 @@ Rscript scripts/focus_plot_tree.R \
 
 - Load `references/source-priority.md` when curating references.
 - Load `references/metadata-schema.md` when preparing the metadata TSV for plotting.
+- Load `save-publication-figure` when saving and validating the completed full or focused tree.
