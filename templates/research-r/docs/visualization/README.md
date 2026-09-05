@@ -18,10 +18,10 @@
 
 - `ggbipartite-visualization`: 二者ネットワーク、および一つまたは二つの系統樹を併置する二者ネットワーク
 - `reproducible-bar-plot`: 棒、積み上げ棒、100%積み上げ棒の集計、分母、順序、凡例を再現可能に管理する
-- `reproducible-jitter-plot`: jitterを使う点図の再現可能なseed、移動方向、移動幅、表示上の歪みの確認
 
 ## 既存ガイド
 
 - `figures/isotope-plot.md`: 安定同位体比の 2 軸図
+- `figures/jitter.md`: jitter を使う点図
 - `figures/phylogenetic-tree.md`: 系統樹
 - `figures/upset.md`: UpSet plot

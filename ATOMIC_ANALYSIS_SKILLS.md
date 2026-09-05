@@ -2,7 +2,7 @@
 
 手元の解析スクリプトを静的に調査し、再利用する処理の入力・順序・パラメータ・停止条件をSkillへまとめました。スクリプト1本につき1件ではなく、用途と処理契約が同じ範囲を一つのfamilyとして整理しています。
 
-現行の原子的解析仕様は46件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` へ、GLM・GLMM関連15件を新しい `glm-glmm-modeling` へ統合し、季節別同位体作図2件を削除し、作図用の `visualize-cophylo`、`reproducible-bar-plot`、`reproducible-jitter-plot`、`save-publication-figure`、共同作業用の `github-issue-collaboration`、論文執筆用の `collective-manuscript-writing` を各1件追加したため、個人作成Skillの配布対象は計80件です。この一覧の46件は手順仕様です。統合先の2件はモデル適合から比較までを扱う実装付きSkillであり、原子的な固定仕様の件数には含めません。
+現行の原子的解析仕様は46件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` へ、GLM・GLMM関連15件を新しい `glm-glmm-modeling` へ統合し、季節別同位体作図2件を削除し、作図用の `visualize-cophylo` と `reproducible-bar-plot`、共同作業用の `github-issue-collaboration`、論文執筆用の `collective-manuscript-writing` を各1件追加したため、個人作成Skillの配布対象は計78件です。この一覧の46件は手順仕様です。統合先の2件はモデル適合から比較までを扱う実装付きSkillであり、原子的な固定仕様の件数には含めません。
 
 | 構成 | Skill数 |
 | --- | ---: |
