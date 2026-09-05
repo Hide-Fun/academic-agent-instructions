@@ -16,12 +16,11 @@
 
 ## 既存Skill
 
-- `save-publication-figure`: 完成済みのR図をprojectの出力契約で保存し、実出力を検証する
 - `ggbipartite-visualization`: 二者ネットワーク、および一つまたは二つの系統樹を併置する二者ネットワーク
+- `reproducible-bar-plot`: 棒、積み上げ棒、100%積み上げ棒の集計、分母、順序、凡例を再現可能に管理する
 
 ## 既存ガイド
 
-- `figures/bar-plot.md`: 棒グラフ、積み上げ棒グラフ、100% 積み上げ棒グラフ
 - `figures/isotope-plot.md`: 安定同位体比の 2 軸図
 - `figures/jitter.md`: jitter を使う点図
 - `figures/phylogenetic-tree.md`: 系統樹
