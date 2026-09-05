@@ -7,10 +7,18 @@
 
 ### Added
 
-- UpSet plotについて、集合membership、intersectionの選択・順序・省略条件、欠測方針を再現可能に管理する`reproducible-upset-plot` Skillを追加し、research-rの重複ガイドをSkillへのルーティングへ置き換えました。
+- `github-issue-collaboration`の初回セットアップで、manifestの専用worktree rootをCodexの`workspace-write`追加rootへ安全に登録するhelperを追加しました。既存configは退避し、approval policyやauto-review設定を変更しません。
+- `github-issue-collaboration` に、承認済みrepo・remote・rules hash・budgetを固定するversioned manifestと、cycle stage・operation ID・完了項目を保持する再開可能な自律runtimeを追加しました。writeの成否不明時はremote effectを照合し、確認済みabsenceだけを同じmarkerで再試行します。
+- 棒、積み上げ棒、100%積み上げ棒について、集計、分母、カテゴリ順、凡例を再現可能に管理する`reproducible-bar-plot` Skillを追加し、research-rの重複ガイドをSkillへのルーティングへ置き換えました。
+
+### Changed
+
+- `github-issue-collaboration` の一律なPR merge禁止を、同一repo、base・作業branch、検証済みHEAD、CI、review、repoで有効なmerge方式を再確認するguard付き自律mergeへ置き換えました。HEAD SHA固定のないmerge、admin bypass、auto-merge設定変更、branch削除、local `git merge`、mainへの直接pushは引き続き許可しません。
+- `github-issue-collaboration` は、GitHub commentの時刻とcycle IDでclaim競合を決定し、承認済みbudget内で複数Issueを継続できます。dirty checkoutのworktree計画と、探索で作成した軽微なIssueの同一cycle実行もmanifestで明示的に制御します。
 
 ### Fixed
 
+- `github-issue-collaboration` の認証・repo権限の読取り確認がsandbox内のネットワークやcredential隔離で失敗し得る場合、同じcommandをsandbox外で1回だけ自動再試行するようにしました。保存済みの限定prefixは再承認を求めず、token表示・認証変更・書込みcommandの自動再送には広げません。
 - `github-issue-collaboration` のサイクル一時領域を、`.codex/` が読み取り専用に保護される環境で反復していた編集承認を避けるため、通常のworkspace書込み境界へ移しました。ignoreはGit混入防止として一度確認し、通常workspace書込みが許可された環境では新pathへの一時ファイル作成を自律実行できます。
 
 ## v0.9.0 - 2026-09-03

@@ -8,7 +8,7 @@
 ## 配置ルール
 
 - 複数の図種にまたがる共通ルールは `docs/instruction/visualization.md` に置く。
-- 対応するSkillがない図種固有の作成ルールは `docs/visualization/figures/` で図種ごとに1ファイルへ分ける。
+- jitter、UpSet plot など、特定の図種だけに適用する作成ルールは `docs/visualization/figures/` で図種ごとに 1 ファイルへ分ける。
 - 図種別ガイドには、その図種を作ると決めた後の実装と確認事項を書く。
 - 対応するSkillがある図種では、API固有の実装例を複製せず、Skill名と適用範囲だけをこの索引に残す。
 - どの図種を選ぶか、どのような場合に作るかの判断は `docs/instruction/visualization.md` 側に置く。
@@ -17,11 +17,11 @@
 ## 既存Skill
 
 - `ggbipartite-visualization`: 二者ネットワーク、および一つまたは二つの系統樹を併置する二者ネットワーク
-- `reproducible-upset-plot`: 集合membership、intersectionの選択・順序・省略条件を明示するUpSet plot
+- `reproducible-bar-plot`: 棒、積み上げ棒、100%積み上げ棒の集計、分母、順序、凡例を再現可能に管理する
 
 ## 既存ガイド
 
-- `figures/bar-plot.md`: 棒グラフ、積み上げ棒グラフ、100% 積み上げ棒グラフ
 - `figures/isotope-plot.md`: 安定同位体比の 2 軸図
 - `figures/jitter.md`: jitter を使う点図
 - `figures/phylogenetic-tree.md`: 系統樹
+- `figures/upset.md`: UpSet plot
