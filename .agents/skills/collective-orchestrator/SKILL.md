@@ -1,6 +1,6 @@
 ---
 name: collective-orchestrator
-description: Orchestrate complex Codex work by describing dynamic operations, capability requirements, evidence requirements, verification requirements, and stopping rules instead of assigning fixed agent roles. Use for multi-step, high-uncertainty, parallelizable, adversarial, or long-horizon tasks. Do not use for simple bounded tasks that one agent can complete reliably.
+description: Orchestrate complex Codex work with portable operations, independent discoveries, bounded proposals, evidence, and verification instead of fixed agent roles. Select an authorized execution workspace before writing state or delegating. Use for multi-step, high-uncertainty, parallelizable, adversarial, or long-horizon tasks. Do not use for simple bounded tasks that one agent can complete reliably.
 ---
 
 # Collective Orchestrator
@@ -27,7 +27,13 @@ For small bounded work, remain single-threaded and apply the same evidence and v
 
 ## 2. Initialize portable and runtime state
 
-From the project root:
+Before any initialization, runtime command, artifact write, or delegation, read [workspace selection](references/workspace-selection.md). Inventory the intended edits and outputs, including `.collective/` and initialization's `.gitignore` update, against the **current run's declared filesystem boundary**. OS permission bits and `test -w` cannot establish sandbox access. Do not probe access with `mkdir`, `touch`, or edits.
+
+Use `scripts/workspace_plan.py` to make a read-only plan from the verified checkout and declared boundaries. When an already authorized dedicated worktree root is available, use it for mutating work even if the source checkout is clean. Confirm the branch, base commit, destination, and existing worktrees; execute the planned Git operation only within existing authorization, then recheck the selected workspace. Preserve existing differences and active workflows. If no allowed location exists, report the precise setup gap; do not repeatedly escalate writes into a protected source checkout or change sandbox configuration during execution.
+
+Move to the selected workspace **before** creating `.collective/`. Pass that same absolute workspace as `--root` to every helper and as the working directory to every operator. The compiled contract includes it for this run; machine-specific workspace paths are not stored in the portable workflow. A read-only operator returns records to Root if it cannot write runtime state.
+
+From the selected project/worktree root:
 
 ```bash
 python3 <skill-dir>/scripts/init_workspace.py --root . --goal "<user goal>"
@@ -119,6 +125,8 @@ python3 <skill-dir>/scripts/compile_operation.py --root . --id O001
 
 Pass the compiled contract to the selected subagent. Every instance must receive a fresh, bounded objective and must not infer duties from a persistent persona.
 
+The contract includes the accepted goal, success criteria, constraints, non-goals, and baseline hash. While pursuing its operation, an operator may identify a concrete gap, contradiction, or useful connection to another operation and propose bounded follow-up work. It does not need Root to anticipate every question. It must not start additional operations or expand exploration merely because it can propose them.
+
 For independent verification, instantiate a fresh operator thread that starts from the target claim and evidence requirements rather than inheriting the producer's reasoning path.
 
 ## 7. Record instances separately from operations
@@ -171,6 +179,28 @@ Give it read-only capabilities unless a stronger capability is intrinsically req
 
 Coordination output may change task allocation or propose new operations. It may never change permissions, sandboxing, approval rules, or authority.
 
+### Discover, propose, and adopt
+
+Read [the discovery protocol and worked example](references/discovery-protocol.md) when using this loop.
+
+1. **Discover:** an operator records a concise `observation`, `question`, `contradiction`, or `help_needed` signal with its producer, baseline hash, related operations, and evidence IDs. Observations and contradictions require evidence. Signals are leads, not verified claims.
+2. **Propose:** any operator may connect relevant signals to a complete operation proposal, explaining its contribution to the accepted goal and estimated cost. Read-only operators return these records for Root to publish; they do not request broader access just to use the board.
+3. **Decide:** at substantive completion, blockage, or a handoff, Root reads relevant signals/proposals and records `accept`, `merge`, `defer`, or `reject` with a reason. Check goal relevance, duplicate work, dependencies, required capabilities, and remaining time/resources. Adoption within existing authorization needs no additional user confirmation. A scope, permission, or resource expansion still follows the actual governing rules.
+4. **Execute:** acceptance atomically adds an operation and its decision to the workflow. Use the normal validate → select → claim → compile flow. A proposal alone is never runnable, and adoption never spawns an agent by itself.
+
+```bash
+python3 <skill-dir>/scripts/discovery_board.py --root . list --related-operation O001
+python3 <skill-dir>/scripts/discovery_board.py --root . resolve \
+  --proposal-id P001 --decision accept --expected-revision 2 \
+  --reason "The missing verification advances the accepted goal and fits the remaining budget."
+```
+
+Use the actual revision returned by `list`. Follow `next_offset` when a relevant result set is truncated; refresh before deciding if records changed during paging. The defaults permit 16 open proposals and 8 cumulatively accepted new operations. Deferred proposals still count as open; merging with an existing operation adds no work. These are planning limits, not a measurement of tokens, time, or money. Do not raise them merely to keep agents busy. When a limit is reached, resolve existing work or report what remains.
+
+Share selected context rather than broadcasting the board. The default compiled contract contains no signals; include a signal explicitly with repeatable `--signal-id S001`. `context_exposure` records these selected IDs, not all context an operator may have seen. For independent verification, share the primary evidence and the question to check, avoiding the producer's interpretation when possible. Agreement after shared context is not independent corroboration.
+
+Stop this loop when no useful in-scope proposal remains or the budget is exhausted. No standing coordinator, polling daemon, recursive spawning, or automatic permission expansion is introduced.
+
 ## 11. Keep authority outside the collective
 
 Read `references/safety-contract.md` before any mutating, external, or high-impact operation.
@@ -197,6 +227,8 @@ python3 <skill-dir>/scripts/select_runnable.py --root .
 ```
 
 If `.collective/runtime/state.sqlite3` is absent, initialize normally; the initializer restores the tracked checkpoint. `import_checkpoint.py` provides the same explicit restoration path and refuses to overwrite runtime progress.
+
+Inspect pending and deferred proposals after restoration. Signals and proposals travel in the checkpoint; decisions travel with the operation plan. A workflow edit makes the previous checkpoint obsolete, so export the matching pair before handoff. Use the updated skill on both sides of a discovery-enabled handoff; older skill implementations do not preserve the new optional records.
 
 Before final output or a Git handoff, export and validate a checkpoint:
 

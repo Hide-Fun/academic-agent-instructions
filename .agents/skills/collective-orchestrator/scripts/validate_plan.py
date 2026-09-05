@@ -151,6 +151,8 @@ def find_cycle(operations: dict[str, dict]) -> list[str] | None:
 
 
 def main() -> None:
+    from discovery import validate_discovery_workflow
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=".")
     args = parser.parse_args()
@@ -198,6 +200,7 @@ def main() -> None:
         ):
             errors.append("baseline.non_goals must be a list of non-empty strings")
 
+    errors.extend(validate_discovery_workflow(workflow))
     errors.extend(unique_ids(operations, "operation"))
     operation_index = index_by_id(operations)
     known_ids = set(operation_index)

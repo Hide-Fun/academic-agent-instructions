@@ -28,6 +28,7 @@ from runtime_store import (
     sync_operations,
     validate_checkpoint,
 )
+from discovery import discovery_policy
 
 
 GITIGNORE_MARKER = "# BEGIN collective-orchestrator managed ignores"
@@ -112,6 +113,7 @@ def initial_workflow(args: argparse.Namespace) -> dict:
             ],
         },
         "progress_budget_per_blocker": args.progress_budget,
+        "discovery_policy": discovery_policy({}),
         "operator_defaults": {
             "model": DEFAULT_OPERATOR_MODEL,
             "reasoning_effort": DEFAULT_OPERATOR_REASONING_EFFORT,

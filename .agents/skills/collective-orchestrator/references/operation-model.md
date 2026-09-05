@@ -102,4 +102,6 @@ Do not pre-create a fixed role roster.
 
 Create operations only when the current state exposes a need. Re-diagnose after meaningful evidence arrives.
 
+Operators may identify that need themselves and publish signals or propose a full operation through [the discovery protocol](discovery-protocol.md). Root adopts justified work within the accepted scope; a proposal does not enter the runnable set until accepted. The compiled contract always includes the baseline and selected execution workspace, with board context included only by explicit signal ID.
+
 A task may therefore instantiate one operator, several parallel operators, a fresh verifier, or no subagent at all.

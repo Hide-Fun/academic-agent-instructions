@@ -26,6 +26,7 @@ from runtime_store import (
     validate_checkpoint,
 )
 from validate_plan import find_cycle, validate_operation
+from discovery import discovery_records, validate_discovery_state
 
 
 def decoded_rows(connection, table: str) -> list[dict]:
@@ -112,6 +113,14 @@ def main() -> None:
         evidence_list = decoded_rows(connection, "evidence")
         claims_list = decoded_rows(connection, "claims")
         evidence = index_by_id(evidence_list)
+
+        errors.extend(validate_discovery_state(
+            workflow,
+            discovery_records(connection, "signal"),
+            discovery_records(connection, "proposal"),
+            evidence_ids=set(evidence),
+            instances={key: value["operation_id"] for key, value in instances.items()},
+        ))
 
         for record in evidence_list:
             evidence_id = record.get("id", "<unknown>")

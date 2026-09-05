@@ -7,6 +7,7 @@
 
 ### Added
 
+- `collective-orchestrator`に、agentの発見を根拠付きで共有し、次のoperationを提案・採用・統合・保留・却下する仕組みを追加しました。提案数の上限、同時更新と再送の検証、checkpointによる引継ぎ、全体目的と選択した発見を渡す契約を備えます。
 - Quarto Bookに、`github-issue-collaboration` と `collective-orchestrator` の構成、実行フロー、状態管理、再開と人間確認を模式図で説明する章を追加しました。
 - plot・保存系SkillのPlugin化について、対象候補、依存境界、standalone配布との比較、採用時の移行・rollback条件を整理した設計評価を追加しました。正本と呼出namespaceが未確定なため、現行のstandalone配布を維持します。
 - `github-issue-collaboration`の初回セットアップで、manifestの専用worktree rootをCodexの`workspace-write`追加rootへ安全に登録するhelperを追加しました。既存configは退避し、approval policyやauto-review設定を変更しません。
@@ -31,6 +32,7 @@
 
 ### Fixed
 
+- `collective-orchestrator`で、状態初期化や編集より先に現在のsandbox境界から作業場所を計画し、承認済みの専用worktreeへ移る手順を追加しました。書込み試行による権限確認を避け、各operatorへ実際の作業rootを渡します。
 - `github-issue-collaboration`がIssue eventを読む`gh api`で既定GETを省略し、`pass_check`の付与者・時刻確認時に承認を発生させる問題を修正しました。generic APIのreadは既存rulesに一致する`gh api --method GET`の引数順へ固定します。
 - `github-issue-collaboration`がcleanなsource checkoutをそのまま使い、sandboxで保護された`.agents/skills/`などの作成・編集時に承認を発生させる問題を修正しました。変更または解析出力を伴うcycleは、cycle作成前に登録済みの書込み可能なIssue専用worktreeへ移ります。
 - `github-issue-collaboration` の認証・repo権限の読取り確認がsandbox内のネットワークやcredential隔離で失敗し得る場合、同じcommandをsandbox外で1回だけ自動再試行するようにしました。保存済みの限定prefixは再承認を求めず、token表示・認証変更・書込みcommandの自動再送には広げません。

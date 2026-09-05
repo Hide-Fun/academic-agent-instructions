@@ -87,7 +87,9 @@ def initialize_schema(connection: sqlite3.Connection) -> None:
     connection.commit()
 
 
-def sync_operations(connection: sqlite3.Connection, workflow: dict) -> None:
+def sync_operations(
+    connection: sqlite3.Connection, workflow: dict, *, commit: bool = True
+) -> None:
     now = utc_now()
     operation_ids = {operation.get("id") for operation in workflow["operations"]}
     for operation_id in sorted(item for item in operation_ids if isinstance(item, str) and item):
@@ -106,7 +108,8 @@ def sync_operations(connection: sqlite3.Connection, workflow: dict) -> None:
         raise ValueError(
             "Runtime contains operations absent from workflow.json: " + ", ".join(sorted(stale))
         )
-    connection.commit()
+    if commit:
+        connection.commit()
 
 
 def release_expired_leases(connection: sqlite3.Connection, *, now: float | None = None) -> list[str]:
@@ -354,6 +357,8 @@ def portable_evidence_records(connection: sqlite3.Connection) -> list[dict]:
 
 
 def checkpoint_payload(connection: sqlite3.Connection, workflow: dict) -> dict:
+    from discovery import discovery_records, validate_discovery_state
+
     operation_state = []
     for row in connection.execute(
         """
@@ -409,10 +414,26 @@ def checkpoint_payload(connection: sqlite3.Connection, workflow: dict) -> dict:
             connection, "SELECT record_json FROM journal WHERE kind = 'goal_change' ORDER BY seq"
         ),
     }
+    signals = discovery_records(connection, "signal")
+    proposals = discovery_records(connection, "proposal")
+    errors = validate_discovery_state(
+        workflow, signals, proposals,
+        evidence_ids={record["id"] for record in payload["evidence"]},
+        instances={record["id"]: record["operation_id"] for record in instances},
+    )
+    if errors:
+        raise ValueError("Invalid discovery state: " + "; ".join(errors))
+    # Omit empty extensions so pre-discovery v3 checkpoints round-trip unchanged.
+    if signals:
+        payload["signals"] = signals
+    if proposals:
+        payload["proposals"] = proposals
     return {**payload, "checkpoint_sha256": sha256_value(payload)}
 
 
 def validate_checkpoint(checkpoint: dict, workflow: dict) -> None:
+    from discovery import validate_discovery_state
+
     if checkpoint.get("schema_version") != SCHEMA_VERSION:
         raise ValueError(
             f"Expected checkpoint schema_version {SCHEMA_VERSION}, "
@@ -477,6 +498,17 @@ def validate_checkpoint(checkpoint: dict, workflow: dict) -> None:
             if record_id in ids:
                 raise ValueError(f"Checkpoint contains duplicate {key} id: {record_id}")
             ids.add(record_id)
+
+    for key in ("signals", "proposals"):
+        if key in checkpoint and not isinstance(checkpoint[key], list):
+            raise ValueError(f"Checkpoint field {key} must be a list")
+    errors = validate_discovery_state(
+        workflow, checkpoint.get("signals", []), checkpoint.get("proposals", []),
+        evidence_ids={record["id"] for record in checkpoint["evidence"]},
+        instances={record["id"]: record["operation_id"] for record in checkpoint["instances"]},
+    )
+    if errors:
+        raise ValueError("Invalid checkpoint discovery state: " + "; ".join(errors))
 
 
 def runtime_has_progress(connection: sqlite3.Connection) -> bool:
@@ -548,6 +580,8 @@ def restore_checkpoint(connection: sqlite3.Connection, checkpoint: dict, workflo
             ("attempt", "attempts"),
             ("diagnosis", "diagnoses"),
             ("goal_change", "goal_changes"),
+            ("signal", "signals"),
+            ("proposal", "proposals"),
         ):
             for record in checkpoint.get(key, []):
                 connection.execute(

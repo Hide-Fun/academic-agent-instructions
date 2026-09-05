@@ -28,6 +28,7 @@ The declarative source of truth for:
 - progress budget;
 - default operator model and reasoning effort;
 - operation specifications and dependencies.
+- optional `discovery_policy` limits and `proposal_resolutions` planning decisions.
 
 `operator_defaults` is initialized as:
 
@@ -51,6 +52,7 @@ A deterministic portable snapshot produced by `export_checkpoint.py`. It contain
 - disposable instance identities needed for provenance;
 - claims and evidence records;
 - attempts, diagnoses, and accepted goal changes;
+- optional `signals` and `proposals` arrays with producer and evidence references;
 - a checksum of the checkpoint payload.
 
 It never contains leases or heartbeats. Export converts `RUNNING` operations and instances to `INTERRUPTED`, so restoration cannot claim that an operator is still alive.
@@ -76,6 +78,7 @@ The local transactional execution cache. It stores:
 - leases and heartbeats;
 - live evidence and claims;
 - attempts, diagnoses, goal changes, and local events.
+- immutable signals and proposals, stored as typed journal records.
 
 SQLite sidecars such as `state.sqlite3-wal` and `state.sqlite3-shm` are runtime files. Never commit, copy, or merge the runtime directory as a handoff mechanism.
 
@@ -96,6 +99,7 @@ The reconstruction sequence is:
 3. reconstruct SQLite state without leases;
 4. normalize any legacy `RUNNING` record to `INTERRUPTED`;
 5. recompute runnable operations from statuses and dependencies.
+6. inspect unresolved proposals and reassess them against the current baseline and budget.
 
 ## Separation of concerns
 
@@ -106,6 +110,11 @@ The reconstruction sequence is:
 - **Claim**: proposition whose status can change.
 - **Artifact**: durable output.
 - **Diagnosis**: explicit control decision after stalled progress.
+- **Signal**: a bounded discovery, question, contradiction, or request for help.
+- **Proposal**: a suggested operation linked to signals, goal contribution, and cost.
+- **Resolution**: a durable accept, merge, defer, or reject decision; acceptance is atomic with operation creation.
 - **Checkpoint**: portable recovery state, not a live lock database.
 
 This separation prevents both agent identity and conversational context from becoming part of the architecture.
+
+Discovery is an optional version-3 extension. Empty discovery arrays are omitted so old checkpoints round-trip unchanged. The updated implementation reads legacy state without rewriting its workflow; older implementations must not be used to export discovery-enabled state because they do not preserve these records. See [discovery protocol](discovery-protocol.md) for schemas and concurrency rules.

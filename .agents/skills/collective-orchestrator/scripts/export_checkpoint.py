@@ -30,10 +30,13 @@ def main() -> None:
 
     root = Path(args.root).resolve()
     try:
-        workflow = load_workflow(root)
         connection = connect_runtime(root)
         try:
-            sync_operations(connection, workflow)
+            # Serialize with discovery publication and adoption, then read the
+            # workflow so the snapshot cannot mix two planning revisions.
+            connection.execute("BEGIN IMMEDIATE")
+            workflow = load_workflow(root)
+            sync_operations(connection, workflow, commit=False)
             write_json_atomic(
                 root / ".collective" / "checkpoint.json",
                 checkpoint_payload(connection, workflow),
@@ -42,6 +45,7 @@ def main() -> None:
                 root / ".collective" / "evidence-index.jsonl",
                 portable_evidence_index(connection),
             )
+            connection.commit()
         finally:
             connection.close()
     except ValueError as exc:
