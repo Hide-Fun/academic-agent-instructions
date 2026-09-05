@@ -236,6 +236,8 @@ OSと導入先を判定し、inspect、dry-run、install、validate、rollback�
 
 ### 依頼例
 
+共同作業を支える `github-issue-collaboration` と `collective-orchestrator` の動作は、[共同作業のアーキテクチャ](collaboration.qmd)で模式図とともに説明します。
+
 ```text
 $edit-xlsx-preserving-format を使って、book.xlsx の Sheet1!D12 を更新して。
 

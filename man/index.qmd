@@ -51,4 +51,15 @@ AGENTS.md、Skill、Git hookを実際に開くと、中身は同じ「指示文�
 
 [実装例を読む](examples.qmd){.btn .btn-outline-primary}
 :::
+
+::: {.manual-card}
+<span class="manual-tag">第5章</span>
+
+## 共同作業のアーキテクチャ
+
+GitHub Issueを介した仕事の共有と、一つの仕事を分解して検証する仕組みを模式図で説明します。
+状態の保存先、競合の扱い、中断後の再開、人間の確認段階を比較できます。
+
+[2つのSkillの構成を読む](collaboration.qmd){.btn .btn-outline-primary}
+:::
 ::::

@@ -7,6 +7,7 @@
 
 ### Added
 
+- Quarto Bookに、`github-issue-collaboration` と `collective-orchestrator` の構成、実行フロー、状態管理、再開と人間確認を模式図で説明する章を追加しました。
 - plot・保存系SkillのPlugin化について、対象候補、依存境界、standalone配布との比較、採用時の移行・rollback条件を整理した設計評価を追加しました。正本と呼出namespaceが未確定なため、現行のstandalone配布を維持します。
 - `github-issue-collaboration`の初回セットアップで、manifestの専用worktree rootをCodexの`workspace-write`追加rootへ安全に登録するhelperを追加しました。既存configは退避し、approval policyやauto-review設定を変更しません。
 - `github-issue-collaboration` に、承認済みrepo・remote・rules hash・budgetを固定するversioned manifestと、cycle stage・operation ID・完了項目を保持する再開可能な自律runtimeを追加しました。writeの成否不明時はremote effectを照合し、確認済みabsenceだけを同じmarkerで再試行します。

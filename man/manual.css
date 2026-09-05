@@ -401,6 +401,27 @@ details > :last-child {
   font-size: 0.88rem;
 }
 
+.collaboration-manual main .figure {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.collaboration-manual main svg[id^="mermaid-"] {
+  min-width: 560px;
+}
+
+.collaboration-manual main table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.collaboration-manual main th,
+.collaboration-manual main td,
+.collaboration-manual main td code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 @media (max-width: 760px) {
   .manual-grid,
   .manual-flow,

@@ -12,6 +12,7 @@ book:
     - setup.qmd
     - repository.qmd
     - examples.qmd
+    - collaboration.qmd
   page-navigation: true
   search: true
 
