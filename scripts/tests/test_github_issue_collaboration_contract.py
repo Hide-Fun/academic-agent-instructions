@@ -167,6 +167,34 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
         self.assertIn("source checkoutがcleanでも", setup_text)
         self.assertIn("保護pathへの書込み承認を発生させず", prompt_text)
 
+    def test_generic_api_reads_always_declare_get_before_the_endpoint(self):
+        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
+        setup_text = (
+            SKILL_ROOT / "references" / "setup-and-authorization.md"
+        ).read_text(encoding="utf-8")
+        prompt_text = (SKILL_ROOT / "agents" / "openai.yaml").read_text(
+            encoding="utf-8"
+        )
+        rules_text = RULE_TEMPLATE.read_text(encoding="utf-8")
+
+        event_read = (
+            "gh api --method GET repos/OWNER/REPO/issues/NUMBER/events "
+            "--paginate --jq"
+        )
+        self.assertIn(event_read, skill_text)
+        self.assertIn(event_read, setup_text)
+        self.assertIn("`gh api --method GET ENDPOINT`", reference_text)
+        self.assertIn("`gh api --method GET`", prompt_text)
+        self.assertIn(
+            'pattern = ["gh", "api", ["--method", "-X"], "GET"]',
+            rules_text,
+        )
+        self.assertIn('"gh api repos/owner/repo/issues/61"', rules_text)
+        for text in (skill_text, reference_text, setup_text):
+            self.assertIn("`--method GET`", text)
+            self.assertIn("shell", text)
+
     def test_distributed_ignore_pattern_is_narrow_and_effective(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)

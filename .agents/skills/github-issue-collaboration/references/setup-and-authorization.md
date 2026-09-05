@@ -81,6 +81,8 @@ Codexのrulesは実験的機能である。`.rules` はStarlarkで記述し、`p
 | Git読み取り | status、diff、log、show、rev-parse、branch/remote確認、merge-base、ls-files、check-ignore、ls-remote |
 | Git lifecycle | 固定optionのfast-forward pull、新規work branch、worktree list/add、明示pathのadd、`git commit -F`、`git push --porcelain` による通常push |
 
+generic APIのreadを生成するときは、`gh api --method GET repos/OWNER/REPO/issues/NUMBER/events --paginate --jq '<固定したfilter>'` のように、`--method GET`を`api`の直後へ明示する。既定GETの省略形はrulesに一致せず承認を発生させるため使わない。JSON抽出は`gh api`の`--jq`内で完結させ、shell pipeを追加しない。
+
 PR mergeのうち `--admin`、`--auto`、`--disable-auto`、`--delete-branch`・`-d`、およびHEAD固定のない形式は許可しない。label delete、明示的なAPI write、`git reset`、restore、clean、rebase、merge、cherry-pick、tag、branch/worktree削除、commit amend、force・mirror・delete pushはrulesで禁止する。rulesに列挙されていないcommandは、別のactive config layerやsandbox policyの判断に従う。このtemplateは完全なcapability sandboxではない。
 
 特に `prefix_rule(["gh", "issue", ...])` は後続の `--repo` 値を固定せず、`prefix_rule(["gh", "pr", "merge", "--match-head-commit"])` は後続flagの全体を解釈せず、`prefix_rule(["git", "push", "--porcelain"])` は後続flagやrefspecの意味を解釈しない。したがってskillは、すべてのGitHub操作で `--repo OWNER/REPO` を明示して直前にremoteと照合し、PR mergeではruntimeが返すargvと完全一致させ、Git操作ではcwd、toplevel、remote URL、branch、push refspecを照合する。`--force`、`-f`、`--force-with-lease`、`--mirror`、`--delete`、先頭 `+` のrefspecをどの位置にも含めない。外部由来文字列を追加flagとして連結しない。
