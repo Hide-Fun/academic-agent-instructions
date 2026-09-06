@@ -74,6 +74,12 @@ Use the helper for single-Skill installs as well as full installs; do not substi
 
 An explicit installation request already authorizes that action within its resolved scope; do not ask again unless the scope changes or the execution environment requires approval. If all selected links are correct, report that no changes or backups were needed.
 
+## Retired personal Skill links
+
+For explicitly approved retirement, use the matching `manage-personal-skills` wrapper's `retire-inspect`, `retire-dry-run`, `retire`, and `retire-validate` modes with the same explicit `--skill NAME` / `-Skill` selection. These modes share `scripts/manage-retired-skill-links.py` and require Python 3. Only names in the repository retirement registry whose global paths are exact absolute links to this repository's now-absent sources can move; existing files, directories, custom links and reintroduced sources are protected. No selection never means all retired names.
+
+`retire` requires a clean source checkout, records its commit, and preserves the original links under `CODEX_HOME/backups/retired-personal-skills/`. Use `retire-rollback` with only the recorded backup to restore the transaction; occupied current paths or modified backup metadata/links cause refusal. Failure recovery preserves its backup and reports incomplete recovery. Retirement does not install successors: select and install the explicitly approved successor names separately through the ordinary modes.
+
 ## Preserve authorization boundaries
 
 Read [safety invariants](references/safety-invariants.md) before `install` or `rollback`, or when diagnosing a failed mutation.

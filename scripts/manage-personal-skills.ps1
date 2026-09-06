@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("Inspect", "DryRun", "Install", "Validate", "Rollback")]
+    [ValidateSet("Inspect", "DryRun", "Install", "Validate", "Rollback", "retire-inspect", "retire-dry-run", "retire", "retire-validate", "retire-rollback")]
     [string]$Mode,
 
     [string]$CodexHome,
@@ -20,6 +20,19 @@ $SourceRoot = Join-Path $RepoRoot ".agents\skills"
 function Stop-Management {
     param([string]$Message)
     throw "personal skill management failed: $Message"
+}
+
+# All retirement modes use the same cross-platform transaction implementation.
+if ($Mode.ToLowerInvariant() -in @("retire-inspect", "retire-dry-run", "retire", "retire-validate", "retire-rollback")) {
+    $python = Get-Command python3 -ErrorAction SilentlyContinue
+    if (-not $python) { $python = Get-Command python -ErrorAction SilentlyContinue }
+    if (-not $python) { Stop-Management "Python 3 is required for retired-link management" }
+    $retirementArgs = @((Join-Path $ScriptDir "manage-retired-skill-links.py"), $Mode.ToLowerInvariant())
+    if ($CodexHome) { $retirementArgs += @("--codex-home", $CodexHome) }
+    if ($Backup) { $retirementArgs += @("--backup", $Backup) }
+    foreach ($name in $Skill) { $retirementArgs += @("--skill", $name) }
+    & $python.Source @retirementArgs
+    exit $LASTEXITCODE
 }
 
 function Get-ExistingItem {
