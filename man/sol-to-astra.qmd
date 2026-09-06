@@ -1,0 +1,33 @@
+# SolからAstraへ：2分で確認する移行ポイント {#sec-sol-to-astra}
+
+**普段はAstra low。難しい方法論の検討にはSol xhighを残し、復旧後の再発防止まで任せる仕事ではAstra highを試します。** 以下は、このBookで採用している設定と、付録の評価に基づく暫定的な使い分けです。
+
+## 設定を切り替える
+
+Astraを選択できる環境で、実行先の`config.toml`にある該当キーを更新します。個人設定は通常`~/.codex/config.toml`です。同じキーを追記せず、既存の値を編集してください。
+
+```toml
+model = "gpt-6-astra"
+model_reasoning_effort = "low"
+model_context_window = 1000000
+model_auto_compact_token_limit = 400000
+```
+
+この4行は、`[features]`などの見出しより前に置きます。後半2行は、文脈容量を100万token、自動圧縮の基準を40万tokenに指定する本プロジェクトの方針です。**実際の容量にはモデル側の上限が適用されます。** 公式推奨値や品質保証ではありません。
+
+保存後は新しい実行で、選択モデル・effortと読込みエラーを確認します。反映されない場合は、プロジェクト設定や実行時の指定を調べます。SSH先で動かすなら、接続先の設定が対象です。
+
+詳しくは[設定の置き場所と優先順位](setup.qmd#codex-config)、[容量の計算例](setup.qmd#astra-context-policy)へ。実験的な[context management](setup.qmd#astra-context-management)は、必要に応じて試す追加設定です。
+
+## 仕事に応じて選ぶ
+
+| 今日の仕事 | 選択の目安 |
+|---|---|
+| 日常の相談、Web調査、原稿の最小修正、通常のコード作業 | **Astra low**を基本にする |
+| 難しい統計・集団遺伝学・解析設計 | **Sol xhigh**で方法論を検討する |
+| 複雑なリポジトリの修復と再発防止 | **Astra high**を試す |
+| 重要な研究判断の見落としを確かめる | **Sol xhigh＋Astra xhigh**で独立に検討する |
+
+今回の評価では、Astraをlowからmediumへ上げても最終品質の明確な改善は見られませんでした。常にeffortを上げるより、仕事に応じて切り替えます。少数課題の結果であり、所要時間や実コストの優位は未確定です。
+
+比較の根拠は[研究相談・文章編集の評価](model-benchmark.qmd)と[リポジトリ作業の評価](agentic-benchmark.qmd)を参照してください。

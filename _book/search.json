@@ -44,7 +44,7 @@
     "href": "index.html#必要な場所へ直接進む",
     "title": "Codexと研究する",
     "section": "必要な場所へ直接進む",
-    "text": "必要な場所へ直接進む\n\n\n\nモデル比較の付録\n測ったこと\n読むときの区別\n\n\n\n\nA：ユーザー固有ベンチマーク\n静的なcoding、日常・Web調査、研究相談\n主観採点と出力文字数。実コストは未測定\n\n\nB：実repositoryの中間報告\n探索・修正・復旧・検証\n自動採点と内容審査。所要時間・実コストは未確定\n\n\n\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nモデルや追加機能を設定する\nconfig.tomlの書き方\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
+    "text": "必要な場所へ直接進む\n忙しい日は：SolからAstraへの移行ポイントを2分で確認する\n\n\n\nモデル比較の付録\n測ったこと\n読むときの区別\n\n\n\n\nA：ユーザー固有ベンチマーク\n静的なcoding、日常・Web調査、研究相談\n主観採点と出力文字数。実コストは未測定\n\n\nB：実repositoryの中間報告\n探索・修正・復旧・検証\n自動採点と内容審査。所要時間・実コストは未確定\n\n\n\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nモデルや追加機能を設定する\nconfig.tomlの書き方\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
     "crumbs": [
       "研究を進める。手順を残す。"
     ]
@@ -806,6 +806,39 @@
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "sol-to-astra.html",
+    "href": "sol-to-astra.html",
+    "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
+    "section": "",
+    "text": "設定を切り替える\n普段はAstra low。難しい方法論の検討にはSol xhighを残し、復旧後の再発防止まで任せる仕事ではAstra highを試します。 以下は、このBookで採用している設定と、付録の評価に基づく暫定的な使い分けです。\nAstraを選択できる環境で、実行先のconfig.tomlにある該当キーを更新します。個人設定は通常~/.codex/config.tomlです。同じキーを追記せず、既存の値を編集してください。\nこの4行は、[features]などの見出しより前に置きます。後半2行は、文脈容量を100万token、自動圧縮の基準を40万tokenに指定する本プロジェクトの方針です。実際の容量にはモデル側の上限が適用されます。 公式推奨値や品質保証ではありません。\n保存後は新しい実行で、選択モデル・effortと読込みエラーを確認します。反映されない場合は、プロジェクト設定や実行時の指定を調べます。SSH先で動かすなら、接続先の設定が対象です。\n詳しくは設定の置き場所と優先順位、容量の計算例へ。実験的なcontext managementは、必要に応じて試す追加設定です。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
+    ]
+  },
+  {
+    "objectID": "sol-to-astra.html#設定を切り替える",
+    "href": "sol-to-astra.html#設定を切り替える",
+    "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
+    "section": "",
+    "text": "model = \"gpt-6-astra\"\nmodel_reasoning_effort = \"low\"\nmodel_context_window = 1000000\nmodel_auto_compact_token_limit = 400000",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
+    ]
+  },
+  {
+    "objectID": "sol-to-astra.html#仕事に応じて選ぶ",
+    "href": "sol-to-astra.html#仕事に応じて選ぶ",
+    "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
+    "section": "仕事に応じて選ぶ",
+    "text": "仕事に応じて選ぶ\n\n\n\n\n\n\n\n今日の仕事\n選択の目安\n\n\n\n\n日常の相談、Web調査、原稿の最小修正、通常のコード作業\nAstra lowを基本にする\n\n\n難しい統計・集団遺伝学・解析設計\nSol xhighで方法論を検討する\n\n\n複雑なリポジトリの修復と再発防止\nAstra highを試す\n\n\n重要な研究判断の見落としを確かめる\nSol xhigh＋Astra xhighで独立に検討する\n\n\n\n今回の評価では、Astraをlowからmediumへ上げても最終品質の明確な改善は見られませんでした。常にeffortを上げるより、仕事に応じて切り替えます。少数課題の結果であり、所要時間や実コストの優位は未確定です。\n比較の根拠は研究相談・文章編集の評価とリポジトリ作業の評価を参照してください。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
     ]
   }
 ]
