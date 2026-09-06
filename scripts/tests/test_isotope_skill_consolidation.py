@@ -32,7 +32,9 @@ class IsotopeConsolidationTests(unittest.TestCase):
         glm_retired = {row["name"] for row in glm_migration["retired_packages"]}
         self.assertEqual(glm_migration["replacement_skill"], "glm-glmm-modeling")
         self.assertTrue(glm_retired.isdisjoint(RETIRED | REMOVED))
-        all_retired = RETIRED | REMOVED | glm_retired
+        consolidation = json.loads((ROOT / "scripts/skill-consolidation-2026-09.json").read_text())
+        newly_retired = {row["name"] for row in consolidation["migrated_atomic"]}
+        all_retired = RETIRED | REMOVED | glm_retired | newly_retired
         self.assertEqual(set(old) - set(active), all_retired)
         # Current content is checked against the active index by the atomic
         # checker; do not freeze maintained packages to their acceptance bytes.

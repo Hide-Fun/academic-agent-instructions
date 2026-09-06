@@ -1,0 +1,4 @@
+interface:
+  display_name: "Japanese Writing and Revision"
+  short_description: "Write and revise Japanese by purpose"
+  default_prompt: "Use $japanese-tech-writing for the supplied inputs and requested mode."

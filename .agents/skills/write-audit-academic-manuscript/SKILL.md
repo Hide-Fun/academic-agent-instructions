@@ -32,6 +32,12 @@ description: Design, draft, revise, and critically audit evidence-based academic
 
 単一セクションの局所修正で、無関係なセクション参照を読み込まない。全文作業では Introduction と Methods の設計を先に進め、Results の証拠構造を確定してから Discussion を作り、最後に統合監査を行う。
 
+## 菌従属栄養・植物と菌の共生に関する原稿
+
+菌従属栄養、ラン菌根、同位体生態、共生関連omicsの執筆・推敲では、[分野別ガイド](references/mycoheterotrophy/guide.md)を追加で読み、そこから節・データ種別に合う参照だけを選ぶ。旧 `mycoheterotrophy-manuscript-writer` の専門表現と論証規範をここへ統合した。
+
+共通の証拠・主張・改訂範囲は本Skillに従い、分野別資料は背景の置き方、結果から機構解釈への慎重さ、節ごとの表現に適用する。他分野の原稿には自動適用しない。別論文の特徴的表現を模倣せず、数値・結果を文体調整で補完しない。
+
 ## ワークフロー
 
 ### 1. 依頼と証拠の範囲を固定する

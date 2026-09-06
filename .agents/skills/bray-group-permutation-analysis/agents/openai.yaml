@@ -1,4 +1,0 @@
-interface:
-  display_name: "Run declared Bray permutation-test branches"
-  short_description: "Run declared Bray permutation-test branches"
-  default_prompt: "Use $bray-group-permutation-analysis when raw-composition Bray inference needs an explicitly selected global or pairwise permutation procedure."

@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-09-06",
+  "source_commit": "22c623f189ad89403ec20b48f20de8ba314505ed",
+  "retired_skills": [
+    {
+      "name": "dynamic-limit-isotope-delta-visualization",
+      "replacement": "isotope-plot-delta",
+      "action": "consolidated"
+    },
+    {
+      "name": "dynamic-limit-isotope-epsilon-visualization",
+      "replacement": "isotope-plot-epsilon",
+      "action": "consolidated"
+    },
+    {
+      "name": "community-single-predictor-permanova-analysis",
+      "replacement": "community-permanova-analysis",
+      "action": "consolidated"
+    },
+    {
+      "name": "community-stratified-group-permanova-analysis",
+      "replacement": "community-permanova-analysis",
+      "action": "consolidated"
+    },
+    {
+      "name": "community-stratified-pairwise-permanova-analysis",
+      "replacement": "community-permanova-analysis",
+      "action": "consolidated"
+    },
+    {
+      "name": "bray-group-permutation-analysis",
+      "replacement": "community-permanova-analysis",
+      "action": "consolidated"
+    },
+    {
+      "name": "community-count-matrix-preparation",
+      "replacement": "community-data-preparation",
+      "action": "consolidated"
+    },
+    {
+      "name": "community-presence-absence-preparation",
+      "replacement": "community-data-preparation",
+      "action": "consolidated"
+    },
+    {
+      "name": "community-feature-label-normalization",
+      "replacement": "community-data-preparation",
+      "action": "consolidated"
+    },
+    {
+      "name": "cognitive-rhythm-writing",
+      "replacement": "japanese-tech-writing",
+      "action": "consolidated"
+    },
+    {
+      "name": "naturalize-japanese-prose",
+      "replacement": "japanese-tech-writing",
+      "action": "consolidated"
+    },
+    {
+      "name": "mycoheterotrophy-manuscript-writer",
+      "replacement": "write-audit-academic-manuscript",
+      "action": "consolidated"
+    },
+    {
+      "name": "word-tracked-editor",
+      "replacement": "create-docx-redline-diff",
+      "action": "removed"
+    }
+  ],
+  "migrated_atomic": [
+    {
+      "name": "dynamic-limit-isotope-delta-visualization",
+      "replacement": "isotope-plot-delta",
+      "mode": "dynamic-spec",
+      "references": ".agents/skills/isotope-plot-delta/references/modes/dynamic-spec",
+      "source_tree_sha256": "5c7d6b1b44371ff13ec33f44eefcb50a5096a12b8f147c1337f58a9fd10876df",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "c9154b4f64563a951e183166fc38fbd8e9175367e0b9a5db6b3c59c7c20ef6e8",
+        "data_preprocessing_workflow.md": "6abbfeb7861edabbc59075b27ac3c1d2378af51db5cd98f0f03be61ff000495f",
+        "data_visualization_params.json": "f54982f82fa98e593bd9c953b18f64375b49f06eac1e3d4887cd6c3bfa9bb98d",
+        "data_visualization_workflow.md": "c7d40e22e0b6f5d81836eab0dc328307c001bb2b39ba27fe48ec66a5c88566e4",
+        "source_provenance.json": "1dfbe763d45c73a96c978fcd948b84467d40abd5da2a3adb54772c11f9684c57",
+        "statistical_analysis_params.json": "0870d0d0962245538f075166dc8540e99aac9651ad3f3fd5d08d14ea9fbb7051",
+        "statistical_analysis_workflow.md": "0ca4113892024c8ec5aacd6f9c4206281db3575b40c6151e90584c7e850bfb0b"
+      }
+    },
+    {
+      "name": "dynamic-limit-isotope-epsilon-visualization",
+      "replacement": "isotope-plot-epsilon",
+      "mode": "dynamic-spec",
+      "references": ".agents/skills/isotope-plot-epsilon/references/modes/dynamic-spec",
+      "source_tree_sha256": "99ef74bb901e34271f22fd1fb897859e37bf3569b9e0f72e420e845e92c7647b",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "c9154b4f64563a951e183166fc38fbd8e9175367e0b9a5db6b3c59c7c20ef6e8",
+        "data_preprocessing_workflow.md": "6abbfeb7861edabbc59075b27ac3c1d2378af51db5cd98f0f03be61ff000495f",
+        "data_visualization_params.json": "234d67dcfce0cc13be2d13aa6c49dc502d752a7226a9c223846f1260e5eb1a13",
+        "data_visualization_workflow.md": "5a1c3e5f1a9f73b3cb27641c0d10778291fd4b815e2e96094f5283930e07fb1e",
+        "source_provenance.json": "e0ce43c80393eba1bfb5f9c01dfad467afe08c9bb39599923c4d62b5172f33b9",
+        "statistical_analysis_params.json": "0870d0d0962245538f075166dc8540e99aac9651ad3f3fd5d08d14ea9fbb7051",
+        "statistical_analysis_workflow.md": "0ca4113892024c8ec5aacd6f9c4206281db3575b40c6151e90584c7e850bfb0b"
+      }
+    },
+    {
+      "name": "community-single-predictor-permanova-analysis",
+      "replacement": "community-permanova-analysis",
+      "mode": "single-predictor",
+      "references": ".agents/skills/community-permanova-analysis/references/modes/single-predictor",
+      "source_tree_sha256": "d7bb153e700ddbf3e58a440520c44e7023251e0d7736b0979fff248dd2252e7f",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "98fd4c5dbe814b30b196d1d42c1378e0b10a2eada3ffd2d4ed01b2102de7b89d",
+        "data_preprocessing_workflow.md": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+        "data_visualization_params.json": "2a085ef5a991c10bfaaa85f05afce52c1387f6e163ebc6ce1f431d16558f6fbc",
+        "data_visualization_workflow.md": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+        "source_provenance.json": "de2335b22dc0b67cc9aa2ad8af370464d6e03f5df19df5a118ffa3474fb0df26",
+        "statistical_analysis_params.json": "6810819e0e5c2c509e53b2537b345792248a87592b7cc2be65b7ce1b11770c00",
+        "statistical_analysis_workflow.md": "0967f9ebe36487504c7eed91f37e2f307ffe25078941066ed844a56d212043ab"
+      }
+    },
+    {
+      "name": "community-stratified-group-permanova-analysis",
+      "replacement": "community-permanova-analysis",
+      "mode": "blocked-overall",
+      "references": ".agents/skills/community-permanova-analysis/references/modes/blocked-overall",
+      "source_tree_sha256": "214a46e2ce1ab1ce9e507692e8d50ef8ba038b0915dcae8d04be581ac2468fd9",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "98fd4c5dbe814b30b196d1d42c1378e0b10a2eada3ffd2d4ed01b2102de7b89d",
+        "data_preprocessing_workflow.md": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+        "data_visualization_params.json": "2a085ef5a991c10bfaaa85f05afce52c1387f6e163ebc6ce1f431d16558f6fbc",
+        "data_visualization_workflow.md": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+        "source_provenance.json": "d803b5f988a7f9c1faf9d4932ffa5bb601b5670c46cb1f7c6d8352b2e70fdaa5",
+        "statistical_analysis_params.json": "8c99c2e16522e2da579ba35312471d7200ebe2d999ee5e114c656c35159aae21",
+        "statistical_analysis_workflow.md": "6edc772e6ce4e54575d95f1c0bbb5e45b042f55617467eafc31cda9e91a77c1a"
+      }
+    },
+    {
+      "name": "community-stratified-pairwise-permanova-analysis",
+      "replacement": "community-permanova-analysis",
+      "mode": "blocked-pairwise",
+      "references": ".agents/skills/community-permanova-analysis/references/modes/blocked-pairwise",
+      "source_tree_sha256": "a67a559a27996265e3f4d86080089def71b504d08a8489355749f0320a304824",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "98fd4c5dbe814b30b196d1d42c1378e0b10a2eada3ffd2d4ed01b2102de7b89d",
+        "data_preprocessing_workflow.md": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+        "data_visualization_params.json": "2a085ef5a991c10bfaaa85f05afce52c1387f6e163ebc6ce1f431d16558f6fbc",
+        "data_visualization_workflow.md": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+        "source_provenance.json": "55df64b491478d9026f0f29d45dd1f7ed719a793f2421dc4dcee4103093fce44",
+        "statistical_analysis_params.json": "faf4b1bb004e4ac429ae2d14db0d961df30c092dd44d216360f480012e0e0e35",
+        "statistical_analysis_workflow.md": "925cac014f5f53585bec0853eb628206748494e3e582f8498c8a7d694663d653"
+      }
+    },
+    {
+      "name": "bray-group-permutation-analysis",
+      "replacement": "community-permanova-analysis",
+      "mode": "raw-bray",
+      "references": ".agents/skills/community-permanova-analysis/references/modes/raw-bray",
+      "source_tree_sha256": "bf70cd2169c198fbc325b504e986426c1f66cf664ab66dffe88ed9e7087d039f",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "98fd4c5dbe814b30b196d1d42c1378e0b10a2eada3ffd2d4ed01b2102de7b89d",
+        "data_preprocessing_workflow.md": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+        "data_visualization_params.json": "2a085ef5a991c10bfaaa85f05afce52c1387f6e163ebc6ce1f431d16558f6fbc",
+        "data_visualization_workflow.md": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+        "source_provenance.json": "7f23ee61272e2e15a79b52303eb0736c53a1e0ed399f1ac82da991e1c942ea9b",
+        "statistical_analysis_params.json": "7f488514e42d6fbf4c65b496ce656ff6b9abfdff95d35cfcb618ba4e7c2677f0",
+        "statistical_analysis_workflow.md": "7249e05c02934a88dfc0843acfc6ba671d68655daedc05495e2772106ea0ac6e"
+      }
+    },
+    {
+      "name": "community-count-matrix-preparation",
+      "replacement": "community-data-preparation",
+      "mode": "count-matrix",
+      "references": ".agents/skills/community-data-preparation/references/modes/count-matrix",
+      "source_tree_sha256": "4e0a5edfadab11432eef7b4404c3158084f47d4d1be0d3556ec4ae3b9e4a7689",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "2d6219271c2f98d558b19617909fe12b0ea8344a24acf025787bfc4123eccf32",
+        "data_preprocessing_workflow.md": "f0f658ce322692effdce43cf2b1b15a81e6ef232b8a0ae28a7b3cd01a72f678e",
+        "data_visualization_params.json": "b7662e26eed79b67847ff458a5898ae34d6ffe172f697beadb77d60ec55c1730",
+        "data_visualization_workflow.md": "2979b37a73c343ea45f2f2aee523fdee039a574ac613a5b63277f1e1c1054ae4",
+        "source_provenance.json": "8e2563dc05ea98d773666efef80328eddd41f4d01cbf1503f3edca597fc4e5a4",
+        "statistical_analysis_params.json": "eea64dd494184ed4881bbffdbfa99d29e4fbc48a55fd6042949c0923b817cac3",
+        "statistical_analysis_workflow.md": "7d60df42b0f014c937676b6e5014726c5f58fbb4eb1be01d7c6ef3208480c358"
+      }
+    },
+    {
+      "name": "community-presence-absence-preparation",
+      "replacement": "community-data-preparation",
+      "mode": "presence-absence",
+      "references": ".agents/skills/community-data-preparation/references/modes/presence-absence",
+      "source_tree_sha256": "b7e2a5803b9c5712becc15bdcae6c8e6b04a7f8d7333bf7b0bed57ae1cd910af",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "cf2c86ef79f8362b03cd9580275d3f2565c889d81259513f5f5cdc2513e5610e",
+        "data_preprocessing_workflow.md": "a3543d1cf2790bf9695d9ec28d8b659932180799bc23d16004778a5c268a58f6",
+        "data_visualization_params.json": "4069552d18065cf5a70396fe92df5b13b6dc1f264e5fcd0c23618df7234496f3",
+        "data_visualization_workflow.md": "5d3412f1856006ba4473dc319141aa72d63d5553155a92c753d2babc8bee1584",
+        "source_provenance.json": "32eae4de1a403612ec64d795014fed6c1d5b2af660b3f87831fa8dbab7507643",
+        "statistical_analysis_params.json": "7383f081f13253de35155f8f6c63321b0160963f63eef8fccbfce87b95cb274a",
+        "statistical_analysis_workflow.md": "c6d6fc881fed0b8e7900f9cf8050948dfc13445ae4b09629bf93622e9d83d755"
+      }
+    },
+    {
+      "name": "community-feature-label-normalization",
+      "replacement": "community-data-preparation",
+      "mode": "feature-labels",
+      "references": ".agents/skills/community-data-preparation/references/modes/feature-labels",
+      "source_tree_sha256": "d49fe667d2ff2d918a65f0f8126a6e8d63017ed1ea239872923a8ce22f98cd23",
+      "reference_sha256": {
+        "data_preprocessing_params.json": "63cebd5fe32685029a7e49b4f4bf17c1fb8315e8d489deb968697106ca10405e",
+        "data_preprocessing_workflow.md": "c58534c274ef145efb0ae6dc639d83dde8be4253770da543625a469a3deec372",
+        "data_visualization_params.json": "be6601f015b6c90c6370773e85d7758618567b98fadf65014b9464e14195f7e1",
+        "data_visualization_workflow.md": "965998ddc49c43c362e799834f05a1195e3fb84456839b7e8b60252fba9a971a",
+        "source_provenance.json": "02b2f497b0e366b98085a9629590a10e236dc2eb521cb1089483b5c38d727f19",
+        "statistical_analysis_params.json": "c4d109e18bd579c38dece90a5059877ecab0f6721896e9924906aa4a861a61f1",
+        "statistical_analysis_workflow.md": "1f244021aaf3c9643c781a2883fc6eae52c194030f8bea4a59aa2c41e3bbcaa1"
+      }
+    }
+  ]
+}

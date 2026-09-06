@@ -51,7 +51,9 @@ class GlmGlmmConsolidationTests(unittest.TestCase):
         old = {row["family_id"]: row for row in historical["families"]}
         active = {row["family_id"]: row for row in current["families"]}
         self.assertEqual(current["bindings"], historical["bindings"])
-        self.assertEqual(set(old) - set(active), EARLIER_RETIREMENTS | RETIRED)
+        consolidation = read_json(ROOT / "scripts/skill-consolidation-2026-09.json")
+        newly_retired = {row["name"] for row in consolidation["migrated_atomic"]}
+        self.assertEqual(set(old) - set(active), EARLIER_RETIREMENTS | RETIRED | newly_retired)
         # Active package hashes evolve with reviewed updates. The atomic checker
         # verifies them against current files; historical provenance stays fixed.
         for name, row in active.items():
@@ -60,7 +62,7 @@ class GlmGlmmConsolidationTests(unittest.TestCase):
                 {key: value for key, value in old[name].items() if key != "tree_sha256"},
             )
         self.assertEqual(current["create_new_count"], len(active))
-        self.assertEqual(len(active), 46)
+        self.assertEqual(len(active), 46 - len(newly_retired))
         self.assertNotIn(REPLACEMENT.name, active)
 
     def test_discovery_uses_one_replacement_and_keeps_isotope_skill(self) -> None:

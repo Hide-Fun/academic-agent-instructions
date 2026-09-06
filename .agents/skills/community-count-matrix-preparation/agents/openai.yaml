@@ -1,4 +1,0 @@
-interface:
-  display_name: "Build aligned sample-by-feature counts"
-  short_description: "Build aligned sample-by-feature counts"
-  default_prompt: "Use $community-count-matrix-preparation to pivot long community counts into an ordered sample-by-feature table, split metadata, and remove zero-total features."

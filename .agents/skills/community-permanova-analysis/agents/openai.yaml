@@ -1,0 +1,4 @@
+interface:
+  display_name: "Community PERMANOVA"
+  short_description: "Select explicit community test modes"
+  default_prompt: "Use $community-permanova-analysis for the supplied inputs and requested mode."

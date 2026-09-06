@@ -1,5 +1,7 @@
 # 全個人SkillのSkillOpt評価
 
+> 現行構成への適用状態: stale。2026-09-06の[Skill統廃合](skill-consolidation-2026-09.md)前の記録です。元の評価結果と基準commitは保持し、統合後の入口に対する再評価は未実施です。
+
 Microsoft SkillOptのCodex integrationを使い、`.agents/skills/`の全Skillを同じ境界で評価する。評価対象と結果は次のファイルを正本とする。
 
 - `skillopt-all-skills-inventory.json`: 82 Skillのpathと評価前SHA-256

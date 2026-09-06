@@ -6,7 +6,7 @@
     "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
     "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
   },
-  "create_new_count": 46,
+  "create_new_count": 37,
   "families": [
     {
       "family_id": "amplicon-type-feature-abundance-summary",
@@ -17,24 +17,12 @@
       "tree_sha256": "dc833e170791e553a5f39a15408cf41291ffe75663577f84237d75b4c8bcc9c5"
     },
     {
-      "family_id": "bray-group-permutation-analysis",
-      "tree_sha256": "bf70cd2169c198fbc325b504e986426c1f66cf664ab66dffe88ed9e7087d039f"
-    },
-    {
       "family_id": "camera-event-interval-outlier-filtering",
       "tree_sha256": "012ed25909bc69708e38f88627ee2faa81101b10296aeee8cfa148508de86ca3"
     },
     {
       "family_id": "categorical-evidence-priority-aggregation",
       "tree_sha256": "884e29e86d19b5d9fde6fb4b9871f88e5f464a44291fa05869c295a754876204"
-    },
-    {
-      "family_id": "community-count-matrix-preparation",
-      "tree_sha256": "4e0a5edfadab11432eef7b4404c3158084f47d4d1be0d3556ec4ae3b9e4a7689"
-    },
-    {
-      "family_id": "community-feature-label-normalization",
-      "tree_sha256": "d49fe667d2ff2d918a65f0f8126a6e8d63017ed1ea239872923a8ce22f98cd23"
     },
     {
       "family_id": "community-gunifrac-distance-preparation",
@@ -53,24 +41,8 @@
       "tree_sha256": "ba275a9bd827541c2cec423d7b510f923f558783c8d6b62b0afbd049ed6ef628"
     },
     {
-      "family_id": "community-presence-absence-preparation",
-      "tree_sha256": "b7e2a5803b9c5712becc15bdcae6c8e6b04a7f8d7333bf7b0bed57ae1cd910af"
-    },
-    {
       "family_id": "community-richness-extrema-audit",
       "tree_sha256": "2e4275b7cc471c7821c698a4067bbc2489394f86ae8ea5e94faf25dc53e0aafd"
-    },
-    {
-      "family_id": "community-single-predictor-permanova-analysis",
-      "tree_sha256": "d7bb153e700ddbf3e58a440520c44e7023251e0d7736b0979fff248dd2252e7f"
-    },
-    {
-      "family_id": "community-stratified-group-permanova-analysis",
-      "tree_sha256": "214a46e2ce1ab1ce9e507692e8d50ef8ba038b0915dcae8d04be581ac2468fd9"
-    },
-    {
-      "family_id": "community-stratified-pairwise-permanova-analysis",
-      "tree_sha256": "a67a559a27996265e3f4d86080089def71b504d08a8489355749f0320a304824"
     },
     {
       "family_id": "compositional-bray-distance-calculation",
@@ -99,14 +71,6 @@
     {
       "family_id": "diversity-stratified-outgroup-sampling",
       "tree_sha256": "9227c730d1764c2cb1ce5ab99041ea004f0fa197f126cb884e6dc2a95ac12aa7"
-    },
-    {
-      "family_id": "dynamic-limit-isotope-delta-visualization",
-      "tree_sha256": "5c7d6b1b44371ff13ec33f44eefcb50a5096a12b8f147c1337f58a9fd10876df"
-    },
-    {
-      "family_id": "dynamic-limit-isotope-epsilon-visualization",
-      "tree_sha256": "99ef74bb901e34271f22fd1fb897859e37bf3569b9e0f72e420e845e92c7647b"
     },
     {
       "family_id": "embedding-coordinate-metadata-join",

@@ -2,22 +2,22 @@
 
 手元の解析スクリプトを静的に調査し、再利用する処理の入力・順序・パラメータ・停止条件をSkillへまとめました。スクリプト1本につき1件ではなく、用途と処理契約が同じ範囲を一つのfamilyとして整理しています。
 
-現行の原子的解析仕様は46件です。初回66件のうち同位体統計3件を既存の `isotope-statistical-processing` へ、GLM・GLMM関連15件を新しい `glm-glmm-modeling` へ統合し、季節別同位体作図2件を削除し、作図用の `ggbipartite-visualization`、`isotope-figure-workflow`、`save-publication-figure`、`reproducible-bar-plot`、`reproducible-jitter-plot`、`reproducible-upset-plot`、共同作業用の `github-issue-collaboration`、論文執筆用の `collective-manuscript-writing` を各1件追加したため、個人作成Skillの配布対象は計82件です。この一覧の46件は手順仕様です。統合先の2件はモデル適合から比較までを扱う実装付きSkillであり、原子的な固定仕様の件数には含めません。
+現行の原子的解析仕様は37件です。初回66件から同位体統計3件とGLM・GLMM関連15件を統合し、季節別同位体作図2件を削除しました。さらに同位体作図2件、PERMANOVA4件、群集前処理3件の入口を統合先のモード別参照へ移しました。個人作成Skillは計71件（通常利用対象66件・非推奨5件）です。[今回の統合と移行条件](docs/skill-consolidation-2026-09.md)を参照してください。この一覧は独立した固定仕様37件だけを数え、統合先の入口と内部モードは含めません。
 
 | 構成 | Skill数 |
 | --- | ---: |
-| 前処理のみ | 28 |
-| 可視化のみ | 11 |
-| 統計のみ | 6 |
+| 前処理のみ | 25 |
+| 可視化のみ | 9 |
+| 統計のみ | 2 |
 | 前処理と統計 | 1 |
 
-現行46件の原子的処理は前処理152、可視化102、統計25。未確定事項は計519件（前処理278・可視化184・統計57）です。同じ種類の判断が複数Skillに必要な場合もあるため、独立した科学的疑問がこの数だけあるという意味ではありません。統合後の対話で確認する項目はこの集計に含めません。
+現行37件の原子的処理は前処理140、可視化84、統計7。未確定事項は計400件（前処理252・可視化126・統計22）です。同じ種類の判断が複数Skillに必要な場合もあるため、独立した科学的疑問がこの数だけあるという意味ではありません。統合後の対話で確認する項目はこの集計に含めません。
 
 ## 使う前に
 
 入力は一つの解析対象に限定します。必要なモジュールの手順MDとパラメータJSONを読み、列の役割、キー、採用する分岐、欠測方針などを実データに合わせて確定してください。未確認値は `null` と `author_input_needed` に残してあり、便宜的な既定値ではありません。
 
-統計モジュールを持つ7件は、実験単位・反復構造・block・比較familyなどの判断が終わるまで `execution_readiness.status = blocked` です。構造検査に通っても、独立性やモデルの妥当性が確認されたことにはなりません。
+統計モジュールを持つ3件は、実験単位・反復構造・block・比較familyなどの判断が終わるまで `execution_readiness.status = blocked` です。構造検査に通っても、独立性やモデルの妥当性が確認されたことにはなりません。
 
 例えば次のように、先に適用条件を確認できます。
 
@@ -25,7 +25,7 @@
 $two-group-welch-audit を使い、この2群データに必要な列対応と研究デザイン上の確認事項を整理してください。未確定事項を埋めるまで検定は実行しないでください。
 ```
 
-`isotope-data-processing`、`isotope-plot-delta`、`isotope-plot-epsilon`は計算と単一project描画の既存契約を維持し、汎用の量・reference表示・複数panel・保存判断は`isotope-figure-workflow`へ集約しました。`isotope-statistical-processing` はLMを初期候補とするユーザー確認方式へ更新し、モデル適合・診断・emmeans比較を統合しました。原子的仕様の動的軸同位体Skillは、入力role、描画helper、layer順などが異なる範囲です。既存Skillの単なる改名や置換ではありません。季節別同位体作図Skillは配布対象から削除しました。
+`isotope-data-processing`、`isotope-plot-delta`、`isotope-plot-epsilon`は計算と単一project描画の既存契約を維持し、汎用の量・reference表示・複数panel・保存判断は`isotope-figure-workflow`へ集約しました。`isotope-statistical-processing` はLMを初期候補とするユーザー確認方式へ更新し、モデル適合・診断・emmeans比較を統合しました。旧動的軸同位体仕様は、各δ・ε作図Skill内の`dynamic-spec`モードへ移しました。named-list実装とは入力role・描画helper・layer順を分け、同じ関数へ暗黙に変換しません。季節別同位体作図Skillは配布対象から削除しました。
 
 ## 統合した同位体統計Skill
 
@@ -45,11 +45,11 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 2. Step 2: 過分散への対応、`dispformula`、`ziformula`、priorの有無と内容を再確認し、承認された改訂モデルと診断を再表示する。ユーザーがモデルに明示的なOKを出すまで次へ進まない。
 3. Step 3: 採用モデルからemmeans多重比較を行い、モデルRDS、broom／broom.mixedのtidy CSV、emmeans結果CSVを保存する。適用可能なpairwise比較ではTukeyを既定候補とし、比較family・尺度も確認する。
 
-標準エンジンは `glmmTMB` です。旧glht・blmeの呼出契約や数値結果の互換性は保証しません。この統合は対話と実行を含むため、下記の46件用の固定仕様構造・受入hash検査とは区別します。`isotope-statistical-processing` は統合対象に含めず維持します。
+標準エンジンは `glmmTMB` です。旧glht・blmeの呼出契約や数値結果の互換性は保証しません。この統合は対話と実行を含むため、下記の37件用の固定仕様構造・受入hash検査とは区別します。`isotope-statistical-processing` は統合対象に含めず維持します。
 
 ## 同梱内容
 
-以下の原子的仕様46件では、各Skillの `SKILL.md` が必要な参照資料への入口です。次のMD／JSONの3組を同梱し、該当しないモジュールは `out_of_scope` と明記しています。
+以下の原子的仕様37件では、各Skillの `SKILL.md` が必要な参照資料への入口です。次のMD／JSONの3組を同梱し、該当しないモジュールは `out_of_scope` と明記しています。
 
 | モジュール | 手順 | パラメータ |
 | --- | --- | --- |
@@ -67,20 +67,13 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 | --- | --- | ---: | ---: |
 | [amplicon-type-feature-abundance-summary](.agents/skills/amplicon-type-feature-abundance-summary/SKILL.md) | Summarize abundance by type and feature | 2 / 0 / 0 | 6 |
 | [annotated-fungal-otu-assembly](.agents/skills/annotated-fungal-otu-assembly/SKILL.md) | Assemble counts with fungal annotations | 9 / 0 / 0 | 24 |
-| [bray-group-permutation-analysis](.agents/skills/bray-group-permutation-analysis/SKILL.md) | Run declared Bray permutation-test branches | 0 / 0 / 6 | 9 |
 | [camera-event-interval-outlier-filtering](.agents/skills/camera-event-interval-outlier-filtering/SKILL.md) | Remove interval-tail event candidates | 6 / 0 / 0 | 11 |
 | [categorical-evidence-priority-aggregation](.agents/skills/categorical-evidence-priority-aggregation/SKILL.md) | Reduce evidence codes by explicit priority | 1 / 0 / 0 | 5 |
-| [community-count-matrix-preparation](.agents/skills/community-count-matrix-preparation/SKILL.md) | Build aligned sample-by-feature counts | 6 / 0 / 0 | 8 |
-| [community-feature-label-normalization](.agents/skills/community-feature-label-normalization/SKILL.md) | Normalize community feature labels | 4 / 0 / 0 | 10 |
 | [community-gunifrac-distance-preparation](.agents/skills/community-gunifrac-distance-preparation/SKILL.md) | Align features and calculate UniFrac variants | 6 / 0 / 0 | 6 |
 | [community-gunifrac-metadata-alignment](.agents/skills/community-gunifrac-metadata-alignment/SKILL.md) | Align a UniFrac distance with metadata | 6 / 0 / 0 | 7 |
 | [community-log-abundance-heatmap-visualization](.agents/skills/community-log-abundance-heatmap-visualization/SKILL.md) | Draw a faceted log-abundance heatmap | 0 / 8 / 0 | 13 |
 | [community-pcoa-embedding-preparation](.agents/skills/community-pcoa-embedding-preparation/SKILL.md) | Derive corrected PCoA scores and diagnostics | 12 / 0 / 0 | 8 |
-| [community-presence-absence-preparation](.agents/skills/community-presence-absence-preparation/SKILL.md) | Convert feature counts to binary presence | 2 / 0 / 0 | 8 |
 | [community-richness-extrema-audit](.agents/skills/community-richness-extrema-audit/SKILL.md) | Summarize observed richness extrema | 3 / 0 / 0 | 6 |
-| [community-single-predictor-permanova-analysis](.agents/skills/community-single-predictor-permanova-analysis/SKILL.md) | Test separate Bray single-predictor effects | 0 / 0 / 2 | 8 |
-| [community-stratified-group-permanova-analysis](.agents/skills/community-stratified-group-permanova-analysis/SKILL.md) | Test overall group effects with blocked permutations | 0 / 0 / 3 | 8 |
-| [community-stratified-pairwise-permanova-analysis](.agents/skills/community-stratified-pairwise-permanova-analysis/SKILL.md) | Test pairwise groups with blocked permutations | 0 / 0 / 7 | 10 |
 | [compositional-bray-distance-calculation](.agents/skills/compositional-bray-distance-calculation/SKILL.md) | Calculate Bray dissimilarity from composition | 1 / 0 / 0 | 8 |
 | [compositional-clr-transformation](.agents/skills/compositional-clr-transformation/SKILL.md) | Apply an all-value pseudocount CLR transform | 6 / 0 / 0 | 5 |
 | [compositional-simper-analysis](.agents/skills/compositional-simper-analysis/SKILL.md) | Compute SIMPER composition contributions | 0 / 0 / 2 | 8 |
@@ -88,8 +81,6 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 | [demultiplexed-length-total-summary](.agents/skills/demultiplexed-length-total-summary/SKILL.md) | Sum sequence lengths within each sample | 1 / 0 / 0 | 4 |
 | [direct-category-comparison-preparation](.agents/skills/direct-category-comparison-preparation/SKILL.md) | Filter and collapse direct-comparison groups | 3 / 0 / 0 | 14 |
 | [diversity-stratified-outgroup-sampling](.agents/skills/diversity-stratified-outgroup-sampling/SKILL.md) | Select diversity-stratified reference records | 11 / 0 / 0 | 12 |
-| [dynamic-limit-isotope-delta-visualization](.agents/skills/dynamic-limit-isotope-delta-visualization/SKILL.md) | Draw dynamic-limit isotope delta values | 0 / 8 / 0 | 29 |
-| [dynamic-limit-isotope-epsilon-visualization](.agents/skills/dynamic-limit-isotope-epsilon-visualization/SKILL.md) | Draw dynamic-limit isotope epsilon values | 0 / 10 / 0 | 29 |
 | [embedding-coordinate-metadata-join](.agents/skills/embedding-coordinate-metadata-join/SKILL.md) | Join normalized embedding IDs to metadata | 5 / 0 / 0 | 9 |
 | [event-interval-timeline-visualization](.agents/skills/event-interval-timeline-visualization/SKILL.md) | Draw prepared event intervals and time bands | 0 / 13 / 0 | 15 |
 | [fungal-eligibility-filtering](.agents/skills/fungal-eligibility-filtering/SKILL.md) | Filter fungal identifications by authority | 3 / 0 / 0 | 10 |
@@ -132,7 +123,7 @@ $two-group-welch-audit を使い、この2群データに必要な列対応と�
 
 通常の個人Skillセットアップで、各正本からグローバル環境へリンクを作成します。既存の同名パスは退避する方式です。導入・復元は対象を確認してから行い、追加後は新しいCodex runで検出を確認してください。手順は [INSTALL.md](INSTALL.md#個人作成skillのリンク管理) を参照してください。
 
-現行配布台帳 `scripts/atomic-analysis-active-index.json` に載る46パッケージをオフラインで検証できます。初回66件の受入台帳・manifestsは履歴として保持し、通常の検査やセットアップは現行台帳・正本を使用します。統合先の `glm-glmm-modeling` はこの固定仕様検査には含めず、統合Skillの動作を別途検証します。
+現行配布台帳 `scripts/atomic-analysis-active-index.json` に載る37パッケージをオフラインで検証できます。初回66件の受入台帳・manifestsは履歴として保持し、通常の検査やセットアップは現行台帳・正本を使用します。統合先の `glm-glmm-modeling` はこの固定仕様検査には含めず、統合Skillの動作を別途検証します。
 
 ```sh
 python3 -B scripts/check-atomic-analysis-skills.py --root .

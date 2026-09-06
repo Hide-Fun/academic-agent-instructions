@@ -1,11 +1,22 @@
 ---
 name: isotope-plot-delta
-description: Create a single-project δ13C–δ15N isotope plot with data-derived axis limits from already-prepared R data frames. Use when plotting delta isotope group error bars, mean points, singleton points, and direct labels; do not use it to calculate isotope values, aggregate groups, or combine multiple projects.
+description: Draw single-project delta isotope figures from prepared inputs using either the bundled named-list R function or a declared dynamic-limit role specification. Select by input contract; preserve reference, singleton and label-layer differences without implicit preprocessing.
 ---
 
 # isotope_plot_delta
 
 Render the δ variant without changing the scientific preprocessing.
+
+## Select the input contract
+
+- **Named-list implementation:** If prepared inputs satisfy [input-contract.md](references/input-contract.md), follow the workflow below and use the existing R function unchanged.
+- **Dynamic role specification:** For explicitly supplied observation roles, singleton flag, labels and external plot components, read [dynamic workflow](references/modes/dynamic-spec/data_visualization_workflow.md) with [parameters](references/modes/dynamic-spec/data_visualization_params.json), then implement that selected grammar in project code. Resolve the applicable bindings and author decisions before drawing. This is the absorbed dynamic-limit skill's contract, not an adapter to the named-list function.
+
+Choose by declared roles and requested grammar, not by the presence of dynamic axes: both modes use data-derived limits. If the mode is ambiguous, inspect the input roles and resolve only that uncertainty. Never silently coerce roles, filter rows, calculate isotope values or replace an external plot component to make the named-list implementation accept a different contract.
+
+In dynamic mode, preserve the supplied singleton branch, reference and label policy, exact layer order and public helper arguments. Do not import the named-list mode's label exclusions, theme or reference colours into it. Delta and epsilon retain different singleton-layer order. Preserve the inherited group/label binding for delta. Inspect the rendered result and hand a finished plot to `$save-publication-figure` only when export is requested. Static contract validation does not establish rendered equivalence.
+
+The mode directory also retains the original provenance and out-of-scope module records for maintenance. The following workflow and checks apply to the named-list implementation only.
 
 ## Workflow
 

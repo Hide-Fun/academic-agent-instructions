@@ -1,5 +1,7 @@
 # Astra監査に基づくAGENTS・Skill更新
 
+> 現行構成への適用状態: stale。2026-09-06の[Skill統廃合](skill-consolidation-2026-09.md)前の記録です。元の評価結果と基準commitは保持し、統合後の入口に対する再評価は未実施です。
+
 2026-09-06 / [Issue #28](https://github.com/Hide-Fun/academic-agent-instructions/issues/28)
 
 更新前の基準commit: `266b0504de0ba852bacbd0f2f62c6385979df521`（監査PR #30統合後）。ユーザーの追加依頼「AGENTS.mdとの指示の間に不整合がないか見る」「監査に基づくSkill更新も行う」に基づき、監査のみだった前工程から変更工程へ進めた。

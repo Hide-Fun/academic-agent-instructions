@@ -1,5 +1,7 @@
 # GPT-6 Astra移行監査
 
+> 現行構成への適用状態: stale。2026-09-06の[Skill統廃合](skill-consolidation-2026-09.md)前の記録です。元の評価結果と基準commitは保持し、統合後の入口に対する再評価は未実施です。
+
 Issue: [#28](https://github.com/Hide-Fun/academic-agent-instructions/issues/28)
 
 監査日: 2026-09-06

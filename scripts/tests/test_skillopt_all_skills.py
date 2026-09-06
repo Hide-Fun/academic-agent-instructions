@@ -27,7 +27,7 @@ class SkillOptAllSkillsTests(unittest.TestCase):
         expected = sorted(
             path.parent.name for path in (REPO_ROOT / ".agents" / "skills").glob("*/SKILL.md")
         )
-        self.assertEqual(result["skill_count"], 82)
+        self.assertEqual(result["skill_count"], len(expected))
         self.assertEqual([row["name"] for row in result["skills"]], expected)
         self.assertTrue(all(len(row["sha256"]) == 64 for row in result["skills"]))
 
