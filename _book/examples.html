@@ -476,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Rテンプレートを変更した場合は</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>   <span class="in">`templates/research-r/README.md`</span> の確認手順に従う。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>この対応は、変更したファイルに必要な検査とコマンドをCodexが選ぶための判断材料になります。 抜粋内の番号は説明用に振り直しています。</p>
-<p>配布リポジトリの保守規則を、研究データの解析へそのまま持ち込むことはできません。 研究用Rテンプレートの <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/AGENTS.md"><code>AGENTS.md</code></a> には、解析データとRコードに対する規則が入っています。</p>
+<p>研究データの解析には、対象データと解析環境に応じた規則を使います。 研究用Rテンプレートの <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/AGENTS.md"><code>AGENTS.md</code></a> には、解析データとRコードに対する規則が入っています。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 最小規則</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>生データを上書きせず、加工手順、除外条件、因子順、乱数seed、</span>
@@ -506,7 +506,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>Prepare isotope observations deterministically without performing</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>inference or plotting.</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><code>name</code> はSkillを指定するときの名前です。 <code>description</code> には対象作業と、ファイル入出力、推測統計、作図を行わないという境界が並びます。 Codexはこの記述を使い、依頼とSkillが一致するかを判断します。</p>
-<p>選択条件だけでは、処理は再現できません。 同じ <code>SKILL.md</code> のworkflowは、参照する資料と実行する処理を番号付きで指定しています。 次は原文の該当手順を日本語で要約したものです。</p>
+<p>処理を再現するには、参照資料と実行手順を指定します。 同じ <code>SKILL.md</code> のworkflowは、参照する資料と実行する処理を番号付きで指定しています。 次は原文の該当手順を日本語で要約したものです。</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Workflow</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`references/workflow.md`</span> で科学的な処理順と除外条件を読み、</span>
@@ -523,7 +523,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">reference_profile =</span> <span class="st">"autotrophic_reference"</span>,</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">create_summary =</span> <span class="cn">TRUE</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><strong>関数がエラーなく終了しても、科学的な前提が満たされたとは限りません</strong>。 そこで手順の末尾に、処理後に成立していなければならない条件を置きます。 次も原文の検査項目の一部を日本語で要約しています。</p>
+<p>手順の末尾には、<strong>処理後に満たすべき条件</strong>を置き、計算結果と入力の前提を確認します。 次も原文の検査項目の一部を日本語で要約しています。</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Required checks</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>選択したすべての <span class="in">`project × plot`</span> groupに有効な参照がある。</span>
@@ -534,7 +534,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="hook-example" class="level2">
 <h2 class="anchored" data-anchor-id="hook-example">pre-commit hookの条件分岐</h2>
-<p>AGENTS.mdに規則を書いても、Gitがその日本語を読んでstage状態を変えるわけではありません。 commitのたびに同じ条件を機械的に判定するには、実行コードが必要です。</p>
+<p>commitのたびに同じ条件を機械的に判定するには、実行コードが必要です。</p>
 <p>hookは、Gitイベントから実行されるプログラムです。 このリポジトリの <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit"><code>templates/research-r/hooks/pre-commit</code></a> はBashで実装されています。</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">

@@ -508,7 +508,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="astra-context-policy" class="level3">
 <h3 class="anchored" data-anchor-id="astra-context-policy">本プロジェクトの推奨：lowと履歴容量を組み合わせる</h3>
-<p>上の例でモデル名に続く3行は、本プロジェクトで採用している運用方針です。OpenAI公式の推奨値や、品質改善を実証した結果として提示するものではありません。</p>
+<p>上の例でモデル名に続く3行は、本プロジェクトで採用している運用方針です。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -531,7 +531,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>model_context_window</code></td>
 <td><code>1000000</code></td>
-<td>Codexへ指定する文脈容量（token）。モデル側の上限を超えて利用できる保証ではない</td>
+<td>Codexへ指定する文脈容量（token）。実際の容量にはモデル側の上限を適用</td>
 </tr>
 <tr class="odd">
 <td><code>model_auto_compact_token_limit</code></td>
@@ -540,7 +540,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>この設定では、軽い推論を基本にしつつ、圧縮前に保持する履歴を既定より増やします。最大容量を使い切る前に圧縮するため、その基準を40万tokenにしています。推論強度と履歴容量は独立した設定であり、長い履歴を渡すことが深い推論の代わりになるわけではありません。複雑な判断ではeffortを個別に調整します。速度・使用量・品質の改善を保証する組み合わせではありません。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定の仕様</a></p>
+<p>この設定では、軽い推論を基本にしつつ、圧縮前に保持する履歴を既定より増やします。最大容量を使い切る前に圧縮するため、その基準を40万tokenにしています。推論強度と履歴容量は独立した設定です。複雑な判断ではeffortを個別に調整します。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定の仕様</a></p>
 <section id="指定容量と実効値の計算例" class="level4">
 <h4 class="anchored" data-anchor-id="指定容量と実効値の計算例">指定容量と実効値の計算例</h4>
 <figure class="manual-chart figure" aria-labelledby="context-capacity-title">
@@ -557,7 +557,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p class="chart-note">2026-09-07のモデル情報と0.153.4の実装による計算例。100万は指定値、上限適用後の容量は872,000。95%の有効容量と90%から計算する圧縮基準は別。</p>
 </figure>
 <p>2026年9月7日に確認したローカルの<code>models_cache.json</code>（<code>client_version: 0.153.4</code>）では、Astraの<code>context_window</code>は272,000、<code>max_context_window</code>は872,000、<code>effective_context_window_percent</code>は95、個別の<code>auto_compact_token_limit</code>は未設定でした。既定effortは<code>medium</code>でしたが、本プロジェクトでは意図的に<code>low</code>を指定します。</p>
-<p>以下は、このモデル情報と公開実装<code>rust-v0.153.4</code>を組み合わせた計算例です。モデル情報・クライアント版・実行経路により変わり、Astraで100万tokenが常に使えるという意味ではありません。</p>
+<p>以下は、このモデル情報と公開実装<code>rust-v0.153.4</code>を組み合わせた計算例です。実効値はモデル情報・クライアント版・実行経路によって決まります。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -590,8 +590,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>この版では、指定容量をモデル情報の最大容量で制限します。そのため、<code>min(1,000,000, 872,000) = 872,000</code>です。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/models-manager/src/model_info.rs#L21-L33">容量の上限処理</a></p>
-<p>有効容量は容量×95%ですが、自動圧縮基準は別に計算します。圧縮基準が未指定なら容量×90%、指定済みなら<code>min(指定値, 容量×90%)</code>となり、推奨例では<code>min(400,000, 784,800) = 400,000</code>です。95%の有効容量にさらに90%を掛ける計算ではありません。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/protocol/src/openai_models.rs#L458-L480">有効容量と圧縮基準の実装</a></p>
-<p>40万tokenは圧縮を判断する基準値です。数える範囲やバッファ、判定のタイミングによっては、ちょうどこの値に達した時点で圧縮されるとは限りません。既定の計数範囲は文脈全体ですが、別設定で圧縮後に持ち越すprefix以降の増分を数える経路もあります。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/core/src/session/context_window.rs">文脈の使用量判定</a></p>
+<p>有効容量は容量×95%ですが、自動圧縮基準は別に計算します。圧縮基準が未指定なら容量×90%、指定済みなら<code>min(指定値, 容量×90%)</code>となり、推奨例では<code>min(400,000, 784,800) = 400,000</code>です。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/protocol/src/openai_models.rs#L458-L480">有効容量と圧縮基準の実装</a></p>
+<p>40万tokenは圧縮を判断する基準値です。圧縮の時点は、数える範囲やバッファ、判定のタイミングによって決まります。既定の計数範囲は文脈全体ですが、別設定で圧縮後に持ち越すprefix以降の増分を数える経路もあります。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/core/src/session/context_window.rs">文脈の使用量判定</a></p>
 </section>
 </section>
 <section id="astra-context-management" class="level3">
@@ -600,8 +600,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode" id="cb3"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[features]</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">context_management</span> <span class="op">=</span> <span class="op">{ </span><span class="dt">experimental_mode</span><span class="op"> =</span> <span class="cn">true</span><span class="op"> }</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>公式リファレンスでは、作業の文脈を一つの要約へ繰り返し圧縮する方式に代わり、ノートと検索可能な履歴を使って蓄積した詳細を保持する実験機能と説明されています。既定は無効で、ChatGPTのPlus・Pro・Pro Liteでのサインインが必要とされています（2026年9月6日確認）。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">公式の機能定義</a></p>
-<p>ここではAstra向けの追加設定として紹介していますが、公式説明ではAstra専用とは明記されていません。他モデルでも同じ効果が得られると推定したり、すべての情報を完全に保持すると解釈したりせず、実際の作業で確認します。</p>
-<p>既に<code>[features]</code>があれば、その中へ<code>context_management</code>の行を追加します。同じ<code>[features]</code>を二重に作らず、既存の<code>context_management</code>設定がある場合はその値を編集してください。この書き方は<code>features.context_management.experimental_mode</code>を有効にするもので、モデルの選択を自動変更する設定ではありません。</p>
+<p>既に<code>[features]</code>があれば、その中へ<code>context_management</code>の行を追加します。同じ<code>[features]</code>を二重に作らず、既存の<code>context_management</code>設定がある場合はその値を編集してください。この書き方で<code>features.context_management.experimental_mode</code>を有効にします。</p>
 </section>
 <section id="編集後に確かめる" class="level3">
 <h3 class="anchored" data-anchor-id="編集後に確かめる">編集後に確かめる</h3>
@@ -718,7 +717,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>接続名、アカウント、鍵の設定はラボの管理者から案内されたものを使います。 ここでの <code>lab-server</code> は例示用の名前です。 接続できたら、ホスト、フォルダ、Gitの状態を確認し、PCで試した読取りの依頼をもう一度行います。</p>
 <section id="current-remote-example" class="level3">
 <h3 class="anchored" data-anchor-id="current-remote-example">同じ画面でも環境は別</h3>
-<p>PC側にSkillがあっても、接続先に同じものがあるとは限りません。 Rやパッケージ、コマンド、認証、グローバル指示は、実際に処理するホストで確認します。 SSH接続自体もCodexへ追加の権限を与えるものではなく、接続先のOS権限と実行制約が適用されます。</p>
+<p>接続先で使うSkillは、そのホストへ導入します。 Rやパッケージ、コマンド、認証、グローバル指示は、実際に処理するホストで確認します。 SSH接続自体もCodexへ追加の権限を与えるものではなく、接続先のOS権限と実行制約が適用されます。</p>
 </section>
 </section>
 <section id="ready-to-use" class="level2">

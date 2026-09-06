@@ -63,15 +63,15 @@ TOMLでは、文字列を引用符で囲み、真偽値は`true`・`false`と書
 
 ### 本プロジェクトの推奨：lowと履歴容量を組み合わせる {#astra-context-policy}
 
-上の例でモデル名に続く3行は、本プロジェクトで採用している運用方針です。OpenAI公式の推奨値や、品質改善を実証した結果として提示するものではありません。
+上の例でモデル名に続く3行は、本プロジェクトで採用している運用方針です。
 
 | パラメータ | 指定値 | 意味 |
 |---|---|---|
 | `model_reasoning_effort` | `"low"` | 推論に割く労力。軽い推論で応答速度を重視する |
-| `model_context_window` | `1000000` | Codexへ指定する文脈容量（token）。モデル側の上限を超えて利用できる保証ではない |
+| `model_context_window` | `1000000` | Codexへ指定する文脈容量（token）。実際の容量にはモデル側の上限を適用 |
 | `model_auto_compact_token_limit` | `400000` | 履歴の自動圧縮を判断するtoken基準。未指定時はモデル側の既定を使う |
 
-この設定では、軽い推論を基本にしつつ、圧縮前に保持する履歴を既定より増やします。最大容量を使い切る前に圧縮するため、その基準を40万tokenにしています。推論強度と履歴容量は独立した設定であり、長い履歴を渡すことが深い推論の代わりになるわけではありません。複雑な判断ではeffortを個別に調整します。速度・使用量・品質の改善を保証する組み合わせではありません。[設定の仕様](https://learn.chatgpt.com/docs/config-file/config-reference)
+この設定では、軽い推論を基本にしつつ、圧縮前に保持する履歴を既定より増やします。最大容量を使い切る前に圧縮するため、その基準を40万tokenにしています。推論強度と履歴容量は独立した設定です。複雑な判断ではeffortを個別に調整します。[設定の仕様](https://learn.chatgpt.com/docs/config-file/config-reference)
 
 #### 指定容量と実効値の計算例
 
@@ -79,7 +79,7 @@ TOMLでは、文字列を引用符で囲み、真偽値は`true`・`false`と書
 
 2026年9月7日に確認したローカルの`models_cache.json`（`client_version: 0.153.4`）では、Astraの`context_window`は272,000、`max_context_window`は872,000、`effective_context_window_percent`は95、個別の`auto_compact_token_limit`は未設定でした。既定effortは`medium`でしたが、本プロジェクトでは意図的に`low`を指定します。
 
-以下は、このモデル情報と公開実装`rust-v0.153.4`を組み合わせた計算例です。モデル情報・クライアント版・実行経路により変わり、Astraで100万tokenが常に使えるという意味ではありません。
+以下は、このモデル情報と公開実装`rust-v0.153.4`を組み合わせた計算例です。実効値はモデル情報・クライアント版・実行経路によって決まります。
 
 | 項目 | 既定の計算例 | 推奨例を指定した場合 |
 |---|---:|---:|
@@ -90,9 +90,9 @@ TOMLでは、文字列を引用符で囲み、真偽値は`true`・`false`と書
 
 この版では、指定容量をモデル情報の最大容量で制限します。そのため、`min(1,000,000, 872,000) = 872,000`です。[容量の上限処理](https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/models-manager/src/model_info.rs#L21-L33)
 
-有効容量は容量×95%ですが、自動圧縮基準は別に計算します。圧縮基準が未指定なら容量×90%、指定済みなら`min(指定値, 容量×90%)`となり、推奨例では`min(400,000, 784,800) = 400,000`です。95%の有効容量にさらに90%を掛ける計算ではありません。[有効容量と圧縮基準の実装](https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/protocol/src/openai_models.rs#L458-L480)
+有効容量は容量×95%ですが、自動圧縮基準は別に計算します。圧縮基準が未指定なら容量×90%、指定済みなら`min(指定値, 容量×90%)`となり、推奨例では`min(400,000, 784,800) = 400,000`です。[有効容量と圧縮基準の実装](https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/protocol/src/openai_models.rs#L458-L480)
 
-40万tokenは圧縮を判断する基準値です。数える範囲やバッファ、判定のタイミングによっては、ちょうどこの値に達した時点で圧縮されるとは限りません。既定の計数範囲は文脈全体ですが、別設定で圧縮後に持ち越すprefix以降の増分を数える経路もあります。[文脈の使用量判定](https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/core/src/session/context_window.rs)
+40万tokenは圧縮を判断する基準値です。圧縮の時点は、数える範囲やバッファ、判定のタイミングによって決まります。既定の計数範囲は文脈全体ですが、別設定で圧縮後に持ち越すprefix以降の増分を数える経路もあります。[文脈の使用量判定](https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/core/src/session/context_window.rs)
 
 ### Astra向けの補足：実験的なcontext management {#astra-context-management}
 
@@ -105,9 +105,7 @@ context_management = { experimental_mode = true }
 
 公式リファレンスでは、作業の文脈を一つの要約へ繰り返し圧縮する方式に代わり、ノートと検索可能な履歴を使って蓄積した詳細を保持する実験機能と説明されています。既定は無効で、ChatGPTのPlus・Pro・Pro Liteでのサインインが必要とされています（2026年9月6日確認）。[公式の機能定義](https://learn.chatgpt.com/docs/config-file/config-reference)
 
-ここではAstra向けの追加設定として紹介していますが、公式説明ではAstra専用とは明記されていません。他モデルでも同じ効果が得られると推定したり、すべての情報を完全に保持すると解釈したりせず、実際の作業で確認します。
-
-既に`[features]`があれば、その中へ`context_management`の行を追加します。同じ`[features]`を二重に作らず、既存の`context_management`設定がある場合はその値を編集してください。この書き方は`features.context_management.experimental_mode`を有効にするもので、モデルの選択を自動変更する設定ではありません。
+既に`[features]`があれば、その中へ`context_management`の行を追加します。同じ`[features]`を二重に作らず、既存の`context_management`設定がある場合はその値を編集してください。この書き方で`features.context_management.experimental_mode`を有効にします。
 
 ### 編集後に確かめる
 
@@ -187,7 +185,7 @@ flowchart TB
 
 ### 同じ画面でも環境は別 {#current-remote-example}
 
-PC側にSkillがあっても、接続先に同じものがあるとは限りません。
+接続先で使うSkillは、そのホストへ導入します。
 Rやパッケージ、コマンド、認証、グローバル指示は、実際に処理するホストで確認します。
 SSH接続自体もCodexへ追加の権限を与えるものではなく、接続先のOS権限と実行制約が適用されます。
 

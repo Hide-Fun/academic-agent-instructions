@@ -461,7 +461,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>両Skillは単独でも使えます。 下図は、<strong>複雑なIssueの実作業にCollectiveを明示的に併用する場合の構成例</strong>です。 自動連携や共通データベースを示すものではありません。</p>
+<p>両Skillは単独でも使えます。 下図は、<strong>複雑なIssueの実作業にCollectiveを明示的に併用する場合の構成例</strong>です。</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-combined-workflow" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -779,11 +779,11 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>複数agentが同じ意見を繰り返しても独立した証拠は増えません。 独立検証が必要な場合は、生成者の思考経路を引き継がない新しいoperatorへ、対象の主張と証拠要件を渡します。 決定的な検証で十分と契約に明記した場合は、テストや再計算などの証拠を参照できます。</p>
-<p>同じ障害による失敗が続き、新しい証拠も得られない場合は、試行を記録して原因を診断します。そのうえで、別の方法を試す、作業を分岐する、停止する、ユーザーに尋ねる、のいずれかを選びます。 意見の多数決や試行回数だけを成功の根拠にはしません。</p>
+<p>同じ障害による失敗が続き、新しい証拠も得られない場合は、試行を記録して原因を診断します。そのうえで、別の方法を試す、作業を分岐する、停止する、ユーザーに尋ねる、のいずれかを選びます。 成功は、定めた検証条件と得られた証拠に基づいて判定します。</p>
 </section>
 <section id="研究での例解析結果を別の環境で再現する" class="level3">
 <h3 class="anchored" data-anchor-id="研究での例解析結果を別の環境で再現する">研究での例：解析結果を別の環境で再現する</h3>
-<p>研究での使い方を、説明用の例で見てみます。 共同研究者から「この図と統計値を、保存された入力とスクリプトから再現できるか確かめてほしい」と依頼されたとします。 Rootは、単に複数のagentへ同じ問いを送るのではなく、たとえば次の作業仕様を定めます。</p>
+<p>研究での使い方を、説明用の例で見てみます。 共同研究者から「この図と統計値を、保存された入力とスクリプトから再現できるか確かめてほしい」と依頼されたとします。 Rootは、たとえば次の作業仕様を定めます。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">

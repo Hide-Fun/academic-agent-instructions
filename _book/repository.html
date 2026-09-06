@@ -492,8 +492,8 @@ ul.task-list li input[type="checkbox"] {
 <p><code>CODEX_HOME</code> はCodexの設定やSkillを置くディレクトリで、未設定時の既定は <code>~/.codex</code> です。 PC、SSH接続先、WSL、native Windowsは、それぞれ実際にCodexを動かす環境で導入先を確認します。 配布物を配置しても、Codex上のプロジェクト登録やGitHubの認証は自動では作成されません。</p>
 <section id="global-spec" class="level3">
 <h3 class="anchored" data-anchor-id="global-spec">共通規則は小さく保つ</h3>
-<p>生成後のグローバルAGENTSは8 KiB以下に収め、R固有の規則を含めません。 詳細文書は必要な作業でだけ読みます。 文書へのリンクがあっても、その全文が自動で読み込まれるわけではありません。実際に何を参照したかを確認します。</p>
-<p>実行時の指示はCodexが構築したinstruction chainに従います。 AGENTS.mdや配線を変えた場合は、新しいrunで反映を確認します。 このBookの読了や、Skillのリンク作成だけを読込み確認の代わりにはできません。</p>
+<p>生成後のグローバルAGENTSは8 KiB以下に収め、R固有の規則を含めません。 詳細文書は必要な作業でだけ読みます。 実際に参照した文書を確認します。</p>
+<p>実行時の指示はCodexが構築したinstruction chainに従います。 AGENTS.mdや配線を変えた場合は、新しいrunで反映を確認します。</p>
 </section>
 <section id="skillの更新方法を混ぜない" class="level3">
 <h3 class="anchored" data-anchor-id="skillの更新方法を混ぜない">Skillの更新方法を混ぜない</h3>
@@ -590,7 +590,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>入力条件の整合性を調べる検査と、科学的な妥当性の検討は別です。 たとえば、列名や型の検査が通っても、その研究で採用すべき正規化や統計モデルまで確定したことにはなりません。 Skillは必要な条件を揃える手順を共有し、正式な研究判断はその根拠とともに人間が確認します。</p>
+<p>入力条件の整合性を調べる検査と、科学的な妥当性の検討は別です。 列名や型は入力検査で確かめ、正規化や統計モデルは研究デザインに基づいて選びます。 Skillは必要な条件を揃える手順を共有し、正式な研究判断はその根拠とともに人間が確認します。</p>
 </section>
 <section id="research-r" class="level2">
 <h2 class="anchored" data-anchor-id="research-r">Rの研究プロジェクトへ適合させる</h2>
