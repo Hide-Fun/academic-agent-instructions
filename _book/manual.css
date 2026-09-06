@@ -121,6 +121,8 @@ pre:not(.sourceCode) { padding: 1rem; }
 pre { line-height: 1.5; font-size: 0.84rem; }
 pre code { color: var(--manual-ink); background: transparent; }
 :not(pre) > code { color: var(--manual-ink); background: var(--manual-code); padding: 0.12em 0.3em; border-radius: 0.2rem; overflow-wrap: anywhere; white-space: normal; }
+/* Override Quarto's more specific paragraph, list, and table code backgrounds. */
+body.quarto-dark :not(pre) > code:not(.sourceCode) { color: var(--manual-ink); background-color: var(--manual-code); }
 a { color: var(--manual-accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--manual-ink); }
 a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--manual-accent); outline-offset: 4px; }
