@@ -4,6 +4,8 @@ Issue: [#28](https://github.com/Hide-Fun/academic-agent-instructions/issues/28)
 
 監査日: 2026-09-06
 
+この文書は監査時点の記録です。その後に依頼されたAGENTSとの整合確認とSkill更新の結果は、[監査に基づく更新記録](astra-migration-updates.md)を参照してください。
+
 基準commit: `9b494eba9ec4af7a8a0b343cb1ea2dc7833880ff`（#27のPR #29統合後）
 
 ## 判断

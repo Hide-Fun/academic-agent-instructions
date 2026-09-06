@@ -48,6 +48,8 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve_manifest({"schema_version": 1, "operations": {"apply_accepted_edits": {"count": 2}}})
         with self.assertRaises(ValueError):
+            resolve_manifest({"schema_version": 1, "operations": {"review_manuscript": {"count": 2}}})
+        with self.assertRaises(ValueError):
             resolve_manifest({"schema_version": 1, "max_cylces": 3})
 
     def test_fixed_medium_profile_cannot_run_high(self):
@@ -372,6 +374,24 @@ class CliTests(unittest.TestCase):
                                  "--root", str(restored)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue((restored / frozen["round"] / "decision.json").exists())
+
+    def test_survey_count_and_contract_follow_frozen_manifest(self):
+        self.manifest.write_text(json.dumps({"schema_version": 1, "operations": {
+            "survey_literature": {"count": 4}}}))
+        self.freeze("--preparation")
+        # Later edits to the source manifest must not change this round's contract.
+        self.manifest.write_text(json.dumps({"schema_version": 1, "operations": {
+            "survey_literature": {"count": 1}}}))
+        operations = self.cli("plan", "--run-id", "paper", "--phase", "preparation")["operations"]
+        surveys = [op for op in operations if op["manuscript"]["kind"] == "survey_literature"]
+        self.assertEqual(len(surveys), 4)
+        self.assertEqual(len({op["id"] for op in surveys}), 4)
+        for op in surveys:
+            contract = self.cli("contract", "--operation", op["id"])
+            self.assertEqual(contract["manuscript"]["settings"]["count"], 4)
+            self.assertTrue(contract["fresh_context"])
+            self.assertIn("frozen manifest's configured number", contract["writing_policy"])
+            self.assertNotIn("Run three independent literature surveys", contract["writing_policy"])
 
     def test_edit_and_independent_verification_then_next_round(self):
         frozen = self.freeze()

@@ -31,6 +31,7 @@ For an installed bundle, also validate that installation metadata has one non-em
 
 - `inspect`, `dry-run`, and `validate` are read-only.
 - `install` and `rollback` require the user's explicit request or immediate approval after the exact target is shown.
+- An explicit request for the same resolved target, action and selection satisfies this requirement; do not request a second conversational approval solely because execution is about to begin. A changed or unresolved target and actual environment approvals remain separate.
 - Permission for one target or action does not authorize another.
 - Never bypass hooks, execution policy, sandbox policy, permissions, validation, or rollback safeguards.
 

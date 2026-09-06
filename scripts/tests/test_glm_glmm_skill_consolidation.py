@@ -45,17 +45,20 @@ def read_json(path: Path) -> dict:
 
 
 class GlmGlmmConsolidationTests(unittest.TestCase):
-    def test_exact_retirement_preserves_remaining_atomic_hashes(self) -> None:
+    def test_exact_retirement_preserves_remaining_atomic_membership(self) -> None:
         historical = read_json(ROOT / ".collective/artifacts/accepted/atomic-analysis-acceptance-index.json")
         current = read_json(ROOT / "scripts/atomic-analysis-active-index.json")
         old = {row["family_id"]: row for row in historical["families"]}
         active = {row["family_id"]: row for row in current["families"]}
         self.assertEqual(current["bindings"], historical["bindings"])
         self.assertEqual(set(old) - set(active), EARLIER_RETIREMENTS | RETIRED)
-        self.assertEqual(
-            active,
-            {name: row for name, row in old.items() if name not in EARLIER_RETIREMENTS | RETIRED},
-        )
+        # Active package hashes evolve with reviewed updates. The atomic checker
+        # verifies them against current files; historical provenance stays fixed.
+        for name, row in active.items():
+            self.assertEqual(
+                {key: value for key, value in row.items() if key != "tree_sha256"},
+                {key: value for key, value in old[name].items() if key != "tree_sha256"},
+            )
         self.assertEqual(current["create_new_count"], len(active))
         self.assertEqual(len(active), 46)
         self.assertNotIn(REPLACEMENT.name, active)

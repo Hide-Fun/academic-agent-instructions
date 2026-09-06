@@ -78,8 +78,8 @@ An explicit installation request already authorizes that action within its resol
 
 Read [safety invariants](references/safety-invariants.md) before `install` or `rollback`, or when diagnosing a failed mutation.
 
-Automatic skill selection permits read-only inspection only.
-It does not grant permission to install, update, replace, restore, delete, push, tag, or change an external repository.
+Availability or automatic selection of this skill alone permits read-only inspection only; it does not grant mutation authority. When the user's current request explicitly authorizes installation or restoration, carry out that scoped workflow without treating automatic skill selection as a new approval gate.
+Reuse authorization for the same resolved target, action and selection. Ask only about an unresolved or changed scope, or an approval required by the execution environment.
 Never weaken a helper check, overwrite without backup, select a broader target, or bypass an override, lock, reparse point, symlink, dirty-source check, or post-placement validation to make an operation succeed.
 
 The instruction bundle must contain no links. Personal Skill deployment deliberately uses links and is a separate operation with a separate backup namespace. Do not apply the Skill-link exception to `AGENTS.md`, the installed detailed-document library, or their backups.
