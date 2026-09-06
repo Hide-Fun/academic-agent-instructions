@@ -47,7 +47,7 @@ manuscript files or perform publication, submission, messaging, or global setup.
   assessment: 1; an additional style-only candidate panel, when needed: 3.
 - Interpretation, story design, issue matching, source verification, editing,
   and edit verification: one bounded operation each.
-- Manifest overrides models, efforts, assessment counts, parallel limit and
+- The frozen manifest overrides models, efforts, survey/assessment counts, parallel limit and
   cycle/edit-attempt budgets. Single canonical transformations remain serialized.
   Defaults are three review cycles and two edit attempts per cycle, as ceilings,
   not targets. Stop earlier on convergence.
@@ -78,13 +78,15 @@ run simultaneously.
    ID index. Use document-specific tooling separately for DOCX/PDF extraction or
    final formatting; do not feed binary documents into this helper.
 2. For a new draft, freeze preparation round 0 and plan `preparation`. Interpret
-   supplied results and run three independent surveys of the same question.
+   supplied results and run the frozen manifest's configured number of independent
+   surveys of the same question (default: three).
    Integrate sources by publication identity, preserving coverage gaps and
    access status. Then design the story and draft. Finish preparation and use
    its resulting manuscript to freeze review round 1. For an existing draft,
    start directly at round 1.
-3. Plan `review`: three independent whole-manuscript assessments, one prose-flow
-   assessment, then matching of their original findings. Empty findings are
+3. Plan `review` using the frozen manifest counts: independent whole-manuscript
+   assessments (default: three), prose-flow assessments (default: one), then
+   matching of their original findings. Empty findings are
    valid. Group related findings without rewriting their individual quotations or
    proposed changes. Preserve stable issue IDs across rounds even when suggestions
    are paraphrased or reversed. Shared subject matter is not sufficient agreement.

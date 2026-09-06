@@ -9,7 +9,9 @@ description: Recommend reproducible rDNA phylogenetic tree inference workflows f
 
 Treat SSU, ITS, and LSU as biologically different regions. Do not recommend aligning concatenated SSU+ITS+LSU in one pass. Align and trim each region separately, then concatenate if needed and infer trees with IQ-TREE3 using partitions.
 
-Before choosing or running a pipeline, confirm the rDNA region with the user. Ask whether the data are SSU, ITS, ITS1, 5.8S, ITS2, LSU, D1/D2, concatenated SSU+ITS+LSU, or unknown. If file contents, filenames, or metadata strongly suggest a region, state it only as a tentative inference and ask for confirmation before executing region-specific commands. Do not treat inferred region identity as confirmed unless the user explicitly agrees.
+Before choosing or running a pipeline, check whether the user has already identified the rDNA region for the same input. Reuse that explicit statement or recorded confirmation; do not ask again for an unchanged input and region. Bind the decision to the input identity and region/concatenation structure. If either changes, resolve only the changed or uncertain parts before region-specific execution.
+
+If the region is still unresolved, ask whether the data are SSU, ITS, ITS1, 5.8S, ITS2, LSU, D1/D2, concatenated SSU+ITS+LSU, or unknown. File contents, filenames, or metadata can support a tentative inference but do not substitute for the user's explicit region decision. Continue authorized input inspection and tool discovery while the dependent region-specific steps are on hold.
 
 Before concluding that required tools are unavailable, check both the active PATH and conda/mamba environments. Software such as MAFFT, PRANK, ClipKIT, trimAl, and IQ-TREE3 may be installed inside named environments even when it is not visible in the current shell.
 

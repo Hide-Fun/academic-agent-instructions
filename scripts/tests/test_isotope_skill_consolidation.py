@@ -20,7 +20,7 @@ REMOVED = {
 
 
 class IsotopeConsolidationTests(unittest.TestCase):
-    def test_active_index_preserves_all_other_accepted_hashes(self) -> None:
+    def test_active_index_preserves_all_other_accepted_membership(self) -> None:
         historical = json.loads((ROOT / ".collective/artifacts/accepted/atomic-analysis-acceptance-index.json").read_text())
         current = json.loads((ROOT / "scripts/atomic-analysis-active-index.json").read_text())
         self.assertEqual(current["bindings"], historical["bindings"])
@@ -34,7 +34,13 @@ class IsotopeConsolidationTests(unittest.TestCase):
         self.assertTrue(glm_retired.isdisjoint(RETIRED | REMOVED))
         all_retired = RETIRED | REMOVED | glm_retired
         self.assertEqual(set(old) - set(active), all_retired)
-        self.assertEqual(active, {name: row for name, row in old.items() if name not in all_retired})
+        # Current content is checked against the active index by the atomic
+        # checker; do not freeze maintained packages to their acceptance bytes.
+        for name, row in active.items():
+            self.assertEqual(
+                {key: value for key, value in row.items() if key != "tree_sha256"},
+                {key: value for key, value in old[name].items() if key != "tree_sha256"},
+            )
         self.assertEqual(current["create_new_count"], len(active))
 
     def test_removed_seasonal_packages_are_not_discoverable(self) -> None:

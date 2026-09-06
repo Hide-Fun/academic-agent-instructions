@@ -18,13 +18,13 @@ For example, a measured association can be stated directly as an association in 
 
 ## Literature and source discipline
 
-Run three independent literature surveys on the same question. Preserve each original report before synthesis. Deduplicate by the underlying source, resolving identifiers and versions where possible: three reports naming one paper provide one source, not three independent pieces of evidence. Distinguish genuinely independent studies from multiple publications or analyses of the same underlying data.
+Run the frozen manifest's configured number of independent literature surveys on the same question (default: three). Preserve each original report before synthesis. Deduplicate by the underlying source, resolving identifiers and versions where possible: three reports naming one paper provide one source, not three independent pieces of evidence. Distinguish genuinely independent studies from multiple publications or analyses of the same underlying data.
 
 Build claims from actual source content. A title, abstract, search snippet, or another agent's summary does not establish details absent from that material. Record the supporting location and access limitations; never manufacture citations, quotations, findings, or source access. Use a targeted source check when a proposed correction depends on disputed or insufficiently established facts. Agreement among agents cannot make a factual proposition true.
 
 ## Independent manuscript review
 
-Each review cycle uses three fresh operation instances. All three receive the same frozen manuscript, relevant evidence, task constraints, and **the entire criteria set** below. They do not receive other reviewers' reports, reasoning, votes, or identities, and they are not assigned specialist or persistent reviewer personas.
+Each review cycle uses the frozen manifest's configured review count of fresh operation instances (default: three; minimum: three). All instances receive the same frozen manuscript, relevant evidence, task constraints, and **the entire criteria set** below. They do not receive other reviewers' reports, reasoning, votes, or identities, and they are not assigned specialist or persistent reviewer personas.
 
 Every reviewer checks:
 
@@ -40,9 +40,9 @@ A reviewer may return no issues. There is no minimum issue count, revision count
 
 Issue matching groups reports only when they identify the **same concrete problem**, not merely the same paragraph or broad category. Preserve original wording and the mapping from every vote to its originating report. Uncertain matches remain separate. The matching operation cannot invent support, infer a vote from silence, or decide factual truth.
 
-Adopt an editorial change only when a strict majority of an eligible independent panel supports that concrete problem: normally at least two of three reviewers. Different proposed remedies for an agreed problem may be reconciled into the smallest defensible edit; agreement on a problem does not authorize unrelated improvements. A single prose-flow report is advisory and supplies no additional vote.
+Adopt an editorial change only when a strict majority of an eligible independent panel supports that concrete problem: normally at least two of three reviewers. Different proposed remedies for an agreed problem may be reconciled into the smallest defensible edit; agreement on a problem does not authorize unrelated improvements. Prose-flow reports are advisory and supply no additional votes, regardless of their configured count.
 
-A genuinely new, style-only proposal from prose-flow assessment may receive **one** fresh panel of three. Give that panel the same neutral issue target, manuscript context, and full criteria, but not the proposer identity, earlier reasoning, identities, or votes. Count this panel independently; never combine its votes with the original panel or convene successive panels until a proposal passes. It requires its own strict majority. An already rejected issue is not a new proposal.
+A genuinely new, style-only proposal from prose-flow assessment may receive **one** fresh panel with the frozen manifest's configured additional-assessment count (default: three; minimum: three). Give that panel the same neutral issue target, manuscript context, and full criteria, but not the proposer identity, earlier reasoning, identities, or votes. Count this panel independently; never combine its votes with the original panel or convene successive panels until a proposal passes. It requires its own strict majority. An already rejected issue is not a new proposal.
 
 Source checks establish factual support from evidence, never by voting. Record verified factual defects separately from stylistic preferences and correct them on that evidential basis; do not relabel a rejected editorial preference as a factual defect to bypass the majority rule. If a factual question cannot be settled with accessible evidence, narrow the claim appropriately or report the missing information instead of inventing certainty.
 
@@ -50,7 +50,7 @@ The editing operation applies only approved issue-specific changes and evidence-
 
 ## Repeated cycles and stopping
 
-After editing, verify only the applied issues and errors newly introduced by those edits. This verification does not authorize a fresh general rewrite. A subsequent manuscript-review cycle examines the whole new draft with three fresh, independent instances and the same full criteria.
+After editing, verify only the applied issues and errors newly introduced by those edits. This verification does not authorize a fresh general rewrite. A subsequent manuscript-review cycle examines the whole new draft with the configured review count of fresh, independent instances and the same full criteria.
 
 Keep prior accepted and rejected decisions in shared state. Review contexts remain independent; decision processing uses that history to suppress repeated proposals. Reopen a rejected issue only when a relevant manuscript change or new evidence materially changes its basis, and record that change. Rephrasing an objection, changing a reviewer, or preferring the previous wording is not such a change. Do not oscillate between accepted alternatives or undo prior edits without an explicit, evidence-backed reason.
 

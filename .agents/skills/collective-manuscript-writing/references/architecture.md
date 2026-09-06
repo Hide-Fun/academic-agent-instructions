@@ -7,15 +7,15 @@ This skill uses collective-orchestrator operations, fresh instances, and portabl
 ```mermaid
 flowchart TD
     A[Inputs and editable manifest] --> B[Validate configuration and freeze round snapshot]
-    B --> L[Three independent literature surveys: same question]
+    B --> L[Configured independent surveys: same question]
     L --> D[Deduplicate actual sources and preserve survey reports]
     B --> I[Interpretation: one operation]
     D --> S[Story planning: one operation]
     I --> S
     S --> W[Writing: one operation]
     W --> F[Freeze manuscript and evidence snapshot]
-    F --> R[Three independent reviews: identical full criteria]
-    F --> P[Prose-flow assessment: one advisory operation]
+    F --> R[Configured independent reviews: identical full criteria]
+    F --> P[Configured prose-flow assessments: advisory]
     R --> M[Match concrete issues and retain original votes]
     P --> M
     M --> H[Apply decision history and detect relevant changes]
@@ -27,7 +27,7 @@ flowchart TD
     RES --> SET
     SET --> E[Editorial problems: strict majority decision]
     SET --> N{Eligible new style-only proposal?}
-    N -->|Yes: at most once per proposal| X[Fresh panel of three: neutral target, no prior reasoning or votes]
+    N -->|Yes: at most once per proposal| X[Configured fresh panel: neutral target, no prior reasoning or votes]
     X --> E
     SET --> Q{Factual support needs checking?}
     Q -->|Yes| C[Targeted source check: one operation]

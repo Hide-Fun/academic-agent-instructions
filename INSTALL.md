@@ -222,7 +222,7 @@ $GlobalCodexHome = "C:\absolute\path\to\.codex"
 ## 導入
 
 dry runが成功した後、導入を実行します。
-導入は既存のグローバルAGENTSと詳細文書を変更するため、skillまたはagentは実行直前に利用者の明示的な許可を確認します。
+導入は既存のグローバルAGENTSと詳細文書を変更するため、skillまたはagentは解決された導入先と操作を利用者の明示的な依頼・承認に照合します。同じ対象・操作が許可済みなら追加の会話承認は求めず、対象の変更や実行環境上の承認が必要な場合だけ確認します。
 
 ```sh
 bash scripts/manage-global.sh install
@@ -295,7 +295,7 @@ bash scripts/validate-global-install.sh \
 導入時の出力または `install-metadata.txt` で `backup_directory` を確認します。
 以下では、その値を `BACKUP_DIRECTORY` と表記します。
 
-ロールバックも現在の導入物を変更するため、skillまたはagentは対象となる導入先と退避先を提示し、実行直前に利用者の明示的な許可を確認します。
+ロールバックでは導入先・退避先・復元操作を既存の依頼・承認に照合します。同じ範囲が許可済みなら、実行直前という理由だけで会話承認を取り直しません。対象が未確定または変更された場合は、その不足だけを確認します。
 OS別スクリプトのrollback機能を使います。
 
 ```sh
