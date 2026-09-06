@@ -1,6 +1,6 @@
 ---
 name: create-docx-redline-diff
-description: Compare an original and a revised Microsoft Word `.docx` manuscript, align added or deleted paragraphs, copy the original, and encode differences as granular Word tracked changes. Use for Word diffs, redlines, comparison documents, change-tracked copies with differing paragraph counts, and workflows involving Zotero, EndNote, Mendeley, or Word citation fields. By default, execute immediately with the current Word user name and include citation changes without asking confirmation questions.
+description: Compare an original and revised DOCX manuscript and create a granular tracked-change comparison copy. Use for two-version redlines, including citation differences; not general citation editing.
 ---
 
 # Create DOCX Redline Diff
