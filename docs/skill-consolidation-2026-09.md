@@ -35,10 +35,10 @@
 
 SkillOptとAstraの既存評価JSONは旧構成のスナップショットとして保持します。統合後の71件に対してはstaleであり、以前の評価を新入口の品質保証に使いません。今回、それらの高コスト評価は再実行しません。
 
-生成済みの`_book/SKILLS.md`と`_book/ATOMIC_ANALYSIS_SKILLS.md`も旧構成のコピーとしてstaleです。今回、Bookの正本`man/`は変更せず、Bookとその配布コピーは再生成していません。現行構成はリポジトリ直下の同名文書を参照してください。
+`_book/SKILLS.md`と`_book/ATOMIC_ANALYSIS_SKILLS.md`は `scripts/sync-book-skill-indexes.py` で現行正本へ同期します。相対リンクはGitHub上の正本へ変換し、Book内の古いSkillコピーへ誘導しません。Book本体の全再生成とは分けて検証します。
 
 ## 導入先への影響
 
-この変更はリポジトリの配布正本が対象です。旧名へのグローバルリンクがある場合は参照先がなくなります。導入先の実体・コピー・リンクを一律に削除せず、`manage-personal-skills`の`inspect`で後継の状態を確認し、必要な後継名を`--skill`または`-Skill`で指定して導入します。旧名の残存pathを整理する場合は、対象を確認して退避してから行います。今回、利用者のグローバル環境は変更しません。
+この変更はリポジトリの配布正本が対象です。旧名へのグローバルリンクがある場合は参照先がなくなります。導入先の実体・コピー・リンクを一律に削除せず、`manage-personal-skills`の`inspect`で後継の状態を確認し、必要な後継名を`--skill`または`-Skill`で指定して導入します。旧名の残存pathは、同helperの `retire-inspect` / `retire-dry-run` で明示した名前だけを調べ、承認後に `retire` で復元可能な退避を行います。登録済みの削除された正本への絶対リンクだけが対象です。`retire-rollback` は記録済みbackupを復元し、新しく作られた同名パスを保護します。
 
 新しいCodex runで、71件構成、新入口の選択、旧名の解消、submission-check系5件の非推奨・自動選択抑止を確認してください。既存のsubmission-check導入経路は維持します。

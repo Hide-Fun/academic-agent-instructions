@@ -36,6 +36,7 @@ step2 <- list(
   model = list(formula = NULL, family = NULL, link = NULL,
                ziformula = "~0", dispformula = "~1", priors = NULL),
   seed = 1L, n_sim = 250L,
+  refit_reason = NULL,  # State a diagnostic reason when recomputation is needed despite unchanged conditions.
   output_dir = "results/step2-v1"
 )
 

@@ -47,6 +47,8 @@ For an installed bundle, also validate that installation metadata has one non-em
 - Rollback may remove only links that still resolve to the expected repository Skill. Stop if a target has changed since installation.
 - Do not modify or delete an older source tree merely because a global link previously targeted it. Moving ownership from another repository is a separate change to that repository.
 
+Retirement is a separate explicit operation. `retire-*` modes accept only selected names from the versioned retirement registry, require the source name to be absent, and move only exact absolute links to that repository source. Real paths, other links, and reintroduced sources are protected. The transaction records original link destinations and source commit under `backups/retired-personal-skills`; rollback requires unchanged saved links and absent destination paths. A lock prevents overlapping retirement/rollback operations, and failure recovery must never overwrite a newly occupied path. Successor installation remains a separate scoped operation.
+
 ## Commit-locked standalone Skills
 
 - Treat `skills.lock.json` as the complete allowlist for copied official and third-party standalone Skills. A branch name, mutable tag alone, or URL without a full commit SHA is insufficient.

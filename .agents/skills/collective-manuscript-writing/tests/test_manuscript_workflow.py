@@ -15,6 +15,15 @@ from manuscript_policy import (apply_patches, check_dispatch, completion, decide
                                digest, prepare_candidates, resolve_manifest)
 
 
+def settled_comparison(members, targets):
+    return {"same_problem": "same", "remedies": "compatible",
+            "problem_reason": "Each finding identifies the unspecified measured contribution.",
+            "remedy_reason": "State the observed response without changing claim strength or the paragraph's scope.",
+            "finding_relations": [{"member": member, "reason": "This quotation locates the same vague contribution; the suggested direction is compatible."}
+                                  for member in members],
+            "edit_targets": targets, "edit_instruction": "Replace vague importance with the measured result."}
+
+
 class PolicyTests(unittest.TestCase):
     def setUp(self):
         self.text = "The result is important. A second sentence."
@@ -171,10 +180,106 @@ class PolicyTests(unittest.TestCase):
 
     def ambiguous(self):
         groups = self.bundle((0, 1))
+        groups[0]["ambiguity"] = "It is unclear whether naming the result or rewriting both sentences is justified."
         self.reports[0]["findings"][0]["proposed_change"] = "Name the measured result."
         self.reports[1]["findings"][0].update(target=self.text, proposed_change="Rewrite both sentences.")
         prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
         return groups, prepared
+
+    def compared(self):
+        groups = self.bundle((0, 1))
+        self.reports[0]["findings"][0]["proposed_change"] = "Name the observed response."
+        self.reports[1]["findings"][0].update(
+            target=self.text, criterion="pacing", proposed_change="Replace the vague importance statement with the measured finding.")
+        groups[0]["problem"] = "The measured contribution is unspecified."
+        groups[0]["comparison"] = settled_comparison(groups[0]["members"], ["The result is important."])
+        return groups
+
+    def test_semantic_comparison_settles_paraphrases_without_user_consent_or_extra_votes(self):
+        groups = self.compared()
+        originals = copy.deepcopy(self.reports)
+        prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
+        self.assertEqual(prepared["needs_user_decision"], [])
+        self.assertEqual(prepared["needs_matching_assessment"], [])
+        issue = prepared["issues"][0]
+        self.assertEqual(len(issue["comparison_signals"]), 3)
+        self.assertEqual([f["finding"] for f in issue["original_findings"]],
+                         [r["findings"][0] for r in originals[:2]])
+        self.assertEqual(self.reports, originals)
+        self.assertNotIn("user_policy", issue)
+        self.assertEqual(issue["matching_policy"]["edit_targets"], ["The result is important."])
+        decision = self.decide(groups)
+        self.assertEqual((decision["issues"][0]["support"], decision["issues"][0]["threshold"]), (2, 2))
+        self.assertEqual(apply_patches(self.text, decision, [{"issue_id": "I1", "old": "The result is important.",
+                                                           "new": "The response increased."}]),
+                         "The response increased. A second sentence.")
+
+    def test_unassessed_text_differences_need_matching_not_an_interview(self):
+        groups = self.compared()
+        del groups[0]["comparison"]
+        prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
+        self.assertEqual(prepared["needs_matching_assessment"], ["I1"])
+        self.assertEqual(prepared["needs_user_decision"], [])
+        self.assertEqual(prepared["issues"][0]["edit_targets"], [])
+        self.assertEqual(completion(prepared, 1, 3, False), "MATCHING_INCOMPLETE")
+        with self.assertRaisesRegex(ValueError, "semantic matching"):
+            self.decide(groups)
+        # An actual, bound user response from an older frozen interview still works.
+        self.assertEqual(self.decide(groups, resolution=self.confirmation(prepared, groups))["accepted"], ["I1"])
+
+    def test_substantive_conflict_uncertainty_and_mixed_kinds_still_need_user(self):
+        groups = self.compared()
+        variants = []
+        for field, value in [("same_problem", "different"), ("same_problem", "uncertain"),
+                             ("remedies", "conflicting"), ("remedies", "uncertain")]:
+            variant = copy.deepcopy(groups)
+            variant[0]["comparison"][field] = value
+            variants.append(variant)
+        variant = copy.deepcopy(groups)
+        variant[0]["ambiguity"] = "The remedies differ in causal strength and population scope."
+        variants.append(variant)
+        for variant in variants:
+            with self.subTest(variant=variant):
+                prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, variant)
+                self.assertEqual(prepared["needs_user_decision"], ["I1"])
+                self.assertEqual(prepared["issues"][0]["edit_targets"], [])
+                with self.assertRaises(ValueError):
+                    self.decide(variant)
+        self.reports[1]["findings"][0]["kind"] = "fact"
+        prepared = prepare_candidates(self.round, self.text, self.evidence, self.reports, groups)
+        self.assertEqual(prepared["needs_user_decision"], ["I1"])
+
+    def test_comparison_requires_every_original_and_bounded_edit_policy(self):
+        groups = self.compared()
+        variants = []
+        for field, value in [("problem_reason", ""), ("remedy_reason", ""), ("same_problem", True),
+                             ("finding_relations", []), ("edit_targets", [self.text, "The result is important."]),
+                             ("edit_instruction", "")]:
+            variant = copy.deepcopy(groups)
+            variant[0]["comparison"][field] = value
+            variants.append(variant)
+        for variant in variants:
+            with self.subTest(variant=variant), self.assertRaises(ValueError):
+                self.decide(variant)
+        self.reports[1]["findings"][0]["target"] = "The result is important."
+        groups[0]["comparison"]["edit_targets"] = ["A second sentence."]
+        with self.assertRaisesRegex(ValueError, "outside the original"):
+            self.decide(groups)
+
+    def test_comparison_does_not_promote_style_support_or_verify_facts(self):
+        groups = self.compared()
+        self.reports[3]["findings"] = self.reports[1]["findings"]
+        self.reports[1]["findings"] = []
+        groups[0]["members"][1] = ["S1", "F1"]
+        groups[0]["comparison"] = settled_comparison(groups[0]["members"], ["The result is important."])
+        decision = self.decide(groups)
+        self.assertEqual(decision["accepted"], [])
+        self.assertEqual(decision["issues"][0]["support"], 1)
+        for report in self.reports:
+            for finding in report["findings"]:
+                finding["kind"] = "fact"
+        with self.assertRaisesRegex(ValueError, "source verification"):
+            self.decide(groups)
 
     def confirmation(self, prepared, groups):
         return {"input_hash": "frozen", "request_hash": prepared["request_hash"],
@@ -422,13 +527,15 @@ class CliTests(unittest.TestCase):
         self.assertTrue(second["round"].endswith("round-002"))
 
 
-    def pending_fixture(self):
+    def pending_fixture(self, matching_incomplete=False):
         self.manuscript.write_text("The result is important. A second sentence.")
         frozen = self.freeze()
         ops = self.cli("plan", "--run-id", "paper", "--phase", "review")["operations"]
         self.finish(ops)
         bundle = self.reports(ops, frozen["input_hash"], support=True)
-        bundle["reports"][1]["findings"][0]["target"] = "A second sentence."
+        bundle["reports"][1]["findings"][0]["target"] = self.manuscript.read_text() if matching_incomplete else "A second sentence."
+        if not matching_incomplete:
+            bundle["groups"][0]["ambiguity"] = "It is unclear whether the separate sentences identify the same problem."
         path = self.put("bundle.json", bundle)
         pending = self.cli("prepare-decision", "--run-id", "paper", "--bundle", path)
         resolution = {"input_hash": frozen["input_hash"], "request_hash": pending["request_hash"],
@@ -439,6 +546,80 @@ class CliTests(unittest.TestCase):
                                     "edit_targets": ["The result is important.", "A second sentence."],
                                     "edit_instruction": "Specify the measured result and its consistency."}]}]}
         return frozen, path, pending, resolution
+
+    def test_missing_comparison_resumes_without_rewriting_originals_or_restarting_reviews(self):
+        frozen, path, pending, resolution = self.pending_fixture(matching_incomplete=True)
+        rd = self.project / frozen["round"]
+        self.assertEqual(pending["status"], "MATCHING_INCOMPLETE")
+        self.assertEqual(pending["needs_user_decision"], [])
+        self.assertFalse((rd / "clarification.json").exists())
+        original_bytes = (rd / "matching-pending.json").read_bytes()
+        self.assertEqual(self.cli("close", "--run-id", "paper")["status"], "MATCHING_INCOMPLETE")
+        for phase in ("edit", "additional", "facts"):
+            self.cli("plan", "--run-id", "paper", "--phase", phase, ok=False)
+        self.cli("confirm", "--run-id", "paper", "--resolution", self.put("answer.json", resolution), ok=False)
+        bundle = json.loads(path.read_text())
+        altered = copy.deepcopy(bundle)
+        altered["reports"][0]["findings"][0]["problem"] = "A different problem"
+        self.cli("prepare-decision", "--run-id", "paper", "--bundle", self.put("altered.json", altered), ok=False)
+        group = bundle["groups"][0]
+        # The common problem must already be part of the frozen group; the comparison alone is appended.
+        group["comparison"] = settled_comparison(group["members"], ["The result is important."])
+        group["problem"] = "Unspecified contribution"
+        self.cli("prepare-decision", "--run-id", "paper", "--bundle", self.put("altered-group.json", bundle), ok=False)
+        del group["problem"]
+        # This legacy minimal group has no explicit common problem; use its preserved first finding.
+        path = self.put("compared.json", bundle)
+        ready = self.cli("prepare-decision", "--run-id", "paper", "--bundle", path)
+        self.assertEqual(ready["status"], "READY_FOR_DECISION")
+        self.assertEqual((rd / "matching-pending.json").read_bytes(), original_bytes)
+        self.assertFalse((rd / "user-confirmation.json").exists())
+        record = json.loads((rd / "round.json").read_text())
+        self.assertEqual(len(record["slots"]["review_manuscript"]), 3)
+        self.assertEqual(record["edit_attempts"], [])
+        decision = self.cli("decide", "--run-id", "paper", "--bundle", path)
+        self.assertEqual(decision["accepted"], ["I1"])
+        self.assertNotIn("user_policy", decision["issues"][0])
+        self.assertEqual(decision["issues"][0]["matching_policy"]["edit_targets"], ["The result is important."])
+        (rd / "matching-pending.json").write_text("{}")
+        error = self.cli("close", "--run-id", "paper", ok=False)
+        self.assertIn("Frozen matching-pending.json changed", error)
+
+    def test_completed_comparison_with_conflicting_remedies_still_waits_for_user(self):
+        frozen, path, pending, _ = self.pending_fixture(matching_incomplete=True)
+        bundle = json.loads(path.read_text())
+        group = bundle["groups"][0]
+        group["comparison"] = settled_comparison(group["members"], ["The result is important."])
+        group["comparison"]["remedies"] = "conflicting"
+        group["comparison"]["remedy_reason"] = "The suggested causal claim exceeds the observed association."
+        waiting = self.cli("prepare-decision", "--run-id", "paper", "--bundle", self.put("conflicting.json", bundle))
+        self.assertEqual(waiting["status"], "WAITING_FOR_USER")
+        self.assertEqual(waiting["needs_user_decision"], ["I1"])
+        self.assertEqual(waiting["needs_matching_assessment"], [])
+        self.assertEqual(self.cli("close", "--run-id", "paper")["status"], "WAITING_FOR_USER")
+        self.assertFalse((self.project / frozen["round"] / "user-confirmation.json").exists())
+
+    def test_legacy_frozen_interview_keeps_its_confirmation_path(self):
+        frozen, path, pending, resolution = self.pending_fixture(matching_incomplete=True)
+        rd = self.project / frozen["round"]
+        original = json.loads(path.read_text())
+        record = json.loads((rd / "round.json").read_text())
+        del record["matching_pending_hash"]
+        (rd / "matching-pending.json").unlink()
+        legacy = copy.deepcopy(pending)
+        legacy.pop("needs_matching_assessment")
+        legacy["needs_user_decision"] = ["I1"]
+        legacy["status"] = "WAITING_FOR_USER"
+        legacy["issues"][0]["status"] = "NEEDS_USER_DECISION"
+        for name, value, key in [("assessment-base.json", original, "assessment_base_hash"),
+                                 ("clarification.json", legacy, "clarification_hash")]:
+            (rd / name).write_text(json.dumps(value))
+            record[key] = digest(value)
+        record["adjudication_status"] = "WAITING_FOR_USER"
+        (rd / "round.json").write_text(json.dumps(record))
+        self.assertEqual(self.cli("prepare-decision", "--run-id", "paper", "--bundle", path)["status"], "WAITING_FOR_USER")
+        self.cli("confirm", "--run-id", "paper", "--resolution", self.put("answer.json", resolution))
+        self.assertEqual(self.cli("decide", "--run-id", "paper", "--bundle", path)["accepted"], ["I1"])
 
     def test_pending_grilling_can_resume_same_round_after_portable_restore(self):
         frozen, bundle, pending, resolution = self.pending_fixture()

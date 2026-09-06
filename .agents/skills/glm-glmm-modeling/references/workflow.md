@@ -39,7 +39,7 @@
 - prior：有無だけでなく対象、分布、スケール、理由を確認する。glmmTMBのprior付き推定はMAP/罰則付き推定で、MCMCによる完全な事後分布推定ではない。
 - formula/family/link、ランダム効果、必要なら解析データやsimulation設定の変更。
 
-確認した設定で再適合し、再びsummaryとDHARMaの図・検査表を示す。「変更なし」でもstep2として同じ設定を再適合する。初回モデルをそのままstep3に渡さない。
+確認した設定でstep2のsummaryとDHARMaの図・検査表を示す。データ・モデル仕様・記録した推定条件（関連package版、R版、contrasts/glmmTMB設定、診断seed・simulation数・RNG種類）が同一で、fitと診断が成功している場合だけ保存済み結果を再利用する。変更時、旧checkpointに条件記録がない場合、適合・診断失敗時は再推定する。診断上の懸念で再推定が必要なら `refit_reason` に理由を明示する。再利用時もstep2の新revisionと元の計算revisionを記録し、再提示したrevisionへのOKを必要とする。初回モデルをそのままstep3に渡さない。
 
 残る問題があればstep2を繰り返す。診断p値が小さいだけで自動的にモデルを捨てないが、適合・必須診断の失敗や非有限推定を、正常なモデルとして承認しない。
 

@@ -175,13 +175,13 @@ prefix_rule(
 )
 
 prefix_rule(
-    pattern = ["git", "branch", ["-d", "-D", "--delete"]],
+    pattern = ["git", "branch", ["-D", "--delete"]],
     decision = "forbidden",
     justification = "Deleting branches is outside the autonomous cycle; leave the branch for recovery.",
 )
 
 prefix_rule(
-    pattern = ["git", "worktree", ["remove", "prune", "move"]],
+    pattern = ["git", "worktree", ["prune", "move"]],
     decision = "forbidden",
     justification = "Removing or moving worktrees is outside the autonomous cycle; leave them for explicit cleanup.",
 )
@@ -202,4 +202,19 @@ prefix_rule(
     pattern = ["git", "push", "--porcelain", ["--force", "-f", "--force-with-lease", "--mirror", "--delete"]],
     decision = "forbidden",
     justification = "A reporting flag does not make force, mirror, or delete push safe; use only the verified normal refspec.",
+)
+
+# Issue #26: user-approved cleanup exception; not part of the distributed template.
+# Use only from a worktree directly under the registered collaboration worktree root.
+# Recheck exact cwd, target, clean/ignored files, running processes, and merged HEAD first.
+# Run one exact argv per target, without extra arguments; never use force.
+prefix_rule(
+    pattern = ["git", "worktree", "remove", "--", ["../issue-1-bar-plot-skill", "../issue-1-jitter-plot-skill", "../issue-1-upset-plot-skill", "../issue-13-phylogeny-save", "../issue-14-plugin-design", "../issue-15-visualization-acceptance", "../issue-18-approval-prompts", "../issue-3-research-code-docs", "../../issue-1-visualization-inventory", "../../issue-2-svg-hook-doc", "../../../academic-agent-instructions/tmp/issue-1-save-publication-figure"]],
+    decision = "allow",
+    justification = "Issue #26: explicit user approval for these eleven merged cleanup targets; revalidate every target immediately before deletion.",
+)
+prefix_rule(
+    pattern = ["git", "branch", "-d", "--", ["codex/issue-1-bar-plot-skill", "codex/issue-1-jitter-plot-skill", "codex/issue-1-upset-plot-skill", "codex/issue-13-phylogeny-save", "codex/issue-14-plugin-design", "codex/issue-15-visualization-acceptance", "codex/issue-18-approval-prompts", "codex/issue-3-research-code-docs", "codex/issue-1-visualization-inventory", "codex/issue-2-svg-hook-doc", "codex/issue-1-save-publication-figure"]],
+    decision = "allow",
+    justification = "Issue #26: explicit user approval for these eleven merged cleanup targets; revalidate every target immediately before deletion.",
 )
