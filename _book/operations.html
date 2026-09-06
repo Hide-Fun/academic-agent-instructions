@@ -448,7 +448,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-lead">
-<p>ラボで同じ手順を使うには、同じファイルを配るだけでなく、どのホストの、どの利用環境へ配置したかを確かめる必要があります。 共通指示を導入したPCと、解析するサーバーが別なら、準備もそれぞれで行います。</p>
+<p>ラボで同じ手順を使うには、ファイルを配った後に、どのホストの、どの利用環境へ配置されたかを確かめる必要があります。 共通指示を導入したPCと、解析するサーバーが別なら、準備もそれぞれで行います。</p>
 <p>導入後に小さな動作確認を行い、更新した版と検証結果を記録しておくと、次の共同研究者が同じ状態から始められます。</p>
 </div>
 <section id="choose-installation" class="level2">
@@ -488,7 +488,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>この配置処理は、研究データの取得や解析本体の実行を兼ねません。 使うCLIやRパッケージ、外部サービスの認証は、必要になった作業の実行条件として確認します。</p>
+<p>この配置処理には、研究データの取得や解析本体の実行は含まれません。 使うCLIやRパッケージ、外部サービスの認証は、必要になった作業の実行条件として確認します。</p>
 <section id="導入先を確認する" class="level3">
 <h3 class="anchored" data-anchor-id="導入先を確認する">導入先を確認する</h3>
 <p>既定の導入先は、<code>CODEX_HOME</code> が設定されていればその場所、未設定なら <code>~/.codex</code> です。 <code>inspect</code> が表示する解決済みのパスを確認します。 同じPCでもWSLとnative Windowsでは別の環境になるため、実際にCodexを使う側へ配置してください。</p>
@@ -497,7 +497,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="installation" class="level2">
 <h2 class="anchored" data-anchor-id="installation">共通指示とSkillを配置する</h2>
-<p>各導入処理は、状態確認、変更予定の検査、導入、導入後の検証に分かれています。 初回は出力を読みながら一段ずつ進めます。</p>
+<p>各導入処理は、状態確認、変更予定の検査、導入、導入後の検証に分かれています。 初回は各段階の出力を確認しながら進めます。</p>
 <div class="install-sequence">
 <p><strong>inspect</strong>　現状と導入先を確認する<br>
 ↓<br>
@@ -561,7 +561,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="project-setup" class="level2">
 <h2 class="anchored" data-anchor-id="project-setup">研究プロジェクト側を整える</h2>
 <p>Rテンプレートを使う場合は、研究側の既存ファイルと<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">テンプレートREADME</a>を照合してから配置します。 既存のAGENTS.md、CI、formatter設定へ機械的に上書きせず、研究に必要な規則を組み込みます。 図の保存先や独自の出力要件も、研究プロジェクトで定めます。</p>
-<p>PDFとSVGを同名で併記する場合は、テンプレートに付属するhookの導入条件を確認します。 <strong>次のコマンドは、必要なテンプレート資材を配置した研究プロジェクトのルート</strong>で実行します。</p>
+<p>PDFとSVGを同じ基底名で保存する場合は、テンプレートに付属するhookの導入条件を確認します。 <strong>次のコマンドは、必要なテンプレート資材を配置した研究プロジェクトのルート</strong>で実行します。</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/install-pdf-svg-hook.sh</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>既存hookや <code>core.hooksPath</code> があれば、installerは停止することがあります。 既存の処理を確認して統合方針を決めます。 図の保存コードを検査する <code>check-figure-output.R</code> は、このhookへ自動では組み込まれません。</p>
 <section id="github共同作業は対象repoでセットアップする" class="level3">
@@ -572,7 +572,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="acceptance" class="level2">
 <h2 class="anchored" data-anchor-id="acceptance">導入後に何を確かめるか</h2>
-<p>「ファイルがある」と「期待どおりに使える」は、段階を分けて確認します。 配置の検査を通した後、<strong>新しいCodex run</strong>を開始して対象の指示とSkillを確認します。 その上で、選んだSkillに直接対応する小さな仕事を試します。</p>
+<p>導入後は、ファイルの配置を検査してから、期待どおりに使えるかを確かめます。 配置の検査を通した後、<strong>新しいCodex run</strong>を開始して対象の指示とSkillを確認します。 その上で、選んだSkillに直接対応する小さな仕事を試します。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -603,8 +603,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>書式保持Skillなら、許可したセル以外に差分がないかを監査します。 作図なら、保存の成功に加えて文字や凡例の欠けを確認します。 統計解析なら、入力の型が正しいことと、モデルの仮定や研究デザインが妥当であることを分けて評価します。</p>
-<p>ラボの導入記録には、使うホスト、指示セットの版、導入したSkill、確認した仕事と結果を残します。 秘密情報を含めず、次の利用者が自分の環境で確認できる粒度にします。</p>
+<p>書式保持Skillなら、許可したセル以外に差分がないかを監査します。 作図なら、保存が成功したかに加え、文字や凡例が欠けていないかを確認します。 統計解析なら、入力の型が正しいことと、モデルの仮定や研究デザインが妥当であることを分けて評価します。</p>
+<p>ラボの導入記録には、使うホスト、指示セットの版、導入したSkill、確認した仕事と結果を残します。 秘密情報を含めず、次の利用者が自分の環境で同じ確認を行えるように記録します。</p>
 </section>
 <section id="daily-work" class="level2">
 <h2 class="anchored" data-anchor-id="daily-work">一日の仕事を引き継げる形にする</h2>
@@ -639,7 +639,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>GitHub Issue Collaborationでは、この情報をIssueとcycle stateへ戻します。 Collectiveでは、証拠と主張を記録し、引継ぎ前にcheckpointへ書き出します。 詳しい保存先と再開方法は<a href="./collaboration.html">共同作業のアーキテクチャ</a>で確認できます。</p>
+<p>GitHub Issue Collaborationでは、この情報をIssueとcycle stateへ記録します。 Collectiveでは、証拠と主張を記録し、引継ぎ前にcheckpointへ書き出します。 詳しい保存先と再開方法は<a href="./collaboration.html">共同作業のアーキテクチャ</a>で確認できます。</p>
 </section>
 <section id="updates" class="level2">
 <h2 class="anchored" data-anchor-id="updates">更新とロールバック</h2>
@@ -667,7 +667,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>更新する前に、NEWSと今回採用する差分を確認します。 個人Skillのリンクは正本の編集に追従するため、ラボで利用するcheckoutを更新する時点が、手順の変更点にもなります。 一方、生成済みのグローバル指示は、正本を更新しただけでは置き換わりません。</p>
+<p>更新する前に、NEWSと今回採用する差分を確認します。 個人Skillのリンクは正本の編集に追従するため、ラボで利用するcheckoutを更新すると、参照される手順も変わります。 一方、生成済みのグローバル指示は、正本を更新しただけでは置き換わりません。</p>
 <p>導入処理は既存パスを退避し、導入元commitやbackupの情報を記録します。 戻す必要がある場合は、現在の導入に対応するbackupを選びます。 以下はグローバル指示の復元例です。 パスを実際の導入記録にある絶対パスへ置き換えます。</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true">macOS / Linux / WSL</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false">Native Windows</a></li></ul>
@@ -723,7 +723,7 @@ Issueが確認待ちのまま進まない
 </section>
 <section id="maintenance" class="level2">
 <h2 class="anchored" data-anchor-id="maintenance">正本を保守するときの検証</h2>
-<p>文書が読めることと、導入処理が正しく動くことは別の検証です。 変更した境界に対応する検査を選び、検証した範囲の差分だけをcommitします。</p>
+<p>文書が読めることと、導入処理が正しく動くことは別の検証です。 変更した箇所とその影響範囲に応じて検査を選び、検証した範囲の差分だけをcommitします。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">

@@ -446,7 +446,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="chapter-lead">
 <p>最初の目標は、一つの研究フォルダを開き、その内容をCodexに説明してもらうことです。 その後で小さな修正を一つ試せば、依頼、差分、成果物の関係を実際に確かめられます。</p>
-<p>ラボ共通の指示セットや自律的な共同作業の導入は、この基本動作が確認できてから進められます。</p>
+<p>この基本動作を確認したら、ラボ共通の指示セットや自律的な共同作業の導入へ進みます。</p>
 </div>
 <section id="desktop-setup" class="level2">
 <h2 class="anchored" data-anchor-id="desktop-setup">アプリを入れて研究フォルダを開く</h2>
@@ -454,7 +454,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>ターミナル中心で作業する場合は、<a href="https://developers.openai.com/codex/cli/">Codex CLIの公式手順</a>で導入し、研究フォルダへ移動して <code>codex</code> を起動します。 初回は利用可能な方式でサインインします。 このBookではデスクトップアプリを入口にしますが、指示セットの正本やGitでの記録はCLIでも共通です。</p>
 <section id="開く場所を確かめる" class="level3">
 <h3 class="anchored" data-anchor-id="開く場所を確かめる">開く場所を確かめる</h3>
-<p>共同研究者から渡されたリポジトリがあるなら、その作業用checkoutを開きます。 既にRStudio Projectを使っている場合は、同じルートを選ぶとファイルを対応づけやすくなります。 既存の作業を保護するため、最初に次を読取りで確認します。</p>
+<p>共同研究者から渡されたリポジトリがあるなら、その作業用checkoutを開きます。 既にRStudio Projectを使っている場合は、そのルートを選ぶと同じファイルを扱えます。 既存の作業を保護するため、最初に次を読取りで確認します。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span> <span class="at">--branch</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -488,7 +488,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>プロジェクト設定は、信頼済みのプロジェクトで読み込まれます。同じキーが複数箇所にある場合、CLIの明示指定、プロジェクト設定、選択したprofile、個人設定、システム設定、組込み既定値の順に優先されます。プロジェクト内では作業ディレクトリに近い設定が優先です。管理環境では別途、管理者の制約が適用されます。<a href="https://learn.chatgpt.com/docs/config-file/config-basic">公式の設定ガイド</a>で現在の読込み規則を確認できます。</p>
+<p>プロジェクト設定は、信頼済みのプロジェクトで読み込まれます。同じキーが複数箇所にある場合、CLIの明示指定、プロジェクト設定、選択したprofile、個人設定、システム設定、組込み既定値の順に優先されます。プロジェクト内では、作業ディレクトリに近い設定が優先されます。管理環境では別途、管理者の制約が適用されます。<a href="https://learn.chatgpt.com/docs/config-file/config-basic">公式の設定ガイド</a>で現在の読込み規則を確認できます。</p>
 </section>
 <section id="設定例を読む" class="level3">
 <h3 class="anchored" data-anchor-id="設定例を読む">設定例を読む</h3>
@@ -502,7 +502,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="astra-context-policy" class="level3">
 <h3 class="anchored" data-anchor-id="astra-context-policy">本プロジェクトの推奨：lowと履歴容量を組み合わせる</h3>
-<p>上の3行の組み合わせは、ユーザーが採用した本プロジェクトの運用方針です。OpenAI公式の推奨値や、品質改善を実証した結果として提示するものではありません。</p>
+<p>上の例でモデル名に続く3行は、本プロジェクトで採用している運用方針です。OpenAI公式の推奨値や、品質改善を実証した結果として提示するものではありません。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -534,7 +534,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>採用理由は、軽い推論を基本にしつつ、既定より多くの履歴を圧縮前に保持し、最大容量を使い切る前の40万tokenを圧縮基準にすることです。推論強度と履歴容量は独立した設定であり、長い履歴を渡すことが深い推論の代わりになるわけではありません。複雑な判断ではeffortを個別に調整します。速度・使用量・品質の改善を保証する組み合わせではありません。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定の仕様</a></p>
+<p>この設定では、軽い推論を基本にしつつ、圧縮前に保持する履歴を既定より増やします。最大容量を使い切る前に圧縮するため、その基準を40万tokenにしています。推論強度と履歴容量は独立した設定であり、長い履歴を渡すことが深い推論の代わりになるわけではありません。複雑な判断ではeffortを個別に調整します。速度・使用量・品質の改善を保証する組み合わせではありません。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定の仕様</a></p>
 <section id="指定容量と実効値の計算例" class="level4">
 <h4 class="anchored" data-anchor-id="指定容量と実効値の計算例">指定容量と実効値の計算例</h4>
 <figure class="manual-chart figure" aria-labelledby="context-capacity-title">
@@ -585,7 +585,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>この版では、指定容量をモデル情報の最大容量で制限します。そのため、<code>min(1,000,000, 872,000) = 872,000</code>です。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/models-manager/src/model_info.rs#L21-L33">容量の上限処理</a></p>
 <p>有効容量は容量×95%ですが、自動圧縮基準は別に計算します。圧縮基準が未指定なら容量×90%、指定済みなら<code>min(指定値, 容量×90%)</code>となり、推奨例では<code>min(400,000, 784,800) = 400,000</code>です。95%の有効容量にさらに90%を掛ける計算ではありません。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/protocol/src/openai_models.rs#L458-L480">有効容量と圧縮基準の実装</a></p>
-<p>40万tokenは圧縮を判断する基準値です。計数範囲、バッファや判定タイミングによって、実際に圧縮される時点は一致しない場合があります。既定の計数範囲は文脈全体ですが、別設定で圧縮後に持ち越すprefix以降の増分を数える経路もあります。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/core/src/session/context_window.rs">文脈の使用量判定</a></p>
+<p>40万tokenは圧縮を判断する基準値です。数える範囲やバッファ、判定のタイミングによっては、ちょうどこの値に達した時点で圧縮されるとは限りません。既定の計数範囲は文脈全体ですが、別設定で圧縮後に持ち越すprefix以降の増分を数える経路もあります。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/core/src/session/context_window.rs">文脈の使用量判定</a></p>
 </section>
 </section>
 <section id="astra-context-management" class="level3">
@@ -594,7 +594,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode" id="cb3"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[features]</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">context_management</span> <span class="op">=</span> <span class="op">{ </span><span class="dt">experimental_mode</span><span class="op"> =</span> <span class="cn">true</span><span class="op"> }</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>公式リファレンスでは、作業の文脈を一つの要約へ繰り返し圧縮する方式に代わり、ノートと検索可能な履歴を使って蓄積した詳細を保持する実験機能と説明されています。既定は無効で、ChatGPTのPlus・Pro・Pro Liteでのサインインが必要とされています（2026年9月6日確認）。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">公式の機能定義</a></p>
-<p>ここではAstra向けの追加設定として紹介していますが、この設定キーの公式説明自体はAstra専用とは明記していません。他モデルでも同じ効果が得られると推定したり、すべての情報を完全に保持すると解釈したりせず、実際の作業で確認します。</p>
+<p>ここではAstra向けの追加設定として紹介していますが、公式説明ではAstra専用とは明記されていません。他モデルでも同じ効果が得られると推定したり、すべての情報を完全に保持すると解釈したりせず、実際の作業で確認します。</p>
 <p>既に<code>[features]</code>があれば、その中へ<code>context_management</code>の行を追加します。同じ<code>[features]</code>を二重に作らず、既存の<code>context_management</code>設定がある場合はその値を編集してください。この書き方は<code>features.context_management.experimental_mode</code>を有効にするもので、モデルの選択を自動変更する設定ではありません。</p>
 </section>
 <section id="編集後に確かめる" class="level3">
@@ -717,7 +717,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="ready-to-use" class="level2">
 <h2 class="anchored" data-anchor-id="ready-to-use">基本動作が確認できたら</h2>
-<p>研究フォルダを説明でき、小さな変更の差分を確認できれば、Codexを使うための基本動作は揃っています。 ラボで同じ判断基準や作業手順を使うには、共通指示と必要なSkillを、各ホストの利用環境へ導入します。</p>
+<p>Codexに研究フォルダを説明してもらい、小さな変更の差分まで確認できれば、基本操作はひととおり試せています。 ラボで同じ判断基準や作業手順を使うには、共通指示と必要なSkillを、各ホストの利用環境へ導入します。</p>
 <p>すぐに配置手順へ進む場合は<a href="./operations.html#choose-installation">導入して、日々の研究へつなぐ</a>を参照してください。 何を共有する仕組みなのかから理解する場合は、次の設計章へ進めます。</p>
 <div class="chapter-next">
 <p><a href="./repository.html">ラボで共有する基盤の設計 →</a></p>

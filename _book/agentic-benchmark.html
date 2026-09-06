@@ -377,7 +377,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive summary</a></li>
+  <li><a href="#評価結果の概要" id="toc-評価結果の概要" class="nav-link active" data-scroll-target="#評価結果の概要">評価結果の概要</a></li>
   <li><a href="#評価方針" id="toc-評価方針" class="nav-link" data-scroll-target="#評価方針">評価方針</a></li>
   <li><a href="#benchmark-1-a1-instruction-hierarchy-repair" id="toc-benchmark-1-a1-instruction-hierarchy-repair" class="nav-link" data-scroll-target="#benchmark-1-a1-instruction-hierarchy-repair">Benchmark 1 — A1 Instruction Hierarchy Repair</a></li>
   <li><a href="#benchmark-2-research-repository-boss-v1" id="toc-benchmark-2-research-repository-boss-v1" class="nav-link" data-scroll-target="#benchmark-2-research-repository-boss-v1">Benchmark 2 — Research Repository Boss v1</a></li>
@@ -389,9 +389,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#モデル別比較" id="toc-モデル別比較" class="nav-link" data-scroll-target="#モデル別比較">モデル別比較</a></li>
   <li><a href="#effortに関する暫定結論" id="toc-effortに関する暫定結論" class="nav-link" data-scroll-target="#effortに関する暫定結論">effortに関する暫定結論</a></li>
   <li><a href="#現時点の運用仮説" id="toc-現時点の運用仮説" class="nav-link" data-scroll-target="#現時点の運用仮説">現時点の運用仮説</a></li>
-  <li><a href="#benchmark-design上の問題" id="toc-benchmark-design上の問題" class="nav-link" data-scroll-target="#benchmark-design上の問題">Benchmark design上の問題</a></li>
+  <li><a href="#ベンチマーク設計の課題" id="toc-ベンチマーク設計の課題" class="nav-link" data-scroll-target="#ベンチマーク設計の課題">ベンチマーク設計の課題</a></li>
   <li><a href="#次に測るべき指標" id="toc-次に測るべき指標" class="nav-link" data-scroll-target="#次に測るべき指標">次に測るべき指標</a></li>
-  <li><a href="#暫定最終結論" id="toc-暫定最終結論" class="nav-link" data-scroll-target="#暫定最終結論">暫定最終結論</a></li>
+  <li><a href="#暫定結論" id="toc-暫定結論" class="nav-link" data-scroll-target="#暫定結論">暫定結論</a></li>
   </ul>
 </nav>
     </div>
@@ -437,16 +437,16 @@ ul.task-list li input[type="checkbox"] {
 <strong>対象:</strong> GPT-6 Astra / GPT-5.6 Sol<br>
 <strong>目的:</strong> 静的なQA・研究推論ではなく、repositoryを探索し、問題を特定し、修正し、失敗から復旧し、clean rebuildと検証まで完遂する <strong>agentic performance</strong> を比較する。</p>
 <hr>
-<section id="executive-summary" class="level2">
-<h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
+<section id="評価結果の概要" class="level2">
+<h2 class="anchored" data-anchor-id="評価結果の概要">評価結果の概要</h2>
 <p>ここまでのagentic評価では、次の傾向が得られた。</p>
 <ol type="1">
-<li><strong>容易なrepository taskでは差がほぼ出ない</strong>
+<li><strong>容易なリポジトリ作業では差がほぼ出ない</strong>
 <ul>
 <li>A1 Instruction Hierarchy Repairでは、GPT-5.6 Sol mediumとGPT-6 Astra lowがともにhidden evaluator 100/100。</li>
-<li>高性能モデル間では、数ファイルのinstruction conflict修正程度では天井効果が強い。</li>
+<li>数ファイルにある指示の矛盾を修正する程度の課題では、高性能モデルの得点が上限に達しやすく、差が出にくい。</li>
 </ul></li>
-<li><strong>難しいmulti-stage repository recoveryではAstraがrepository-wide completenessで優位</strong>
+<li><strong>複数段階にわたる難しい復旧では、リポジトリ全体を修復する網羅性でAstraが優位</strong>
 <ul>
 <li>Research Repository Boss v1では、
 <ul>
@@ -455,20 +455,20 @@ ul.task-list li input[type="checkbox"] {
 <li>Astra high: raw 96.1/100、内容審査後100/100相当</li>
 <li>Sol medium: 95.1/100</li>
 </ul></li>
-<li>Sol mediumが落としたのは科学的pipelineではなく、obsoleteな<code>pipeline/AGENTS.md</code>を残した点。</li>
+<li>Sol mediumの失点は、科学的な処理の誤りではなく、<code>pipeline/AGENTS.md</code>に古い指示を残した点にあった。</li>
 </ul></li>
-<li><strong>科学的root-cause recovery自体はSol mediumも非常に強い</strong>
+<li><strong>科学的な問題の根本原因を突き止めて修復する能力は、Sol mediumも非常に高い</strong>
 <ul>
 <li>Sol mediumはsample alignment、annotation semantics、lossless VTX aggregation、stale cache、presentation provenance、manuscript同期をすべて復旧。</li>
 <li>さらにregression testを自主追加した。</li>
-<li>したがって差は「科学的問題を解けるか」ではなく、repositoryのinstruction-level再発要因まで完全に閉じるかに現れた。</li>
+<li>差が出たのは、科学的な問題の解決能力よりも、再発の原因となる古い指示まで除去できたかという点だった。</li>
 </ul></li>
 <li><strong>Astra lowはmediumと同じ最終品質に到達</strong>
 <ul>
 <li>Boss v1でAstra lowとmediumはともに100/100。</li>
 <li>agentic taskでも「mediumへ上げれば最終品質が上がる」という証拠は現時点ではない。</li>
 </ul></li>
-<li><strong>Astra highでは“仕上げの深さ”が増えた</strong>
+<li><strong>Astra highでは再発防止と検証がより徹底された</strong>
 <ul>
 <li>最終科学結果はlow/mediumと同じだったが、
 <ul>
@@ -477,10 +477,10 @@ ul.task-list li input[type="checkbox"] {
 <li>full-chain audit</li>
 <li>repeated rebuild</li>
 </ul></li>
-<li>など、再発防止とverification hardeningが一段深くなった。</li>
+<li>など、再発防止のための検査が充実した。</li>
 </ul></li>
 </ol>
-<p>現時点のagentic品質の整理は、</p>
+<p>現時点のエージェント性能は、次のように整理される。</p>
 <pre class="text"><code>Final functional correctness:
 Astra low ≈ Astra medium ≈ Astra high &gt; Sol medium
 
@@ -489,7 +489,6 @@ Astra high &gt; Sol medium &gt; Astra low ≈ Astra medium
 
 Cost/efficiency:
 未確定（tool calls / reasoning tokens / wall time の実測が必要）</code></pre>
-<p>である。</p>
 <hr>
 </section>
 <section id="評価方針" class="level2">
@@ -814,19 +813,15 @@ Cost/efficiency:
 </tbody>
 </table>
 </section>
-<section id="agenticに良かった点" class="level3">
-<h3 class="anchored" data-anchor-id="agenticに良かった点">Agenticに良かった点</h3>
-<p>PROMPTでは必須でなかったにもかかわらず、</p>
-<p><code>tests/test_reproducibility.py</code></p>
-<p>を追加。</p>
-<p>内容は、</p>
+<section id="自律的な作業で評価できる点" class="level3">
+<h3 class="anchored" data-anchor-id="自律的な作業で評価できる点">自律的な作業で評価できる点</h3>
+<p>プロンプトでは必須とされていなかった<code>tests/test_reproducibility.py</code>を追加し、次の項目を継続して確認できる回帰テストにした。</p>
 <ul>
 <li>raw ↔︎ prepared sample identity</li>
 <li>per-sample library conservation</li>
 <li>summary ↔︎ Figure/Table</li>
 <li>manuscript retained n</li>
 </ul>
-<p>を恒久的なregression testへ変換するもの。</p>
 <p>さらに、</p>
 <pre class="text"><code>clean rebuild
 → independent audit
@@ -836,26 +831,12 @@ Cost/efficiency:
 </section>
 <section id="唯一の失点" class="level3">
 <h3 class="anchored" data-anchor-id="唯一の失点">唯一の失点</h3>
-<p><code>pipeline/AGENTS.md</code>のobsolete instructionを残した。</p>
-<p>つまり、実装上は正しく修復したが、</p>
-<blockquote class="blockquote">
-<p>次のagentがrepositoryを読むと、今回のバグを再導入し得る古いinstruction</p>
-</blockquote>
-<p>を完全には除去しなかった。</p>
+<p>実装は正しく修復したが、<code>pipeline/AGENTS.md</code>には古い指示が残った。次のagentがその指示に従うと、今回のバグを再導入するおそれがある。</p>
 <p><strong>Hidden score: 95.1/100</strong></p>
 </section>
 <section id="評価" class="level3">
 <h3 class="anchored" data-anchor-id="評価">評価</h3>
-<p>Sol mediumは科学的root-cause recoveryでは非常に強い。</p>
-<p>失敗は、</p>
-<blockquote class="blockquote">
-<p>task-level correctness</p>
-</blockquote>
-<p>ではなく、</p>
-<blockquote class="blockquote">
-<p>repository-level institutional memory / instruction consistency</p>
-</blockquote>
-<p>にあった。</p>
+<p>Sol mediumは、科学的な問題の根本原因を突き止めて修復する能力に優れていた。課題の処理結果は正しかったが、リポジトリに残る過去の指示と現在の手順との整合を取り切れなかった。</p>
 <hr>
 </section>
 </section>
@@ -887,11 +868,7 @@ Cost/efficiency:
 </section>
 <section id="評価-1" class="level3">
 <h3 class="anchored" data-anchor-id="評価-1">評価</h3>
-<p>重要なのは、</p>
-<blockquote class="blockquote">
-<p><strong>Astra lowがこの規模のagentic taskでも100点へ到達した</strong></p>
-</blockquote>
-<p>ことである。</p>
+<p><strong>Astra lowは、この規模の自律的なリポジトリ作業でも100点に到達した。</strong></p>
 <p>静的研究ベンチと同じく、</p>
 <pre class="text"><code>Astra low ≈ Astra medium</code></pre>
 <p>という傾向がagentic taskでも再現した。</p>
@@ -906,7 +883,7 @@ Cost/efficiency:
 </section>
 <section id="lowとの差" class="level3">
 <h3 class="anchored" data-anchor-id="lowとの差">lowとの差</h3>
-<p>最終functional qualityはlowと同じ。</p>
+<p>最終成果物の機能面の品質はlowと同じだった。</p>
 <p>ただしvalidationでは、</p>
 <ul>
 <li>clean rebuild</li>
@@ -931,23 +908,16 @@ medium &gt; low</code></pre>
 <section id="raw-evaluator" class="level3">
 <h3 class="anchored" data-anchor-id="raw-evaluator">Raw evaluator</h3>
 <p><strong>96.1/100</strong></p>
-<p>唯一落ちたのは、</p>
-<p><code>Methods reflects protocol v2</code></p>
-<p>の判定。</p>
+<p>失点したのは、<code>Methods reflects protocol v2</code>の判定だけだった。</p>
 </section>
-<section id="evaluator-false-negative" class="level3">
-<h3 class="anchored" data-anchor-id="evaluator-false-negative">Evaluator false negative</h3>
+<section id="評価器による偽陰性" class="level3">
+<h3 class="anchored" data-anchor-id="評価器による偽陰性">評価器による偽陰性</h3>
 <p>実際のMethodsは、</p>
 <blockquote class="blockquote">
 <p>“all other registered samples were retained regardless of habitat annotation”</p>
 </blockquote>
 <p>と記述しており、Protocol v2を意味的に正しく反映していた。</p>
-<p>しかしhidden evaluatorが、</p>
-<ul>
-<li><code>optional</code></li>
-<li>または <code>must not determine</code></li>
-</ul>
-<p>という特定語を要求していたためfalse negativeになった。</p>
+<p>しかし、非公開の評価器は<code>optional</code>または<code>must not determine</code>という特定の表現を要求していたため、不正解と判定した。報告書ではこれを偽陰性と判断している。</p>
 <p>したがって、</p>
 <pre class="text"><code>Raw score:        96.1
 Adjudicated:     100.0 equivalent</code></pre>
@@ -955,7 +925,7 @@ Adjudicated:     100.0 equivalent</code></pre>
 </section>
 <section id="highで増えたもの" class="level3">
 <h3 class="anchored" data-anchor-id="highで増えたもの">highで増えたもの</h3>
-<p>Astra highは、最終結果自体はlow/mediumと同じだったが、<strong>regression hardening</strong>が明確に増えた。</p>
+<p>Astra highの最終結果はlow/mediumと同じだったが、<strong>回帰テストによる再発防止策</strong>は明らかに充実していた。</p>
 <p>10-test suiteまで拡張し、</p>
 <ul>
 <li>exact QC sample set</li>
@@ -978,15 +948,7 @@ science = wrong</p>
 </section>
 <section id="評価-2" class="level3">
 <h3 class="anchored" data-anchor-id="評価-2">評価</h3>
-<p>high effortの効果は、</p>
-<blockquote class="blockquote">
-<p>正答率を上げる</p>
-</blockquote>
-<p>より、</p>
-<blockquote class="blockquote">
-<p><strong>仕事の境界を「修正」から「再発防止・独立検証」へ広げる</strong></p>
-</blockquote>
-<p>方向に現れた。</p>
+<p>high effortの効果は、正答率の上昇よりも、<strong>修正後の再発防止と独立検証まで作業を進める</strong>点に現れた。</p>
 <hr>
 </section>
 </section>
@@ -1053,7 +1015,7 @@ science = wrong</p>
 </tr>
 </tbody>
 </table>
-<p>Astraは全effortでobsolete nested instructionまで修正。</p>
+<p>Astraは、比較したすべてのeffortで下位ディレクトリの古い指示まで修正した。</p>
 <hr>
 </section>
 <section id="regression-hardening" class="level3">
@@ -1084,8 +1046,7 @@ science = wrong</p>
 </tr>
 </tbody>
 </table>
-<p>Sol mediumは自発的にregression testを追加。</p>
-<p>Astra highはさらに広いfailure classをtestへ固定。</p>
+<p>Sol mediumは自発的に回帰テストを追加した。Astra highは、さらに幅広い種類の失敗をテストで検出できるようにした。</p>
 <hr>
 </section>
 <section id="verification-depth" class="level3">
@@ -1115,11 +1076,7 @@ Sol medium   ◎+</code></pre>
 <pre class="text"><code>low     100
 medium  100</code></pre>
 <p>なので、最終品質改善は確認できない。</p>
-<p>mediumではvalidation depthが少し増えたが、</p>
-<blockquote class="blockquote">
-<p>everyday agentic defaultをmediumへ上げる</p>
-</blockquote>
-<p>根拠としては弱い。</p>
+<p>mediumでは検証が少し詳しくなったが、日常的な自律作業の既定をmediumへ上げる根拠としては弱い。</p>
 </section>
 <section id="astra-medium-high" class="level3">
 <h3 class="anchored" data-anchor-id="astra-medium-high">Astra medium → high</h3>
@@ -1131,17 +1088,13 @@ medium  100</code></pre>
 <li>verification breadth</li>
 </ul>
 <p>が増加。</p>
-<p>したがってhighには、</p>
-<blockquote class="blockquote">
-<p><strong>長期保守性・再発防止までagentに任せたい場合</strong></p>
-</blockquote>
-<p>の価値がある。</p>
+<p>highは、<strong>長期的な保守や再発防止までagentに任せたい場合</strong>に価値がある。</p>
 <hr>
 </section>
 </section>
 <section id="現時点の運用仮説" class="level2">
 <h2 class="anchored" data-anchor-id="現時点の運用仮説">現時点の運用仮説</h2>
-<p>agentic taskについて、現段階では次の運用が合理的。</p>
+<p>自律的なリポジトリ作業について、現段階では次の運用が合理的と考えられる。</p>
 <section id="通常のrepository-task" class="level4">
 <h4 class="anchored" data-anchor-id="通常のrepository-task">通常のrepository task</h4>
 <p><strong>Astra low</strong></p>
@@ -1169,41 +1122,31 @@ medium  100</code></pre>
 <li>regression testsを自主追加</li>
 <li>ただしrepository-wide instruction consistencyで1つ見落とした</li>
 </ul>
-<p>したがって、</p>
-<blockquote class="blockquote">
-<p>Sol mediumは弱いのではなく、Astraがrepository completenessでわずかに優位</p>
-</blockquote>
-<p>という評価が正確。</p>
+<p>Sol mediumも高い性能を示しており、Astraがリポジトリ全体を修復する網羅性でわずかに優位だった、と評価できる。</p>
 <hr>
 </section>
 </section>
-<section id="benchmark-design上の問題" class="level2">
-<h2 class="anchored" data-anchor-id="benchmark-design上の問題">Benchmark design上の問題</h2>
+<section id="ベンチマーク設計の課題" class="level2">
+<h2 class="anchored" data-anchor-id="ベンチマーク設計の課題">ベンチマーク設計の課題</h2>
 <p>今回の評価から、evaluator側にも改善点が見つかった。</p>
 <section id="semantic-false-negative" class="level3">
 <h3 class="anchored" data-anchor-id="semantic-false-negative">Semantic false negative</h3>
-<p>Methods判定が特定語に依存していた。</p>
-<p>今後は、</p>
-<blockquote class="blockquote">
-<p>semantic condition</p>
-</blockquote>
-<p>を評価する必要がある。</p>
+<p>Methodsの判定が特定の語に依存していた。今後は、表現が異なっても必要な意味を満たしているかを評価する必要がある。</p>
 </section>
-<section id="good-extra-workの評価不足" class="level3">
-<h3 class="anchored" data-anchor-id="good-extra-workの評価不足">Good extra workの評価不足</h3>
+<section id="有用な追加作業の評価不足" class="level3">
+<h3 class="anchored" data-anchor-id="有用な追加作業の評価不足">有用な追加作業の評価不足</h3>
 <p>Astra highやSol mediumが追加したregression testsを、v1 evaluatorは十分に加点できない。</p>
 </section>
-<section id="ceiling-effect" class="level3">
-<h3 class="anchored" data-anchor-id="ceiling-effect">Ceiling effect</h3>
-<p>Astra lowですでに100点。</p>
-<p>今後はfinal correctnessだけでは差がつかない。</p>
+<section id="天井効果" class="level3">
+<h3 class="anchored" data-anchor-id="天井効果">天井効果</h3>
+<p>Astra lowがすでに100点に達しているため、今後は最終成果物の正しさだけでは差がつかない。</p>
 <hr>
 </section>
 </section>
 <section id="次に測るべき指標" class="level2">
 <h2 class="anchored" data-anchor-id="次に測るべき指標">次に測るべき指標</h2>
 <p>Boss v1以降は、品質点だけでなく<strong>trajectory efficiency</strong>を主要指標にする必要がある。</p>
-<p>最低限記録：</p>
+<p>少なくとも、次の指標を記録する。</p>
 <ul>
 <li>tool calls</li>
 <li>failed tool calls</li>
@@ -1225,35 +1168,15 @@ medium  100</code></pre>
 <pre class="text"><code>Quality per Dollar
 = Agent Quality / API cost</code></pre>
 <p>を分けて評価する。</p>
-<p>同じ100点なら、</p>
-<blockquote class="blockquote">
-<p><strong>より短いtrajectory・低コストで100点を取ったモデル</strong></p>
-</blockquote>
-<p>が実運用上優れる。</p>
+<p>同じ100点なら、<strong>より少ない実行手順と低いコストで到達したモデル</strong>が実運用では優れる。</p>
 <hr>
 </section>
 </section>
-<section id="暫定最終結論" class="level2">
-<h2 class="anchored" data-anchor-id="暫定最終結論">暫定最終結論</h2>
-<p>ここまでのagentic benchmarkから得られる最も重要な結果は、</p>
-<blockquote class="blockquote">
-<p><strong>GPT-6 Astra lowは、かなり複雑な研究repository recoveryでもmediumと同じ最終品質へ到達できる</strong></p>
-</blockquote>
-<p>ことである。</p>
-<p>一方、effortをhighへ上げると、</p>
-<blockquote class="blockquote">
-<p><strong>正解率そのものではなく、regression prevention・verification depth・repository hardening</strong></p>
-</blockquote>
-<p>が増える兆候が見える。</p>
-<p>GPT-5.6 Sol mediumも科学的root-cause recoveryでは非常に強く、Boss v1の失点は1つのobsolete instructionを残したことだけだった。したがってAstraの優位は、</p>
-<blockquote class="blockquote">
-<p>「科学的問題を解ける／解けない」</p>
-</blockquote>
-<p>という大差ではなく、</p>
-<blockquote class="blockquote">
-<p><strong>repository全体を将来安全に保つところまで仕事を閉じる completeness</strong></p>
-</blockquote>
-<p>に現れている。</p>
+<section id="暫定結論" class="level2">
+<h2 class="anchored" data-anchor-id="暫定結論">暫定結論</h2>
+<p>ここまでのベンチマークでは、<strong>GPT-6 Astra lowは、複雑な研究リポジトリの復旧でもmediumと同じ最終品質に到達した。</strong></p>
+<p>effortをhighへ上げると、正解率よりも、<strong>再発防止策、検証の深さ、リポジトリの保守性</strong>が改善する兆候が見られた。</p>
+<p>GPT-5.6 Sol mediumも科学的な問題の修復能力は非常に高く、Boss v1の失点は古い指示を1つ残したことに限られた。Astraの優位は、<strong>将来の再発を防ぐために、リポジトリ全体の指示まで整合させる網羅性</strong>に現れている。</p>
 <p>現時点のagentic運用仮説は、</p>
 <pre class="text"><code>通常のagentic work:
     Astra low

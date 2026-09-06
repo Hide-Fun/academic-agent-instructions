@@ -409,7 +409,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="chapter-lead">
-<p>共同研究では、誰かが作業を始めたことと、その結果が確かめられたことを、別の人も分かるようにしておく必要があります。 Codexを複数の仕事に使う場合も、同時着手を調整し、根拠と成果を次の実行へ戻す仕組みが必要です。</p>
+<p>共同研究では、誰が作業を始め、結果をどこまで確認したかを共有します。 Codexで複数の仕事を進める場合も、同じ仕事への着手が重ならないよう調整し、根拠と成果を次の実行へ引き継ぐ仕組みが必要です。</p>
 <p><strong>GitHub Issue Collaborationは仕事の取得と共有を、Collective Orchestratorは一つの仕事の分解と検証を担います。</strong> どちらもCodexが読むSkillと補助スクリプトで構成され、実際のツール実行やagentの起動はCodexが行います。</p>
 </div>
 <section id="二つのskillが扱う範囲" class="level2">
@@ -508,7 +508,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Open / ClosedはIssueの状態。</strong> #26はOpenですが、<code>manual-check</code> があるため、そのまま自動着手する候補には入りません。先に人間が範囲を確認する仕事です。</li>
 <li><strong>ラベルは次に進める条件。</strong> <a href="https://github.com/Hide-Fun/academic-agent-instructions/issues/18">#18「github-issue-collaboration skill更新」</a>には、撮影時点で <code>pass_check</code> が残り、IssueはClosedです。最終確認と終了の記録を、個別の履歴でたどれます。</li>
 </ol>
-<p>一覧は入口です。 実際の判断では本文、コメント、最新ラベルを読み、途中で条件が変わっていないか確認します。 画面の件数と状態は撮影時点のもので、現在の状況はリンク先で確認できます。</p>
+<p>一覧で候補を見つけたら、本文、コメント、最新ラベルを読み、途中で条件が変わっていないか確認します。 画面の件数と状態は撮影時点のもので、現在の状況はリンク先で確認できます。</p>
 </section>
 <section id="構成と保存先" class="level3">
 <h3 class="anchored" data-anchor-id="構成と保存先">構成と保存先</h3>
@@ -553,7 +553,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </details>
-<p>一時領域はworktree内に置き、cycleごとに分離します。 中断や投稿成否不明の場合は回復に必要な状態を残し、再開時に所有者、repo、worktreeを照合します。 別のcheckoutにGitをcloneするだけでは、このローカルcycle stateは復元されません。</p>
+<p>一時領域はworktree内に置き、cycleごとに分離します。 作業が中断した場合や投稿の成否が不明な場合は、復旧に必要な状態を残し、再開時に所有者、repo、worktreeを照合します。 別の場所にリポジトリをcloneするだけでは、このローカルcycle stateは復元されません。</p>
 <p>変更や解析出力を伴い、承認済みの専用worktree rootがある場合は、元のcheckoutがcleanでもIssue専用worktreeを選びます。 予定する出力先と書込み境界を照合し、そのworktreeへ移ってからcycleを作成します。 再開時は、現在のcheckoutに加えて、検証済みの専用worktreeにある未完了cycleも確認します。</p>
 </section>
 <section id="回のサイクル" class="level3">
@@ -590,14 +590,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p>適格候補はopenかつ <code>in-progress</code>、<code>memo</code>、<code>manual-check</code>、<code>need_final_check</code>、<code>pass_check</code> がないIssueです。 変更前に影響を判定し、重要な変更には人間の事前確認を求めます。 作業中もラベルや依頼範囲の変更を再確認します。</p>
+<p>着手できるのは、openで、かつ <code>in-progress</code>、<code>memo</code>、<code>manual-check</code>、<code>need_final_check</code>、<code>pass_check</code> のいずれも付いていないIssueです。 変更前に影響を判定し、重要な変更には人間の事前確認を求めます。 作業中もラベルや依頼範囲の変更を再確認します。</p>
 <p>図のcommit、pushは変更がある場合の経路です。 調査だけなら空commitを作りません。 PR運用では同一repo、base、head branch、検証済みHEAD、非draft、merge可否、review、check、merge方式を確認します。 queue待ちは <code>waiting_ci</code> として持ち越し、未統合を完了扱いしません。 PRの自動closeキーワードも使いません。</p>
 <p>候補がない回は、既定で新規Issueを最大1件作成します。 軽微な課題で、manifestが同一cycle実行を許可しbudgetが残る場合だけ、claim手順を経て続行できます。 実行件数、時間の上限や待機状態は、新たな仕事を始める前に確認します。</p>
 </section>
 <section id="同時着手と通信失敗をどう扱うか" class="level3">
 <h3 class="anchored" data-anchor-id="同時着手と通信失敗をどう扱うか">同時着手と通信失敗をどう扱うか</h3>
 <p><strong>claimはコメントによる競合判定です。</strong> 投稿後にmarker付きclaimを再取得し、GitHubの <code>createdAt</code> が最古のもの、同時ならcycle IDの辞書順でwinnerを決めます。 winnerだけが作業を始めます。 サーバー側の排他ロックではなく、各agentがこの手順を守ることが前提です。 古いclaimを期限だけで自動横取りする仕組みもありません。</p>
-<p>外部状態を変更する前にはoperation IDを記録し、Issue、コメント、PR本文には非表示markerを付けます。 成功は応答だけで決めず、marker、ラベル状態、remote refなどを再取得して確認します。 応答が不明なら先に照合し、未実行を確認してから同じIDで限定的に再試行するため、二重投稿や二重実行を抑えられます。</p>
+<p>外部状態を変更する前にはoperation IDを記録し、Issue、コメント、PR本文には非表示markerを付けます。 成功は応答だけで決めず、marker、ラベル状態、remote refなどを再取得して確認します。 応答だけでは成否が分からない場合は、まず外部の状態を照合します。未実行と確認できたときに限り、同じIDで回数を限定して再試行し、二重投稿や二重実行を抑えます。</p>
 </section>
 <section id="human-checks" class="level3">
 <h3 class="anchored" data-anchor-id="human-checks">人間が判断する二つの段階</h3>
@@ -650,7 +650,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="collective-architecture">Collective Orchestrator</h2>
 <section id="作業仕様と実行者を分ける" class="level3">
 <h3 class="anchored" data-anchor-id="作業仕様と実行者を分ける">作業仕様と実行者を分ける</h3>
-<p>仕事全体を受け持つCodexを <strong>Root</strong>、必要な作業のために起動する実行者を <strong>operator</strong> と呼びます。 Rootは実行者を増やす前に、どの作業を、何を根拠に完了とするかを定めます。</p>
+<p>仕事全体を受け持つCodexを <strong>Root</strong>、必要な作業のために起動する実行者を <strong>operator</strong> と呼びます。 Rootは実行者を増やす前に、作業の範囲と、完了を判断する根拠を定めます。</p>
 <p>Root Codexが目標をoperationへ分解し、依存関係と必要な能力に基づいて実行対象を選びます。 operationは「該当するコード経路を調べる」「結果を一次資料から再現する」など、目的、証拠、完了条件を持つ作業仕様です。 instanceは、その仕様を実行する一時的な試行です。</p>
 <p>operationには、目的、必要なcapability、証拠要件、検証方法、依存先、並列実行の可否、実行区分、停止条件、出力契約を記述します。 固定の分析担当、批判担当などを常設せず、実行可能なoperationにだけoperatorを割り当てます。 小さく完結した作業はRootが単独で進められます。</p>
 <div class="cell" data-layout-align="default">
@@ -773,11 +773,11 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>複数agentが同じ意見を繰り返しても独立した証拠は増えません。 独立検証が必要な場合は、生成者の思考経路を引き継がない新しいoperatorへ、対象の主張と証拠要件を渡します。 決定的な検証で十分と契約に明記した場合は、テストや再計算などの証拠を参照できます。</p>
-<p>同じ障害で新しい証拠のない失敗が続いたら、試行を記録したうえで、別の方法を試す、分岐する、停止する、ユーザーに尋ねる、のいずれかを診断します。 意見の多数決や試行回数だけを成功の根拠にはしません。</p>
+<p>同じ障害による失敗が続き、新しい証拠も得られない場合は、試行を記録して原因を診断します。そのうえで、別の方法を試す、作業を分岐する、停止する、ユーザーに尋ねる、のいずれかを選びます。 意見の多数決や試行回数だけを成功の根拠にはしません。</p>
 </section>
 <section id="研究での例解析結果を別の環境で再現する" class="level3">
 <h3 class="anchored" data-anchor-id="研究での例解析結果を別の環境で再現する">研究での例：解析結果を別の環境で再現する</h3>
-<p>ここからは、仕組みを研究へ置き換えた説明用の例です。 共同研究者から「この図と統計値を、保存された入力とスクリプトから再現できるか確かめてほしい」と依頼されたとします。 Rootは、単に複数のagentへ同じ問いを送るのではなく、たとえば次の作業仕様を定めます。</p>
+<p>研究での使い方を、説明用の例で見てみます。 共同研究者から「この図と統計値を、保存された入力とスクリプトから再現できるか確かめてほしい」と依頼されたとします。 Rootは、単に複数のagentへ同じ問いを送るのではなく、たとえば次の作業仕様を定めます。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -826,7 +826,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="併用時の境界と読み方" class="level2">
 <h2 class="anchored" data-anchor-id="併用時の境界と読み方">併用時の境界と読み方</h2>
 <p>たとえば「ある解析結果が再現できるか」というIssueでは、Issue側が対象範囲と着手を共有し、Collective側が入力確認、再計算、独立検証をoperationとして管理できます。 検証した成果をRootが統合した後、Issue側のcommit、push、必要なPR merge、結果報告へ戻ります。</p>
-<p>このとき、<strong>GitHub上のclaimとCollectiveのleaseは別の仕組み</strong>です。 前者はIssueへの同時着手を調整し、後者はローカルoperationの実行中の試行を管理します。 Collectiveのlease期限が切れても、他agentのIssueを取得する根拠にはなりません。 両者のoperation IDも、それぞれ外部操作と内部作業を表す別の識別子です。</p>
+<p>このとき、<strong>GitHub上のclaimとCollectiveのleaseは別の仕組み</strong>です。 前者はIssueへの同時着手を調整し、後者はローカルで実行中のoperationの試行を管理します。 Collectiveのlease期限が切れても、他agentのIssueを取得する根拠にはなりません。 両者のoperation IDも、それぞれ外部操作と内部作業を表す別の識別子です。</p>
 <p>共通する原則は、調整の仕組みと操作権限を分けることです。 Skillやhelper、他agentの判断は権限を付与しません。 Codexのsandbox、承認規則、ユーザーの許可が実行範囲を決めます。 説明を求めてSkillを参照しただけで、Issue投稿や自律サイクルが始まることもありません。</p>
 <section id="仕様の参照先" class="level3">
 <h3 class="anchored" data-anchor-id="仕様の参照先">仕様の参照先</h3>

@@ -444,7 +444,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-lead">
-<p>「元データを守る」という規則と、「参照群から値を計算する」という手順と、「commit対象を選別する」という処理。 研究を進めるときは一続きでも、実装する場所は異なります。</p>
+<p>「元データを守る」という規則と、「参照群から値を計算する」という手順と、「commit対象を選別する」という処理。 研究では一連の作業として進めますが、それぞれを記述・実装する場所は異なります。</p>
 <p>実際の文章とコードを読むと、Codexが判断する条件と、プログラムが判定する条件を分けて確かめられます。 以下の抜粋は、読みやすさのための改行、一部省略、明示した箇所の日本語要約を含みます。</p>
 </div>
 <section id="agents-example" class="level2">
@@ -460,8 +460,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  無関係な変更を修正、削除、commitに混入しない。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>一つ目は「状況報告なら変更しない」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。 <strong>条件と行動</strong>が一文の中で対応しています。</p>
-<p>もし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。 この抜粋は、慎重さを依頼の種類ごとの行動へ変換しています。</p>
-<p>行動の境界が決まっても、変更後に何を検査するかは残ります。 この配布リポジトリ自身の <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md"><code>AGENTS.md</code></a> では、変更対象と検査を次のように対応づけています。</p>
+<p>もし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。 この抜粋では、依頼の種類に応じて何をしてよいかを具体的に定めています。</p>
+<p>変更してよい範囲を定めたら、変更後の検査も決める必要があります。 この配布リポジトリ自身の <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md"><code>AGENTS.md</code></a> では、変更対象と検査を次のように対応づけています。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 変更時の確認</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>配布構成と導入方法は <span class="in">`README.md`</span> と <span class="in">`INSTALL.md`</span> で確認する。</span>
@@ -479,7 +479,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="in">`air format &lt;file&gt;`</span> と <span class="in">`air format &lt;file&gt; --check`</span> を実行する。</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>最終図は下流制約がなければ同じ内容をPDFとSVGで保存し、</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  実際の出力を開いて確認する。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>「再現可能にする」という目的だけでは、何を残せばよいかが曖昧です。 この規則は、上書き禁止、記録するパラメータ、実行するコマンド、確認する成果物まで指定します。 その結果、Codexの作業は編集で止まらず、整形と出力確認まで進みます。</p>
+<p>「再現可能にする」という目的だけでは、何を残せばよいかが曖昧です。 この規則は、上書き禁止、記録するパラメータ、実行するコマンド、確認する成果物まで指定します。 これにより、編集後に行う整形と出力確認も、Codexの作業範囲として明確になります。</p>
 </section>
 <section id="skill-example" class="level2">
 <h2 class="anchored" data-anchor-id="skill-example">Skillの作業契約</h2>
@@ -524,7 +524,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>参照groupの平均epsilonが、両同位体で <span class="in">`1e-10`</span> 以内のゼロになる。</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>summaryのkeyが一意で、要素数1の標準偏差は <span class="in">`NA`</span> になる。</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>検証に失敗した行を削除したり、欠損値を黙って置換したりしない。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>「同位体データを処理する」という短い依頼が、参照資料、固定パラメータ、実行コード、数値検査を含む仕様へ変わりました。 作業を止める条件も書かれているため、入力の意味が不明なときに推測で進めない基準になります。</p>
+<p>このようにSkillを参照すると、「同位体データを処理する」という依頼に、参照資料、固定パラメータ、実行コード、数値検査を対応づけられます。 作業を止める条件も書かれているため、入力の意味が不明なときに推測で進めない基準になります。</p>
 </section>
 <section id="hook-example" class="level2">
 <h2 class="anchored" data-anchor-id="hook-example">pre-commit hookの条件分岐</h2>
@@ -584,9 +584,9 @@ PDFをunstageするBashの実装を見る
 <span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
 <span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&lt;</span> <span class="op">&lt;(</span><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--name-only</span> <span class="at">--diff-filter</span><span class="op">=</span>ACMR <span class="at">-z</span> <span class="at">--</span> <span class="st">'*.pdf'</span><span class="op">)</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<p>最初の <code>git diff --cached</code> は、commit対象になっているPDFだけを列挙します。 loop内では同じ基底名のSVGを組み立てます。 対応するSVGが存在も追跡もされていなければ、そのPDFは処理対象から外れます。</p>
+<p>最初の <code>git diff --cached</code> は、commit対象になっているPDFだけを列挙します。 ループ内では、PDFと同じ基底名を持つSVGのパスを組み立てます。 対応するSVGが存在せず、Gitにも追跡されていなければ、そのPDFは処理対象から外れます。</p>
 <p>対応するSVGがある場合は、もう一度 <code>git diff --cached --quiet</code> を使ってSVGのstage済み差分を調べます。 SVGに差分がなければ、<code>git restore --staged</code> でPDFだけをstageから外します。 最初のcommitでは <code>HEAD</code> がないため、同じ結果になるよう <code>git rm --cached</code> を使っています。</p>
-<p>ここで変わるのは<strong>Gitのindexだけ</strong>です。 作業ツリーにあるPDFとSVGは削除せず、処理したファイル名をterminalへ表示します。 PDFとSVGの見た目が同一かどうかを判定するコードは含まれていません。</p>
+<p>ここで変わるのは<strong>Gitのindexだけ</strong>です。 作業ツリーにあるPDFとSVGは削除せず、処理したファイル名をターミナルへ表示します。 PDFとSVGの見た目が同一かどうかを判定するコードは含まれていません。</p>
 <p>導入スクリプトの <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/install-pdf-svg-hook.sh"><code>install-pdf-svg-hook.sh</code></a> にも、安全性を担う具体的な分岐があります。</p>
 <details>
 <summary>
@@ -640,7 +640,7 @@ PDFをunstageするBashの実装を見る
 </tr>
 </tbody>
 </table>
-<p>研究者が同位体データの処理と作図を依頼したとき、CodexはAGENTS.mdの保全規則に従い、該当Skillの計算と検査を使います。 PDFとSVGを併記し、付属hookを導入したプロジェクトでは、commit時にそのhookも動きます。 どの仕組みが働いたかを、参照した指示、出力、Git差分で確認できます。</p>
+<p>研究者が同位体データの処理と作図を依頼したとき、CodexはAGENTS.mdの保全規則に従い、該当Skillの計算と検査を使います。 PDFとSVGを両方保存し、付属hookを導入したプロジェクトでは、commit時にそのhookも動きます。 どの仕組みが働いたかを、参照した指示、出力、Git差分で確認できます。</p>
 <div class="chapter-next">
 <p><a href="./index.html">目的から参照先を選ぶ →</a></p>
 </div>

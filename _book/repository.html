@@ -410,12 +410,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="chapter-lead">
-<p>共同研究者が増えると、同じ解析手順を使うだけでは足りなくなります。 どの入力を使ってよいか、何を変更したら確認を求めるか、どの検証を通して成果を渡すかも揃える必要があります。</p>
+<p>共同研究者が増えると、同じ解析手順を使うだけでは足りなくなります。 使ってよい入力、変更時に確認を求める条件、成果を渡す前の検証についても、共通の基準が必要です。</p>
 <p><code>academic-agent-instructions</code> は、その判断基準と作業手順を、研究をまたいで再利用するための配布リポジトリです。 研究ごとの条件を保ちながら、共有できる部分を一つの正本で管理します。</p>
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">共通化するものを四つに分ける</h2>
-<p>生データの保護は、RでもPythonでも必要です。 Rコードの整形はRを使うプロジェクトにだけ必要で、特定のサンプルを除外する判断はその研究に属します。 この違いを保つため、共通指示、詳細文書、Skill、研究用テンプレートを分けています。</p>
+<p>生データの保護は、RでもPythonでも必要です。 Rコードの整形はRを使うプロジェクトにだけ必要で、特定のサンプルを除外するかどうかは研究ごとに判断します。 この違いを保つため、共通指示、詳細文書、Skill、研究用テンプレートを分けています。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -452,7 +452,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>この配布物で「個人作成Skill」と呼ぶものは、このリポジトリに正本を持つSkillの区分です。 ラボで共有して使う場合も、正本の所在は同じです。</p>
+<p>この配布物では、このリポジトリに正本があるSkillを「個人作成Skill」と呼びます。 ラボで共有して使う場合も、正本の所在は同じです。</p>
 <section id="研究側に残す条件" class="level3">
 <h3 class="anchored" data-anchor-id="研究側に残す条件">研究側に残す条件</h3>
 <p>対象サンプル、採用する統計モデル、データの列名やID、成果物の保存先は、研究プロジェクトで定めます。 一つの研究で正しかった条件をグローバル指示へ入れると、別の研究にも誤って適用されかねません。 共通手順へ渡す入力条件として明示する方が、再利用と検証を両立できます。</p>
@@ -460,7 +460,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="architecture" class="level2">
 <h2 class="anchored" data-anchor-id="architecture">正本から利用環境へ届ける</h2>
-<p>配布リポジトリは、研究データを置く場所とは別に保ちます。 管理スクリプトは、配布物ごとの方法で利用環境へ配置します。 個人Skillは正本へのリンク、グローバル指示は生成した実体、Rテンプレートは研究側へ適合させる資材です。</p>
+<p>配布リポジトリは、研究データを置く場所とは別に保ちます。 利用環境への配置方法は、配布物ごとに異なります。 管理スクリプトは、個人Skillには正本へのリンクを作り、グローバル指示には生成したファイルを配置します。Rテンプレートは、研究側の規約に合わせて組み込みます。</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -486,7 +486,7 @@ ul.task-list li input[type="checkbox"] {
 <p><code>CODEX_HOME</code> はCodexの設定やSkillを置くディレクトリで、未設定時の既定は <code>~/.codex</code> です。 PC、SSH接続先、WSL、native Windowsは、それぞれ実際にCodexを動かす環境で導入先を確認します。 配布物を配置しても、Codex上のプロジェクト登録やGitHubの認証は自動では作成されません。</p>
 <section id="global-spec" class="level3">
 <h3 class="anchored" data-anchor-id="global-spec">共通規則は小さく保つ</h3>
-<p>生成後のグローバルAGENTSは8 KiB以下に収め、R固有の規則を含めません。 詳細文書は必要な作業でだけ読みます。 リンクがあるだけでは全文を自動読込みした扱いにせず、何を参照したかを明確にします。</p>
+<p>生成後のグローバルAGENTSは8 KiB以下に収め、R固有の規則を含めません。 詳細文書は必要な作業でだけ読みます。 文書へのリンクがあっても、その全文が自動で読み込まれるわけではありません。実際に何を参照したかを確認します。</p>
 <p>実行時の指示はCodexが構築したinstruction chainに従います。 AGENTS.mdや配線を変えた場合は、新しいrunで反映を確認します。 このBookの読了や、Skillのリンク作成だけを読込み確認の代わりにはできません。</p>
 </section>
 <section id="skillの更新方法を混ぜない" class="level3">
@@ -527,7 +527,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>正本へのリンクは、正本を編集すると参照内容も変わります。 そのため、ラボで使うcheckoutの更新方針を決め、変更を検証してから共有します。 第三者Skillはmutableなbranchへ自動追従せず、完全なcommit SHAと内容hashの組で版を識別します。</p>
+<p>正本へのリンクは、正本を編集すると参照内容も変わります。 そのため、ラボで使うcheckoutの更新方針を決め、変更を検証してから共有します。 第三者Skillは更新され続けるbranchへ自動追従せず、完全なcommit SHAと内容hashの組で版を識別します。</p>
 </section>
 </section>
 <section id="skills" class="level2">
@@ -592,11 +592,11 @@ ul.task-list li input[type="checkbox"] {
 <p>Rテンプレートは、既存の研究リポジトリへ組み込むための入口です。 Rコードの整形、再現可能な入出力、Quarto、表、作図に関する規則と、任意のGit hookを含みます。 既存のAGENTS.md、README、CI、formatter設定を確認し、研究側の規約と競合しないように導入します。</p>
 <p>図を保存する場合は、研究プロジェクトにある保存helperを共通の呼出先にします。 図を作るSkillが増えても、寸法や形式などのプロジェクト要件を一か所で実装できます。 Rテンプレートの <code>figure-output.R</code> は、そのためのhelperを提供します。</p>
 <p><span id="hooks"></span></p>
-<p>同じ基底名でPDFとSVGを併記するプロジェクトでは、SVGにstage済みの差分がないPDFをcommit対象から外すhookを選べます。 このhookはファイルを削除せず、見た目の一致も判定しません。 保存処理、Git上の選別、実際の図の確認を分けて行います。 動作の詳細は<a href="./examples.html#hook-example">実装例</a>、配置条件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">RテンプレートのREADME</a>にあります。</p>
+<p>同じ基底名でPDFとSVGを保存するプロジェクトでは、SVGにstage済みの差分がないPDFをcommit対象から外すhookを選べます。 このhookはファイルを削除せず、見た目の一致も判定しません。 保存処理、Git上の選別、実際の図の確認を分けて行います。 動作の詳細は<a href="./examples.html#hook-example">実装例</a>、配置条件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">RテンプレートのREADME</a>にあります。</p>
 </section>
 <section id="lab-agreement" class="level2">
 <h2 class="anchored" data-anchor-id="lab-agreement">ラボとして何を揃えるか</h2>
-<p>共通の指示セットを導入しても、研究責任者の判断やラボの資源配分までは決まりません。 運用を始める前に、共有先、採用する版、確認する人、実行できる範囲を揃えます。 次の表は、ラボ内で決めておく事項の整理です。</p>
+<p>共通の指示セットを導入しても、研究責任者の判断やラボの資源配分までは決まりません。 運用を始める前に、共有先、採用する版、確認する人、実行できる範囲を決めておきます。 次の表は、ラボ内で決めておく事項の整理です。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">

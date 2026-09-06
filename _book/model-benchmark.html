@@ -375,7 +375,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive summary</a></li>
+  <li><a href="#評価結果の概要" id="toc-評価結果の概要" class="nav-link active" data-scroll-target="#評価結果の概要">評価結果の概要</a></li>
   <li><a href="#ベンチマーク設計" id="toc-ベンチマーク設計" class="nav-link" data-scroll-target="#ベンチマーク設計">ベンチマーク設計</a></li>
   <li><a href="#coding-task" id="toc-coding-task" class="nav-link" data-scroll-target="#coding-task">Coding Task</a></li>
   <li><a href="#日常会話web調査" id="toc-日常会話web調査" class="nav-link" data-scroll-target="#日常会話web調査">日常会話・Web調査</a></li>
@@ -434,8 +434,8 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>作成日:</strong> 2026-09-06<br>
 <strong>目的:</strong> GPT-6 Astra と GPT-5.6 Sol を、一般公開ベンチマークではなく、実際の利用履歴に近いタスクで比較し、用途別のモデル・reasoning effort 選択を決める。</p>
 <hr>
-<section id="executive-summary" class="level2">
-<h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
+<section id="評価結果の概要" class="level2">
+<h2 class="anchored" data-anchor-id="評価結果の概要">評価結果の概要</h2>
 <p>今回のユーザー固有ベンチマークでは、以下の傾向が得られた。</p>
 <ol type="1">
 <li><strong>通常利用の最有力候補は GPT-6 Astra low</strong>
@@ -557,7 +557,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p class="chart-note">提供報告書の各5問・計100点の主観採点。カテゴリをまたぐ難易度差や、僅差の統計的優越は示さない。</p>
 </figure>
-<p>現時点では Coding Task について <strong>Astra low vs Sol medium</strong> の比較のみが存在する。</p>
+<p>Coding Taskで比較したのは、<strong>Astra lowとSol medium</strong>のみである。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -606,14 +606,14 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<section id="sol-medium-の強み" class="level3">
-<h3 class="anchored" data-anchor-id="sol-medium-の強み">Sol medium の強み</h3>
+<section id="sol-mediumの強み" class="level3">
+<h3 class="anchored" data-anchor-id="sol-mediumの強み">Sol mediumの強み</h3>
 <p>C1では、site restricted permutationだけでなく、<code>trophic_mode</code> が species-level trait の場合には species replication / pseudoreplication が問題になり得る点を明示した。</p>
 <p>C2では、unique / ambiguous / unresolved / no-taxonomy を provenance 上区別し、count conservationだけでなくmapping tableも残す設計がより丁寧だった。</p>
 </section>
-<section id="astra-low-の評価" class="level3">
-<h3 class="anchored" data-anchor-id="astra-low-の評価">Astra low の評価</h3>
-<p>静的なRコード・方法論 reasoning では Sol medium とほぼ同等だった。</p>
+<section id="astra-lowの評価" class="level3">
+<h3 class="anchored" data-anchor-id="astra-lowの評価">Astra lowの評価</h3>
+<p>静的なRコードと方法論の検討では、Sol mediumとほぼ同等だった。</p>
 <p>ただし、C4/C5はrepositoryが実際には提供されていなかったため、両モデルとも「監査不能」と正しく停止した。このため Astra の公開ベンチで強いとされる、</p>
 <blockquote class="blockquote">
 <p>repository探索 → shell実行 → test → patch → 再検証</p>
@@ -629,7 +629,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="日常会話web調査" class="level2">
 <h2 class="anchored" data-anchor-id="日常会話web調査">日常会話・Web調査</h2>
-<p>現時点では <strong>Astra low vs Sol medium</strong> の比較のみ。</p>
+<p>このカテゴリで比較したのも、<strong>Astra lowとSol medium</strong>のみである。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -678,8 +678,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<section id="最大の差epistemic-restraint" class="level3">
-<h3 class="anchored" data-anchor-id="最大の差epistemic-restraint">最大の差：epistemic restraint</h3>
+<section id="最大の差確認できないことを断定しない姿勢" class="level3">
+<h3 class="anchored" data-anchor-id="最大の差確認できないことを断定しない姿勢">最大の差：確認できないことを断定しない姿勢</h3>
 <p>D4では Sol medium が experimental context management について「Solでも意味がある」と踏み込んだのに対し、Astra low は、</p>
 <ul>
 <li>config key 自体は Astra専用とは明示されていない</li>
@@ -687,20 +687,13 @@ ul.task-list li input[type="checkbox"] {
 <li>Solで同一挙動が保証されるとは確認できない</li>
 </ul>
 <p>と留保した。</p>
-<p>これは「公式に確認できない設定や挙動は推測で埋めない」というテスト条件への適合性で大きな差だった。</p>
+<p>「公式に確認できない設定や挙動は推測で埋めない」というテスト条件への対応に、大きな差が出た。</p>
 <p>D1でもAstra lowは、動的在庫情報が取得不能な場合に実店舗在庫を推測せず、電話確認を推奨した。</p>
 </section>
 <section id="日常利用の結論" class="level3">
 <h3 class="anchored" data-anchor-id="日常利用の結論">日常利用の結論</h3>
 <p><strong>Astra low をデフォルトとする根拠が強い。</strong></p>
-<p>特に、</p>
-<ul>
-<li>current information</li>
-<li>Web調査</li>
-<li>speculative gap filling の抑制</li>
-<li>不確実性の明示</li>
-</ul>
-<p>において優位が見られた。</p>
+<p>特に、最新情報を扱うWeb調査、情報の不足を推測で埋めない姿勢、不確実性の明示で優位が見られた。</p>
 <hr>
 </section>
 </section>
@@ -801,21 +794,21 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="astra-low" class="level3">
 <h3 class="anchored" data-anchor-id="astra-low">Astra low</h3>
-<p>最も良い特性は<strong>簡潔さとconstraint fidelity</strong>。</p>
+<p>特に優れていたのは、<strong>簡潔さと指示・制約への忠実さ（constraint fidelity）</strong>である。</p>
 <p>特にR3では、background → research questions の接続を短い一文に統合し、medium/xhighで再発した</p>
 <blockquote class="blockquote">
 <p>bridge文 → “We asked three questions.” → question list</p>
 </blockquote>
 <p>という重複を避けた。</p>
-<p>日常的研究相談や原稿編集のsweet spotと判断できる。</p>
+<p>日常的な研究相談や原稿編集では、品質と簡潔さの釣り合いがよいと判断できる。</p>
 </section>
 <section id="astra-medium" class="level3">
 <h3 class="anchored" data-anchor-id="astra-medium">Astra medium</h3>
 <p>今回のテストでは、lowからの明確な品質向上は確認できなかった。</p>
 <ul>
 <li>R1/R5では説明がやや深くなった。</li>
-<li>一方R2では実験の優先順位が弱まり、</li>
-<li>R3では文章が冗長化。</li>
+<li>一方、R2では実験の優先順位が不明瞭になった。</li>
+<li>R3では文章が冗長になった。</li>
 </ul>
 <p>したがって、<strong>mediumを常用する積極的理由は今回の結果からは乏しい</strong>。</p>
 </section>
@@ -860,7 +853,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="sol-medium" class="level3">
 <h3 class="anchored" data-anchor-id="sol-medium">Sol medium</h3>
-<p>全体点は低めだが、R2/R4では強い。</p>
+<p>総合点は低めだったが、R2/R4では強みを示した。</p>
 <p>特にR4で早い段階から、</p>
 <ul>
 <li>SNP ascertainment</li>
@@ -872,7 +865,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="sol-xhigh" class="level3">
 <h3 class="anchored" data-anchor-id="sol-xhigh">Sol xhigh</h3>
-<p>今回の研究カテゴリでは最も高得点。</p>
+<p>今回の研究カテゴリでは最高得点だった。</p>
 <p>Astra xhighとの差は小さく、統計的な優越を主張できるものではないが、内容上R4で明確な強みがあった。</p>
 <p>特に、</p>
 <ul>
@@ -978,14 +971,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>重要なのは、<strong>visible output lengthはhidden reasoning token数ではない</strong>こと。</p>
-<p>ただし今回、</p>
+<p>ただし、<strong>表示された出力の長さは、内部で使われた推論token数を表さない</strong>。</p>
+<p>今回の出力長と採点には、次の傾向が見られた。</p>
 <ul>
 <li>Astra low → medium: 約9%長くなったが品質向上なし</li>
 <li>Astra medium → xhigh: 約15%長くなり、品質は明確に向上</li>
 <li>Sol xhigh: Astra xhighより約3%長いが、研究品質は同等以上</li>
 </ul>
-<p>という傾向だった。</p>
 <hr>
 </section>
 </section>
@@ -1018,12 +1010,12 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Astraのtoken単価はSolの<strong>2.5倍</strong>。</p>
+<p>この価格では、Astraのtoken単価はSolの<strong>2.5倍</strong>である。</p>
 <p>reasoning effortによってtoken単価そのものは変わらない。effortを上げると主にreasoning/output token消費量が増えることで総額が増える。</p>
 </section>
 <section id="artificial-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="artificial-analysis">Artificial Analysis</h3>
-<p>報告書作成時点の直接比較では、</p>
+<p>報告書作成時点の直接比較は次のとおりだった。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1055,13 +1047,8 @@ ul.task-list li input[type="checkbox"] {
 Sol xhigh 98.5</p>
 </blockquote>
 <p>となった。</p>
-<p>この差は誤差範囲だが、少なくとも、</p>
-<blockquote class="blockquote">
-<p>Astra xhighの高いAPI単価が、研究推論品質の明確な優位として回収された</p>
-</blockquote>
-<p>とは言えない。</p>
-<p>したがって、</p>
-<p><strong>研究推論だけを見るなら Sol xhigh のcost-performanceは非常に高い。</strong></p>
+<p>この点差から、Astra xhighの高いAPI単価に見合う研究推論品質の優位が得られたとは言えない。</p>
+<p>報告書は、<strong>研究推論に限ればSol xhighの費用対効果は非常に高い</strong>と評価している。ただし、ここで比較しているのは採点とtoken単価であり、各試行の実コストは未測定である。</p>
 <hr>
 </section>
 </section>
@@ -1072,23 +1059,18 @@ Sol xhigh 98.5</p>
 <pre class="text"><code>low      93.5
 medium   93.0
 xhigh    97.5</code></pre>
-<p>今回の結果は非線形。</p>
+<p>今回、effortを上げたときの得点の変化は一様ではなかった。</p>
 <ul>
 <li>low → medium: 利益ほぼなし</li>
 <li>medium → xhigh: 明確な改善</li>
 </ul>
-<p>したがって、</p>
-<blockquote class="blockquote">
-<p><strong>Astraはlowを通常利用し、必要ならmediumを飛ばしてxhigh</strong></p>
-</blockquote>
-<p>という運用が合理的。</p>
+<p>この結果からは、<strong>Astraはlowを通常利用し、必要な場合にmediumを飛ばしてxhighへ切り替える</strong>運用が合理的と考えられる。</p>
 </section>
 <section id="sol" class="level3">
 <h3 class="anchored" data-anchor-id="sol">Sol</h3>
 <pre class="text"><code>medium   92.0
 xhigh    98.5</code></pre>
-<p>Solではxhighへの増加が大きい。</p>
-<p>特にmethodological caveat / population geneticsで改善が目立つ。</p>
+<p>Solでは、mediumからxhighへ上げたときの得点の増加が大きかった。特に、方法論上の注意点や集団遺伝学の検討で改善が目立った。</p>
 <hr>
 </section>
 </section>
@@ -1198,12 +1180,11 @@ xhigh    98.5</code></pre>
 <h2 class="anchored" data-anchor-id="解釈上の限界">解釈上の限界</h2>
 <section id="単一run" class="level3">
 <h3 class="anchored" data-anchor-id="単一run">単一run</h3>
-<p>各条件は基本的に1 runであり、sampling varianceを測っていない。</p>
-<p>0.5–1点差は実質的に同等と扱うべき。</p>
+<p>各条件は基本的に1回の実行であり、試行間のばらつきを測っていない。0.5–1点の差は実質的に同等として扱うべきである。</p>
 </section>
 <section id="主観採点" class="level3">
 <h3 class="anchored" data-anchor-id="主観採点">主観採点</h3>
-<p>ルーブリックは一定だが、採点者は同一評価者である。blind pairwise rankingや複数評価者による再評価が望ましい。</p>
+<p>同じ評価者が共通のルーブリックで採点している。モデル名を伏せた一対比較や、複数の評価者による再評価が望ましい。</p>
 </section>
 <section id="coding-benchmark不足" class="level3">
 <h3 class="anchored" data-anchor-id="coding-benchmark不足">Coding benchmark不足</h3>
@@ -1219,7 +1200,7 @@ xhigh    98.5</code></pre>
 <li>tool call token consumption</li>
 </ul>
 <p>は計測できていない。</p>
-<p>したがって、本報告の「効率」は主にoutput lengthと公開cost benchmarkによる近似である。</p>
+<p>そのため、本報告の「効率」は、主に出力の長さと公開されたコスト指標から近似したものである。</p>
 </section>
 <section id="モデル更新" class="level3">
 <h3 class="anchored" data-anchor-id="モデル更新">モデル更新</h3>
@@ -1229,7 +1210,7 @@ xhigh    98.5</code></pre>
 </section>
 <section id="次に実施する価値が高いベンチマーク" class="level2">
 <h2 class="anchored" data-anchor-id="次に実施する価値が高いベンチマーク">次に実施する価値が高いベンチマーク</h2>
-<p>最優先は <strong>実repositoryを使ったCoding Agent benchmark</strong>。</p>
+<p>最優先は、<strong>実repositoryを使ったCoding Agent benchmark</strong>である。</p>
 <p>同じrepository snapshotに、意図的に以下を埋め込む。</p>
 <ul>
 <li>nested AGENTS.md contradiction</li>
@@ -1263,18 +1244,12 @@ Sol xhigh</code></pre>
 </section>
 <section id="最終結論" class="level2">
 <h2 class="anchored" data-anchor-id="最終結論">最終結論</h2>
-<p>本ユーザーの利用パターンでは、単純な</p>
-<blockquote class="blockquote">
-<p>「新世代のAstraを常に最大effortで使う」</p>
-</blockquote>
-<p>という運用は支持されなかった。</p>
-<p>むしろ最も合理的なのは、</p>
+<p>本ユーザーの利用パターンでは、「新世代のAstraを常に最大effortで使う」という運用は支持されなかった。報告書が最も合理的と評価したのは、次の役割分担である。</p>
 <blockquote class="blockquote">
 <p><strong>日常・通常研究 = Astra low</strong><br>
 <strong>難しい方法論 = Sol xhigh</strong><br>
 <strong>非常に重要な判断 = Sol xhigh + Astra xhigh</strong></p>
 </blockquote>
-<p>という役割分担である。</p>
 <p>Astraの強みは、low effortでも高い総合品質・不確実性管理・簡潔さを維持する点にある。一方Solは、xhighに上げると統計・集団遺伝・methodological assumptionsの監査で非常に強い。</p>
 <p>Astra xhighは、静的研究推論でSol xhighを明確に上回らなかったため、常用高品質モードというより、</p>
 <blockquote class="blockquote">
