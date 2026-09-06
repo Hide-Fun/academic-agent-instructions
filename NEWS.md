@@ -7,6 +7,7 @@
 
 ### Added
 
+- HTMLマニュアルに`config.toml`の配置・優先順位・記法と、Astra向けの実験的context management設定の補足を追加しました。
 - HTMLマニュアルに、2026年9月6日のGPT-6 Astra / GPT-5.6 Solユーザー固有ベンチマーク報告を付録として追加しました。
 - GPT-6 Astra移行に向け、SkillOpt評価後の指示・個人Skill・subagent設定の静的監査、承認を最小限にする既存協働機能の引継ぎ方針、修正候補と未実行の比較シナリオを追加しました。指示本体と承認規則は変更していません。
 - Microsoft SkillOptを確認済みcommitへ固定し、全個人Skillのinventory、session由来taskのreview gate、bounded Codex評価、held-out判定を再開可能に実行するscriptを追加しました。transcriptと未レビューtaskはGit管理対象へ含めません。

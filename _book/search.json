@@ -44,7 +44,7 @@
     "href": "index.html#必要な場所へ直接進む",
     "title": "Codexと研究する",
     "section": "必要な場所へ直接進む",
-    "text": "必要な場所へ直接進む\n付録：モデル選択のユーザー固有ベンチマークでは、GPT-6 AstraとGPT-5.6 Solの用途別比較と、結果を読む際の限界を紹介します。\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
+    "text": "必要な場所へ直接進む\n付録：モデル選択のユーザー固有ベンチマークでは、GPT-6 AstraとGPT-5.6 Solの用途別比較と、結果を読む際の限界を紹介します。\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nモデルや追加機能を設定する\nconfig.tomlの書き方\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
     "crumbs": [
       "研究を進める。手順を残す。"
     ]
@@ -132,6 +132,17 @@
     "title": "2  最初のプロジェクトを動かす",
     "section": "",
     "text": "開く場所を確かめる\n共同研究者から渡されたリポジトリがあるなら、その作業用checkoutを開きます。 既にRStudio Projectを使っている場合は、同じルートを選ぶとファイルを対応づけやすくなります。 既存の作業を保護するため、最初に次を読取りで確認します。\npwd\ngit status --short --branch\ngit remote -v\npwd は現在の場所、git status はbranchと差分、git remote -v は共有先を表示します。 Git管理外ならGitのコマンドはエラーになるため、既存リポジトリの場所をラボ内で確認するか、新しくGit管理する方針を決めます。 未commitの変更がある場合は、その差分が誰の仕事かを確かめてから編集を依頼します。",
+    "crumbs": [
+      "はじめて使う",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>最初のプロジェクトを動かす</span>"
+    ]
+  },
+  {
+    "objectID": "setup.html#codex-config",
+    "href": "setup.html#codex-config",
+    "title": "2  最初のプロジェクトを動かす",
+    "section": "config.tomlで動作を設定する",
+    "text": "config.tomlで動作を設定する\nconfig.tomlは、使用するモデルや機能など、Codexの動作設定をTOML形式で記述するファイルです。研究の進め方を文章で伝えるAGENTS.mdとあわせて使います。\n\n個人設定とプロジェクト設定\n\n\n\n\n\n\n\n置き場所\n適用する範囲\n\n\n\n\n~/.codex/config.toml\n個人の既定設定。複数のプロジェクトで共通に使う値\n\n\n研究フォルダ内の.codex/config.toml\nそのプロジェクトの設定。個人設定と異なる値を指定する場合\n\n\n\nプロジェクト設定は、信頼済みのプロジェクトで読み込まれます。同じキーが複数箇所にある場合、CLIの明示指定、プロジェクト設定、選択したprofile、個人設定、システム設定、組込み既定値の順に優先されます。プロジェクト内では作業ディレクトリに近い設定が優先です。管理環境では別途、管理者の制約が適用されます。公式の設定ガイドで現在の読込み規則を確認できます。\n\n\n設定例を読む\n次は、Astraを利用できる環境でのモデル指定例です。モデルとreasoning effortの値は、利用するCodexで選択可能なものに合わせます。\nmodel = \"gpt-6-astra\"\nmodel_reasoning_effort = \"low\"\nmodelはモデル、model_reasoning_effortは推論に割く労力の指定です。利用可能なeffortはモデルに依存します。用途別の比較例はベンチマーク付録を参照してください。設定キーの公式リファレンスには、モデル以外の設定も掲載されています。\nTOMLでは、文字列を引用符で囲み、真偽値はtrue・falseと書きます。[features]のような見出しは設定のまとまりを表し、その後のキーはそのまとまりに属します。modelなどの最上位キーは、最初の[見出し]より前に置くと読み違いを防げます。\n\n\nAstra向けの補足：実験的なcontext management\nAstraで長い作業を進める際に試す追加設定として、次をconfig.tomlへ記載できます。\n[features]\ncontext_management = { experimental_mode = true }\n公式リファレンスでは、作業の文脈を一つの要約へ繰り返し圧縮する方式に代わり、ノートと検索可能な履歴を使って蓄積した詳細を保持する実験機能と説明されています。既定は無効で、ChatGPTのPlus・Pro・Pro Liteでのサインインが必要とされています（2026年9月6日確認）。公式の機能定義\nここではAstra向けの追加設定として紹介していますが、この設定キーの公式説明自体はAstra専用とは明記していません。他モデルでも同じ効果が得られると推定したり、すべての情報を完全に保持すると解釈したりせず、実際の作業で確認します。\n既に[features]があれば、その中へcontext_managementの行を追加します。同じ[features]を二重に作らず、既存のcontext_management設定がある場合はその値を編集してください。この書き方はfeatures.context_management.experimental_modeを有効にするもので、モデルの選択を自動変更する設定ではありません。\n\n\n編集後に確かめる\n設定を保存したら、新しいCodexの実行で、設定読込みのエラーや警告と選択モデルを確認します。反映されない場合は、編集したファイルの場所、プロジェクトの信頼状態、より優先される指定を調べます。サーバーでCodexを動かす場合は、実行先の設定を確認してください。",
     "crumbs": [
       "はじめて使う",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>最初のプロジェクトを動かす</span>"

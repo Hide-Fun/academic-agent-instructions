@@ -33,6 +33,51 @@ git remote -v
 Git管理外ならGitのコマンドはエラーになるため、既存リポジトリの場所をラボ内で確認するか、新しくGit管理する方針を決めます。
 未commitの変更がある場合は、その差分が誰の仕事かを確かめてから編集を依頼します。
 
+## config.tomlで動作を設定する {#codex-config}
+
+`config.toml`は、使用するモデルや機能など、Codexの動作設定をTOML形式で記述するファイルです。研究の進め方を文章で伝える`AGENTS.md`とあわせて使います。
+
+### 個人設定とプロジェクト設定
+
+| 置き場所 | 適用する範囲 |
+|---|---|
+| `~/.codex/config.toml` | 個人の既定設定。複数のプロジェクトで共通に使う値 |
+| 研究フォルダ内の`.codex/config.toml` | そのプロジェクトの設定。個人設定と異なる値を指定する場合 |
+
+プロジェクト設定は、信頼済みのプロジェクトで読み込まれます。同じキーが複数箇所にある場合、CLIの明示指定、プロジェクト設定、選択したprofile、個人設定、システム設定、組込み既定値の順に優先されます。プロジェクト内では作業ディレクトリに近い設定が優先です。管理環境では別途、管理者の制約が適用されます。[公式の設定ガイド](https://learn.chatgpt.com/docs/config-file/config-basic)で現在の読込み規則を確認できます。
+
+### 設定例を読む
+
+次は、Astraを利用できる環境でのモデル指定例です。モデルとreasoning effortの値は、利用するCodexで選択可能なものに合わせます。
+
+```toml
+model = "gpt-6-astra"
+model_reasoning_effort = "low"
+```
+
+`model`はモデル、`model_reasoning_effort`は推論に割く労力の指定です。利用可能なeffortはモデルに依存します。用途別の比較例は[ベンチマーク付録](model-benchmark.qmd)を参照してください。[設定キーの公式リファレンス](https://learn.chatgpt.com/docs/config-file/config-reference)には、モデル以外の設定も掲載されています。
+
+TOMLでは、文字列を引用符で囲み、真偽値は`true`・`false`と書きます。`[features]`のような見出しは設定のまとまりを表し、その後のキーはそのまとまりに属します。`model`などの最上位キーは、最初の`[見出し]`より前に置くと読み違いを防げます。
+
+### Astra向けの補足：実験的なcontext management {#astra-context-management}
+
+Astraで長い作業を進める際に試す追加設定として、次を`config.toml`へ記載できます。
+
+```toml
+[features]
+context_management = { experimental_mode = true }
+```
+
+公式リファレンスでは、作業の文脈を一つの要約へ繰り返し圧縮する方式に代わり、ノートと検索可能な履歴を使って蓄積した詳細を保持する実験機能と説明されています。既定は無効で、ChatGPTのPlus・Pro・Pro Liteでのサインインが必要とされています（2026年9月6日確認）。[公式の機能定義](https://learn.chatgpt.com/docs/config-file/config-reference)
+
+ここではAstra向けの追加設定として紹介していますが、この設定キーの公式説明自体はAstra専用とは明記していません。他モデルでも同じ効果が得られると推定したり、すべての情報を完全に保持すると解釈したりせず、実際の作業で確認します。
+
+既に`[features]`があれば、その中へ`context_management`の行を追加します。同じ`[features]`を二重に作らず、既存の`context_management`設定がある場合はその値を編集してください。この書き方は`features.context_management.experimental_mode`を有効にするもので、モデルの選択を自動変更する設定ではありません。
+
+### 編集後に確かめる
+
+設定を保存したら、新しいCodexの実行で、設定読込みのエラーや警告と選択モデルを確認します。反映されない場合は、編集したファイルの場所、プロジェクトの信頼状態、より優先される指定を調べます。サーバーでCodexを動かす場合は、実行先の設定を確認してください。
+
 ## 最初の依頼は読取りから {#first-task}
 
 次の依頼は、手元の研究フォルダを理解するための例です。
