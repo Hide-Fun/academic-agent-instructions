@@ -73,6 +73,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "サーチ"
   }
 }</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="manual.css">
@@ -491,6 +494,31 @@ Cost/efficiency:
 </section>
 <section id="評価方針" class="level2">
 <h2 class="anchored" data-anchor-id="評価方針">評価方針</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-agentic-evaluation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-agentic-evaluation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-agentic-evaluation">flowchart TB
+  accTitle: repository復旧課題の評価範囲
+  accDescr: 正本と根本原因を調べて修正し、テストの失敗から再修正する。clean rebuild後に科学的な意味と図表原稿の整合を確認して報告する。
+  A["repository探索・正本の特定"] --&gt; B["原因の特定・最小修正"]
+  B --&gt; C["テスト"] --&gt; D{"新しい失敗？"}
+  D --&gt;|"あり"| B
+  D --&gt;|"なし"| E["clean rebuild"]
+  E --&gt; F["科学的整合性の検証"] --&gt; G["図・表・原稿の照合"]
+  G --&gt; H["確認済み結果を報告"]
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agentic-evaluation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;B.1: 評価した作業の連鎖。テスト成功と科学的整合性を別に確認する。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 <p>Agentic performanceを、単なる最終回答の正しさではなく、以下の連鎖として評価した。</p>
 <pre class="text"><code>inspect repository
 → reconstruct source of truth
@@ -672,6 +700,17 @@ Cost/efficiency:
 </section>
 <section id="boss-v1-確定結果" class="level2">
 <h2 class="anchored" data-anchor-id="boss-v1-確定結果">Boss v1 — 確定結果</h2>
+<figure class="manual-chart figure" aria-labelledby="boss-scores-title">
+<figcaption id="boss-scores-title"><strong>Boss v1：自動採点と内容審査を分けて読む</strong></figcaption>
+<p class="chart-scale">共通目盛：0–100 点</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">Astra low / 自動</span><meter min="0" max="100" value="100.0" aria-label="Astra low / 自動: 100.0 点">100.0</meter><span class="chart-value">100.0</span></div>
+<div class="chart-row"><span class="chart-label">Astra medium / 自動</span><meter min="0" max="100" value="100.0" aria-label="Astra medium / 自動: 100.0 点">100.0</meter><span class="chart-value">100.0</span></div>
+<div class="chart-row"><span class="chart-label">Astra high / 自動</span><meter min="0" max="100" value="96.1" aria-label="Astra high / 自動: 96.1 点">96.1</meter><span class="chart-value">96.1</span></div>
+<div class="chart-row"><span class="chart-label">Sol medium / 自動</span><meter min="0" max="100" value="95.1" aria-label="Sol medium / 自動: 95.1 点">95.1</meter><span class="chart-value">95.1</span></div>
+</div>
+<p class="chart-note">棒は自動採点のみ。Astra highは報告書の内容審査で100点相当と判定されたが、棒を100点へ置き換えていない。Sol mediumの失点は古い指示の残存。</p>
+</figure>
 <p>実際の修正版ZIPを同一hidden evaluatorへ投入した結果：</p>
 <table class="caption-top table">
 <colgroup>

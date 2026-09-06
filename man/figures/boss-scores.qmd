@@ -1,0 +1,13 @@
+```{=html}
+<figure class="manual-chart" aria-labelledby="boss-scores-title">
+<figcaption id="boss-scores-title"><strong>Boss v1：自動採点と内容審査を分けて読む</strong></figcaption>
+<p class="chart-scale">共通目盛：0–100 点</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">Astra low / 自動</span><meter min="0" max="100" value="100.0" aria-label="Astra low / 自動: 100.0 点">100.0</meter><span class="chart-value">100.0</span></div>
+<div class="chart-row"><span class="chart-label">Astra medium / 自動</span><meter min="0" max="100" value="100.0" aria-label="Astra medium / 自動: 100.0 点">100.0</meter><span class="chart-value">100.0</span></div>
+<div class="chart-row"><span class="chart-label">Astra high / 自動</span><meter min="0" max="100" value="96.1" aria-label="Astra high / 自動: 96.1 点">96.1</meter><span class="chart-value">96.1</span></div>
+<div class="chart-row"><span class="chart-label">Sol medium / 自動</span><meter min="0" max="100" value="95.1" aria-label="Sol medium / 自動: 95.1 点">95.1</meter><span class="chart-value">95.1</span></div>
+</div>
+<p class="chart-note">棒は自動採点のみ。Astra highは報告書の内容審査で100点相当と判定されたが、棒を100点へ置き換えていない。Sol mediumの失点は古い指示の残存。</p>
+</figure>
+```

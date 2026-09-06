@@ -537,6 +537,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>採用理由は、軽い推論を基本にしつつ、既定より多くの履歴を圧縮前に保持し、最大容量を使い切る前の40万tokenを圧縮基準にすることです。推論強度と履歴容量は独立した設定であり、長い履歴を渡すことが深い推論の代わりになるわけではありません。複雑な判断ではeffortを個別に調整します。速度・使用量・品質の改善を保証する組み合わせではありません。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定の仕様</a></p>
 <section id="指定容量と実効値の計算例" class="level4">
 <h4 class="anchored" data-anchor-id="指定容量と実効値の計算例">指定容量と実効値の計算例</h4>
+<figure class="manual-chart figure" aria-labelledby="context-capacity-title">
+<figcaption id="context-capacity-title"><strong>文脈容量と圧縮基準：同じ目盛で比較</strong></figcaption>
+<p class="chart-scale">共通目盛：0–1,000,000 token</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">既定 / 容量</span><meter min="0" max="1000000" value="272000" aria-label="既定 / 容量: 272,000 token">272000</meter><span class="chart-value">272,000</span></div>
+<div class="chart-row"><span class="chart-label">既定 / 有効容量</span><meter min="0" max="1000000" value="258400" aria-label="既定 / 有効容量: 258,400 token">258400</meter><span class="chart-value">258,400</span></div>
+<div class="chart-row"><span class="chart-label">既定 / 圧縮基準</span><meter min="0" max="1000000" value="244800" aria-label="既定 / 圧縮基準: 244,800 token">244800</meter><span class="chart-value">244,800</span></div>
+<div class="chart-row"><span class="chart-label">推奨例 / 容量</span><meter min="0" max="1000000" value="872000" aria-label="推奨例 / 容量: 872,000 token">872000</meter><span class="chart-value">872,000</span></div>
+<div class="chart-row"><span class="chart-label">推奨例 / 有効容量</span><meter min="0" max="1000000" value="828400" aria-label="推奨例 / 有効容量: 828,400 token">828400</meter><span class="chart-value">828,400</span></div>
+<div class="chart-row"><span class="chart-label">推奨例 / 圧縮基準</span><meter min="0" max="1000000" value="400000" aria-label="推奨例 / 圧縮基準: 400,000 token">400000</meter><span class="chart-value">400,000</span></div>
+</div>
+<p class="chart-note">2026-09-07のモデル情報と0.153.4の実装による計算例。100万は指定値、上限適用後の容量は872,000。95%の有効容量と90%から計算する圧縮基準は別。</p>
+</figure>
 <p>2026年9月7日に確認したローカルの<code>models_cache.json</code>（<code>client_version: 0.153.4</code>）では、Astraの<code>context_window</code>は272,000、<code>max_context_window</code>は872,000、<code>effective_context_window_percent</code>は95、個別の<code>auto_compact_token_limit</code>は未設定でした。既定effortは<code>medium</code>でしたが、本プロジェクトでは意図的に<code>low</code>を指定します。</p>
 <p>以下は、このモデル情報と公開実装<code>rust-v0.153.4</code>を組み合わせた計算例です。モデル情報・クライアント版・実行経路により変わり、Astraで100万tokenが常に使えるという意味ではありません。</p>
 <table class="caption-top table">
@@ -586,6 +599,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="編集後に確かめる" class="level3">
 <h3 class="anchored" data-anchor-id="編集後に確かめる">編集後に確かめる</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>症状</th>
+<th>最初に見る場所</th>
+<th>次の確認</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>設定が読めない</td>
+<td><code>config.toml</code>の構文、キーの位置</td>
+<td>同じ見出しの重複、引用符、対応するクライアント版</td>
+</tr>
+<tr class="even">
+<td>想定したモデルにならない</td>
+<td>実行時のモデル指定</td>
+<td>プロジェクト設定など、より優先される値</td>
+</tr>
+<tr class="odd">
+<td>プロジェクト設定が効かない</td>
+<td>実行先とプロジェクトの信頼状態</td>
+<td>編集した設定ファイルと実際の作業場所が一致するか</td>
+</tr>
+<tr class="even">
+<td>指定容量より小さく見える</td>
+<td>モデル情報の最大容量・有効容量</td>
+<td>設定の読込みと、モデル上限の適用を区別する</td>
+</tr>
+</tbody>
+</table>
 <p>設定を保存したら、新しいCodexの実行で、設定読込みのエラーや警告と選択モデルを確認します。反映されない場合は、編集したファイルの場所、プロジェクトの信頼状態、より優先される指定を調べます。サーバーでCodexを動かす場合は、実行先の設定を確認してください。</p>
 </section>
 </section>

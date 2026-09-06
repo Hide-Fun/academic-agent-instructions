@@ -66,6 +66,20 @@ Cost/efficiency:
 
 ## 評価方針
 
+```{mermaid}
+%%| label: fig-agentic-evaluation
+%%| fig-cap: "評価した作業の連鎖。テスト成功と科学的整合性を別に確認する。"
+flowchart TB
+  accTitle: repository復旧課題の評価範囲
+  accDescr: 正本と根本原因を調べて修正し、テストの失敗から再修正する。clean rebuild後に科学的な意味と図表原稿の整合を確認して報告する。
+  A["repository探索・正本の特定"] --> B["原因の特定・最小修正"]
+  B --> C["テスト"] --> D{"新しい失敗？"}
+  D -->|"あり"| B
+  D -->|"なし"| E["clean rebuild"]
+  E --> F["科学的整合性の検証"] --> G["図・表・原稿の照合"]
+  G --> H["確認済み結果を報告"]
+```
+
 Agentic performanceを、単なる最終回答の正しさではなく、以下の連鎖として評価した。
 
 ```text
@@ -230,6 +244,8 @@ repositoryにはGit履歴、historical notes、archive、nested instructions、w
 ---
 
 ## Boss v1 — 確定結果
+
+{{< include figures/boss-scores.qmd >}}
 
 実際の修正版ZIPを同一hidden evaluatorへ投入した結果：
 

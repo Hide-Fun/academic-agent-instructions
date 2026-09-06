@@ -89,6 +89,8 @@
 
 ## Coding Task
 
+{{< include figures/category-scores.qmd >}}
+
 現時点では Coding Task について **Astra low vs Sol medium** の比較のみが存在する。
 
 | Task | Sol medium | Astra low | 判定 |
@@ -176,6 +178,8 @@ D1でもAstra lowは、動的在庫情報が取得不能な場合に実店舗在
 - Sol xhigh
 
 ### 総合採点
+
+{{< include figures/research-scores.qmd >}}
 
 | Research task | Astra low | Astra medium | Astra xhigh | Sol medium | Sol xhigh |
 |---|---:|---:|---:|---:|---:|
@@ -308,6 +312,8 @@ R1でも、
 Astra low は Sol medium より少し短い。
 
 ### 研究
+
+{{< include figures/output-length.qmd >}}
 
 | Model / effort | 文字数 | Astra low比 |
 |---|---:|---:|

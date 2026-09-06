@@ -1,0 +1,13 @@
+```{=html}
+<figure class="manual-chart" aria-labelledby="category-scores-title">
+<figcaption id="category-scores-title"><strong>同じ2設定で比較したカテゴリ別得点</strong></figcaption>
+<p class="chart-scale">共通目盛：0–100 点</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">Coding / Sol medium</span><meter min="0" max="100" value="95.5" aria-label="Coding / Sol medium: 95.5 点">95.5</meter><span class="chart-value">95.5</span></div>
+<div class="chart-row"><span class="chart-label">Coding / Astra low</span><meter min="0" max="100" value="94.5" aria-label="Coding / Astra low: 94.5 点">94.5</meter><span class="chart-value">94.5</span></div>
+<div class="chart-row"><span class="chart-label">日常・Web / Sol medium</span><meter min="0" max="100" value="81.0" aria-label="日常・Web / Sol medium: 81.0 点">81.0</meter><span class="chart-value">81.0</span></div>
+<div class="chart-row"><span class="chart-label">日常・Web / Astra low</span><meter min="0" max="100" value="95.0" aria-label="日常・Web / Astra low: 95.0 点">95.0</meter><span class="chart-value">95.0</span></div>
+</div>
+<p class="chart-note">提供報告書の各5問・計100点の主観採点。カテゴリをまたぐ難易度差や、僅差の統計的優越は示さない。</p>
+</figure>
+```

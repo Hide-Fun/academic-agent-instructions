@@ -147,6 +147,19 @@ commitのたびに同じ条件を機械的に判定するには、実行コー�
 hookは、Gitイベントから実行されるプログラムです。
 このリポジトリの [`templates/research-r/hooks/pre-commit`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit) はBashで実装されています。
 
+```{mermaid}
+%%| label: fig-hook-decision
+%%| fig-cap: "PDFごとの判定。外すのはcommit対象だけで、作業ファイルは保持する。"
+flowchart TB
+  accTitle: PDFをstageから外す条件
+  accDescr: stage済みPDFに対応するSVGが存在または追跡されていれば、SVGのstage済み差分を調べる。差分がないときだけPDFをunstageする。それ以外はstage状態を変更しない。
+  A["stage済みPDFを一つ取得"] --> B{"対応SVGが存在<br/>またはGit追跡済み？"}
+  B -->|"いいえ"| C["stage状態を変えない"]
+  B -->|"はい"| D{"SVGにstage済み差分？"}
+  D -->|"あり"| C
+  D -->|"なし"| E["PDFだけunstage<br/>ファイルは削除しない"]
+```
+
 <details>
 <summary>PDFをunstageするBashの実装を見る</summary>
 

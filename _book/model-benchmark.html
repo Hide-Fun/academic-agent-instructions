@@ -546,6 +546,17 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="coding-task" class="level2">
 <h2 class="anchored" data-anchor-id="coding-task">Coding Task</h2>
+<figure class="manual-chart figure" aria-labelledby="category-scores-title">
+<figcaption id="category-scores-title"><strong>同じ2設定で比較したカテゴリ別得点</strong></figcaption>
+<p class="chart-scale">共通目盛：0–100 点</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">Coding / Sol medium</span><meter min="0" max="100" value="95.5" aria-label="Coding / Sol medium: 95.5 点">95.5</meter><span class="chart-value">95.5</span></div>
+<div class="chart-row"><span class="chart-label">Coding / Astra low</span><meter min="0" max="100" value="94.5" aria-label="Coding / Astra low: 94.5 点">94.5</meter><span class="chart-value">94.5</span></div>
+<div class="chart-row"><span class="chart-label">日常・Web / Sol medium</span><meter min="0" max="100" value="81.0" aria-label="日常・Web / Sol medium: 81.0 点">81.0</meter><span class="chart-value">81.0</span></div>
+<div class="chart-row"><span class="chart-label">日常・Web / Astra low</span><meter min="0" max="100" value="95.0" aria-label="日常・Web / Astra low: 95.0 点">95.0</meter><span class="chart-value">95.0</span></div>
+</div>
+<p class="chart-note">提供報告書の各5問・計100点の主観採点。カテゴリをまたぐ難易度差や、僅差の統計的優越は示さない。</p>
+</figure>
 <p>現時点では Coding Task について <strong>Astra low vs Sol medium</strong> の比較のみが存在する。</p>
 <table class="caption-top table">
 <thead>
@@ -705,6 +716,18 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <section id="総合採点" class="level3">
 <h3 class="anchored" data-anchor-id="総合採点">総合採点</h3>
+<figure class="manual-chart figure" aria-labelledby="research-scores-title">
+<figcaption id="research-scores-title"><strong>研究5問の合計：モデルとeffort</strong></figcaption>
+<p class="chart-scale">共通目盛：0–100 点</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">Astra low</span><meter min="0" max="100" value="93.5" aria-label="Astra low: 93.5 点">93.5</meter><span class="chart-value">93.5</span></div>
+<div class="chart-row"><span class="chart-label">Astra medium</span><meter min="0" max="100" value="93.0" aria-label="Astra medium: 93.0 点">93.0</meter><span class="chart-value">93.0</span></div>
+<div class="chart-row"><span class="chart-label">Astra xhigh</span><meter min="0" max="100" value="97.5" aria-label="Astra xhigh: 97.5 点">97.5</meter><span class="chart-value">97.5</span></div>
+<div class="chart-row"><span class="chart-label">Sol medium</span><meter min="0" max="100" value="92.0" aria-label="Sol medium: 92.0 点">92.0</meter><span class="chart-value">92.0</span></div>
+<div class="chart-row"><span class="chart-label">Sol xhigh</span><meter min="0" max="100" value="98.5" aria-label="Sol xhigh: 98.5 点">98.5</meter><span class="chart-value">98.5</span></div>
+</div>
+<p class="chart-note">単一runの主観評価。誤差範囲は未推定で、0.5–1点差を優越の証拠にしない。詳細は直後の課題別表を参照。</p>
+</figure>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 13%">
@@ -907,6 +930,18 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="研究" class="level3">
 <h3 class="anchored" data-anchor-id="研究">研究</h3>
+<figure class="manual-chart figure" aria-labelledby="output-length-title">
+<figcaption id="output-length-title"><strong>研究回答の長さ</strong></figcaption>
+<p class="chart-scale">共通目盛：0–35,000 文字</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">Astra low</span><meter min="0" max="35000" value="23933" aria-label="Astra low: 23,933 文字">23933</meter><span class="chart-value">23,933</span></div>
+<div class="chart-row"><span class="chart-label">Astra medium</span><meter min="0" max="35000" value="26014" aria-label="Astra medium: 26,014 文字">26014</meter><span class="chart-value">26,014</span></div>
+<div class="chart-row"><span class="chart-label">Sol medium</span><meter min="0" max="35000" value="27112" aria-label="Sol medium: 27,112 文字">27112</meter><span class="chart-value">27,112</span></div>
+<div class="chart-row"><span class="chart-label">Astra xhigh</span><meter min="0" max="35000" value="29815" aria-label="Astra xhigh: 29,815 文字">29815</meter><span class="chart-value">29,815</span></div>
+<div class="chart-row"><span class="chart-label">Sol xhigh</span><meter min="0" max="35000" value="30782" aria-label="Sol xhigh: 30,782 文字">30782</meter><span class="chart-value">30,782</span></div>
+</div>
+<p class="chart-note">生成Markdownの文字数。hidden reasoning token数、速度、実コストの測定値ではない。</p>
+</figure>
 <table class="caption-top table">
 <thead>
 <tr class="header">

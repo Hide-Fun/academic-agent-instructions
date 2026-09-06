@@ -109,6 +109,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "サーチ"
   }
 }</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="manual.css">
@@ -640,6 +643,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="updates" class="level2">
 <h2 class="anchored" data-anchor-id="updates">更新とロールバック</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-install-recovery" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-install-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-install-recovery">flowchart TB
+  accTitle: 更新と復元の手順
+  accDescr: 差分と導入先を確認し、既存パスを退避して配置する。配置を検証し、新しいrunで確認する。戻す必要がある場合は対応するbackupから復元し、再検証する。
+  A["NEWS・差分・導入先を確認"] --&gt; B["既存パスを退避して配置"]
+  B --&gt; C["validateで配置を検証"] --&gt; D{"採用を続ける？"}
+  D --&gt;|"はい"| E["新しいrunで読込み・小さな実行を確認"]
+  D --&gt;|"戻す"| F["対応するbackupを選んで復元"]
+  F --&gt; G["復元後にvalidate"] --&gt; E
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-install-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;5.1: 更新と復元の分岐。backupは対象の導入記録から選ぶ。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 <p>更新する前に、NEWSと今回採用する差分を確認します。 個人Skillのリンクは正本の編集に追従するため、ラボで利用するcheckoutを更新する時点が、手順の変更点にもなります。 一方、生成済みのグローバル指示は、正本を更新しただけでは置き換わりません。</p>
 <p>導入処理は既存パスを退避し、導入元commitやbackupの情報を記録します。 戻す必要がある場合は、現在の導入に対応するbackupを選びます。 以下はグローバル指示の復元例です。 パスを実際の導入記録にある絶対パスへ置き換えます。</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">

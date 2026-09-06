@@ -109,6 +109,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "サーチ"
   }
 }</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="manual.css">
@@ -527,6 +530,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="hook-example">pre-commit hookの条件分岐</h2>
 <p>AGENTS.mdに規則を書いても、Gitがその日本語を読んでstage状態を変えるわけではありません。 commitのたびに同じ条件を機械的に判定するには、実行コードが必要です。</p>
 <p>hookは、Gitイベントから実行されるプログラムです。 このリポジトリの <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit"><code>templates/research-r/hooks/pre-commit</code></a> はBashで実装されています。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-hook-decision" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hook-decision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-hook-decision">flowchart TB
+  accTitle: PDFをstageから外す条件
+  accDescr: stage済みPDFに対応するSVGが存在または追跡されていれば、SVGのstage済み差分を調べる。差分がないときだけPDFをunstageする。それ以外はstage状態を変更しない。
+  A["stage済みPDFを一つ取得"] --&gt; B{"対応SVGが存在&lt;br/&gt;またはGit追跡済み？"}
+  B --&gt;|"いいえ"| C["stage状態を変えない"]
+  B --&gt;|"はい"| D{"SVGにstage済み差分？"}
+  D --&gt;|"あり"| C
+  D --&gt;|"なし"| E["PDFだけunstage&lt;br/&gt;ファイルは削除しない"]
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hook-decision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;6.1: PDFごとの判定。外すのはcommit対象だけで、作業ファイルは保持する。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 <details>
 <summary>
 PDFをunstageするBashの実装を見る

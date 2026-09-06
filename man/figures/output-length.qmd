@@ -1,0 +1,14 @@
+```{=html}
+<figure class="manual-chart" aria-labelledby="output-length-title">
+<figcaption id="output-length-title"><strong>研究回答の長さ</strong></figcaption>
+<p class="chart-scale">共通目盛：0–35,000 文字</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">Astra low</span><meter min="0" max="35000" value="23933" aria-label="Astra low: 23,933 文字">23933</meter><span class="chart-value">23,933</span></div>
+<div class="chart-row"><span class="chart-label">Astra medium</span><meter min="0" max="35000" value="26014" aria-label="Astra medium: 26,014 文字">26014</meter><span class="chart-value">26,014</span></div>
+<div class="chart-row"><span class="chart-label">Sol medium</span><meter min="0" max="35000" value="27112" aria-label="Sol medium: 27,112 文字">27112</meter><span class="chart-value">27,112</span></div>
+<div class="chart-row"><span class="chart-label">Astra xhigh</span><meter min="0" max="35000" value="29815" aria-label="Astra xhigh: 29,815 文字">29815</meter><span class="chart-value">29,815</span></div>
+<div class="chart-row"><span class="chart-label">Sol xhigh</span><meter min="0" max="35000" value="30782" aria-label="Sol xhigh: 30,782 文字">30782</meter><span class="chart-value">30,782</span></div>
+</div>
+<p class="chart-note">生成Markdownの文字数。hidden reasoning token数、速度、実コストの測定値ではない。</p>
+</figure>
+```

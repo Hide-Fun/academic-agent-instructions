@@ -26,6 +26,33 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Native meters retain values without JavaScript and inherit both color themes. */
+.manual-chart { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--manual-line); border-radius: 0.35rem; background: var(--manual-panel); }
+.manual-chart figcaption { color: var(--manual-ink); font-size: 1rem !important; }
+.chart-scale, .chart-note { color: var(--manual-muted); font-size: 0.8rem; }
+.chart-scale { text-align: right; }
+.chart-row { display: grid; grid-template-columns: minmax(9rem, 1.25fr) minmax(0, 2fr) 4.5rem; gap: 0.6rem; align-items: center; margin: 0.65rem 0; font-size: 0.85rem; }
+.chart-value { text-align: right; font-variant-numeric: tabular-nums; }
+.chart-row meter { width: 100%; height: 1.1rem; appearance: none; border: 0; background: var(--manual-line); border-radius: 0.2rem; }
+.chart-row meter::-webkit-meter-bar { border: 0; background: var(--manual-line); border-radius: 0.2rem; }
+.chart-row meter::-webkit-meter-optimum-value { background: var(--manual-accent); }
+.chart-row meter::-moz-meter-bar { background: var(--manual-accent); }
+.manual-wide-table { max-width: 100%; overflow-x: auto; }
+.manual-wide-table table { min-width: 38rem; }
+.manual-wide-table:focus-visible { outline: 2px solid var(--manual-accent); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .manual-chart { padding: 0.75rem; }
+  .chart-row { grid-template-columns: minmax(0, 1fr) 4.5rem; gap: 0.2rem 0.5rem; }
+  .chart-label { grid-column: 1 / -1; }
+  .chart-row meter { height: 0.85rem; }
+  .manual-wide-table::before { content: "比較表は横にスクロールできます →"; display: block; color: var(--manual-muted); font-size: 0.8rem; }
+}
+@media print {
+  .manual-wide-table { overflow: visible; }
+  .manual-wide-table table { min-width: 0; }
+  .manual-wide-table::before { display: none; }
+}
+
 main.content { min-width: 0; padding: 0.8rem 0.6rem 2.5rem; }
 main.content p { margin-bottom: 0.82rem; }
 main.content li { margin-block: 0.2rem; }

@@ -75,6 +75,8 @@ TOMLでは、文字列を引用符で囲み、真偽値は`true`・`false`と書
 
 #### 指定容量と実効値の計算例
 
+{{< include figures/context-capacity.qmd >}}
+
 2026年9月7日に確認したローカルの`models_cache.json`（`client_version: 0.153.4`）では、Astraの`context_window`は272,000、`max_context_window`は872,000、`effective_context_window_percent`は95、個別の`auto_compact_token_limit`は未設定でした。既定effortは`medium`でしたが、本プロジェクトでは意図的に`low`を指定します。
 
 以下は、このモデル情報と公開実装`rust-v0.153.4`を組み合わせた計算例です。モデル情報・クライアント版・実行経路により変わり、Astraで100万tokenが常に使えるという意味ではありません。
@@ -108,6 +110,13 @@ context_management = { experimental_mode = true }
 既に`[features]`があれば、その中へ`context_management`の行を追加します。同じ`[features]`を二重に作らず、既存の`context_management`設定がある場合はその値を編集してください。この書き方は`features.context_management.experimental_mode`を有効にするもので、モデルの選択を自動変更する設定ではありません。
 
 ### 編集後に確かめる
+
+| 症状 | 最初に見る場所 | 次の確認 |
+|---|---|---|
+| 設定が読めない | `config.toml`の構文、キーの位置 | 同じ見出しの重複、引用符、対応するクライアント版 |
+| 想定したモデルにならない | 実行時のモデル指定 | プロジェクト設定など、より優先される値 |
+| プロジェクト設定が効かない | 実行先とプロジェクトの信頼状態 | 編集した設定ファイルと実際の作業場所が一致するか |
+| 指定容量より小さく見える | モデル情報の最大容量・有効容量 | 設定の読込みと、モデル上限の適用を区別する |
 
 設定を保存したら、新しいCodexの実行で、設定読込みのエラーや警告と選択モデルを確認します。反映されない場合は、編集したファイルの場所、プロジェクトの信頼状態、より優先される指定を調べます。サーバーでCodexを動かす場合は、実行先の設定を確認してください。
 

@@ -1,0 +1,14 @@
+```{=html}
+<figure class="manual-chart" aria-labelledby="research-scores-title">
+<figcaption id="research-scores-title"><strong>研究5問の合計：モデルとeffort</strong></figcaption>
+<p class="chart-scale">共通目盛：0–100 点</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">Astra low</span><meter min="0" max="100" value="93.5" aria-label="Astra low: 93.5 点">93.5</meter><span class="chart-value">93.5</span></div>
+<div class="chart-row"><span class="chart-label">Astra medium</span><meter min="0" max="100" value="93.0" aria-label="Astra medium: 93.0 点">93.0</meter><span class="chart-value">93.0</span></div>
+<div class="chart-row"><span class="chart-label">Astra xhigh</span><meter min="0" max="100" value="97.5" aria-label="Astra xhigh: 97.5 点">97.5</meter><span class="chart-value">97.5</span></div>
+<div class="chart-row"><span class="chart-label">Sol medium</span><meter min="0" max="100" value="92.0" aria-label="Sol medium: 92.0 点">92.0</meter><span class="chart-value">92.0</span></div>
+<div class="chart-row"><span class="chart-label">Sol xhigh</span><meter min="0" max="100" value="98.5" aria-label="Sol xhigh: 98.5 点">98.5</meter><span class="chart-value">98.5</span></div>
+</div>
+<p class="chart-note">単一runの主観評価。誤差範囲は未推定で、0.5–1点差を優越の証拠にしない。詳細は直後の課題別表を参照。</p>
+</figure>
+```

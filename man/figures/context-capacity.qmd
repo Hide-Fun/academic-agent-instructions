@@ -1,0 +1,15 @@
+```{=html}
+<figure class="manual-chart" aria-labelledby="context-capacity-title">
+<figcaption id="context-capacity-title"><strong>文脈容量と圧縮基準：同じ目盛で比較</strong></figcaption>
+<p class="chart-scale">共通目盛：0–1,000,000 token</p>
+<div class="chart-rows">
+<div class="chart-row"><span class="chart-label">既定 / 容量</span><meter min="0" max="1000000" value="272000" aria-label="既定 / 容量: 272,000 token">272000</meter><span class="chart-value">272,000</span></div>
+<div class="chart-row"><span class="chart-label">既定 / 有効容量</span><meter min="0" max="1000000" value="258400" aria-label="既定 / 有効容量: 258,400 token">258400</meter><span class="chart-value">258,400</span></div>
+<div class="chart-row"><span class="chart-label">既定 / 圧縮基準</span><meter min="0" max="1000000" value="244800" aria-label="既定 / 圧縮基準: 244,800 token">244800</meter><span class="chart-value">244,800</span></div>
+<div class="chart-row"><span class="chart-label">推奨例 / 容量</span><meter min="0" max="1000000" value="872000" aria-label="推奨例 / 容量: 872,000 token">872000</meter><span class="chart-value">872,000</span></div>
+<div class="chart-row"><span class="chart-label">推奨例 / 有効容量</span><meter min="0" max="1000000" value="828400" aria-label="推奨例 / 有効容量: 828,400 token">828400</meter><span class="chart-value">828,400</span></div>
+<div class="chart-row"><span class="chart-label">推奨例 / 圧縮基準</span><meter min="0" max="1000000" value="400000" aria-label="推奨例 / 圧縮基準: 400,000 token">400000</meter><span class="chart-value">400,000</span></div>
+</div>
+<p class="chart-note">2026-09-07のモデル情報と0.153.4の実装による計算例。100万は指定値、上限適用後の容量は872,000。95%の有効容量と90%から計算する圧縮基準は別。</p>
+</figure>
+```
