@@ -5,7 +5,7 @@
 ## 公開評価から見える強み
 
 - **低いeffortでも高い得点。** Artificial Analysis v4.2では、同じeffortでの差はlowの8点からmaxの4点へ縮小。Astra lowは49点でSol highの48点に並び、少ない推論設定で高水準に届く強みが見えます。[AAの公開値](https://artificialanalysis.ai/changelog)
-- **複雑な科学研究の作業。** Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。調査・修正・実行・復旧・検証をつなぐ仕事でAstraを選ぶ判断を支えます。
+- **ツールを使って一連の作業を完遂する力。** Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。コードや端末を使い、実行・復旧・検証まで進める能力の評価です。この差を、研究の議論や思考力そのものの差とは解釈しません。
 - **長文脈と画面操作。** MRCR 512K–1Mは96.3%対73.8%、ScreenSpot-Proは92.7%対76.9%。長い資料の参照やGUI作業にも改善が見られます。
 
 後半2点は[OpenAI公表値](https://openai.com/index/gpt-6-astra/)で、各モデルの最高成績です。作業の継続性やBlenderでの品質を直接保証するものではありません。
