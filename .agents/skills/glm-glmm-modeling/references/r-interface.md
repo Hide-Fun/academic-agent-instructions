@@ -97,3 +97,5 @@ result <- glm_glmm_step3(candidate2, approval, comparison, confirmation3,
 ランダム効果パラメータの信頼区間は未計算としてNAを保存する。固定効果と分散パラメータの区間を別々に処理し、分散パラメータの区間をランダム効果SDへ誤対応させない。診断図は保存済み検定表のp値を使用し、描画時にoutlier bootstrapを再実行しない。
 
 出力ディレクトリは新規にする。既存のパスを渡すと停止する。checkpointやRDSには入力データやモデル環境が含まれるため、非公開データのGit追加や外部送信を自動化しない。
+
+Step 2 はseedとsimulation数を省略すると直前の値を引き継ぐ。同一条件の有効なfit・診断は再利用し、結果を提示して新revisionを作る。条件変更時は再推定する。診断上の理由で再推定する場合は `refit_reason = "具体的な理由"` を渡す。`candidate$provenance` と最終 `decision-record.json` の `computation` に再利用／再推定の理由と出所を記録する。再利用でも最終承認は新しいstep2 revisionに結び付ける。

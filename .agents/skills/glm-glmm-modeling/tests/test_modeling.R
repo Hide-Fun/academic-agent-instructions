@@ -40,9 +40,44 @@ roundtrip <- readRDS(file.path(test_root, "step1", "candidate.rds"))
 .glm_glmm_check_candidate(roundtrip)
 expect_error(glm_glmm_approve(first, confirm(revision = first$revision)), "Only the displayed step-2")
 expect_error(glm_glmm_step2(first, confirmation = confirm(revision = "stale"), plot = FALSE), "exact current revision")
+# A serialized valid candidate must reuse without entering either computation.
+original_fit <- .glm_glmm_fit
+original_diagnostics <- .glm_glmm_diagnostics
+.glm_glmm_fit <- function(...) stop("unexpected refit")
+.glm_glmm_diagnostics <- function(...) stop("unexpected diagnostics")
+reused <- glm_glmm_step2(roundtrip, confirmation = confirm_fit(spec, data, first$revision),
+                        display = FALSE, plot = FALSE, checkpoint_dir = file.path(test_root, "reused"))
+stopifnot(reused$step == 2L, reused$revision != first$revision,
+          reused$provenance$action == "reuse", reused$provenance$computation_revision == first$revision,
+          identical(reused$diagnostics, roundtrip$diagnostics), identical(reused$model, roundtrip$model),
+          identical(roundtrip$revision, first$revision))
+.glm_glmm_check_candidate(readRDS(file.path(test_root, "reused", "candidate.rds")))
+expect_error(glm_glmm_approve(reused, confirm(revision = first$revision)), "exact current revision")
+glm_glmm_approve(reused, confirm(revision = reused$revision))
+expect_error(glm_glmm_step2(first, confirmation = confirm_fit(spec, data, first$revision), seed = "101"), "seed must")
+expect_error(glm_glmm_step2(first, confirmation = confirm_fit(spec, data, first$revision), refit_reason = ""), "nonempty")
+expect_error(glm_glmm_step2(first, confirmation = confirm_fit(spec, data, first$revision), refit_reason = "diagnostic review"), "unexpected refit")
+changed_data <- data
+changed_data$count[1] <- changed_data$count[1] + 1
+expect_error(glm_glmm_step2(first, data = changed_data, confirmation = confirm_fit(spec, changed_data, first$revision)), "unexpected refit")
+old_contrasts <- getOption("contrasts")
+options(contrasts = c("contr.sum", "contr.poly"))
+expect_error(glm_glmm_step2(first, confirmation = confirm_fit(spec, data, first$revision)), "unexpected refit")
+options(contrasts = old_contrasts)
+legacy <- first
+legacy$conditions <- NULL
+legacy$revision <- .glm_glmm_revision(legacy)
+expect_error(glm_glmm_step2(legacy, confirmation = confirm_fit(spec, data, legacy$revision)), "unexpected refit")
+failed <- first
+failed$diagnostics$success <- FALSE
+failed$revision <- .glm_glmm_revision(failed)
+expect_error(glm_glmm_step2(failed, confirmation = confirm_fit(spec, data, failed$revision)), "unexpected refit")
+.glm_glmm_fit <- original_fit
+.glm_glmm_diagnostics <- original_diagnostics
 second <- glm_glmm_step2(roundtrip, confirmation = confirm_fit(first$spec, first$data, first$revision),
                           seed = 102, n_sim = 30, display = FALSE, plot = FALSE)
-stopifnot(second$step == 2L, second$parent_revision == first$revision, second$revision != first$revision)
+stopifnot(second$provenance$action == "refit", second$diagnostics$simulation$seed == 102L,
+          second$step == 2L, second$parent_revision == first$revision, second$revision != first$revision)
 second <- unserialize(serialize(second, NULL))
 approval <- glm_glmm_approve(second, confirm(revision = second$revision))
 comparison <- glm_glmm_comparisons("group", scale = "response", component = "cond", at = list(x = 0))
@@ -97,6 +132,15 @@ stopifnot(isTRUE(all.equal(stats::predict(readRDS(file.path(result$output_dir, "
 expect_error(glm_glmm_step3(second, approval, comparison, confirm_comparisons(comparison, second$revision), result$output_dir), "already exists")
 expect_error(.glm_glmm_checkpoint(first, file.path(test_root, "step1")), "already exists")
 stopifnot(identical(readLines(file.path(result$output_dir, "COMPLETE")), second$revision))
+reused_approval <- glm_glmm_approve(reused, confirm(revision = reused$revision))
+reused_result <- quiet(glm_glmm_step3(reused, reused_approval, comparison,
+  confirm_comparisons(comparison, reused$revision), file.path(test_root, "reuse-export")))
+reuse_record <- jsonlite::read_json(file.path(reused_result$output_dir, "decision-record.json"))
+stopifnot(reuse_record$computation$action == "reuse",
+          reuse_record$computation$computation_revision == first$revision,
+          reuse_record$revision == reused$revision)
+stopifnot(isTRUE(all.equal(utils::read.csv(file.path(reused_result$output_dir, "dharma-tests.csv"))$p_value,
+                          first$diagnostics$table$p_value)))
 by_comparison <- glm_glmm_comparisons("group", by = "stratum", scale = "response", at = list(x = 0))
 by_result <- quiet(glm_glmm_step3(second, approval, by_comparison, confirm_comparisons(by_comparison, second$revision), file.path(test_root, "by-tukey")))
 stopifnot(nrow(by_result$pairs) == 6L, identical(by_result$comparison_record$actual_pairwise_adjustment, "tukey"),

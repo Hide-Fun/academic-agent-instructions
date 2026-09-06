@@ -20,5 +20,6 @@ spec <- do.call(glm_glmm_spec, settings$model)
 confirmation <- glm_glmm_confirm(list(spec = spec, data = data), settings$user_answer,
                                   confirmed = TRUE, revision = settings$reviewed_revision)
 candidate <- glm_glmm_step2(previous, spec, confirmation, data = data,
-                            seed = settings$seed, n_sim = settings$n_sim, display = TRUE, plot = FALSE)
+                            seed = settings$seed, n_sim = settings$n_sim, display = TRUE, plot = FALSE,
+                            refit_reason = settings$refit_reason)
 template_save_review(candidate, output, context$settings_file)

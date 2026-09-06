@@ -218,8 +218,19 @@ plot_glm_glmm_diagnostics <- function(candidate) {
   invisible(directory)
 }
 
+# Conservative reuse boundary: absent records from older checkpoints require a refit.
+.glm_glmm_conditions <- function(seed, n_sim) {
+  packages <- c("glmmTMB", "DHARMa", "digest", "TMB", "Matrix")
+  .glm_glmm_require(packages)
+  settings <- options()
+  settings <- settings[sort(grep("^(contrasts$|glmmTMB\\.)", names(settings), value = TRUE))]
+  list(seed = as.integer(seed), n_sim = as.integer(n_sim), rng_kind = RNGkind(),
+       r_version = as.character(getRversion()), settings = settings,
+       package_versions = vapply(packages, function(p) as.character(utils::packageVersion(p)), character(1)))
+}
+
 .glm_glmm_fit <- function(data, spec, confirmation, step, parent_revision, seed, n_sim,
-                          display, plot, checkpoint_dir) {
+                          display, plot, checkpoint_dir, provenance = NULL) {
   .glm_glmm_require(c("glmmTMB", "DHARMa", "digest"))
   if (!inherits(spec, "glm_glmm_spec")) stop("Construct the model with glm_glmm_spec()", call. = FALSE)
   # Revalidate even when a caller edited the list returned by the constructor.
@@ -235,6 +246,7 @@ plot_glm_glmm_diagnostics <- function(candidate) {
       !is.logical(plot) || length(plot) != 1L || is.na(plot)) stop("display and plot must be TRUE/FALSE", call. = FALSE)
   # Snapshot data before fitting. Missing model variables cause na.fail, not silent exclusion.
   data <- unserialize(serialize(data, NULL))
+  conditions <- .glm_glmm_conditions(seed, n_sim)
   warnings <- character()
   model <- withCallingHandlers(glmmTMB::glmmTMB(
     formula = stats::as.formula(spec$formula, env = asNamespace("stats")), data = data,
@@ -256,6 +268,8 @@ plot_glm_glmm_diagnostics <- function(candidate) {
                                     })
   candidate <- structure(list(step = step, parent_revision = parent_revision, spec = spec, data = data,
                               data_sha256 = .glm_glmm_hash(data), model = model,
+                              conditions = conditions,
+                              provenance = if (is.null(provenance)) list(action = "fit", reason = "initial fit", source_revision = NULL) else provenance,
                               summary = capture.output(summary(model)), convergence = convergence,
                               diagnostics = diagnostics, fit_warnings = unique(warnings),
                               diagnostic_warnings = unique(diagnostic_warnings), confirmation = confirmation,
@@ -271,6 +285,7 @@ plot_glm_glmm_diagnostics <- function(candidate) {
 
 print.glm_glmm_candidate <- function(x, ...) {
   cat("Step ", x$step, " | model revision ", x$revision, "\n", sep = "")
+  if (!is.null(x$provenance)) cat("Computation: ", x$provenance$action, " | ", paste(x$provenance$reason, collapse = "; "), "\n", sep = "")
   cat(paste(x$summary, collapse = "\n"), "\n")
   cat("Convergence gate: ", if (isTRUE(x$convergence$success)) "PASS" else "FAILED — refit required", "\n", sep = "")
   if (length(x$fit_warnings)) cat("Fit warnings:\n", paste(x$fit_warnings, collapse = "\n"), "\n")
@@ -288,12 +303,47 @@ glm_glmm_step1 <- function(data, spec, confirmation, seed = 1L, n_sim = 250L,
 }
 
 glm_glmm_step2 <- function(previous, spec = previous$spec, confirmation, data = previous$data,
-                           seed = 1L, n_sim = 250L, display = TRUE, plot = TRUE, checkpoint_dir = NULL) {
+                           seed = previous$diagnostics$simulation$seed,
+                           n_sim = previous$diagnostics$simulation$n,
+                           display = TRUE, plot = TRUE, checkpoint_dir = NULL, refit_reason = NULL) {
   .glm_glmm_check_candidate(previous)
   confirmation <- .glm_glmm_confirm(confirmation, previous$revision, choices = list(spec = spec, data = data))
   if (!previous$step %in% c(1L, 2L)) stop("Step 2 requires a step-1 or step-2 candidate", call. = FALSE)
-  # A confirmed unchanged specification is deliberately refitted: step 2 is never skipped.
-  .glm_glmm_fit(data, spec, confirmation, 2L, previous$revision, seed, n_sim, display, plot, checkpoint_dir)
+  if (!is.null(refit_reason)) .glm_glmm_text(refit_reason, "refit_reason")
+  if (!is.logical(display) || length(display) != 1L || is.na(display) ||
+      !is.logical(plot) || length(plot) != 1L || is.na(plot)) stop("display and plot must be TRUE/FALSE", call. = FALSE)
+  if (length(seed) != 1L || !is.numeric(seed) || is.na(seed) || seed < 0 || seed > .Machine$integer.max || seed != as.integer(seed))
+    stop("seed must be one nonnegative integer", call. = FALSE)
+  if (length(n_sim) != 1L || !is.numeric(n_sim) || is.na(n_sim) || n_sim < 20 || n_sim > .Machine$integer.max || n_sim != as.integer(n_sim))
+    stop("n_sim must be an integer >= 20 (250 or more recommended)", call. = FALSE)
+  # Compare raw numeric values as well, so fractional/invalid requests cannot be
+  # truncated into an apparently identical condition and bypass fit validation.
+  same_simulation <- identical(as.numeric(seed), as.numeric(previous$diagnostics$simulation$seed)) &&
+    identical(as.numeric(n_sim), as.numeric(previous$diagnostics$simulation$n))
+  reasons <- character()
+  if (!identical(data, previous$data)) reasons <- c(reasons, "data changed")
+  if (!identical(spec, previous$spec)) reasons <- c(reasons, "model specification changed")
+  if (!same_simulation) reasons <- c(reasons, "diagnostic settings changed")
+  if (!identical(previous$conditions, .glm_glmm_conditions(seed, n_sim)))
+    reasons <- c(reasons, "estimation/runtime conditions changed or unrecorded")
+  if (!isTRUE(previous$convergence$success) || !isTRUE(previous$diagnostics$success))
+    reasons <- c(reasons, "previous fit or diagnostics failed")
+  if (!is.null(refit_reason)) reasons <- c(reasons, refit_reason)
+  if (length(reasons)) return(.glm_glmm_fit(data, spec, confirmation, 2L, previous$revision,
+    seed, n_sim, display, plot, checkpoint_dir,
+    provenance = list(action = "refit", reason = reasons, source_revision = previous$revision)))
+  candidate <- previous
+  candidate$step <- 2L
+  candidate$parent_revision <- previous$revision
+  candidate$confirmation <- confirmation
+  candidate$provenance <- list(action = "reuse", reason = "identical conditions; valid fit and diagnostics",
+    source_revision = previous$revision,
+    computation_revision = if (identical(previous$provenance$action, "reuse")) previous$provenance$computation_revision else previous$revision)
+  candidate$revision <- .glm_glmm_revision(candidate)
+  if (display) print(candidate)
+  if (plot) plot_glm_glmm_diagnostics(candidate)
+  if (!is.null(checkpoint_dir)) .glm_glmm_checkpoint(candidate, checkpoint_dir)
+  candidate
 }
 
 glm_glmm_approve <- function(candidate, confirmation) {
@@ -450,7 +500,8 @@ glm_glmm_step3 <- function(candidate, approval, comparisons, confirmation, outpu
   grDevices::pdf(file.path(directory, "dharma-diagnostics.pdf"))
   tryCatch(plot_glm_glmm_diagnostics(candidate), finally = grDevices::dev.off())
   record <- list(schema_version = 1L, revision = candidate$revision, parent_revision = candidate$parent_revision,
-                  step = candidate$step, data_sha256 = candidate$data_sha256, spec = unclass(candidate$spec),
+                  step = candidate$step, computation = candidate$provenance, conditions = candidate$conditions,
+                  data_sha256 = candidate$data_sha256, spec = unclass(candidate$spec),
                   fit_confirmation = candidate$confirmation, final_model_approval = approval$confirmation,
                   comparison_confirmation = confirmation, comparisons = comparison_record,
                   coefficient_intervals = "Fixed-effect Wald intervals; random-parameter intervals not computed; log-dispersion terms supplemented from glmmTMB fixef/vcov because broom.mixed does not tidy that component",
