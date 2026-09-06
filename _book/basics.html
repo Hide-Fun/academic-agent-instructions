@@ -546,6 +546,13 @@ ul.task-list li input[type="checkbox"] {
     D["共有branch"] --&gt; E["PR&lt;br/&gt;検証・統合"]
   end
   C --&gt;|"push：許可された共有"| D
+  style Local fill:#eaf2fb,stroke:#24629b,stroke-width:2px,color:#173b61
+  style Cloud fill:#fff2de,stroke:#a76513,stroke-width:2px,color:#653c0c
+  classDef localStep fill:#ffffff,stroke:#24629b,stroke-width:2px,color:#173b61
+  classDef cloudStep fill:#ffffff,stroke:#a76513,stroke-width:2px,color:#653c0c
+  class A,B,C localStep
+  class D,E cloudStep
+  linkStyle default stroke:#526477,stroke-width:2px
 </pre>
 </div>
 </div>

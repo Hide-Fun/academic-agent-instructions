@@ -94,6 +94,13 @@ flowchart LR
     D["共有branch"] --> E["PR<br/>検証・統合"]
   end
   C -->|"push：許可された共有"| D
+  style Local fill:#eaf2fb,stroke:#24629b,stroke-width:2px,color:#173b61
+  style Cloud fill:#fff2de,stroke:#a76513,stroke-width:2px,color:#653c0c
+  classDef localStep fill:#ffffff,stroke:#24629b,stroke-width:2px,color:#173b61
+  classDef cloudStep fill:#ffffff,stroke:#a76513,stroke-width:2px,color:#653c0c
+  class A,B,C localStep
+  class D,E cloudStep
+  linkStyle default stroke:#526477,stroke-width:2px
 ```
 
 ここでの「ローカル」はGitコマンドを実行する作業環境です。SSH先のサーバーで作業している場合は、そのサーバー内のリポジトリを指します。commitだけではGitHubへ送信されません。

@@ -171,6 +171,7 @@ details > :last-child { margin-bottom: 0; }
 .quarto-figure .figure > div { max-width: 100%; overflow-x: auto; padding: 0.4rem 0; }
 svg[id$="-mermaid"] { min-width: min(480px, 100%); }
 #fig-git-sharing svg[id$="-mermaid"] { min-width: 580px; }
+#fig-git-sharing .cluster-label span, #fig-git-sharing .cluster-label text { color: #172b4d !important; fill: #172b4d !important; font-weight: 700; }
 .collaboration-manual svg[id$="-mermaid"], #fig-distribution svg { min-width: 520px; }
 figcaption { color: var(--manual-muted); font-size: 0.82rem !important; line-height: 1.5; text-align: left; }
 pre.mermaid { white-space: pre; }
