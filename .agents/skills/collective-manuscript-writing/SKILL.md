@@ -90,13 +90,17 @@ run simultaneously.
    valid. Group related findings without rewriting their individual quotations or
    proposed changes. Preserve stable issue IDs across rounds even when suggestions
    are paraphrased or reversed. Shared subject matter is not sufficient agreement.
-4. Run `prepare-decision` before conditional panels. Different quotations,
-   proposed changes or criteria, or a matcher-declared ambiguity, produce
-   WAITING_FOR_USER. Read [references/grilling.md](references/grilling.md) and use
-   the installed `grilling` skill to settle issue identity and editing policy.
-   Preserve originals; record the actual response and explicit confirmation with
-   `confirm`. Never create consent or treat a user choice as another vote. Resume
-   this same round, without re-reviewing or consuming an edit attempt.
+4. Compare meaning before running `prepare-decision`: different quotations,
+   proposed wording or criteria are comparison signals. Record each original
+   finding's relation to the common problem, remedy compatibility, and the minimal
+   edit policy in `comparison` (see [contracts](references/contracts.md)). Missing
+   comparison returns MATCHING_INCOMPLETE: append it without rewriting originals
+   or restarting reviews. Equivalent findings with compatible remedies follow
+   the normal majority path. Uncertain identity, claim strength, scope or remedy,
+   mixed factual/editorial kinds, and explicit ambiguity require WAITING_FOR_USER.
+   Read [references/grilling.md](references/grilling.md) for those unresolved
+   choices and record the actual response with `confirm`. A matching judgment is
+   not user consent or another vote. Resume the same round without an edit attempt.
 5. The style operation has no privileged vote. For genuinely new style-only
    candidates, plan one `additional` panel. Supply only neutral issue IDs,
    problem statements, targets and the fixed manuscript, not proposer reasoning
@@ -109,7 +113,7 @@ run simultaneously.
    the decision once. It does not promote collective scientific claims to
    VERIFIED; source verification must satisfy that separate evidence contract.
 7. If settled edits were accepted, plan `edit`. Its high-effort operator produces
-   only old/new patches for confirmed edit targets, following the chosen policy.
+   only old/new patches for accepted edit targets, following the recorded user or matching policy.
    `apply` checks exact scope and overlap and creates a new artifact. Plan `verify` with a fresh operator to
    check resolution and regressions, including unwanted caveat additions.
    Do not let this verification reopen the whole manuscript review.
@@ -121,7 +125,8 @@ run simultaneously.
 
 CONVERGED means all required work completed with no new accepted changes.
 STALLED, LIMIT_REACHED and INFORMATION_MISSING are incomplete outcomes, not
-success. WAITING_FOR_USER is a resumable pause, never convergence or missing
+success. MATCHING_INCOMPLETE means a missing semantic assessment, not a user decision.
+WAITING_FOR_USER is a resumable pause, never convergence or missing
 scientific evidence. A user deferral remains visible as USER_DEFERRED and prevents
 convergence. A required unavailable source or failed operation must not disappear
 from the electorate. Use a concrete stop reason and the core diagnosis protocol;

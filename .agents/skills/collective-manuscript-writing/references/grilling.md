@@ -17,14 +17,21 @@ Keep three things separate:
 3. Editing policy: the exact span(s) and direction of the change to make if that
    issue is accepted. Agreement about a defect does not imply agreement about a remedy.
 
-The helper requests clarification when a group has distinct quotation strings,
-proposed-change strings, finding kinds or criteria, or an explicit `ambiguity`
-reason from matching. It does not infer semantic equivalence from words. The
-matcher must flag consequential differences not captured in those fields. Never
-normalize the original quotations or erase suggestions to avoid this gate.
-Different spans may be nested, adjacent or in separate paragraphs; none of these
-alone establishes a shared issue. For straightforward unambiguous groups, retain
-the normal majority path without an interview.
+Distinct quotation strings, proposed wording and criteria are signals for a
+semantic comparison. Missing comparison returns MATCHING_INCOMPLETE; complete
+that assessment using the frozen manuscript and original findings rather than
+asking the user merely because strings differ. The `comparison` record preserves
+each finding's mapping, reasons, and the smallest compatible edit direction.
+Equivalent findings can use the normal majority path without an interview.
+
+Use this interview when problem identity or remedies remain uncertain or
+conflicting, when claim strength, population/scope or adoption decisions differ,
+when factual and editorial findings are mixed, or when the matcher explicitly
+records `ambiguity`. A positive comparison cannot erase an explicit ambiguity or
+cross the fact/vote boundary. Neither equal strings nor nearby spans establish
+semantic equivalence. Preserve all original quotations and suggestions; do not
+normalize or delete them to avoid review. The helper checks the record and scope,
+not the truth of a natural-language equivalence judgment.
 
 ## Interview and confirmation
 

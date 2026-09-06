@@ -19,7 +19,10 @@ flowchart TD
     R --> M[Match concrete issues and retain original votes]
     P --> M
     M --> H[Apply decision history and detect relevant changes]
-    H --> K{Issue identity or edit policy ambiguous?}
+    H --> CMP{Required semantic comparison complete?}
+    CMP -->|No| MC[MATCHING_INCOMPLETE: preserve originals and append comparison]
+    MC --> CMP
+    CMP -->|Yes| K{Issue identity or edit policy ambiguous?}
     K -->|Yes| U[Grilling: show original spans and alternatives]
     U --> WAIT[WAITING_FOR_USER: preserve round and electorate]
     WAIT -->|Explicit confirmation| RES[Merge, split or defer; record user policy]
@@ -80,6 +83,7 @@ Preserve:
 - Issue records, precise matching rationale, originating report references, explicit votes, panel membership, and denominator.
 - Accepted, rejected, deferred, and unresolved issue histories, including why any previously rejected issue was reopened.
 - The single-use status of each additional style panel, including its neutral target and independently counted result.
+- Pending matching originals, complete finding-to-problem comparisons and bounded matching policies.
 - Clarification requests, actual user responses and confirmed grouping/editing policies tied to their input and request hashes.
 - Authorized edit sets, actual edits, before/after hashes, verification results, resource limits, and terminal status.
 

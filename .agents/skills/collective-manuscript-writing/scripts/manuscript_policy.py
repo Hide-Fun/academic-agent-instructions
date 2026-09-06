@@ -127,6 +127,54 @@ def complete_reports(reports, expected, input_hash):
     return result
 
 
+def compare_findings(group, members, manuscript, quoted_targets):
+    """Validate a traceable semantic assessment, not the truth of its judgment."""
+    comparison = group.get("comparison")
+    if comparison is None:
+        return [], None
+    keys(comparison, {"same_problem", "remedies", "problem_reason", "remedy_reason",
+                      "finding_relations", "edit_targets", "edit_instruction"}, "comparison")
+    require(isinstance(comparison.get("same_problem"), str) and
+            comparison["same_problem"] in {"same", "different", "uncertain"},
+            "Compare problem identity explicitly")
+    require(isinstance(comparison.get("remedies"), str) and
+            comparison["remedies"] in {"compatible", "conflicting", "uncertain"},
+            "Compare remedy compatibility explicitly")
+    for field in ("problem_reason", "remedy_reason"):
+        require(isinstance(comparison.get(field), str) and comparison[field].strip(),
+                f"Comparison needs {field}")
+    relations = comparison.get("finding_relations")
+    require(isinstance(relations, list), "Comparison needs the original finding relations")
+    covered = []
+    for relation in relations:
+        keys(relation, {"member", "reason"}, "finding relation")
+        member = relation.get("member")
+        require(isinstance(member, list) and len(member) == 2 and
+                all(isinstance(value, str) for value in member), "Invalid relation member")
+        require(isinstance(relation.get("reason"), str) and relation["reason"].strip(),
+                "Every original finding needs a comparison reason")
+        covered.append(tuple(member))
+    require(len(covered) == len(set(covered)) and set(covered) == set(members),
+            "Comparison must cover every original member exactly once")
+    reasons = []
+    if comparison["same_problem"] != "same":
+        reasons.append("problem identity: " + comparison["same_problem"])
+    if comparison["remedies"] != "compatible":
+        reasons.append("remedy compatibility: " + comparison["remedies"])
+    if reasons:
+        return reasons, None
+    instruction = comparison.get("edit_instruction")
+    require(isinstance(instruction, str) and instruction.strip(), "Record the minimal compatible edit direction")
+    targets = comparison.get("edit_targets")
+    validate_targets(manuscript, targets)
+    quoted_intervals = [(manuscript.index(q), manuscript.index(q) + len(q)) for q in quoted_targets]
+    for target in targets:
+        start = manuscript.index(target)
+        require(any(left <= start and start + len(target) <= right for left, right in quoted_intervals),
+                "Matching cannot expand edits outside the original quoted spans")
+    return [], {"edit_targets": copy.deepcopy(targets), "edit_instruction": instruction}
+
+
 def prepare_candidates(round_data, manuscript, evidence, reports, groups, history=(), resolution=None):
     """Preserve related findings without equating their quotations or remedies."""
     expected = round_data["slots"]
@@ -158,7 +206,7 @@ def prepare_candidates(round_data, manuscript, evidence, reports, groups, histor
         groups, policies = resolved_groups(original, groups, resolution)
     used, issue_ids, candidates = set(), set(), []
     for group in groups:
-        keys(group, {"issue_id", "members", "problem", "ambiguity"}, "finding group")
+        keys(group, {"issue_id", "members", "problem", "ambiguity", "comparison"}, "finding group")
         issue_id = identifier(group.get("issue_id"))
         require(issue_id not in issue_ids, "Duplicate issue ID")
         issue_ids.add(issue_id)
@@ -172,14 +220,17 @@ def prepare_candidates(round_data, manuscript, evidence, reports, groups, histor
         kinds = sorted({f["kind"] for f in items})
         criteria = sorted({f["criterion"] for f in items})
         proposals = sorted({f["proposed_change"] for f in items if f.get("proposed_change")})
-        reasons = []
+        signals = []
         for values, label in ((targets, "different quoted spans"), (kinds, "different finding kinds"),
                               (criteria, "different review criteria"), (proposals, "different proposed changes")):
             if len(values) > 1:
-                reasons.append(label)
+                signals.append(label)
         for field in ("problem", "ambiguity"):
             if field in group:
                 require(isinstance(group[field], str) and group[field].strip(), f"Empty group {field}")
+        reasons, matching_policy = compare_findings(group, members, manuscript, targets)
+        if len(kinds) > 1:
+            reasons.append("different finding kinds")
         if group.get("ambiguity"):
             reasons.append(group["ambiguity"])
         refs = sorted({ref for f in items for ref in f.get("evidence_ids", [])})
@@ -193,23 +244,30 @@ def prepare_candidates(round_data, manuscript, evidence, reports, groups, histor
         if policy and policy["action"] != "defer":
             require(len(kinds) == 1, "Split factual and editorial findings; user agreement cannot replace source checks")
             validate_targets(manuscript, policy["edit_targets"])
+        missing_comparison = bool(signals and not group.get("comparison") and not reasons and not policy)
         status = ("HISTORY_BLOCKED" if blocked else "USER_DEFERRED" if policy and policy["action"] == "defer"
-                  else "NEEDS_USER_DECISION" if reasons and not policy else "CANDIDATE")
+                  else "NEEDS_USER_DECISION" if reasons and not policy
+                  else "NEEDS_MATCHING_ASSESSMENT" if missing_comparison else "CANDIDATE")
         candidate = {"issue_id": issue_id, "kind": kinds[0] if len(kinds) == 1 else "mixed",
                            "criterion": criteria[0] if len(criteria) == 1 else "mixed", "criteria": criteria,
                            "targets": targets, "problem": group.get("problem", first["problem"]), "evidence_ids": refs,
                            "context_hash": context, "history_blocked": blocked,
                            "members": [list(p) for p in members],
                            "original_findings": [{"operation_id": p[0], "finding": copy.deepcopy(findings[p])} for p in members],
-                           "ambiguity_reasons": reasons, "status": status,
+                           "comparison_signals": signals, "ambiguity_reasons": reasons, "status": status,
                            "main_support": len({p[0] for p in members if p[0] in main_ids}),
                            "source": "main" if any(p[0] in main_ids for p in members) else "style"}
         candidate["edit_targets"] = (policy["edit_targets"] if policy and policy["action"] != "defer"
-                                     else targets if len(targets) == 1 and not reasons else [])
+                                     else matching_policy["edit_targets"] if matching_policy and not reasons
+                                     else targets if len(targets) == 1 and not reasons and not missing_comparison else [])
         if len(candidate["edit_targets"]) == 1:
             candidate["target"] = candidate["edit_targets"][0]  # Legacy single-patch readers.
         if policy:
             candidate["user_policy"] = copy.deepcopy(policy)
+        if group.get("comparison") is not None:
+            candidate["comparison"] = copy.deepcopy(group["comparison"])
+        if matching_policy and not reasons and not policy:
+            candidate["matching_policy"] = copy.deepcopy(matching_policy)
         if blocked:
             prior = next(h for h in reversed(old) if h["context_hash"] == context)
             prior_policy = prior.get("user_policy", prior.get("prior_user_policy"))
@@ -219,16 +277,17 @@ def prepare_candidates(round_data, manuscript, evidence, reports, groups, histor
     require(used == set(findings), "Every original finding must appear in exactly one group")
     return {"schema_version": 1, "input_hash": round_data["input_hash"], "request_hash": request_hash,
             "issues": candidates,
+            "needs_matching_assessment": [c["issue_id"] for c in candidates if c["status"] == "NEEDS_MATCHING_ASSESSMENT"],
             "needs_user_decision": [c["issue_id"] for c in candidates if c["status"] == "NEEDS_USER_DECISION"]}
 
 
 def validate_targets(manuscript, targets):
     require(isinstance(targets, list) and targets and
             all(isinstance(t, str) and t.strip() and manuscript.count(t) == 1 for t in targets),
-            "Confirmed edit targets must be nonempty, unique exact manuscript spans")
+            "Edit targets must be nonempty, unique exact manuscript spans")
     intervals = sorted((manuscript.index(t), manuscript.index(t) + len(t)) for t in targets)
     require(all(a[1] <= b[0] for a, b in zip(intervals, intervals[1:])),
-            "Confirmed edit targets must not overlap")
+            "Edit targets must not overlap")
 
 
 def resolved_groups(prepared, groups, resolution):
@@ -243,7 +302,9 @@ def resolved_groups(prepared, groups, resolution):
     answers = resolution.get("resolutions")
     require(isinstance(answers, list), "resolutions must be a list")
     ids = [a.get("issue_id") for a in answers]
-    require(len(ids) == len(set(ids)) and set(ids) == set(prepared["needs_user_decision"]),
+    # Explicit user decisions from older frozen clarification requests remain valid.
+    pending = set(prepared["needs_user_decision"]) | set(prepared.get("needs_matching_assessment", []))
+    require(len(ids) == len(set(ids)) and set(ids) == pending,
             "Confirm every pending issue exactly once, and no other issues")
     indexed = {a["issue_id"]: a for a in answers}
     output, policies = [], {}
@@ -286,6 +347,7 @@ def resolved_groups(prepared, groups, resolution):
 def decide(round_data, manuscript, evidence, reports, groups, additional=None, facts=None, history=(), resolution=None):
     """Count support for the confirmed problem, never votes for a particular remedy."""
     prepared = prepare_candidates(round_data, manuscript, evidence, reports, groups, history, resolution)
+    require(not prepared["needs_matching_assessment"], "Complete the semantic matching assessment before voting")
     require(not prepared["needs_user_decision"], "Use grilling and confirm the pending issues before voting")
     candidates = prepared["issues"]
     expected = round_data["slots"]
@@ -339,6 +401,7 @@ def decide(round_data, manuscript, evidence, reports, groups, additional=None, f
 
 
 def apply_patches(manuscript, decision, patches, history=()):
+    require(not decision.get("needs_matching_assessment"), "Complete semantic matching before editing")
     require(not decision.get("needs_user_decision"), "Wait for user confirmation before editing")
     require(not decision["unresolved"], "Resolve factual uncertainty before applying this batch")
     accepted = {i["issue_id"]: i for i in decision["issues"] if i["status"] == "ACCEPTED"}
@@ -374,6 +437,8 @@ def apply_patches(manuscript, decision, patches, history=()):
 
 
 def completion(decision, cycle, max_cycles, verified):
+    if decision.get("needs_matching_assessment"):
+        return "MATCHING_INCOMPLETE"
     if decision.get("needs_user_decision"):
         return "WAITING_FOR_USER"
     if decision["unresolved"]:
