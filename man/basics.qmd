@@ -80,15 +80,23 @@ Gitが保持するのは、追跡してcommitしたファイルの履歴です�
 
 ```{mermaid}
 %%| label: fig-git-sharing
-%%| fig-cap: "編集から共有まで。pushとPR統合は、許可された共有作業で行う。"
+%%| fig-cap: "ローカルで編集・記録し、pushでクラウドのGitHubへ共有する。pushとPR統合は、許可された共有作業で行う。"
 flowchart LR
   accTitle: Gitで編集と共有を分ける
-  accDescr: 編集した差分を確認してstageし、commitでローカルに保存する。共有が許可されているときにpushし、PRを検証して統合する。
-  A["編集<br/>diff・検証"] --> B["stage<br/>差分を選ぶ"]
-  B --> C["commit<br/>ローカル保存"]
-  C -->|"共有の許可"| D["push<br/>branchを共有"]
-  D --> E["PR<br/>検証・統合"]
+  accDescr: ローカルのPCまたは作業サーバーで編集、検証、stage、commitを行う。共有が許可されているときにpushでクラウドのGitHubへbranchを送り、PRを検証して統合する。
+  subgraph Local["ローカル：PC・作業サーバー"]
+    direction LR
+    A["編集<br/>diff・検証"] --> B["stage<br/>差分を選ぶ"]
+    B --> C["commit<br/>履歴へ保存"]
+  end
+  subgraph Cloud["クラウド：GitHub"]
+    direction LR
+    D["共有branch"] --> E["PR<br/>検証・統合"]
+  end
+  C -->|"push：許可された共有"| D
 ```
+
+ここでの「ローカル」はGitコマンドを実行する作業環境です。SSH先のサーバーで作業している場合は、そのサーバー内のリポジトリを指します。commitだけではGitHubへ送信されません。
 
 生データ、外部データベース、会話、途中の実行ログがすべて自動で保存されるわけではありません。
 解析を再現するには、入力の版と実行条件も、適切な保存先で記録する必要があります。

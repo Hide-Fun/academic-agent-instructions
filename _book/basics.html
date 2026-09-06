@@ -535,21 +535,28 @@ ul.task-list li input[type="checkbox"] {
 <div>
 <pre class="mermaid mermaid-js" data-label="fig-git-sharing">flowchart LR
   accTitle: Gitで編集と共有を分ける
-  accDescr: 編集した差分を確認してstageし、commitでローカルに保存する。共有が許可されているときにpushし、PRを検証して統合する。
-  A["編集&lt;br/&gt;diff・検証"] --&gt; B["stage&lt;br/&gt;差分を選ぶ"]
-  B --&gt; C["commit&lt;br/&gt;ローカル保存"]
-  C --&gt;|"共有の許可"| D["push&lt;br/&gt;branchを共有"]
-  D --&gt; E["PR&lt;br/&gt;検証・統合"]
+  accDescr: ローカルのPCまたは作業サーバーで編集、検証、stage、commitを行う。共有が許可されているときにpushでクラウドのGitHubへbranchを送り、PRを検証して統合する。
+  subgraph Local["ローカル：PC・作業サーバー"]
+    direction LR
+    A["編集&lt;br/&gt;diff・検証"] --&gt; B["stage&lt;br/&gt;差分を選ぶ"]
+    B --&gt; C["commit&lt;br/&gt;履歴へ保存"]
+  end
+  subgraph Cloud["クラウド：GitHub"]
+    direction LR
+    D["共有branch"] --&gt; E["PR&lt;br/&gt;検証・統合"]
+  end
+  C --&gt;|"push：許可された共有"| D
 </pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-git-sharing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-図&nbsp;1.2: 編集から共有まで。pushとPR統合は、許可された共有作業で行う。
+図&nbsp;1.2: ローカルで編集・記録し、pushでクラウドのGitHubへ共有する。pushとPR統合は、許可された共有作業で行う。
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>ここでの「ローカル」はGitコマンドを実行する作業環境です。SSH先のサーバーで作業している場合は、そのサーバー内のリポジトリを指します。commitだけではGitHubへ送信されません。</p>
 <p>生データ、外部データベース、会話、途中の実行ログがすべて自動で保存されるわけではありません。 解析を再現するには、入力の版と実行条件も、適切な保存先で記録する必要があります。</p>
 <div class="practice-note">
 <p><strong>最初に確認する二つの表示</strong></p>
