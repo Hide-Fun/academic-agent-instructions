@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("Inspect", "DryRun", "Install", "Validate", "Rollback")]
+    [ValidateSet("Inspect", "DryRun", "Install", "Validate", "Rollback", "retire-inspect", "retire-dry-run", "retire", "retire-validate", "retire-rollback")]
     [string]$Mode,
 
     [string]$CodexHome,
@@ -9,7 +9,10 @@ param(
     [string]$Backup,
 
     # Exact names only; omitted means the complete repository skill set.
-    [string[]]$Skill
+    [string[]]$Skill,
+
+    # Retirement only: explicit checkout from the same Git repository.
+    [string]$SourceRepo
 )
 
 $ErrorActionPreference = "Stop"
@@ -21,6 +24,22 @@ function Stop-Management {
     param([string]$Message)
     throw "personal skill management failed: $Message"
 }
+
+# All retirement modes use the same cross-platform transaction implementation.
+if ($Mode.ToLowerInvariant() -in @("retire-inspect", "retire-dry-run", "retire", "retire-validate", "retire-rollback")) {
+    $python = Get-Command python3 -ErrorAction SilentlyContinue
+    if (-not $python) { $python = Get-Command python -ErrorAction SilentlyContinue }
+    if (-not $python) { Stop-Management "Python 3 is required for retired-link management" }
+    $retirementArgs = @((Join-Path $ScriptDir "manage-retired-skill-links.py"), $Mode.ToLowerInvariant())
+    if ($CodexHome) { $retirementArgs += @("--codex-home", $CodexHome) }
+    if ($Backup) { $retirementArgs += @("--backup", $Backup) }
+    if ($SourceRepo) { $retirementArgs += @("--source-repo", $SourceRepo) }
+    foreach ($name in $Skill) { $retirementArgs += @("--skill", $name) }
+    & $python.Source @retirementArgs
+    exit $LASTEXITCODE
+}
+
+if ($SourceRepo) { Stop-Management "-SourceRepo is valid only with retirement modes" }
 
 function Get-ExistingItem {
     param([string]$Path)

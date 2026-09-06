@@ -102,7 +102,7 @@ python3 scripts/manage-locked-skills.py rollback \
 $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 ```
 
-リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様46件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill82件を検出します。名前を別の導入リストへ追加する必要はありません。通常は依頼されたSkillだけを指定し、全件導入を依頼された場合だけ名前指定を省略します。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
+リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様37件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill71件を検出します。名前を別の導入リストへ追加する必要はありません。通常は依頼されたSkillだけを指定し、全件導入を依頼された場合だけ名前指定を省略します。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
 
 OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。
 リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。
@@ -315,3 +315,20 @@ OS別スクリプトを実行できない場合は、手作業でファイルを
 導入先、`install-metadata.txt`、退避先、ロックの状態を変更せずに記録し、対応できない環境として停止します。
 
 ロールバック後も、新しいCodex runでinstruction chainを確認します。
+
+### 統廃合済みの旧名リンクを退避する
+
+旧名は通常の `--skill` 導入では選択できません。移行台帳に登録した旧名を明示し、同じ選択で `retire-inspect` → `retire-dry-run` → `retire` → `retire-validate` を実行します。Bash・PowerShellともこの5つの `retire-*` / `retire` モードを共通Python 3 helperへ渡します。
+
+```sh
+bash scripts/manage-personal-skills.sh retire-inspect --codex-home /path/to/codex-home --skill cognitive-rhythm-writing
+bash scripts/manage-personal-skills.sh retire-dry-run --codex-home /path/to/codex-home --skill cognitive-rhythm-writing
+bash scripts/manage-personal-skills.sh retire --codex-home /path/to/codex-home --skill cognitive-rhythm-writing
+bash scripts/manage-personal-skills.sh retire-validate --codex-home /path/to/codex-home --skill cognitive-rhythm-writing
+```
+
+PowerShellでは例として `./scripts/manage-personal-skills.ps1 retire-inspect -CodexHome C:\path\to\codex-home -Skill cognitive-rhythm-writing` を使います。既存実体や独自リンクは退避対象にせず、このrepoの削除済み正本への絶対リンクだけを扱います。退避先は `backups/retired-personal-skills/` です。復元は `retire-rollback --backup PATH`（PowerShellは `-Backup PATH`）で行い、新しい同名パスがあれば停止します。後継Skillは通常の選択導入で別途導入します。
+
+worktreeから正本checkoutのリンクを管理する場合は、retirementモードだけに `--source-repo PATH`（PowerShellは `-SourceRepo PATH`）を指定できます。同じGitリポジトリのcheckoutであることを検証し、退避時は実装側・正本側ともcleanであることを要求します。inspectからrollbackまで同じ正本指定を使います。正本の独立したcommitを移動・改変しません。
+
+BookのSkill一覧コピーは `python3 scripts/sync-book-skill-indexes.py` で同期し、`--check` で正本との内容対応と参照先を検査します。配布BookからはGitHub上の正本へリンクし、古い同梱Skillコピーへ誘導しません。

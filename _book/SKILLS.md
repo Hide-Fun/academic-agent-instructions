@@ -6,13 +6,13 @@
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 82 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 71 |
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
-Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。
+Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。plot・保存系Skillを一括Plugin化する案は[設計評価](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/design/plot-save-plugin.md)に整理し、正本、namespace、移行・rollbackの条件が未確定な現段階では保留しています。
 
-個人作成82件の内訳は、従来の27件（同位体統計Skillを更新）、現行の原子的解析仕様46件、[`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) 1件、[`ggbipartite-visualization`](.agents/skills/ggbipartite-visualization/SKILL.md) 1件、[`isotope-figure-workflow`](.agents/skills/isotope-figure-workflow/SKILL.md) 1件、[`save-publication-figure`](.agents/skills/save-publication-figure/SKILL.md) 1件、[`reproducible-bar-plot`](.agents/skills/reproducible-bar-plot/SKILL.md) 1件、[`reproducible-jitter-plot`](.agents/skills/reproducible-jitter-plot/SKILL.md) 1件、[`reproducible-upset-plot`](.agents/skills/reproducible-upset-plot/SKILL.md) 1件、[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) 1件、[`collective-manuscript-writing`](.agents/skills/collective-manuscript-writing/SKILL.md) 1件です。初回66件のうち同位体統計3件を `isotope-statistical-processing` へ、GLM・GLMM関連15件を `glm-glmm-modeling` へ統合し、季節別同位体作図2件は配布対象から削除しました。現行一覧は [`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md)、統合内容は [同位体統計の移行記録](.agents/skills/isotope-statistical-processing/references/migration.md) と [GLM・GLMMの移行記録](.agents/skills/glm-glmm-modeling/references/migration.md) を参照してください。元の研究データは同梱していません。
+個人作成Skillは計71件（通常利用対象66件、非推奨5件）です。現行の独立した原子的解析仕様37件、その他のSkill34件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
 
 同位体統計SkillはLMを初期候補として確認を求めるLM/LMMの統合プロセスです。GLM・GLMM Skillは `formula`・`family`・`link` の推奨案をユーザーと確定して基礎モデルを適合し、`summary(mod)` とDHARMa診断を示します。その後、過分散、`dispformula`、`ziformula`、priorを再確認して改訂し、モデルの明示的な承認後だけemmeans比較（Tukeyを既定候補）とモデルRDS・tidy CSV・emmeans CSV保存へ進みます。旧仕様の構造検査は、新しい統合実装の数値的な互換性を保証しません。
 
@@ -24,9 +24,27 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 完了後はagentが `need_final_check` を付け、ユーザーが成果を確認して `pass_check` を付けるまでopenのまま待ちます。次回巡回で最終承認済みIssueを閉じ、`need_final_check` を外して `pass_check` を記録として残します。agentは `pass_check` を付けず、確認待ち・確認済みIssueを再取得しません。ユーザーの有効な `pass_check` があれば `memo`・`manual-check` 付きでもcloseできますが、新たな作業の許可にはなりません。
 
-対象repoでの初回自律実行前にGitHub CLI認証・必要権限、checkoutとremote、project-local rulesとtrust、Git管理外のproject内一時領域を確認します。rulesやignoreがなければ、許可範囲と残る制限を示してセットアップ全体に一度だけ承認を求め、配置・構文検証後の再起動まで通常サイクルを開始しません。[初回セットアップと認可](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) にはrules template、dirty checkoutを保護する順序、同時cycleが衝突しない一時領域とcleanupを定義しています。セットアップ後は、通常のpull・worktree作成・入力取得・作業・検証・commit・作業branchへのpush・Issue更新を一連の依頼として操作ごとの再承認なしで進めます。影響の大きい変更・最終確認、認証・trust・sandboxの制約は維持します。
+対象repoでの初回自律実行前にGitHub CLI認証・必要権限、checkoutとremote、project-local rulesとtrust、Git管理外のproject内一時領域を確認します。rulesやignoreがなければ、許可範囲と残る制限を示してセットアップ全体に一度だけ承認を求め、配置・構文検証後の再起動まで通常サイクルを開始しません。[初回セットアップと認可](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) にはrules template、dirty checkoutを保護する順序、同時cycleが衝突しない一時領域とcleanupを定義しています。セットアップ後は、通常のpull・worktree作成・入力取得・作業・検証・commit・作業branchへのpush・Issue更新を一連の依頼として操作ごとの再承認なしで進めます。影響の大きい変更・最終確認、認証・trust・sandboxの制約は維持します。
 
 `collective-manuscript-writing` は、`collective-orchestrator` を実行基盤とする論文執筆・推敲Skillです。文献調査3件、独立レビュー3件、文体評価1件を既定とし、初稿作成・編集にはhighの思考強度を使います。モデル、思考強度、評価件数、反復上限はJSON manifestで設定します。Python標準ライブラリのヘルパーが入力版、採択票、修正範囲、再検討履歴、停止状態を検査します。モデル呼出し自体はCodexが担当し、科学的な正しさや文章品質を多数決・構造検査だけで保証しません。
+
+## 非推奨の個人Skill
+
+2026年9月6日から、次の5件を非推奨（deprecated）とします。統廃合後の個人作成71件のうち66件が通常利用対象、5件が互換性維持用です。
+
+| Skill | 状態 |
+| --- | --- |
+| `annals-of-botany-submission-check` | 非推奨 |
+| `bmc-plant-biology-submission-check` | 非推奨 |
+| `mycorrhiza-submission-check` | 非推奨 |
+| `new-phytologist-submission-check` | 非推奨 |
+| `journal-submission-shared` | 上記4件の専用共通エンジンとして非推奨 |
+
+各Skillの説明とUI表示に非推奨を明記し、`agents/openai.yaml` の `policy.allow_implicit_invocation: false` で自動選択を無効にします。明示的な旧Skillの呼出しと保守のため、実体、スクリプト、manifest、参照資料、パスを維持します。導入スクリプトの全件操作には引き続きこの5件も含まれ、既存のグローバルリンクを削除しません。新しい用途への個別導入は推奨しません。
+
+後継のsubmission-check Skillは指定しません。新規の投稿確認では、その時点の公式投稿規定を直接確認します。論文の内容検討や文書編集が必要な場合だけ、それぞれの用途に合うSkillを使います。旧Skillを明示利用する場合も、同梱規則の最新性を仮定せず、公式情報との照合を維持します。
+
+この正本へのリンクを利用する環境では再導入は不要です。新しいCodex runで、非推奨表示と明示呼出し時の利用可否、および通常の投稿確認依頼で自動選択されないことを確認してください。削除時期は未定です。
 
 ## 固定した配布元
 
