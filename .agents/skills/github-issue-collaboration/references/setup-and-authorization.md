@@ -21,7 +21,7 @@
 
 再試行時にhost、repo、account、引数、credential sourceを変えない。`--show-token`、`gh auth token`、credential fileの読取り、`gh auth login`・`refresh`・`switch` などの認証変更を追加しない。shell wrapper、複合command、広い `gh` prefixを承認対象にしない。sandbox外で成功すればその結果で続行し、同じ再試行も失敗した場合だけ実際のエラーとして扱う。引数誤り、存在しないsubcommandなどsandbox外で改善しないことが明らかな失敗は再試行しない。書込みcommandは、sandbox内の失敗後に送信成否が不明になり得るため、この自動再試行の対象にしない。
 
-sandbox外の再試行後も未認証なら秘密情報を受け取らない。ユーザー自身に `gh auth login --hostname HOST --web` などGitHub CLIの公式フローを実行してもらい、認証完了後の新しいrunまで停止する。認証済みでも必要なrepo permissionがなければ、対象repoの所有者または管理者による権限付与を依頼して停止する。token文字列、SSH秘密鍵、device codeを会話、Issue、ファイル、Gitへ保存しない。
+sandbox外の再試行後も未認証なら秘密情報を受け取らない。ユーザー自身に `gh auth login --hostname HOST --web` などGitHub CLIの公式フローを実行してもらい、認証が確認できるまで該当操作を停止する。認証済みでも必要なrepo permissionがなければ、対象repoの所有者または管理者による権限付与を依頼して停止する。token文字列、SSH秘密鍵、device codeを会話、Issue、ファイル、Gitへ保存しない。
 
 通常の共有作業で必要なrepo権限の目安は次のとおり。Organization repoでは、pushまで行う利用者は通常Write、Issue管理だけならTriageが目安である。GitHub Appまたはfine-grained tokenでは、Issue操作にIssues read/write、commit・branch共有にContents read/write、PR運用にPull requests read/writeが必要になる。認証方式によってCLIに見えるscope情報が異なるため、scope名だけで成功を断定せず、viewer permissionと実際のread結果を合わせて判断する。権限確認のためにdummy Issue、dummy branch、書込みAPIを作らない。
 
@@ -34,12 +34,12 @@ sandbox外の再試行後も未認証なら秘密情報を受け取らない。�
 - `.github/github-issue-collaboration.json` に固定する対象repo、remote、base branch、push remote、rules hash、runtime・worktree root、1 cycleの件数・時間budget、探索で作成した軽微なIssueを同一cycleで実行するか。
 - `gh auth status` と `gh repo view` のsandbox外再試行は同じ読取りcommandに限定し、rulesまたは保存済みprefixの範囲なら再承認せず、未承認なら正式な承認を一度だけ提示すること。
 - worktree相対の `tmp/github-issue-collaboration/` を一時領域として使い、必要なら `/tmp/github-issue-collaboration/` を `.gitignore` へ追加すること。
-- manifestの解決済み`worktree_root`をCodexの`sandbox_workspace_write.writable_roots`へ追加すること。`workspace-write`を維持し、`approval_policy`、`approvals_reviewer`、network access、`danger-full-access`はこの設定の副作用として変更しないこと。既存`config.toml`は専用backupへ保存し、追加後は新しいrunが必要であること。
+- manifestの解決済み`worktree_root`をCodexの`sandbox_workspace_write.writable_roots`へ追加すること。`workspace-write`を維持し、`approval_policy`、`approvals_reviewer`、network access、`danger-full-access`はこの設定の副作用として変更しないこと。既存`config.toml`は専用backupへ保存し、追加後に現在の実行環境への反映を確認すること。
 - project-local `.codex/` layerを信頼する必要があること。project trustはそのrepoの設定を有効にする判断であり、GitHub認証やrepoへの信頼とは別であること。
 - rulesはprefix判定であり、別repoへの `gh --repo`、`git push` の後続flag、worktree destinationを完全には制限しないこと。skillが各操作前にrepo、remote、branch、refspec、危険flagを照合すること。
 - 既存checkoutがdirtyなら、現在の差分へsetup変更を混ぜず、確認した同期元からcleanな専用worktree/setup branchを用意すること。
 - setup filesだけをatomic commitにするか、setup branchを同じrepoへpushするか。repo規約とユーザーの選択を明示し、承認範囲に含まれないcommit・pushを行わないこと。
-- 配置・構文検証とworktree書込みrootの登録後にCodexの再起動が必要であり、そのrunでは通常サイクルを開始しないこと。
+- 配置・構文検証とworktree書込みrootの登録後、現在の実行環境が許す範囲で同じタスクから続行すること。
 
 既存rulesとmanifestが有効で必要な範囲をすでに満たす場合、新しい承認や重複fileを作らない。専用一時pathが未ignoreなど別のセットアップ変更が残る場合は、その不足だけを一度のセットアップ案に含める。すべて満たしていれば新しい承認は求めず、その事実と残る制限を報告する。既存rulesが広すぎる場合も、このskillの通常サイクルは下記の狭い操作範囲を超えない。rulesやmanifestの変更は別の設定変更なので、通常サイクル中に無断で行わない。manifestの生成・検証とcycle運用は [自律runtimeの運用契約](autonomous-runtime.md) に従う。
 
@@ -61,9 +61,9 @@ python3 .agents/skills/github-issue-collaboration/scripts/configure_codex_worktr
 
 helperはmanifestの`worktree_root`をrepo親directoryから絶対pathへ解決し、`sandbox_mode = "workspace-write"`と`[sandbox_workspace_write].writable_roots`だけを確認・補完する。既存configが`read-only`または`danger-full-access`なら自動変更せず停止する。既存`config.toml`を変更する場合は`$CODEX_HOME/backups/github-issue-collaboration/<UTC時刻>-<識別子>/config.toml`へ退避し、同じrootが登録済みなら変更もbackupも作らない。symlink、無効なTOML、文字列配列でない`writable_roots`、安全に保持できないinline・dotted表現では停止する。
 
-`approval_policy = "never"`は自動承認ではなく、sandbox外操作の承認要求を出さず失敗させる設定なので、この目的で変更しない。`approvals_reviewer = "auto_review"`もsandboxの書込み境界を増やさないため、このhelperの対象外とする。設定後はCodexを再起動し、新しいrunでworktree配下への通常書込みがsandbox escalationなしで成功することを確認する。
+`approval_policy = "never"`は自動承認ではなく、sandbox外操作の承認要求を出さず失敗させる設定なので、この目的で変更しない。`approvals_reviewer = "auto_review"`もsandboxの書込み境界を増やさないため、このhelperの対象外とする。設定後は現在の実行環境が提示する書込み境界を確認する。設定ファイルの更新だけで権限が増えたとは扱わない。
 
-通常サイクルで変更または解析出力が見込まれる場合は、source checkoutがcleanでも、cycleやclaimを作る前にこの登録済みroot内のIssue専用worktreeを選ぶ。現在のrunが提示するfilesystem write rootで登録の反映を確認し、OSの`test -w`や実際の`mkdir`・ファイル編集をprobeにしない。登録が反映されていなければ、source checkoutの保護pathへの個別承認で代用せず、新しいrunまで停止する。公式仕様は[Config Reference](https://developers.openai.com/codex/config-reference)、[Developer settings](https://learn.chatgpt.com/docs/developer-settings)、[Developer commands](https://developers.openai.com/codex/cli/reference)を参照する。
+通常サイクルで変更または解析出力が見込まれる場合は、source checkoutがcleanでも、cycleやclaimを作る前にこの登録済みroot内のIssue専用worktreeを選ぶ。現在のrunが提示するfilesystem write rootで登録の反映を確認し、OSの`test -w`や実際の`mkdir`・ファイル編集をprobeにしない。登録が反映されていなければ、影響する書込みだけを保留し、利用可能な正式な権限手続きまたは反映方法を確認する。公式仕様は[Config Reference](https://developers.openai.com/codex/config-reference)、[Developer settings](https://learn.chatgpt.com/docs/developer-settings)、[Developer commands](https://developers.openai.com/codex/cli/reference)を参照する。
 
 ## 3. project-local rules
 
@@ -97,7 +97,7 @@ codex execpolicy check --pretty \
 
 代表的なallowとforbiddenを個別に検査する。検査command自体でGitHubへアクセスする必要はなく、`execpolicy check` はargvとrulesを評価する。構文検査に使えるCodex CLIがない場合は未検証として報告し、通常サイクルを開始しない。
 
-Codexは起動時にactive config layerの `rules/` を読む。project-local `<repo>/.codex/rules/` はprojectの `.codex/` layerが信頼されている場合だけ有効である。ユーザーにCodexの正式なproject trust UI・起動フローで対象repoを信頼してもらい、global configや別projectの設定を書き換えて代用しない。配置・trust後に実際のworktreeからCodexを再起動し、新しいrunでrulesの読込を確認する。
+Codexは起動時にactive config layerの `rules/` を読む。project-local `<repo>/.codex/rules/` はprojectの `.codex/` layerが信頼されている場合だけ有効である。ユーザーにCodexの正式なproject trust UI・起動フローで対象repoを信頼してもらい、global configや別projectの設定を書き換えて代用しない。配置・trust後は、設定内容の検証と現在の実行環境の許可を区別する。再起動、新しいタスク、worktreeを起点とするrunを一律の続行条件にしない。実操作は実行ツールの判定に従い、拒否された場合は別のcommandやwrapperで回避しない。再読込が実際に必要と確認できた場合だけ、その理由と影響する操作を示す。
 
 ## 4. Git管理対象外の一時領域
 
@@ -134,20 +134,20 @@ commit前、push前、cleanup後にGit status、untracked、staged paths、ignor
 1. 認証・repo・remoteを読み取りで確定し、上記のセットアップ案にclean worktree/setup branchの作成を含めて一度だけ承認を得る。
 2. 承認後、確認したremoteをfetchし、その最新の基準branchから専用のclean worktreeとsetup branchを作る。worktree destinationとbranch名を明示し、既存pathやbranchを上書きしない。
 3. clean worktree内だけでrulesと必要な `.gitignore` を配置・検証する。setupをcommitする場合は、この二つのpathだけをstageし、既存差分や一時内容を含めない。
-4. setup branchのpushが承認範囲に含まれる場合だけ、同じrepoへ通常pushする。このセットアップrunではmain等へ直接pushせず、PR mergeやlocal `git merge`、forceも行わない。
-5. 元のdirty checkoutは変更せず、実際に作業するclean worktreeを次回runのprojectとして使う。再起動後、そのworktree内の専用一時pathを使う。
+4. setup branchのpushが承認範囲に含まれる場合だけ、同じrepoへ通常pushする。main等への直接push、local `git merge`、forceは行わない。PR mergeはsetup変更が承認済みで、検証済みHEADのmerge条件と現在の実行環境の許可を満たす場合に行える。
+5. 元のdirty checkoutは変更せず、実際に作業するclean worktreeをcommandのcwdとして使い、そのworktree内の専用一時pathを使う。
 
-clean checkoutでも、通常サイクルの変更先や出力先が現在のrunの書込み境界外なら、登録済みroot内の専用worktreeを使う。repo規約が作業branchを求める場合もsetup branchを先に作る。setupは通常サイクル前の設定変更なので、同じrunでIssueを取得・着手しない。setup commit後にremoteが進んで次回のfast-forward pullが成立しなければ、rebaseやforceで解決せず停止する。
+clean checkoutでも、通常サイクルの変更先や出力先が現在のrunの書込み境界外なら、登録済みroot内の専用worktreeを使う。repo規約が作業branchを求める場合もsetup branchを先に作る。setupの検証が完了し、現在の実行環境が必要な操作を許すなら、同じタスクでIssueを取得・着手できる。setup commit後にremoteが進んで次回のfast-forward pullが成立しなければ、rebaseやforceで解決せず停止する。
 
 ## 6. 通常サイクルに戻る条件
 
-新しいrunで次をすべて再確認できたら、通常サイクルを逐次承認なしで開始できる。
+現在のタスクで次をすべて確認できたら、通常サイクルを逐次承認なしで開始できる。
 
 - 対象repo、remote、認証主体、worktreeがセットアップ時と一致する。
-- project `.codex/` layerが信頼され、rulesが読込まれている。
+- project設定の信頼状態とrulesの検証結果を確認し、実操作は現在の実行環境の判定に従う。
 - rules templateの構文と代表的なallow・forbidden判定が検証済みである。
 - versioned manifestが対象repo・remote・branch・rules hashと一致し、承認済みbudgetを保持している。
-- manifestの解決済み`worktree_root`が、`workspace-write`の追加書込みrootとして登録され、新しいrunで書込み可能である。
+- manifestの解決済み`worktree_root`が、`workspace-write`の追加書込みrootとして登録され、現在の実行環境で書込み可能である。
 - 変更または解析出力を伴うcycleを、source checkoutではなく登録済みroot内のIssue専用worktreeで初期化できる。
 - 専用一時pathがGit管理対象外で、他cycleと衝突しない所有directoryを作れる。
 - `cycle-list --active-only` で再開対象を一意に決められるか、未完了cycleがない。

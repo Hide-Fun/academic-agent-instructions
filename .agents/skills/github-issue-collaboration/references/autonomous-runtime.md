@@ -110,7 +110,7 @@ Issueのread-only調査から、予定する変更先と解析出力先を列挙
 
 変更または解析出力を伴い、manifestに`worktree_root`があれば、source checkoutがcleanでもcycle作成前にIssue番号と短いASCII slugを`worktree-plan`へ渡す。返されたbranch・destinationを実際のremote、既存branch、`git worktree list`、現在のsandbox write rootと照合する。destinationが存在すれば上書きせず、ownerとGit状態を確認して再開可能な場合だけ使う。存在しなければ、確認済みbase commitからclean worktreeを作る。移動後にmanifest・rules・remote・ignoreを再確認し、そのworktree内でcycleを初期化してclaimする。
 
-解決済み`worktree_root`が現在のrunの書込み対象でなければ、source checkout内の保護されたpathへの個別escalationへ切り替えず、初回セットアップと新しいrunが必要な状態として停止する。manifestに`worktree_root`がなく、予定pathが現在のcheckoutの書込み境界外なら同様に停止する。読取りだけで完結すると確認できたIssueは、cleanなsource checkoutを使える。
+解決済み`worktree_root`が現在のrunの書込み対象でなければ、source checkout内の保護されたpathへの個別escalationへ切り替えず、必要な権限が未反映の状態として該当書込みを保留する。manifestに`worktree_root`がなく、予定pathが現在のcheckoutの書込み境界外なら同様に停止する。読取りだけで完結すると確認できたIssueは、cleanなsource checkoutを使える。
 
 探索で軽微なIssueを作成した場合は、投稿を再取得してから `adopt-created-issue` を実行する。`continue_same_cycle` がtrueで、`manual-check` 不要、budget内、claim winnerであれば、次回runを待たず通常の着手手順へ進む。重要変更、投稿禁止、budget超過、重複、権限不足では同一cycle実行しない。
 

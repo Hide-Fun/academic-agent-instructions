@@ -4,13 +4,13 @@
 
 ## 初回セットアップ
 
-対象repoでこのskillを初めて自律実行する前、または対象repo・GitHub host・認証主体・project-local rulesが変わったときは、通常サイクルへ入らず [初回セットアップと認可](setup-and-authorization.md) を読む。対象repoとremote、GitHub CLI認証・必要権限、現在のcheckout/worktree、未commit差分、projectの `.codex/` trust、rulesと一時領域のignore状態を読み取りで確認する。manifestに専用`worktree_root`を設定する場合は、その解決済みpathをCodexの`workspace-write`追加rootへ登録し、新しいrunで反映を確認する。
+対象repoでこのskillを初めて自律実行する前、または対象repo・GitHub host・認証主体・project-local rulesが変わったときは、通常サイクルへ入らず [初回セットアップと認可](setup-and-authorization.md) を読む。対象repoとremote、GitHub CLI認証・必要権限、現在のcheckout/worktree、未commit差分、projectの `.codex/` trust、rulesと一時領域のignore状態を読み取りで確認する。manifestに専用`worktree_root`を設定する場合は、その解決済みpathをCodexの`workspace-write`追加rootへ登録し、現在の実行環境で反映を確認する。
 
 `gh auth status --active --hostname HOST` または `gh repo view OWNER/REPO --json nameWithOwner,url,viewerPermission` がsandbox内で失敗し、ネットワーク・DNS・keychain・credential helper・socketの隔離が原因になり得る場合は、失敗をtoken無効や権限不足と断定しない。同じargvとcwdの読取りcommandを、正式なescalation機構でsandbox外へ1回だけ自動再試行する。実行ツールが `sandbox_permissions` を受ける場合は `require_escalated` と簡潔な `justification` を指定する。会話で事前確認を挟まず、既存rulesまたは保存済みの限定prefixを使い、prefixやcommandを広げない。未保存なら実行環境が正式な承認を一度提示できるが、保存後は同じprefixの再承認を求めない。`--show-token` の追加、`gh auth token`、credential fileの読取り、認証変更は行わない。sandbox外でも失敗した結果だけを実際の認証・権限判定に使う。引数誤りなどsandboxで改善しないことが明らかな失敗は再試行しない。
 
-sandbox外の再試行後も未認証・権限不足ならtoken、秘密鍵、認証コードを受け取らず、ユーザー自身にGitHub公式の認証・権限設定を依頼して停止する。rulesがない、または専用一時pathがignoreされていないなどセットアップ変更が必要なら、許可するcommand prefix、rulesでは防げずskill側で照合する制限、project trust、配置・変更するファイル、既存差分を保護する順序、再起動の必要性を示し、必要なセットアップ全体に一度だけ明示承認を得る。承認前に `.codex/rules/` や `.gitignore` を変更しない。
+sandbox外の再試行後も未認証・権限不足ならtoken、秘密鍵、認証コードを受け取らず、ユーザー自身にGitHub公式の認証・権限設定を依頼して停止する。rulesがない、または専用一時pathがignoreされていないなどセットアップ変更が必要なら、許可するcommand prefix、rulesでは防げずskill側で照合する制限、project trust、配置・変更するファイル、既存差分を保護する順序、設定反映の確認方法を示し、必要なセットアップ全体に一度だけ明示承認を得る。承認前に `.codex/rules/` や `.gitignore` を変更しない。
 
-セットアップ完了後にCodexを再起動し、rulesの読込と対象repoを再確認してから通常サイクルを開始する。通常サイクルの依頼は、そのrulesと上位制約の範囲内で逐次承認なしに進める。認証変更、rules・trust・ignoreの変更、残るsandbox承認は通常サイクルへ含めず、暗黙に拡張しない。
+セットアップ完了後、対象repo・設定・現在の実行環境の許可を確認して通常サイクルを開始する。再起動や新しいタスクへの移行は一律に要求しない。通常サイクルの依頼は、そのrulesと上位制約の範囲内で逐次承認なしに進める。認証変更、rules・trust・ignoreの変更、残るsandbox承認は通常サイクルへ含めず、暗黙に拡張しない。
 
 ## 自律実行の範囲
 

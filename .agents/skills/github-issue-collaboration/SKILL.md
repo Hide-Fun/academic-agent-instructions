@@ -13,7 +13,7 @@ description: "共有GitHub repoのIssueから開発・研究タスクを自律�
 
 | 状況 | 次に読む文書 |
 | --- | --- |
-| 初回実行、repo・認証主体・rules・書込みroot等の前提が変わった | [初回セットアップと認可](references/setup-and-authorization.md)。読取り確認から始め、必要なセットアップだけを承認範囲内で行い、新しいrunで再確認する |
+| 初回実行、repo・認証主体・rules・書込みroot等の前提が変わった | [初回セットアップと認可](references/setup-and-authorization.md)。読取り確認から始め、必要なセットアップだけを承認範囲内で行い、現在の実行環境で続行可否を確認する |
 | 自律サイクルを始める、候補Issueの変更影響を判断する | [実行範囲と変更前の確認](references/operating-boundaries.md)を読んでから着手可否を決める |
 | 設定検証、未完了cycleの検索・再開、budget・副作用の記録 | [自律runtimeの運用契約](references/autonomous-runtime.md)を読む。`scripts/autonomy_runtime.py`でversioned manifestを検証する |
 | cycleの作成・再開、投稿用ファイルの保存、cleanup | [サイクルデータの保存と復旧](references/cycle-storage.md)を先に読む |
