@@ -1,0 +1,4 @@
+interface:
+  display_name: "Integrated Artifact Design"
+  short_description: "成果物の目的・構造・内容・表現・実装を一貫した設計へ統合する"
+  default_prompt: "$integrated-artifact-design を使い、この成果物の目的、構成要素、関係、根拠、表現を一貫した設計にまとめてください。"
