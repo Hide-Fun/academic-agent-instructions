@@ -28,6 +28,24 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 `collective-manuscript-writing` は、`collective-orchestrator` を実行基盤とする論文執筆・推敲Skillです。文献調査3件、独立レビュー3件、文体評価1件を既定とし、初稿作成・編集にはhighの思考強度を使います。モデル、思考強度、評価件数、反復上限はJSON manifestで設定します。Python標準ライブラリのヘルパーが入力版、採択票、修正範囲、再検討履歴、停止状態を検査します。モデル呼出し自体はCodexが担当し、科学的な正しさや文章品質を多数決・構造検査だけで保証しません。
 
+## 非推奨の個人Skill
+
+2026年9月6日から、次の5件を非推奨（deprecated）とします。個人作成82件のうち77件が通常利用対象、5件が互換性維持用です。
+
+| Skill | 状態 |
+| --- | --- |
+| `annals-of-botany-submission-check` | 非推奨 |
+| `bmc-plant-biology-submission-check` | 非推奨 |
+| `mycorrhiza-submission-check` | 非推奨 |
+| `new-phytologist-submission-check` | 非推奨 |
+| `journal-submission-shared` | 上記4件の専用共通エンジンとして非推奨 |
+
+各Skillの説明とUI表示に非推奨を明記し、`agents/openai.yaml` の `policy.allow_implicit_invocation: false` で自動選択を無効にします。明示的な旧Skillの呼出しと保守のため、実体、スクリプト、manifest、参照資料、パスを維持します。導入スクリプトの全件操作には引き続きこの5件も含まれ、既存のグローバルリンクを削除しません。新しい用途への個別導入は推奨しません。
+
+後継のsubmission-check Skillは指定しません。新規の投稿確認では、その時点の公式投稿規定を直接確認します。論文の内容検討や文書編集が必要な場合だけ、それぞれの用途に合うSkillを使います。旧Skillを明示利用する場合も、同梱規則の最新性を仮定せず、公式情報との照合を維持します。
+
+この正本へのリンクを利用する環境では再導入は不要です。新しいCodex runで、非推奨表示と明示呼出し時の利用可否、および通常の投稿確認依頼で自動選択されないことを確認してください。削除時期は未定です。
+
 ## 固定した配布元
 
 `skills.lock.json` はbranch名ではなく完全な40桁commit SHAを保持します。各Skillには `sha256-tree-v1` の内容ハッシュも記録し、取得元が同じcommitを名乗っていても内容が一致しなければ配置を停止します。リポジトリ直下にだけライセンスがある外部配布元では、各配置先へ `UPSTREAM-LICENSE.txt` として同梱し、そのファイルもhash対象にします。

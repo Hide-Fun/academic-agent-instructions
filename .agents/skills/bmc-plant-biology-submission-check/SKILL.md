@@ -1,9 +1,15 @@
 ---
 name: bmc-plant-biology-submission-check
-description: Use when auditing or preparing a BMC Plant Biology Research Article, declarations, data availability, tables, figures, or Additional files against the current official BMC and Springer Nature requirements.
+description: Deprecated journal-specific submission checker retained for compatibility. Use only when this legacy skill is explicitly requested or maintained, not for routine submission preparation.
 ---
 
 # BMC Plant Biology submission check
+
+## Deprecated (2026-09-06)
+
+Retained for compatibility with existing manifests and explicit legacy invocations. Do not select this skill automatically for new submission-check requests. No replacement submission-check skill is designated. For a new submission review, inspect the current official journal requirements directly; use a manuscript-writing or document-editing skill only for its own scope.
+
+The workflow below applies only to explicitly requested legacy use or maintenance. Bundled journal rules remain reference material and require runtime verification against official sources. Existing scripts, manifests, paths and installation links are preserved; deprecation does not certify current journal compliance.
 
 Use Research Article only as the leading candidate when the article type has not been confirmed.
 

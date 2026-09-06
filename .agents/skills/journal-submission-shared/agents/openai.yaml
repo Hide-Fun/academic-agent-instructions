@@ -1,7 +1,7 @@
 interface:
-  display_name: "Journal Submission Shared Engine"
-  short_description: "Journal submission engine"
-  default_prompt: "Run the deterministic journal-submission audit on the supplied manifest and files."
+  display_name: "[Deprecated] Journal Submission Shared Engine"
+  short_description: "Deprecated; explicit legacy use only"
+  default_prompt: "Use $journal-submission-shared for an explicitly requested legacy audit, verifying current official requirements before applying journal rules."
 policy:
   products:
     - CODEX

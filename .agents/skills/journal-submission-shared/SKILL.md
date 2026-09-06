@@ -1,9 +1,15 @@
 ---
 name: journal-submission-shared
-description: Internal deterministic support for the four journal-specific submission-check skills. Use only when maintaining, testing, or directly invoking the shared manuscript audit and CSV-to-workbook CLI.
+description: Deprecated shared engine for legacy journal submission checks. Use only for explicitly requested legacy CLI work or maintenance.
 ---
 
 # Journal submission shared engine
+
+## Deprecated (2026-09-06)
+
+Retained for compatibility with existing manifests and explicit legacy invocations. Do not select this skill automatically for new submission-check requests. No replacement submission-check skill is designated. For a new submission review, inspect the current official journal requirements directly; use a manuscript-writing or document-editing skill only for its own scope.
+
+The workflow below applies only to explicitly requested legacy use or maintenance. Bundled journal rules remain reference material and require runtime verification against official sources. Existing scripts, manifests, paths and installation links are preserved; deprecation does not certify current journal compliance.
 
 This support skill is not a generic scientific-writing or peer-review workflow. It provides deterministic checks used by the four journal-specific skills.
 
