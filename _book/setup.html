@@ -494,9 +494,86 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="設定例を読む">設定例を読む</h3>
 <p>次は、Astraを利用できる環境でのモデル指定例です。モデルとreasoning effortの値は、利用するCodexで選択可能なものに合わせます。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">model</span> <span class="op">=</span> <span class="st">"gpt-6-astra"</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">model_reasoning_effort</span> <span class="op">=</span> <span class="st">"low"</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">model_reasoning_effort</span> <span class="op">=</span> <span class="st">"low"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">model_context_window</span> <span class="op">=</span> <span class="dv">1000000</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">model_auto_compact_token_limit</span> <span class="op">=</span> <span class="dv">400000</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><code>model</code>はモデル、<code>model_reasoning_effort</code>は推論に割く労力の指定です。利用可能なeffortはモデルに依存します。用途別の比較例は<a href="./model-benchmark.html">ベンチマーク付録</a>を参照してください。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定キーの公式リファレンス</a>には、モデル以外の設定も掲載されています。</p>
 <p>TOMLでは、文字列を引用符で囲み、真偽値は<code>true</code>・<code>false</code>と書きます。<code>[features]</code>のような見出しは設定のまとまりを表し、その後のキーはそのまとまりに属します。<code>model</code>などの最上位キーは、最初の<code>[見出し]</code>より前に置くと読み違いを防げます。</p>
+</section>
+<section id="astra-context-policy" class="level3">
+<h3 class="anchored" data-anchor-id="astra-context-policy">本プロジェクトの推奨：lowと履歴容量を組み合わせる</h3>
+<p>上の3行の組み合わせは、ユーザーが採用した本プロジェクトの運用方針です。OpenAI公式の推奨値や、品質改善を実証した結果として提示するものではありません。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>パラメータ</th>
+<th>指定値</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>model_reasoning_effort</code></td>
+<td><code>"low"</code></td>
+<td>推論に割く労力。軽い推論で応答速度を重視する</td>
+</tr>
+<tr class="even">
+<td><code>model_context_window</code></td>
+<td><code>1000000</code></td>
+<td>Codexへ指定する文脈容量（token）。モデル側の上限を超えて利用できる保証ではない</td>
+</tr>
+<tr class="odd">
+<td><code>model_auto_compact_token_limit</code></td>
+<td><code>400000</code></td>
+<td>履歴の自動圧縮を判断するtoken基準。未指定時はモデル側の既定を使う</td>
+</tr>
+</tbody>
+</table>
+<p>採用理由は、軽い推論を基本にしつつ、既定より多くの履歴を圧縮前に保持し、最大容量を使い切る前の40万tokenを圧縮基準にすることです。推論強度と履歴容量は独立した設定であり、長い履歴を渡すことが深い推論の代わりになるわけではありません。複雑な判断ではeffortを個別に調整します。速度・使用量・品質の改善を保証する組み合わせではありません。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定の仕様</a></p>
+<section id="指定容量と実効値の計算例" class="level4">
+<h4 class="anchored" data-anchor-id="指定容量と実効値の計算例">指定容量と実効値の計算例</h4>
+<p>2026年9月7日に確認したローカルの<code>models_cache.json</code>（<code>client_version: 0.153.4</code>）では、Astraの<code>context_window</code>は272,000、<code>max_context_window</code>は872,000、<code>effective_context_window_percent</code>は95、個別の<code>auto_compact_token_limit</code>は未設定でした。既定effortは<code>medium</code>でしたが、本プロジェクトでは意図的に<code>low</code>を指定します。</p>
+<p>以下は、このモデル情報と公開実装<code>rust-v0.153.4</code>を組み合わせた計算例です。モデル情報・クライアント版・実行経路により変わり、Astraで100万tokenが常に使えるという意味ではありません。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">既定の計算例</th>
+<th style="text-align: right;">推奨例を指定した場合</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>容量の指定値</td>
+<td style="text-align: right;">指定なし</td>
+<td style="text-align: right;">1,000,000</td>
+</tr>
+<tr class="even">
+<td>上限適用後の容量</td>
+<td style="text-align: right;">272,000</td>
+<td style="text-align: right;">872,000</td>
+</tr>
+<tr class="odd">
+<td>有効容量（容量×95%）</td>
+<td style="text-align: right;">258,400</td>
+<td style="text-align: right;">828,400</td>
+</tr>
+<tr class="even">
+<td>自動圧縮の基準</td>
+<td style="text-align: right;">244,800</td>
+<td style="text-align: right;">400,000</td>
+</tr>
+</tbody>
+</table>
+<p>この版では、指定容量をモデル情報の最大容量で制限します。そのため、<code>min(1,000,000, 872,000) = 872,000</code>です。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/models-manager/src/model_info.rs#L21-L33">容量の上限処理</a></p>
+<p>有効容量は容量×95%ですが、自動圧縮基準は別に計算します。圧縮基準が未指定なら容量×90%、指定済みなら<code>min(指定値, 容量×90%)</code>となり、推奨例では<code>min(400,000, 784,800) = 400,000</code>です。95%の有効容量にさらに90%を掛ける計算ではありません。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/protocol/src/openai_models.rs#L458-L480">有効容量と圧縮基準の実装</a></p>
+<p>40万tokenは圧縮を判断する基準値です。計数範囲、バッファや判定タイミングによって、実際に圧縮される時点は一致しない場合があります。既定の計数範囲は文脈全体ですが、別設定で圧縮後に持ち越すprefix以降の増分を数える経路もあります。<a href="https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/core/src/session/context_window.rs">文脈の使用量判定</a></p>
+</section>
 </section>
 <section id="astra-context-management" class="level3">
 <h3 class="anchored" data-anchor-id="astra-context-management">Astra向けの補足：実験的なcontext management</h3>

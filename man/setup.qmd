@@ -53,11 +53,44 @@ Git管理外ならGitのコマンドはエラーになるため、既存リポ�
 ```toml
 model = "gpt-6-astra"
 model_reasoning_effort = "low"
+model_context_window = 1000000
+model_auto_compact_token_limit = 400000
 ```
 
 `model`はモデル、`model_reasoning_effort`は推論に割く労力の指定です。利用可能なeffortはモデルに依存します。用途別の比較例は[ベンチマーク付録](model-benchmark.qmd)を参照してください。[設定キーの公式リファレンス](https://learn.chatgpt.com/docs/config-file/config-reference)には、モデル以外の設定も掲載されています。
 
 TOMLでは、文字列を引用符で囲み、真偽値は`true`・`false`と書きます。`[features]`のような見出しは設定のまとまりを表し、その後のキーはそのまとまりに属します。`model`などの最上位キーは、最初の`[見出し]`より前に置くと読み違いを防げます。
+
+### 本プロジェクトの推奨：lowと履歴容量を組み合わせる {#astra-context-policy}
+
+上の3行の組み合わせは、ユーザーが採用した本プロジェクトの運用方針です。OpenAI公式の推奨値や、品質改善を実証した結果として提示するものではありません。
+
+| パラメータ | 指定値 | 意味 |
+|---|---|---|
+| `model_reasoning_effort` | `"low"` | 推論に割く労力。軽い推論で応答速度を重視する |
+| `model_context_window` | `1000000` | Codexへ指定する文脈容量（token）。モデル側の上限を超えて利用できる保証ではない |
+| `model_auto_compact_token_limit` | `400000` | 履歴の自動圧縮を判断するtoken基準。未指定時はモデル側の既定を使う |
+
+採用理由は、軽い推論を基本にしつつ、既定より多くの履歴を圧縮前に保持し、最大容量を使い切る前の40万tokenを圧縮基準にすることです。推論強度と履歴容量は独立した設定であり、長い履歴を渡すことが深い推論の代わりになるわけではありません。複雑な判断ではeffortを個別に調整します。速度・使用量・品質の改善を保証する組み合わせではありません。[設定の仕様](https://learn.chatgpt.com/docs/config-file/config-reference)
+
+#### 指定容量と実効値の計算例
+
+2026年9月7日に確認したローカルの`models_cache.json`（`client_version: 0.153.4`）では、Astraの`context_window`は272,000、`max_context_window`は872,000、`effective_context_window_percent`は95、個別の`auto_compact_token_limit`は未設定でした。既定effortは`medium`でしたが、本プロジェクトでは意図的に`low`を指定します。
+
+以下は、このモデル情報と公開実装`rust-v0.153.4`を組み合わせた計算例です。モデル情報・クライアント版・実行経路により変わり、Astraで100万tokenが常に使えるという意味ではありません。
+
+| 項目 | 既定の計算例 | 推奨例を指定した場合 |
+|---|---:|---:|
+| 容量の指定値 | 指定なし | 1,000,000 |
+| 上限適用後の容量 | 272,000 | 872,000 |
+| 有効容量（容量×95%） | 258,400 | 828,400 |
+| 自動圧縮の基準 | 244,800 | 400,000 |
+
+この版では、指定容量をモデル情報の最大容量で制限します。そのため、`min(1,000,000, 872,000) = 872,000`です。[容量の上限処理](https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/models-manager/src/model_info.rs#L21-L33)
+
+有効容量は容量×95%ですが、自動圧縮基準は別に計算します。圧縮基準が未指定なら容量×90%、指定済みなら`min(指定値, 容量×90%)`となり、推奨例では`min(400,000, 784,800) = 400,000`です。95%の有効容量にさらに90%を掛ける計算ではありません。[有効容量と圧縮基準の実装](https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/protocol/src/openai_models.rs#L458-L480)
+
+40万tokenは圧縮を判断する基準値です。計数範囲、バッファや判定タイミングによって、実際に圧縮される時点は一致しない場合があります。既定の計数範囲は文脈全体ですが、別設定で圧縮後に持ち越すprefix以降の増分を数える経路もあります。[文脈の使用量判定](https://github.com/openai/codex/blob/rust-v0.153.4/codex-rs/core/src/session/context_window.rs)
 
 ### Astra向けの補足：実験的なcontext management {#astra-context-management}
 
