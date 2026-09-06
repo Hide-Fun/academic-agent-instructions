@@ -415,8 +415,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#設定を切り替える" id="toc-設定を切り替える" class="nav-link active" data-scroll-target="#設定を切り替える">設定を切り替える</a></li>
-  <li><a href="#仕事に応じて選ぶ" id="toc-仕事に応じて選ぶ" class="nav-link" data-scroll-target="#仕事に応じて選ぶ">仕事に応じて選ぶ</a></li>
+  <li><a href="#仕事に応じて選ぶ" id="toc-仕事に応じて選ぶ" class="nav-link active" data-scroll-target="#仕事に応じて選ぶ">仕事に応じて選ぶ</a></li>
   </ul>
 </nav>
     </div>
@@ -443,9 +442,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>普段はAstra low。難しい方法論の検討にはSol xhighを残し、復旧後の再発防止まで任せる仕事ではAstra highを試します。</strong> 以下は、このBookで採用している設定と、付録の評価に基づく暫定的な使い分けです。</p>
-<section id="設定を切り替える" class="level2">
-<h2 class="anchored" data-anchor-id="設定を切り替える">設定を切り替える</h2>
+<p><strong>研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。</strong> medium／high程度で使う際は、回答の質に大差を期待して全面移行するより、任せる仕事で分けるのが本章の運用上の目安です。</p>
+<p>Astraの強みとして期待するのは、調査・実装・検証・失敗からの復旧をつなぎ、複雑な仕事を進める<strong>agenticな性能</strong>です。 ## 設定を切り替える</p>
 <p>Astraを選択できる環境で、実行先の<code>config.toml</code>にある該当キーを更新します。個人設定は通常<code>~/.codex/config.toml</code>です。同じキーを追記せず、既存の値を編集してください。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">model</span> <span class="op">=</span> <span class="st">"gpt-6-astra"</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">model_reasoning_effort</span> <span class="op">=</span> <span class="st">"low"</span></span>
@@ -454,7 +452,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>この4行は、<code>[features]</code>などの見出しより前に置きます。後半2行は、文脈容量を100万token、自動圧縮の基準を40万tokenに指定する本プロジェクトの方針です。<strong>実際の容量にはモデル側の上限が適用されます。</strong> 公式推奨値や品質保証ではありません。</p>
 <p>保存後は新しい実行で、選択モデル・effortと読込みエラーを確認します。反映されない場合は、プロジェクト設定や実行時の指定を調べます。SSH先で動かすなら、接続先の設定が対象です。</p>
 <p>詳しくは<a href="./setup.html#codex-config">設定の置き場所と優先順位</a>、<a href="./setup.html#astra-context-policy">容量の計算例</a>へ。実験的な<a href="./setup.html#astra-context-management">context management</a>は、必要に応じて試す追加設定です。</p>
-</section>
 <section id="仕事に応じて選ぶ" class="level2">
 <h2 class="anchored" data-anchor-id="仕事に応じて選ぶ">仕事に応じて選ぶ</h2>
 <table class="caption-top table">
@@ -470,24 +467,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>日常の相談、Web調査、原稿の最小修正、通常のコード作業</td>
-<td><strong>Astra low</strong>を基本にする</td>
+<td>研究の議論、仮説の整理、解析方針の相談</td>
+<td><strong>Sol</strong>で十分。難しい方法論ではeffortを上げる</td>
 </tr>
 <tr class="even">
-<td>難しい統計・集団遺伝学・解析設計</td>
-<td><strong>Sol xhigh</strong>で方法論を検討する</td>
+<td>調査・実装・検証・復旧を繰り返す複雑な作業</td>
+<td><strong>Astra</strong>を選ぶ。まずlow、検証を厚くしたい場合はhighを試す</td>
 </tr>
 <tr class="odd">
-<td>複雑なリポジトリの修復と再発防止</td>
-<td><strong>Astra high</strong>を試す</td>
-</tr>
-<tr class="even">
 <td>重要な研究判断の見落としを確かめる</td>
-<td><strong>Sol xhigh＋Astra xhigh</strong>で独立に検討する</td>
+<td><strong>Sol＋Astra</strong>で独立に検討する</td>
 </tr>
 </tbody>
 </table>
-<p>今回の評価では、Astraをlowからmediumへ上げても最終品質の明確な改善は見られませんでした。常にeffortを上げるより、仕事に応じて切り替えます。少数課題の結果であり、所要時間や実コストの優位は未確定です。</p>
+<p>この使い分けは暫定的です。既存の評価はmedium／high同士の全面比較ではなく、長時間の継続性や実コストも未測定です。Solの費用対効果は、報告書の回答品質とAPI単価からの判断であり、実測した総費用の比較ではありません。</p>
 <p>比較の根拠は<a href="./model-benchmark.html">研究相談・文章編集の評価</a>と<a href="./agentic-benchmark.html">リポジトリ作業の評価</a>を参照してください。</p>
 
 
