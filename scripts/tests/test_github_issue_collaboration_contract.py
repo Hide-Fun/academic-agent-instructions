@@ -125,8 +125,23 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
                 path,
             )
 
-    def test_active_rule_matches_distributed_template(self):
-        self.assertEqual(RULE_TEMPLATE.read_bytes(), ACTIVE_RULE.read_bytes())
+    def test_active_rule_preserves_template_outside_approved_cleanup(self):
+        active = ACTIVE_RULE.read_text(encoding="utf-8")
+        base, cleanup = active.split("# Issue #26: user-approved cleanup exception;", 1)
+        restored = base.rstrip().replace(
+            '["git", "branch", ["-D", "--delete"]]',
+            '["git", "branch", ["-d", "-D", "--delete"]]',
+        ).replace(
+            '["git", "worktree", ["prune", "move"]]',
+            '["git", "worktree", ["remove", "prune", "move"]]',
+        )
+        self.assertEqual(RULE_TEMPLATE.read_text(encoding="utf-8").rstrip(), restored)
+        self.assertEqual(cleanup.count("prefix_rule("), 2)
+        self.assertIn('["git", "worktree", "remove", "--", [', cleanup)
+        self.assertIn('["git", "branch", "-d", "--", [', cleanup)
+        for protected in ("issue-1-isotope-dynamic-limits", "issue-1-jitter-plot-skill-v2"):
+            self.assertNotIn(protected, cleanup)
+
 
     def test_pr_merge_requires_runtime_verified_head_command(self):
         rules_text = RULE_TEMPLATE.read_text(encoding="utf-8")
