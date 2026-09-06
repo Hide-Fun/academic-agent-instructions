@@ -16,6 +16,7 @@ import sys
 import tempfile
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+IMPLEMENTATION_ROOT = REPO_ROOT
 MODES = ("retire-inspect", "retire-dry-run", "retire", "retire-validate", "retire-rollback")
 
 
@@ -32,6 +33,26 @@ def real_path(path: Path) -> Path:
             if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
                 raise ValueError(f"path contains a link or reparse point: {part}")
     return path.resolve()
+
+
+def git_common(root: Path) -> Path:
+    value = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=root,
+                           check=True, capture_output=True, text=True).stdout.strip()
+    return (root / value).resolve()
+
+
+def select_source(raw: str | None) -> None:
+    global REPO_ROOT
+    if raw is None:
+        return
+    if any(part in {".", ".."} for part in re.split(r"[\\/]", raw)):
+        raise ValueError("use an unambiguous absolute source path")
+    source = real_path(Path(raw))
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=source,
+                         check=True, capture_output=True, text=True).stdout.strip()
+    if Path(top).resolve() != source or git_common(source) != git_common(IMPLEMENTATION_ROOT):
+        raise ValueError("source must be a checkout of the same Git repository")
+    REPO_ROOT = source
 
 
 def target_home(raw: str) -> Path:
@@ -106,6 +127,10 @@ def write_record(backup: Path, record: dict) -> None:
 
 def retire(home: Path, names: list[str]) -> None:
     commit = clean_commit()
+    implementation_status = subprocess.run(["git", "status", "--porcelain"], cwd=IMPLEMENTATION_ROOT,
+                                           check=True, capture_output=True, text=True).stdout
+    if implementation_status:
+        raise ValueError("implementation worktree must be clean before retirement")
     states = {name: link_state(home, name) for name in names}
     if "protected-path" in states.values():
         raise ValueError("a selected path is not the exact registered dangling link; nothing changed")
@@ -199,6 +224,7 @@ def main() -> int:
     parser.add_argument("--codex-home", default=os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
     parser.add_argument("--skill", action="append", default=[])
     parser.add_argument("--backup")
+    parser.add_argument("--source-repo", help="explicit same-repository checkout owning the links")
     args = parser.parse_args()
     try:
         if args.mode == "retire-rollback":
@@ -206,6 +232,7 @@ def main() -> int:
                 raise ValueError("retire-rollback requires --backup and forbids --skill")
         elif args.backup or not args.skill:
             raise ValueError("retirement requires explicit --skill names and no --backup")
+        select_source(args.source_repo)
         names = sorted(set(args.skill))
         if not set(names) <= registry():
             raise ValueError("unknown retired skill; nothing changed")

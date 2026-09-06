@@ -21,6 +21,7 @@ usage() {
     '  rollback   Restore an explicitly selected install backup.' \
     '  retire-inspect / retire-dry-run / retire / retire-validate / retire-rollback' \
     '             Manage explicitly selected registered dangling links (Python 3).' \
+    '             Retirement-only --source-repo PATH selects a same-repository checkout.' \
     '' \
     'Options:' \
     '  --codex-home PATH  Override CODEX_HOME for this invocation.' \

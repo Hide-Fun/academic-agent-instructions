@@ -329,4 +329,6 @@ bash scripts/manage-personal-skills.sh retire-validate --codex-home /path/to/cod
 
 PowerShellでは例として `./scripts/manage-personal-skills.ps1 retire-inspect -CodexHome C:\path\to\codex-home -Skill cognitive-rhythm-writing` を使います。既存実体や独自リンクは退避対象にせず、このrepoの削除済み正本への絶対リンクだけを扱います。退避先は `backups/retired-personal-skills/` です。復元は `retire-rollback --backup PATH`（PowerShellは `-Backup PATH`）で行い、新しい同名パスがあれば停止します。後継Skillは通常の選択導入で別途導入します。
 
+worktreeから正本checkoutのリンクを管理する場合は、retirementモードだけに `--source-repo PATH`（PowerShellは `-SourceRepo PATH`）を指定できます。同じGitリポジトリのcheckoutであることを検証し、退避時は実装側・正本側ともcleanであることを要求します。inspectからrollbackまで同じ正本指定を使います。正本の独立したcommitを移動・改変しません。
+
 BookのSkill一覧コピーは `python3 scripts/sync-book-skill-indexes.py` で同期し、`--check` で正本との内容対応と参照先を検査します。配布BookからはGitHub上の正本へリンクし、古い同梱Skillコピーへ誘導しません。

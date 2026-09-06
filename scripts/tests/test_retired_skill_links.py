@@ -131,13 +131,32 @@ class RetiredSkillLinksTests(unittest.TestCase):
         self.run_mode("retire-rollback", "--backup", str(backup), good=False)
         self.assertTrue((backup / "existing" / self.names[0]).is_symlink())
 
+    def test_explicit_source_checkout_must_share_git_identity(self):
+        sibling = self.root / "sibling"
+        subprocess.run(["git", "worktree", "add", "--detach", str(sibling), "HEAD"],
+                       cwd=self.repo, check=True, capture_output=True)
+        args = ["bash", str(sibling / "scripts" / "manage-personal-skills.sh"), "retire",
+                "--source-repo", str(self.repo), "--codex-home", str(self.home), *self.selection()]
+        result = subprocess.run(args, cwd=sibling, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        backup = Path(dict(line.split("=", 1) for line in result.stdout.splitlines())["backup"])
+        result = subprocess.run([*args[:2], "retire-rollback", "--source-repo", str(self.repo),
+                                 "--codex-home", str(self.home), "--backup", str(backup)],
+                                cwd=sibling, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        other = self.root / "unrelated"
+        other.mkdir()
+        subprocess.run(["git", "init", "-q"], cwd=other, check=True)
+        self.run_mode("retire-inspect", "--source-repo", str(other), *self.selection(), good=False)
+        self.assertTrue(all((self.home / "skills" / name).is_symlink() for name in self.names))
+
     def test_bash_and_powershell_delegate_the_same_modes_and_arguments(self):
         bash = (ROOT / "scripts" / "manage-personal-skills.sh").read_text()
         powershell = (ROOT / "scripts" / "manage-personal-skills.ps1").read_text()
         for mode in self.module().MODES:
             self.assertIn(mode, bash)
             self.assertIn(mode, powershell)
-        for value in ("manage-retired-skill-links.py", "--codex-home", "--backup", "--skill"):
+        for value in ("manage-retired-skill-links.py", "--codex-home", "--backup", "--skill", "--source-repo"):
             self.assertIn(value, powershell)
 
 

@@ -9,7 +9,10 @@ param(
     [string]$Backup,
 
     # Exact names only; omitted means the complete repository skill set.
-    [string[]]$Skill
+    [string[]]$Skill,
+
+    # Retirement only: explicit checkout from the same Git repository.
+    [string]$SourceRepo
 )
 
 $ErrorActionPreference = "Stop"
@@ -30,10 +33,13 @@ if ($Mode.ToLowerInvariant() -in @("retire-inspect", "retire-dry-run", "retire",
     $retirementArgs = @((Join-Path $ScriptDir "manage-retired-skill-links.py"), $Mode.ToLowerInvariant())
     if ($CodexHome) { $retirementArgs += @("--codex-home", $CodexHome) }
     if ($Backup) { $retirementArgs += @("--backup", $Backup) }
+    if ($SourceRepo) { $retirementArgs += @("--source-repo", $SourceRepo) }
     foreach ($name in $Skill) { $retirementArgs += @("--skill", $name) }
     & $python.Source @retirementArgs
     exit $LASTEXITCODE
 }
+
+if ($SourceRepo) { Stop-Management "-SourceRepo is valid only with retirement modes" }
 
 function Get-ExistingItem {
     param([string]$Path)
