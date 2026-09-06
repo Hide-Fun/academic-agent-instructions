@@ -146,10 +146,15 @@ be a paragraph or necessary section, but must identify one exact span. Matching
 returns groups with stable issue IDs and original `[operation_id, finding_id]`
 pairs. `proposed_change` is optional, but preserve it when an assessor offers a
 remedy. The group may supply a neutral common `problem` and an `ambiguity` reason.
-Distinct spans, remedies, kinds or criteria are representable within a related
-finding group, but need user confirmation before being treated as one voting
-issue. Even identical quotations may describe different problems: the matcher
-must flag that semantic ambiguity explicitly. Preserve all original findings.
+Distinct quotation strings, proposed wording and criteria trigger a semantic
+comparison, not an automatic interview. Supply `comparison` for those groups;
+its `finding_relations` must cover each original member exactly once, and its
+reasons must address concrete problem identity and compatibility of remedies.
+Compare claim strength, affected scope and adoption choices, not just vocabulary.
+Use `same_problem: same` and `remedies: compatible` only for a supportable
+reconciliation. Other judgments, mixed finding kinds, or an explicit `ambiguity`
+remain user decisions. Identical strings can still hide substantive disagreement;
+flag that ambiguity rather than inferring agreement. Preserve all originals.
 
 ```json
 {
@@ -159,6 +164,40 @@ must flag that semantic ambiguity explicitly. Preserve all original findings.
   "facts": []
 }
 ```
+
+A settled comparison can accompany a group (member IDs and quotations here are
+illustrative placeholders):
+
+```json
+{
+  "issue_id": "I1",
+  "members": [["R1", "F1"], ["R2", "F1"]],
+  "problem": "The measured contribution is unspecified.",
+  "comparison": {
+    "same_problem": "same",
+    "remedies": "compatible",
+    "problem_reason": "Both findings identify the same vague contribution statement.",
+    "remedy_reason": "Both can be satisfied by naming the observed result without strengthening the claim.",
+    "finding_relations": [
+      {"member": ["R1", "F1"], "reason": "Quotes the vague sentence and asks to name its result."},
+      {"member": ["R2", "F1"], "reason": "Quotes wider context but identifies the same missing result, not a separate structural change."}
+    ],
+    "edit_targets": ["Exact uniquely occurring sentence from an original quotation."],
+    "edit_instruction": "Replace vague importance with the measured result; preserve its scope."
+  }
+}
+```
+
+`same_problem` accepts `same`, `different`, or `uncertain`; `remedies` accepts
+`compatible`, `conflicting`, or `uncertain`. Both reason fields and complete
+finding relations are required. Settled comparisons also need an edit instruction
+and unique, nonoverlapping exact `edit_targets` inside original quoted spans.
+The group may provide a neutral common problem; otherwise the first preserved
+problem is its label after equivalence has been assessed. Broader changes require
+the user-confirmed scope path. The helper records this as `matching_policy`,
+never `user_policy`, and does not count it as a vote or factual verification.
+The editor and independent verifier follow its edit instruction just as they
+follow an actual confirmed user policy when one is present.
 
 Populate `reports` with every original main and flow result. Additional panel
 results use the same envelope with `decisions` instead of findings:
@@ -175,8 +214,18 @@ evidence in place, and resume the research under an explicitly justified new
 input context. Do not present INFORMATION_MISSING as manuscript completion.
 
 Run `prepare-decision --run-id paper --bundle assessment-bundle.json` after the
-base review/matching operations are DONE. This freezes `reports` and `groups`
-in `assessment-base.json` and returns candidates. WAITING_FOR_USER preserves
+base review/matching operations are DONE. It returns `comparison_signals`,
+`needs_matching_assessment` and `needs_user_decision` with the original findings.
+If a comparison is missing, MATCHING_INCOMPLETE saves immutable
+`matching-pending.json`; only missing `comparison` fields may be appended on the
+next call. Reports, members, problem labels and existing comparisons cannot be
+rewritten. Preserve the original matching result and the completed supplement as
+separate artifacts. This step adds no reviewer, round or edit attempt and creates
+no user-confirmation artifact. Conditional panels, edits and convergence remain
+blocked until matching is complete. `close` reports MATCHING_INCOMPLETE.
+
+Once comparisons are complete, `reports` and `groups` are frozen in
+`assessment-base.json`. WAITING_FOR_USER preserves
 `clarification.json`; use [grilling.md](grilling.md) for the interview and
 `confirm --resolution` contract. No final `decision.json` exists during the pause.
 READY_FOR_DECISION means matching is settled, not that edits are already accepted.
@@ -186,7 +235,7 @@ any required additional/source panel; a split may change those IDs.
 Run `decide --run-id paper --bundle assessment-bundle.json` only after the
 required runtime operations are DONE. Its persisted decision cannot be voted
 again. This command also runs preparation when it has not been done, and returns
-WAITING_FOR_USER instead of voting on an ambiguous batch. Supply the original
+MATCHING_INCOMPLETE or WAITING_FOR_USER instead of voting on an unsettled batch. Supply the original
 `reports` and `groups` unchanged; only `additional`/`facts` are completed afterward.
 The saved confirmation supplies resolved grouping without altering the bundle.
 All reports must match the frozen input hash and unique expected slots.
@@ -205,9 +254,9 @@ After deciding, plan `edit`. The high-effort operator returns a JSON array:
 ```
 
 There must be exactly one real change per accepted `edit_targets` entry and no
-other changes. Without ambiguity this remains the single original `target`.
+other changes. Without a comparison or user policy this remains the single original `target`.
 For a confirmed multi-span policy, repeat the `issue_id` once per authorized
-span, each with its exact `old` and actual `new`. The user's `edit_instruction`
+span, each with its exact `old` and actual `new`. The recorded user or matching `edit_instruction`
 binds the editor and scoped verifier; prose compliance is not mechanically
 provable. Raw reviewer suggestions are not an authorization to apply them all.
 Overlapping targets fail; resolve the overlap as a reviewed replacement rather
@@ -255,3 +304,7 @@ all referenced round files), workflow and checkpoint together. The core runtime
 can then be restored normally. Do not copy SQLite, leases or raw logs. The
 domain state is trusted workflow data, not an authorization or tamper-proof
 security mechanism.
+
+Older rounds that already froze a WAITING_FOR_USER clarification retain their
+original confirmation path and request binding; updating the helper does not
+reopen their grouping or erase an actual user decision.

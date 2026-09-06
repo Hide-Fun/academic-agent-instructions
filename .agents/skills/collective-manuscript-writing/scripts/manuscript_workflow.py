@@ -36,10 +36,10 @@ OBJECTIVES = {
     "draft_manuscript": "Write the initial expert-facing manuscript. Include zero self-evident explanations, boilerplate hedges or anticipatory disclaimers. Encode evidential limits in the claims themselves.",
     "review_manuscript": "Independently assess the fixed manuscript on story, claim-evidence alignment, and pacing. Return concrete findings or an empty list. Do not invent improvement quotas or rewrite the manuscript.",
     "assess_prose_flow": "Read as a domain expert without the author's reasoning. Identify concrete flow, rhythm, redundancy or inference-distance problems. Do not rewrite or add cautions.",
-    "match_findings": "Map original findings to stable issue IDs. Preserve every original finding and its provenance. Merge only the same substantive problem; do not create support. Reuse history IDs for paraphrased or reversed suggestions. Preserve distinct quotations and proposed changes; flag uncertain equivalence or conflicting remedies for grilling instead of silently choosing one.",
+    "match_findings": "Map original findings to stable issue IDs. Preserve every original finding and its provenance. Treat text differences as comparison signals, not disagreement. Record comparison of problem identity and remedy compatibility, each original finding's relation, and a minimal edit policy for equivalent findings. Flag uncertain identity, claim strength, scope or conflicting remedies for grilling. Do not create support or user consent; reuse history IDs.",
     "assess_additional_candidates": "Independently judge each new style-only candidate once from its neutral problem statement, target and manuscript. Do not see proposer identity, reasoning, prior votes or other assessments.",
     "verify_sources": "Resolve each factual discrepancy from original evidence. Return verified, rejected or unresolved and inspectable evidence IDs; votes are not verification.",
-    "apply_accepted_edits": "Produce exactly one minimal old/new patch per confirmed edit target. Follow the recorded user edit instruction, if present; votes support fixing the issue, not every proposed remedy. Do not add unrequested caveats, explanations or rewrites.",
+    "apply_accepted_edits": "Produce exactly one minimal old/new patch per accepted edit target. Follow its recorded user_policy or matching_policy edit instruction; matching is not user consent and votes support fixing the issue, not every proposed remedy. Do not add unrequested caveats, explanations or rewrites.",
     "verify_edits": "Independently check that accepted issues were resolved, no unauthorized changes or new errors were introduced, and no boilerplate hedges were added. Do not start a general review.",
 }
 
@@ -116,6 +116,7 @@ def active(args):
     require(record["input_hash"] == digest(record["input_files"]), "Input identity is inconsistent")
     for filename, key in (("decision.json", "decision_hash"), ("assessment-bundle.json", "assessment_hash"),
                           ("assessment-base.json", "assessment_base_hash"), ("clarification.json", "clarification_hash"),
+                          ("matching-pending.json", "matching_pending_hash"),
                           ("user-confirmation.json", "confirmation_hash")):
         if key in record:
             require(digest(load(rd / filename)) == record[key], f"Frozen {filename} changed")
@@ -176,8 +177,8 @@ def plan(args):
     _, state, rd, record = active(args)
     require(state["rounds"][-1]["status"] == "OPEN", "Round is closed")
     phase = args.phase
-    require(record.get("adjudication_status") != "WAITING_FOR_USER",
-            "Use grilling and confirm the pending issues before planning dependent work")
+    require(record.get("adjudication_status") not in {"WAITING_FOR_USER", "MATCHING_INCOMPLETE"},
+            "Complete matching or confirm the pending issues before planning dependent work")
     attempt = 1
     if phase in {"edit", "verify"}:
         attempt = len(record["edit_attempts"]) + (phase == "edit")
@@ -285,7 +286,8 @@ def contract(args):
         args.run_id = packet["run_id"]
         _, state, current_rd, record = active(args)
         require(current_rd == rd and state["rounds"][-1]["status"] == "OPEN", "Edit contract belongs to an inactive round")
-        require(record.get("adjudication_status") != "WAITING_FOR_USER", "Wait for user confirmation")
+        require(record.get("adjudication_status") not in {"WAITING_FOR_USER", "MATCHING_INCOMPLETE"},
+                "Complete matching or wait for user confirmation")
     op["context_boundary"] = "Read only the frozen input packet and explicitly attached task inputs. Do not browse other reviewers' outputs or the run history."
     if kind == "match_findings":
         op["context_boundary"] = "Read original assessments and prior issue history. Preserve source findings and stable IDs; do not create votes."
@@ -319,10 +321,37 @@ def prepare_decision(args):
     require_done(args, [op for k in required for op in record["slots"][k]])
     if "assessment_base_hash" in record:
         require(digest(original) == record["assessment_base_hash"], "Original reports and matching are frozen; do not rewrite them")
+    if "matching_pending_hash" in record:
+        pending = load(rd / "matching-pending.json")
+        require(digest(original["reports"]) == digest(pending["reports"]),
+                "Original reports are frozen during matching completion")
+        require(len(original["groups"]) == len(pending["groups"]), "Preserve pending finding groups")
+        for before, after in zip(pending["groups"], original["groups"]):
+            require(digest({k: v for k, v in before.items() if k != "comparison"}) ==
+                    digest({k: v for k, v in after.items() if k != "comparison"}),
+                    "Only add a missing comparison; preserve group identity and original mappings")
+            if before.get("comparison") is not None:
+                require(digest(before["comparison"]) == digest(after.get("comparison")),
+                        "Existing comparisons are frozen")
     resolution = load(rd / "user-confirmation.json") if "confirmation_hash" in record else None
     prepared = prepare_candidates(record, (rd / "manuscript.md").read_text(encoding="utf-8"),
                                   load(rd / "evidence.json"), original["reports"], original["groups"],
                                   state["history"], resolution)
+    # Preserve the confirmation path for legacy rounds that already froze an interview.
+    if "clarification_hash" in record and "needs_matching_assessment" not in load(rd / "clarification.json"):
+        prepared["needs_user_decision"] += prepared["needs_matching_assessment"]
+        for issue in prepared["issues"]:
+            if issue["status"] == "NEEDS_MATCHING_ASSESSMENT":
+                issue["status"] = "NEEDS_USER_DECISION"
+        prepared["needs_matching_assessment"] = []
+    if prepared["needs_matching_assessment"]:
+        if "matching_pending_hash" not in record:
+            save(rd / "matching-pending.json", original)
+            record["matching_pending_hash"] = digest(original)
+        record["adjudication_status"] = "MATCHING_INCOMPLETE"
+        save(rd / "round.json", record, replace=True)
+        core(args, "export_checkpoint.py")
+        return {"status": "MATCHING_INCOMPLETE", **prepared}
     if "assessment_base_hash" not in record:
         save(rd / "assessment-base.json", original)
         record["assessment_base_hash"] = digest(original)
@@ -359,7 +388,7 @@ def confirm(args):
 
 def adjudicate(args):
     prepared = prepare_decision(args)
-    if prepared["needs_user_decision"]:
+    if prepared["needs_user_decision"] or prepared["needs_matching_assessment"]:
         return prepared
     _, state, rd, record = active(args)
     bundle = load(args.bundle)
@@ -418,8 +447,8 @@ def close(args):
         require(args.reason and args.reason.strip(), "Stopping requires a concrete reason")
         status = args.stop
         save(rd / "stop.json", {"status": status, "reason": args.reason})
-    elif record.get("adjudication_status") == "WAITING_FOR_USER":
-        return {"status": "WAITING_FOR_USER", "round": state["active"]}
+    elif record.get("adjudication_status") in {"WAITING_FOR_USER", "MATCHING_INCOMPLETE"}:
+        return {"status": record["adjudication_status"], "round": state["active"]}
     elif record["cycle"] == 0:
         require("draft_manuscript" in record["slots"], "Preparation not planned")
         require_done(args, [op for slots in record["slots"].values() for op in slots])
