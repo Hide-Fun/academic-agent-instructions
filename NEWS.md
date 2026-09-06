@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- Issue #26で承認した11件の統合済みworktree・local branchの整理に限り、repo固有の削除許可を追加する。配布用rules templateの削除禁止は維持する。
+
 - 統廃合済みSkillの旧名リンクを明示選択して安全に退避・復元する共通管理経路を追加し、BookのSkill一覧を現行正本と同期する。
 
 - GLM/GLMMのstep2は同一条件の有効なfit・診断を再利用し、条件変更や明示した診断上の理由では再推定する。再提示・新revisionへの承認を維持し、計算の出所を記録する。
