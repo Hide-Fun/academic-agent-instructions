@@ -7,6 +7,7 @@
 
 ### Added
 
+- Microsoft SkillOptを確認済みcommitへ固定し、全個人Skillのinventory、session由来taskのreview gate、bounded Codex評価、held-out判定を再開可能に実行するscriptを追加しました。transcriptと未レビューtaskはGit管理対象へ含めません。
 - `collective-orchestrator`に、agentの発見を根拠付きで共有し、次のoperationを提案・採用・統合・保留・却下する仕組みを追加しました。提案数の上限、同時更新と再送の検証、checkpointによる引継ぎ、全体目的と選択した発見を渡す契約を備えます。
 - Quarto Bookに、`github-issue-collaboration` と `collective-orchestrator` の構成、実行フロー、状態管理、再開と人間確認を模式図で説明する章を追加しました。
 - plot・保存系SkillのPlugin化について、対象候補、依存境界、standalone配布との比較、採用時の移行・rollback条件を整理した設計評価を追加しました。正本と呼出namespaceが未確定なため、現行のstandalone配布を維持します。
