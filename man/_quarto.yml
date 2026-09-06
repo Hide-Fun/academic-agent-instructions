@@ -18,6 +18,8 @@ book:
         - collaboration.qmd
         - operations.qmd
         - examples.qmd
+  appendices:
+    - model-benchmark.qmd
   page-navigation: true
   search: true
 

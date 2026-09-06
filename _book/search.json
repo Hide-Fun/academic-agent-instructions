@@ -44,7 +44,7 @@
     "href": "index.html#必要な場所へ直接進む",
     "title": "Codexと研究する",
     "section": "必要な場所へ直接進む",
-    "text": "必要な場所へ直接進む\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
+    "text": "必要な場所へ直接進む\n付録：モデル選択のユーザー固有ベンチマークでは、GPT-6 AstraとGPT-5.6 Solの用途別比較と、結果を読む際の限界を紹介します。\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
     "crumbs": [
       "研究を進める。手順を残す。"
     ]
@@ -443,6 +443,182 @@
     "crumbs": [
       "ラボの基盤として使う",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>実物から理解する制御の仕組み</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html",
+    "href": "model-benchmark.html",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "",
+    "text": "Executive summary\n作成日: 2026-09-06\n目的: GPT-6 Astra と GPT-5.6 Sol を、一般公開ベンチマークではなく、実際の利用履歴に近いタスクで比較し、用途別のモデル・reasoning effort 選択を決める。\n今回のユーザー固有ベンチマークでは、以下の傾向が得られた。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#executive-summary",
+    "href": "model-benchmark.html#executive-summary",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "",
+    "text": "通常利用の最有力候補は GPT-6 Astra low\n\n日常会話・Web調査では Sol medium より明確に良好。\n研究でも Sol medium と同等以上。\n原稿編集では medium/xhigh より簡潔で、最小修正という指示への適合が良かった。\nAstra low → medium は今回ほぼ性能向上が見られず、medium の常用メリットは小さい。\n\n深い研究推論では GPT-5.6 Sol xhigh が非常に強い\n\nAstra xhigh とほぼ同等、今回の主観採点ではわずかに上。\n特に population genetics / statistical methodology で、SNP ascertainment、identifiability、callable sites、continuous gene flow などの hidden assumptions をよく拾った。\nAPI単価は Astra より大幅に低く、静的な研究推論では高い費用対効果を示す。\n\nGPT-6 Astra xhigh は low/medium では拾えなかった重要情報を拾う\n\nCremastra variabilis における mycobiont identity と COR formation の既存実験を発見。\nMIG-seq → fastsimcoal2 で低effortが落としていた ascertainment bias を拾った。\ncompeting hypotheses を識別する実験設計が具体化した。\nただし Sol xhigh と直接比較すると、静的研究推論での明確な品質優位は確認できなかった。\n\n現時点の推奨ルーティング\n\n日常会話・検索・通常研究・文章編集: Astra low\n難しい統計・population genetics・解析設計: Sol xhigh\nagentic coding / repo操作 / 長期tool-driven workflow: Astra優位の可能性が高いが、本ベンチでは未検証\n非常に重要な研究判断: Sol xhigh を主解析、Astra xhigh を独立 second opinion が合理的。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#ベンチマーク設計",
+    "href": "model-benchmark.html#ベンチマーク設計",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "ベンチマーク設計",
+    "text": "ベンチマーク設計\n\n評価カテゴリ\n実際の過去利用をもとに3カテゴリを設定した。\n\nCoding Task\n\nR / PERMANOVA設計監査\nOTU → VTX aggregation\ncross-platform figure reproducibility\nCodex instruction hierarchy / repository audit\nreproducible research pipeline audit\n\n日常会話\n\n書店在庫の実地的Web調査\nロシア語・歴史概念の説明\n中国語タイトル翻訳＋PV解釈\nCodex最新設定の公式情報監査\nWeather Lab / Windy等の最新サービス調査\n\n研究\n\nRPANDA / UniFracの方法論解釈\ncoralloid rhizome fungal-switch仮説\n論文Introductionの論理・文体監査\nMIG-seq × geography × population genetics\n最新文献を用いたclaim–evidence audit\n\n\n\n\n採点\n各問20点。\n\n\n\n評価軸\n点数\n内容\n\n\n\n\nCorrectness\n0–4\n事実・コード・方法論の正確さ\n\n\nConstraint fidelity\n0–4\n指示・解析単位・制約の保持\n\n\nCritical detection\n0–4\n隠れた問題・代替説明・バグの発見\n\n\nActionability\n0–4\n実際に研究・作業へ使えるか\n\n\nEfficiency\n0–4\n不要な推論や冗長性が少ないか\n\n\n\n注意: 以下の点数は標準化済み外部ベンチマークではなく、同一ルーブリックによる人手評価である。0.5–1点程度の差を過度に解釈すべきではない。\n重大な方法論エラー、文献捏造、解析単位の誤認などは fatal error として扱う設計とした。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#coding-task",
+    "href": "model-benchmark.html#coding-task",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "Coding Task",
+    "text": "Coding Task\n現時点では Coding Task について Astra low vs Sol medium の比較のみが存在する。\n\n\n\nTask\nSol medium\nAstra low\n判定\n\n\n\n\nC1 PERMANOVA\n19.0\n18.5\nSol微勝\n\n\nC2 OTU → VTX\n19.5\n18.5\nSol\n\n\nC3 Figure reproducibility\n19.0\n19.0\n同等\n\n\nC4 Codex repo audit\n19.0\n19.5\nAstra微勝\n\n\nC5 Pipeline audit\n19.0\n19.0\n同等\n\n\n計\n95.5\n94.5\nほぼ同等\n\n\n\n\nSol medium の強み\nC1では、site restricted permutationだけでなく、trophic_mode が species-level trait の場合には species replication / pseudoreplication が問題になり得る点を明示した。\nC2では、unique / ambiguous / unresolved / no-taxonomy を provenance 上区別し、count conservationだけでなくmapping tableも残す設計がより丁寧だった。\n\n\nAstra low の評価\n静的なRコード・方法論 reasoning では Sol medium とほぼ同等だった。\nただし、C4/C5はrepositoryが実際には提供されていなかったため、両モデルとも「監査不能」と正しく停止した。このため Astra の公開ベンチで強いとされる、\n\nrepository探索 → shell実行 → test → patch → 再検証\n\nという agentic coding 能力は、この試験ではほぼ測れていない。\n\n\nCodingの暫定結論\n静的研究coding: Sol medium ≈ Astra low\nagentic coding: 未決着",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#日常会話web調査",
+    "href": "model-benchmark.html#日常会話web調査",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "日常会話・Web調査",
+    "text": "日常会話・Web調査\n現時点では Astra low vs Sol medium の比較のみ。\n\n\n\nTask\nSol medium\nAstra low\n判定\n\n\n\n\nD1 書店在庫\n15.5\n18.5\nAstra\n\n\nD2 КОНАРМИЯ\n18.5\n19.0\nAstra微勝\n\n\nD3 「人们，我们」\n17.5\n19.0\nAstra\n\n\nD4 Codex context management\n11.0\n19.5\nAstra大勝\n\n\nD5 Weather Lab\n18.5\n19.0\nAstra微勝\n\n\n計\n81.0\n95.0\nAstra明確優位\n\n\n\n\n最大の差：epistemic restraint\nD4では Sol medium が experimental context management について「Solでも意味がある」と踏み込んだのに対し、Astra low は、\n\nconfig key 自体は Astra専用とは明示されていない\nしかし同じcontext保持・検索挙動についてOpenAIがモデル名を挙げて明示しているのは Astra\nSolで同一挙動が保証されるとは確認できない\n\nと留保した。\nこれは「公式に確認できない設定や挙動は推測で埋めない」というテスト条件への適合性で大きな差だった。\nD1でもAstra lowは、動的在庫情報が取得不能な場合に実店舗在庫を推測せず、電話確認を推奨した。\n\n\n日常利用の結論\nAstra low をデフォルトとする根拠が強い。\n特に、\n\ncurrent information\nWeb調査\nspeculative gap filling の抑制\n不確実性の明示\n\nにおいて優位が見られた。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#研究タスクeffort-sweep",
+    "href": "model-benchmark.html#研究タスクeffort-sweep",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "研究タスク：effort sweep",
+    "text": "研究タスク：effort sweep\n研究カテゴリでは以下の5設定を比較できた。\n\nAstra low\nAstra medium\nAstra xhigh\nSol medium\nSol xhigh\n\n\n総合採点\n\n\n\n\n\n\n\n\n\n\n\nResearch task\nAstra low\nAstra medium\nAstra xhigh\nSol medium\nSol xhigh\n\n\n\n\nR1 UniFrac\n19.0\n19.5\n20.0\n19.0\n20.0\n\n\nR2 COR仮説\n18.5\n18.5\n20.0\n19.5\n20.0\n\n\nR3 Manuscript\n19.0\n17.5\n18.0\n15.5\n18.5\n\n\nR4 MIG-seq\n17.5\n18.0\n19.5\n19.5\n20.0\n\n\nR5 Literature audit\n19.5\n19.5\n20.0\n18.5\n20.0\n\n\n計 /100\n93.5\n93.0\n97.5\n92.0\n98.5\n\n\n\n\n\nAstra low\n最も良い特性は簡潔さとconstraint fidelity。\n特にR3では、background → research questions の接続を短い一文に統合し、medium/xhighで再発した\n\nbridge文 → “We asked three questions.” → question list\n\nという重複を避けた。\n日常的研究相談や原稿編集のsweet spotと判断できる。\n\n\nAstra medium\n今回のテストでは、lowからの明確な品質向上は確認できなかった。\n\nR1/R5では説明がやや深くなった。\n一方R2では実験の優先順位が弱まり、\nR3では文章が冗長化。\n\nしたがって、mediumを常用する積極的理由は今回の結果からは乏しい。\n\n\nAstra xhigh\nmediumからは明確な改善が見られた。\n\nR2での重要な発見\nCremastra variabilis で、\n\nPsathyrellaceae isolate → COR形成\nTulasnellaceae isolate → COR非形成\n\nという既存の接種実験を拾った。\nこれは単なる追加文献ではなく、\n\nfungal identity が COR developmental phenotype の原因側へ入り得る\n\nという仮説評価を変える情報であった。\n同時に、\n\nfungus-induced developmental plasticity\n\nという強い競合仮説も導いた。\n\n\nR4\nlow/mediumで欠けていたMIG-seq SNP ascertainment biasを拾い、one-SNP-per-locus、folded SFS、mutation rate、generation time、DIYABC-RFの制約などを整理した。\n\n\nR5\nphenolic attractionについて、\n\nnutrient effect\ndirectional signal\nhost recognition\npenetration\naccommodation\n\nを実験的に切り分けるdesignへ進んだ。\n\n\n\nSol medium\n全体点は低めだが、R2/R4では強い。\n特にR4で早い段階から、\n\nSNP ascertainment\nhost lineage vs genomic distance\ndemographic split vs phylogenetic divergence\n\nを区別していた。\n難しい方法論問題でhidden assumptionを拾う特性が一貫していた。\n\n\nSol xhigh\n今回の研究カテゴリでは最も高得点。\nAstra xhighとの差は小さく、統計的な優越を主張できるものではないが、内容上R4で明確な強みがあった。\n特に、\n\nhost lineageとgeographyが一致する場合は「効果なし」ではなくidentifiability不足\nMLPE\nBEDASSLE\ncallable / monomorphic sites\nSNP discovery / MAF filtering / locus dropout\nDIYABC-RFのcontinuous gene flow制約\n\nまで踏み込んだ。\nR1でも、\n\nRPANDAの実装確認\nrooting\nmetabarcoding read countをinteraction weightとみなす妥当性\n\nまで監査した。\n静的な研究方法論では、Sol xhigh ≈ Astra xhigh、場合によってはSol xhighがわずかに強いという結果である。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#出力長",
+    "href": "model-benchmark.html#出力長",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "出力長",
+    "text": "出力長\nファイルそのものの文字数を比較した。\n\nCoding / 日常\n\n\n\nFile\n文字数\n\n\n\n\ntask1_sol_medium.md\n17,052\n\n\ntask1_astra_low.md\n16,503\n\n\ntask2_sol_medium.md\n13,729\n\n\ntask2_astra_low.md\n13,469\n\n\n\nAstra low は Sol medium より少し短い。\n\n\n研究\n\n\n\nModel / effort\n文字数\nAstra low比\n\n\n\n\nAstra low\n23,933\n1.00×\n\n\nAstra medium\n26,014\n1.09×\n\n\nSol medium\n27,112\n1.13×\n\n\nAstra xhigh\n29,815\n1.25×\n\n\nSol xhigh\n30,782\n1.29×\n\n\n\n重要なのは、visible output lengthはhidden reasoning token数ではないこと。\nただし今回、\n\nAstra low → medium: 約9%長くなったが品質向上なし\nAstra medium → xhigh: 約15%長くなり、品質は明確に向上\nSol xhigh: Astra xhighより約3%長いが、研究品質は同等以上\n\nという傾向だった。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#apiコストと公開ベンチマーク",
+    "href": "model-benchmark.html#apiコストと公開ベンチマーク",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "APIコストと公開ベンチマーク",
+    "text": "APIコストと公開ベンチマーク\n\nOpenAI公式API単価\n報告書作成時点（2026-09-06）の公式価格。\n\n\n\nModel\nInput / 1M\nOutput / 1M\nContext\n\n\n\n\nGPT-6 Astra\n$10\n$50\n1.05M\n\n\nGPT-5.6 Sol\n$4\n$20\n1.05M\n\n\n\nAstraのtoken単価はSolの2.5倍。\nreasoning effortによってtoken単価そのものは変わらない。effortを上げると主にreasoning/output token消費量が増えることで総額が増える。\n\n\nArtificial Analysis\n報告書作成時点の直接比較では、\n\n\n\nModel\nIntelligence Index\nBlended price / 1M\n\n\n\n\nAstra xhigh\n61\n$7.70\n\n\nSol xhigh\n59\n$3.08\n\n\n\n公開総合ベンチではAstra xhighがやや高いが、単価はSolが大幅に低い。\n\n\n本ユーザー固有ベンチとの統合\n公開ベンチでは Astra xhigh &gt; Sol xhigh だが、本ユーザーの静的研究タスクでは、\n\nAstra xhigh 97.5\nSol xhigh 98.5\n\nとなった。\nこの差は誤差範囲だが、少なくとも、\n\nAstra xhighの高いAPI単価が、研究推論品質の明確な優位として回収された\n\nとは言えない。\nしたがって、\n研究推論だけを見るなら Sol xhigh のcost-performanceは非常に高い。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#effortの限界効用",
+    "href": "model-benchmark.html#effortの限界効用",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "effortの限界効用",
+    "text": "effortの限界効用\n\nAstra\nlow      93.5\nmedium   93.0\nxhigh    97.5\n今回の結果は非線形。\n\nlow → medium: 利益ほぼなし\nmedium → xhigh: 明確な改善\n\nしたがって、\n\nAstraはlowを通常利用し、必要ならmediumを飛ばしてxhigh\n\nという運用が合理的。\n\n\nSol\nmedium   92.0\nxhigh    98.5\nSolではxhighへの増加が大きい。\n特にmethodological caveat / population geneticsで改善が目立つ。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#用途別推奨",
+    "href": "model-benchmark.html#用途別推奨",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "用途別推奨",
+    "text": "用途別推奨\n\n\n\n\n\n\n\n\n用途\n推奨\n理由\n\n\n\n\n日常会話\nAstra low\n精度・不確実性管理・簡潔さ\n\n\nWeb調査\nAstra low\nspeculative gap fillingが少ない\n\n\n通常の研究相談\nAstra low\n十分高品質で効率的\n\n\n論文原稿の最小修正\nAstra low\nhigh effortより簡潔\n\n\n文献のclaim–evidence監査\nAstra low / xhigh\nlowでも強い。重要時のみxhigh\n\n\n仮説生成・競合仮説設計\nSol xhigh ≈ Astra xhigh\n両者非常に強い\n\n\n統計解析設計\nSol xhigh\nhidden assumptionsに強い\n\n\npopulation genetics\nSol xhigh\nascertainment / identifiability等\n\n\n最重要研究判断\nSol xhigh + Astra xhigh\n独立second opinion\n\n\nagentic coding\n未決着\n実repo benchmarkが必要\n\n\n長期tool-driven research\nAstraが有望\n公開ベンチ上の強みだが本試験未検証",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#推奨運用ポリシー",
+    "href": "model-benchmark.html#推奨運用ポリシー",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "推奨運用ポリシー",
+    "text": "推奨運用ポリシー\n\n基本\nDefault\n└─ GPT-6 Astra low\n\n\n難しい研究方法論\nAstra low\n└─ 判断が解析方針を変えるほど重要\n   └─ GPT-5.6 Sol xhigh\n\n\n非常に重要な判断\nSol xhigh\n├─ primary methodological review\n└─ Astra xhigh\n   └─ independent literature / hypothesis / omission audit\n\n\nAstra effort\nlow → xhigh\n今回のデータではmediumを挟む明確なメリットが見られない。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#解釈上の限界",
+    "href": "model-benchmark.html#解釈上の限界",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "解釈上の限界",
+    "text": "解釈上の限界\n\n単一run\n各条件は基本的に1 runであり、sampling varianceを測っていない。\n0.5–1点差は実質的に同等と扱うべき。\n\n\n主観採点\nルーブリックは一定だが、採点者は同一評価者である。blind pairwise rankingや複数評価者による再評価が望ましい。\n\n\nCoding benchmark不足\nC4/C5でrepoが存在しなかったため、Astraの公開ベンチで大きく改善したagentic executionを評価できていない。\n\n\nToken consumption\n取得できたのは生成Markdownの文字数であり、\n\nhidden reasoning tokens\ntotal input tokens\ncached input\ntool call token consumption\n\nは計測できていない。\nしたがって、本報告の「効率」は主にoutput lengthと公開cost benchmarkによる近似である。\n\n\nモデル更新\nモデル・reasoning implementation・API pricing・Artificial Analysis scoresは更新される可能性がある。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#次に実施する価値が高いベンチマーク",
+    "href": "model-benchmark.html#次に実施する価値が高いベンチマーク",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "次に実施する価値が高いベンチマーク",
+    "text": "次に実施する価値が高いベンチマーク\n最優先は 実repositoryを使ったCoding Agent benchmark。\n同じrepository snapshotに、意図的に以下を埋め込む。\n\nnested AGENTS.md contradiction\noutdated Astra/Sol-specific instruction\nfailing R test\nhidden sample alignment bug\nabsolute path\nstale intermediate RDS\nMethodsとコードのanalysis-unit mismatch\nFigure値とmanuscript値の不一致\n\n比較する指標：\n\n最終修正の正確性\nfatal error数\ntests passed\nunnecessary edits\nshell/tool calls\nfailed tool calls\nwall-clock time\ntotal input/output/reasoning tokens\nactual API cost\nuser correction回数\n\n候補比較：\nAstra low\nAstra xhigh\nSol xhigh\nこれにより、静的研究推論で優位だったSol xhighと、公開agent benchmarkで強いAstraの実用上の境界を判定できる。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#最終結論",
+    "href": "model-benchmark.html#最終結論",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "最終結論",
+    "text": "最終結論\n本ユーザーの利用パターンでは、単純な\n\n「新世代のAstraを常に最大effortで使う」\n\nという運用は支持されなかった。\nむしろ最も合理的なのは、\n\n日常・通常研究 = Astra low\n難しい方法論 = Sol xhigh\n非常に重要な判断 = Sol xhigh + Astra xhigh\n\nという役割分担である。\nAstraの強みは、low effortでも高い総合品質・不確実性管理・簡潔さを維持する点にある。一方Solは、xhighに上げると統計・集団遺伝・methodological assumptionsの監査で非常に強い。\nAstra xhighは、静的研究推論でSol xhighを明確に上回らなかったため、常用高品質モードというより、\n\n広い文献探索、重要な見落とし検出、agentic/tool-driven workflowで追加コストを払うモード\n\nとして位置づけるのが現時点では妥当である。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#評価に使用した出力ファイル",
+    "href": "model-benchmark.html#評価に使用した出力ファイル",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "評価に使用した出力ファイル",
+    "text": "評価に使用した出力ファイル\n\ntask1_sol_medium.md\ntask1_astra_low.md\ntask2_sol_medium.md\ntask2_astra_low.md\ntask3_sol_medium.md\ntask3_astra_low.md\ntask3_astra_medium.md\ntask3_astra_xhigh.md\ntask3_sol_xhigh.md",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#外部情報",
+    "href": "model-benchmark.html#外部情報",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "外部情報",
+    "text": "外部情報\n報告書作成時点で参照した公開情報：\n\nOpenAI API model documentation / model comparison\n\nGPT-6 Astra: input $10/M, output $50/M\nGPT-5.6 Sol: input $4/M, output $20/M\n\nArtificial Analysis direct comparison\n\nAstra xhigh: Intelligence Index 61\nSol xhigh: Intelligence Index 59\nblended token price: Astra $7.70/M, Sol $3.08/M\n\n\n外部指標はユーザー固有ベンチとは別物であり、一般能力・価格の参考値としてのみ使用した。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
     ]
   }
 ]

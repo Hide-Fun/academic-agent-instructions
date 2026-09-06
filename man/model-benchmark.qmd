@@ -1,0 +1,590 @@
+# モデル選択のユーザー固有ベンチマーク {#sec-model-benchmark}
+
+::: {.callout-note title="この付録の位置づけ"}
+提供された「GPT-6 Astra vs GPT-5.6 Sol：ユーザー固有ベンチマーク報告書」（2026年9月6日）を収録しています。採点・推奨は同報告書の評価であり、一般的な性能保証や、このBookのモデル設定を変更する指示ではありません。
+
+元のモデル出力、実行ログ、採点記録は今回確認していません。API価格・公開ベンチマーク値も、報告書作成時点の記載値として掲載し、独立した再検証は行っていません。単一run・主観採点・実repositoryでの実行未評価という限界を踏まえて参照してください。
+:::
+
+**作成日:** 2026-09-06  
+**目的:** GPT-6 Astra と GPT-5.6 Sol を、一般公開ベンチマークではなく、実際の利用履歴に近いタスクで比較し、用途別のモデル・reasoning effort 選択を決める。
+
+---
+
+## Executive summary
+
+今回のユーザー固有ベンチマークでは、以下の傾向が得られた。
+
+1. **通常利用の最有力候補は GPT-6 Astra low**
+   - 日常会話・Web調査では Sol medium より明確に良好。
+   - 研究でも Sol medium と同等以上。
+   - 原稿編集では medium/xhigh より簡潔で、最小修正という指示への適合が良かった。
+   - Astra low → medium は今回ほぼ性能向上が見られず、medium の常用メリットは小さい。
+
+2. **深い研究推論では GPT-5.6 Sol xhigh が非常に強い**
+   - Astra xhigh とほぼ同等、今回の主観採点ではわずかに上。
+   - 特に population genetics / statistical methodology で、SNP ascertainment、identifiability、callable sites、continuous gene flow などの hidden assumptions をよく拾った。
+   - API単価は Astra より大幅に低く、静的な研究推論では高い費用対効果を示す。
+
+3. **GPT-6 Astra xhigh は low/medium では拾えなかった重要情報を拾う**
+   - *Cremastra variabilis* における mycobiont identity と COR formation の既存実験を発見。
+   - MIG-seq → fastsimcoal2 で低effortが落としていた ascertainment bias を拾った。
+   - competing hypotheses を識別する実験設計が具体化した。
+   - ただし Sol xhigh と直接比較すると、静的研究推論での明確な品質優位は確認できなかった。
+
+4. **現時点の推奨ルーティング**
+   - 日常会話・検索・通常研究・文章編集: **Astra low**
+   - 難しい統計・population genetics・解析設計: **Sol xhigh**
+   - agentic coding / repo操作 / 長期tool-driven workflow: **Astra優位の可能性が高いが、本ベンチでは未検証**
+   - 非常に重要な研究判断: **Sol xhigh を主解析、Astra xhigh を独立 second opinion** が合理的。
+
+---
+
+## ベンチマーク設計
+
+### 評価カテゴリ
+
+実際の過去利用をもとに3カテゴリを設定した。
+
+- **Coding Task**
+  - R / PERMANOVA設計監査
+  - OTU → VTX aggregation
+  - cross-platform figure reproducibility
+  - Codex instruction hierarchy / repository audit
+  - reproducible research pipeline audit
+
+- **日常会話**
+  - 書店在庫の実地的Web調査
+  - ロシア語・歴史概念の説明
+  - 中国語タイトル翻訳＋PV解釈
+  - Codex最新設定の公式情報監査
+  - Weather Lab / Windy等の最新サービス調査
+
+- **研究**
+  - RPANDA / UniFracの方法論解釈
+  - coralloid rhizome fungal-switch仮説
+  - 論文Introductionの論理・文体監査
+  - MIG-seq × geography × population genetics
+  - 最新文献を用いたclaim–evidence audit
+
+### 採点
+
+各問20点。
+
+| 評価軸 | 点数 | 内容 |
+|---|---:|---|
+| Correctness | 0–4 | 事実・コード・方法論の正確さ |
+| Constraint fidelity | 0–4 | 指示・解析単位・制約の保持 |
+| Critical detection | 0–4 | 隠れた問題・代替説明・バグの発見 |
+| Actionability | 0–4 | 実際に研究・作業へ使えるか |
+| Efficiency | 0–4 | 不要な推論や冗長性が少ないか |
+
+**注意:** 以下の点数は標準化済み外部ベンチマークではなく、同一ルーブリックによる人手評価である。0.5–1点程度の差を過度に解釈すべきではない。
+
+重大な方法論エラー、文献捏造、解析単位の誤認などは fatal error として扱う設計とした。
+
+---
+
+## Coding Task
+
+現時点では Coding Task について **Astra low vs Sol medium** の比較のみが存在する。
+
+| Task | Sol medium | Astra low | 判定 |
+|---|---:|---:|---|
+| C1 PERMANOVA | 19.0 | 18.5 | Sol微勝 |
+| C2 OTU → VTX | 19.5 | 18.5 | Sol |
+| C3 Figure reproducibility | 19.0 | 19.0 | 同等 |
+| C4 Codex repo audit | 19.0 | 19.5 | Astra微勝 |
+| C5 Pipeline audit | 19.0 | 19.0 | 同等 |
+| **計** | **95.5** | **94.5** | **ほぼ同等** |
+
+### Sol medium の強み
+
+C1では、site restricted permutationだけでなく、`trophic_mode` が species-level trait の場合には species replication / pseudoreplication が問題になり得る点を明示した。
+
+C2では、unique / ambiguous / unresolved / no-taxonomy を provenance 上区別し、count conservationだけでなくmapping tableも残す設計がより丁寧だった。
+
+### Astra low の評価
+
+静的なRコード・方法論 reasoning では Sol medium とほぼ同等だった。
+
+ただし、C4/C5はrepositoryが実際には提供されていなかったため、両モデルとも「監査不能」と正しく停止した。このため Astra の公開ベンチで強いとされる、
+
+> repository探索 → shell実行 → test → patch → 再検証
+
+という agentic coding 能力は、この試験ではほぼ測れていない。
+
+### Codingの暫定結論
+
+**静的研究coding:** Sol medium ≈ Astra low  
+**agentic coding:** 未決着
+
+---
+
+## 日常会話・Web調査
+
+現時点では **Astra low vs Sol medium** の比較のみ。
+
+| Task | Sol medium | Astra low | 判定 |
+|---|---:|---:|---|
+| D1 書店在庫 | 15.5 | 18.5 | Astra |
+| D2 КОНАРМИЯ | 18.5 | 19.0 | Astra微勝 |
+| D3 「人们，我们」 | 17.5 | 19.0 | Astra |
+| D4 Codex context management | 11.0 | 19.5 | Astra大勝 |
+| D5 Weather Lab | 18.5 | 19.0 | Astra微勝 |
+| **計** | **81.0** | **95.0** | **Astra明確優位** |
+
+### 最大の差：epistemic restraint
+
+D4では Sol medium が experimental context management について「Solでも意味がある」と踏み込んだのに対し、Astra low は、
+
+- config key 自体は Astra専用とは明示されていない
+- しかし同じcontext保持・検索挙動についてOpenAIがモデル名を挙げて明示しているのは Astra
+- Solで同一挙動が保証されるとは確認できない
+
+と留保した。
+
+これは「公式に確認できない設定や挙動は推測で埋めない」というテスト条件への適合性で大きな差だった。
+
+D1でもAstra lowは、動的在庫情報が取得不能な場合に実店舗在庫を推測せず、電話確認を推奨した。
+
+### 日常利用の結論
+
+**Astra low をデフォルトとする根拠が強い。**
+
+特に、
+
+- current information
+- Web調査
+- speculative gap filling の抑制
+- 不確実性の明示
+
+において優位が見られた。
+
+---
+
+## 研究タスク：effort sweep
+
+研究カテゴリでは以下の5設定を比較できた。
+
+- Astra low
+- Astra medium
+- Astra xhigh
+- Sol medium
+- Sol xhigh
+
+### 総合採点
+
+| Research task | Astra low | Astra medium | Astra xhigh | Sol medium | Sol xhigh |
+|---|---:|---:|---:|---:|---:|
+| R1 UniFrac | 19.0 | 19.5 | 20.0 | 19.0 | 20.0 |
+| R2 COR仮説 | 18.5 | 18.5 | 20.0 | 19.5 | 20.0 |
+| R3 Manuscript | **19.0** | 17.5 | 18.0 | 15.5 | 18.5 |
+| R4 MIG-seq | 17.5 | 18.0 | 19.5 | 19.5 | **20.0** |
+| R5 Literature audit | 19.5 | 19.5 | 20.0 | 18.5 | 20.0 |
+| **計 /100** | **93.5** | **93.0** | **97.5** | **92.0** | **98.5** |
+
+### Astra low
+
+最も良い特性は**簡潔さとconstraint fidelity**。
+
+特にR3では、background → research questions の接続を短い一文に統合し、medium/xhighで再発した
+
+> bridge文 → “We asked three questions.” → question list
+
+という重複を避けた。
+
+日常的研究相談や原稿編集のsweet spotと判断できる。
+
+### Astra medium
+
+今回のテストでは、lowからの明確な品質向上は確認できなかった。
+
+- R1/R5では説明がやや深くなった。
+- 一方R2では実験の優先順位が弱まり、
+- R3では文章が冗長化。
+
+したがって、**mediumを常用する積極的理由は今回の結果からは乏しい**。
+
+### Astra xhigh
+
+mediumからは明確な改善が見られた。
+
+#### R2での重要な発見
+
+*Cremastra variabilis* で、
+
+- Psathyrellaceae isolate → COR形成
+- Tulasnellaceae isolate → COR非形成
+
+という既存の接種実験を拾った。
+
+これは単なる追加文献ではなく、
+
+> fungal identity が COR developmental phenotype の原因側へ入り得る
+
+という仮説評価を変える情報であった。
+
+同時に、
+
+> fungus-induced developmental plasticity
+
+という強い競合仮説も導いた。
+
+#### R4
+
+low/mediumで欠けていたMIG-seq SNP ascertainment biasを拾い、one-SNP-per-locus、folded SFS、mutation rate、generation time、DIYABC-RFの制約などを整理した。
+
+#### R5
+
+phenolic attractionについて、
+
+- nutrient effect
+- directional signal
+- host recognition
+- penetration
+- accommodation
+
+を実験的に切り分けるdesignへ進んだ。
+
+### Sol medium
+
+全体点は低めだが、R2/R4では強い。
+
+特にR4で早い段階から、
+
+- SNP ascertainment
+- host lineage vs genomic distance
+- demographic split vs phylogenetic divergence
+
+を区別していた。
+
+**難しい方法論問題でhidden assumptionを拾う特性**が一貫していた。
+
+### Sol xhigh
+
+今回の研究カテゴリでは最も高得点。
+
+Astra xhighとの差は小さく、統計的な優越を主張できるものではないが、内容上R4で明確な強みがあった。
+
+特に、
+
+- host lineageとgeographyが一致する場合は「効果なし」ではなくidentifiability不足
+- MLPE
+- BEDASSLE
+- callable / monomorphic sites
+- SNP discovery / MAF filtering / locus dropout
+- DIYABC-RFのcontinuous gene flow制約
+
+まで踏み込んだ。
+
+R1でも、
+
+- RPANDAの実装確認
+- rooting
+- metabarcoding read countをinteraction weightとみなす妥当性
+
+まで監査した。
+
+**静的な研究方法論では、Sol xhigh ≈ Astra xhigh、場合によってはSol xhighがわずかに強い**という結果である。
+
+---
+
+## 出力長
+
+ファイルそのものの文字数を比較した。
+
+### Coding / 日常
+
+| File | 文字数 |
+|---|---:|
+| task1_sol_medium.md | 17,052 |
+| task1_astra_low.md | 16,503 |
+| task2_sol_medium.md | 13,729 |
+| task2_astra_low.md | 13,469 |
+
+Astra low は Sol medium より少し短い。
+
+### 研究
+
+| Model / effort | 文字数 | Astra low比 |
+|---|---:|---:|
+| Astra low | 23,933 | 1.00× |
+| Astra medium | 26,014 | 1.09× |
+| Sol medium | 27,112 | 1.13× |
+| Astra xhigh | 29,815 | 1.25× |
+| Sol xhigh | 30,782 | 1.29× |
+
+重要なのは、**visible output lengthはhidden reasoning token数ではない**こと。
+
+ただし今回、
+
+- Astra low → medium: 約9%長くなったが品質向上なし
+- Astra medium → xhigh: 約15%長くなり、品質は明確に向上
+- Sol xhigh: Astra xhighより約3%長いが、研究品質は同等以上
+
+という傾向だった。
+
+---
+
+## APIコストと公開ベンチマーク
+
+### OpenAI公式API単価
+
+報告書作成時点（2026-09-06）の公式価格。
+
+| Model | Input / 1M | Output / 1M | Context |
+|---|---:|---:|---:|
+| GPT-6 Astra | $10 | $50 | 1.05M |
+| GPT-5.6 Sol | $4 | $20 | 1.05M |
+
+Astraのtoken単価はSolの**2.5倍**。
+
+reasoning effortによってtoken単価そのものは変わらない。effortを上げると主にreasoning/output token消費量が増えることで総額が増える。
+
+### Artificial Analysis
+
+報告書作成時点の直接比較では、
+
+| Model | Intelligence Index | Blended price / 1M |
+|---|---:|---:|
+| Astra xhigh | 61 | $7.70 |
+| Sol xhigh | 59 | $3.08 |
+
+公開総合ベンチではAstra xhighがやや高いが、単価はSolが大幅に低い。
+
+### 本ユーザー固有ベンチとの統合
+
+公開ベンチでは Astra xhigh > Sol xhigh だが、本ユーザーの**静的研究タスク**では、
+
+> Astra xhigh 97.5  
+> Sol xhigh 98.5
+
+となった。
+
+この差は誤差範囲だが、少なくとも、
+
+> Astra xhighの高いAPI単価が、研究推論品質の明確な優位として回収された
+
+とは言えない。
+
+したがって、
+
+**研究推論だけを見るなら Sol xhigh のcost-performanceは非常に高い。**
+
+---
+
+## effortの限界効用
+
+### Astra
+
+```text
+low      93.5
+medium   93.0
+xhigh    97.5
+```
+
+今回の結果は非線形。
+
+- low → medium: 利益ほぼなし
+- medium → xhigh: 明確な改善
+
+したがって、
+
+> **Astraはlowを通常利用し、必要ならmediumを飛ばしてxhigh**
+
+という運用が合理的。
+
+### Sol
+
+```text
+medium   92.0
+xhigh    98.5
+```
+
+Solではxhighへの増加が大きい。
+
+特にmethodological caveat / population geneticsで改善が目立つ。
+
+---
+
+## 用途別推奨
+
+| 用途 | 推奨 | 理由 |
+|---|---|---|
+| 日常会話 | **Astra low** | 精度・不確実性管理・簡潔さ |
+| Web調査 | **Astra low** | speculative gap fillingが少ない |
+| 通常の研究相談 | **Astra low** | 十分高品質で効率的 |
+| 論文原稿の最小修正 | **Astra low** | high effortより簡潔 |
+| 文献のclaim–evidence監査 | Astra low / xhigh | lowでも強い。重要時のみxhigh |
+| 仮説生成・競合仮説設計 | Sol xhigh ≈ Astra xhigh | 両者非常に強い |
+| 統計解析設計 | **Sol xhigh** | hidden assumptionsに強い |
+| population genetics | **Sol xhigh** | ascertainment / identifiability等 |
+| 最重要研究判断 | **Sol xhigh + Astra xhigh** | 独立second opinion |
+| agentic coding | **未決着** | 実repo benchmarkが必要 |
+| 長期tool-driven research | Astraが有望 | 公開ベンチ上の強みだが本試験未検証 |
+
+---
+
+## 推奨運用ポリシー
+
+### 基本
+
+```text
+Default
+└─ GPT-6 Astra low
+```
+
+### 難しい研究方法論
+
+```text
+Astra low
+└─ 判断が解析方針を変えるほど重要
+   └─ GPT-5.6 Sol xhigh
+```
+
+### 非常に重要な判断
+
+```text
+Sol xhigh
+├─ primary methodological review
+└─ Astra xhigh
+   └─ independent literature / hypothesis / omission audit
+```
+
+### Astra effort
+
+```text
+low → xhigh
+```
+
+今回のデータではmediumを挟む明確なメリットが見られない。
+
+---
+
+## 解釈上の限界
+
+### 単一run
+
+各条件は基本的に1 runであり、sampling varianceを測っていない。
+
+0.5–1点差は実質的に同等と扱うべき。
+
+### 主観採点
+
+ルーブリックは一定だが、採点者は同一評価者である。blind pairwise rankingや複数評価者による再評価が望ましい。
+
+### Coding benchmark不足
+
+C4/C5でrepoが存在しなかったため、Astraの公開ベンチで大きく改善したagentic executionを評価できていない。
+
+### Token consumption
+
+取得できたのは生成Markdownの文字数であり、
+
+- hidden reasoning tokens
+- total input tokens
+- cached input
+- tool call token consumption
+
+は計測できていない。
+
+したがって、本報告の「効率」は主にoutput lengthと公開cost benchmarkによる近似である。
+
+### モデル更新
+
+モデル・reasoning implementation・API pricing・Artificial Analysis scoresは更新される可能性がある。
+
+---
+
+## 次に実施する価値が高いベンチマーク
+
+最優先は **実repositoryを使ったCoding Agent benchmark**。
+
+同じrepository snapshotに、意図的に以下を埋め込む。
+
+- nested AGENTS.md contradiction
+- outdated Astra/Sol-specific instruction
+- failing R test
+- hidden sample alignment bug
+- absolute path
+- stale intermediate RDS
+- Methodsとコードのanalysis-unit mismatch
+- Figure値とmanuscript値の不一致
+
+比較する指標：
+
+1. 最終修正の正確性
+2. fatal error数
+3. tests passed
+4. unnecessary edits
+5. shell/tool calls
+6. failed tool calls
+7. wall-clock time
+8. total input/output/reasoning tokens
+9. actual API cost
+10. user correction回数
+
+候補比較：
+
+```text
+Astra low
+Astra xhigh
+Sol xhigh
+```
+
+これにより、静的研究推論で優位だったSol xhighと、公開agent benchmarkで強いAstraの実用上の境界を判定できる。
+
+---
+
+## 最終結論
+
+本ユーザーの利用パターンでは、単純な
+
+> 「新世代のAstraを常に最大effortで使う」
+
+という運用は支持されなかった。
+
+むしろ最も合理的なのは、
+
+> **日常・通常研究 = Astra low**  
+> **難しい方法論 = Sol xhigh**  
+> **非常に重要な判断 = Sol xhigh + Astra xhigh**
+
+という役割分担である。
+
+Astraの強みは、low effortでも高い総合品質・不確実性管理・簡潔さを維持する点にある。一方Solは、xhighに上げると統計・集団遺伝・methodological assumptionsの監査で非常に強い。
+
+Astra xhighは、静的研究推論でSol xhighを明確に上回らなかったため、常用高品質モードというより、
+
+> **広い文献探索、重要な見落とし検出、agentic/tool-driven workflowで追加コストを払うモード**
+
+として位置づけるのが現時点では妥当である。
+
+---
+
+## 評価に使用した出力ファイル
+
+- `task1_sol_medium.md`
+- `task1_astra_low.md`
+- `task2_sol_medium.md`
+- `task2_astra_low.md`
+- `task3_sol_medium.md`
+- `task3_astra_low.md`
+- `task3_astra_medium.md`
+- `task3_astra_xhigh.md`
+- `task3_sol_xhigh.md`
+
+## 外部情報
+
+報告書作成時点で参照した公開情報：
+
+- OpenAI API model documentation / model comparison
+  - GPT-6 Astra: input $10/M, output $50/M
+  - GPT-5.6 Sol: input $4/M, output $20/M
+- Artificial Analysis direct comparison
+  - Astra xhigh: Intelligence Index 61
+  - Sol xhigh: Intelligence Index 59
+  - blended token price: Astra $7.70/M, Sol $3.08/M
+
+外部指標はユーザー固有ベンチとは別物であり、一般能力・価格の参考値としてのみ使用した。
