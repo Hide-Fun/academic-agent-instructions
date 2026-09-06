@@ -1,3 +1,4 @@
+import re
 import subprocess
 import tempfile
 import unittest
@@ -14,9 +15,40 @@ CANONICAL_TEMP_ROOT = "tmp/github-issue-collaboration"
 LEGACY_PROTECTED_ROOT = ".codex/tmp/github-issue-collaboration"
 
 
+def reachable_markdown():
+    """Read only Markdown reachable from the entrypoint; reject broken local links."""
+    pending = [SKILL_ROOT / "SKILL.md"]
+    documents = {}
+    while pending:
+        path = pending.pop().resolve()
+        if path in documents:
+            continue
+        text = path.read_text(encoding="utf-8")
+        documents[path] = text
+        for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
+            if "://" in target or target.startswith("#"):
+                continue
+            relative = target.split("#", 1)[0]
+            linked = (path.parent / relative).resolve()
+            if not linked.is_file():
+                raise AssertionError(f"Broken local link in {path}: {target}")
+            if linked.suffix == ".md":
+                pending.append(linked)
+    return documents
+
+
+def skill_contract_text():
+    return "\n".join(reachable_markdown().values())
+
+
 class GitHubIssueCollaborationContractTests(unittest.TestCase):
+    def test_all_procedures_are_reachable_from_the_entrypoint(self):
+        documents = reachable_markdown()
+        references = set((SKILL_ROOT / "references").glob("*.md"))
+        self.assertLessEqual({path.resolve() for path in references}, set(documents))
+
     def test_autonomous_runtime_is_wired_without_hiding_external_commands(self):
-        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill_text = skill_contract_text()
         runtime_text = AUTONOMOUS_RUNTIME.read_text(encoding="utf-8")
         reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
 
@@ -31,7 +63,7 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
 
     def test_new_cycles_stay_outside_protected_codex_config(self):
         canonical_markers = {
-            SKILL_ROOT / "SKILL.md": (
+            SKILL_ROOT / "references" / "cycle-storage.md": (
                 "rootにある `tmp/github-issue-collaboration/` だけを使う",
                 "例は `tmp/github-issue-collaboration/20260901T021530Z-issue61-a1b2c3d4/`",
             ),
@@ -62,7 +94,7 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
             )
 
     def test_legacy_cycle_root_is_preserved_for_recovery_only(self):
-        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill_text = skill_contract_text()
         setup_text = (
             SKILL_ROOT / "references" / "setup-and-authorization.md"
         ).read_text(encoding="utf-8")
@@ -84,7 +116,7 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
             "解決後のpathが同じworktree内に収まることを確認する"
         )
         for path in (
-            SKILL_ROOT / "SKILL.md",
+            SKILL_ROOT / "references" / "cycle-storage.md",
             SKILL_ROOT / "references" / "setup-and-authorization.md",
         ):
             self.assertIn(
@@ -98,7 +130,7 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
 
     def test_pr_merge_requires_runtime_verified_head_command(self):
         rules_text = RULE_TEMPLATE.read_text(encoding="utf-8")
-        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill_text = skill_contract_text()
         reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
 
         self.assertIn(
@@ -115,7 +147,7 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
         self.assertIn("## 6. 検証済みPR merge", reference_text)
 
     def test_auth_retry_is_single_read_only_escalation(self):
-        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill_text = skill_contract_text()
         setup_text = (
             SKILL_ROOT / "references" / "setup-and-authorization.md"
         ).read_text(encoding="utf-8")
@@ -147,7 +179,7 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
         )
 
     def test_write_capable_cycles_choose_registered_worktree_before_claim(self):
-        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill_text = skill_contract_text()
         reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
         setup_text = (
             SKILL_ROOT / "references" / "setup-and-authorization.md"
@@ -168,7 +200,7 @@ class GitHubIssueCollaborationContractTests(unittest.TestCase):
         self.assertIn("保護pathへの書込み承認を発生させず", prompt_text)
 
     def test_generic_api_reads_always_declare_get_before_the_endpoint(self):
-        skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill_text = skill_contract_text()
         reference_text = AUTONOMOUS_REFERENCE.read_text(encoding="utf-8")
         setup_text = (
             SKILL_ROOT / "references" / "setup-and-authorization.md"
