@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `create-docx-redline-diff`の選択条件を元版・改訂版の2つのDOCXの比較に限定し、単独の引用編集との混同を避けました。引用差分や作成者名、原本保持の実行方針は維持します。
+
 ### Deprecated
 
 - 4誌のsubmission-check Skillと専用の`journal-submission-shared`を非推奨にしました。説明とUI表示に非推奨を明記し、自動選択を無効化します。互換性のため実体と全件導入経路を残し、明示的な旧Skill利用を維持します。個人Skillは通常利用対象77件と非推奨5件の計82件です。後継Skillは指定せず、新規の投稿確認では現在の公式規定を直接確認します。
