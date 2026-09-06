@@ -7,6 +7,7 @@
 
 ### Added
 
+- GPT-6 Astra移行に向け、SkillOpt評価後の指示・個人Skill・subagent設定の静的監査、承認を最小限にする既存協働機能の引継ぎ方針、修正候補と未実行の比較シナリオを追加しました。指示本体と承認規則は変更していません。
 - Microsoft SkillOptを確認済みcommitへ固定し、全個人Skillのinventory、session由来taskのreview gate、bounded Codex評価、held-out判定を再開可能に実行するscriptを追加しました。transcriptと未レビューtaskはGit管理対象へ含めません。
 - `collective-orchestrator`に、agentの発見を根拠付きで共有し、次のoperationを提案・採用・統合・保留・却下する仕組みを追加しました。提案数の上限、同時更新と再送の検証、checkpointによる引継ぎ、全体目的と選択した発見を渡す契約を備えます。
 - Quarto Bookに、`github-issue-collaboration` と `collective-orchestrator` の構成、実行フロー、状態管理、再開と人間確認を模式図で説明する章を追加しました。
@@ -21,6 +22,7 @@
 
 ### Changed
 
+- AGENTSとSkillの優先順位、許可済み作業と報告書作成の扱いを揃え、同じ対象・操作・入力条件の承認を再利用するよう明記しました。導入説明、原稿作成のmanifest件数、rDNA・モデル設定の確認、46件の原子的Skillの停止範囲を更新し、未確定条件に依存しない作業を継続できるようにしました。
 - Quarto Bookの本文の行間と段落間、見出し、図表、補足枠の余白を調整し、文字サイズを保ったまま読み進めやすい密度にしました。章ナビゲーションの現在位置と、トップページの読み始める入口も見分けやすくしました。
 - Quarto Book全編を、初心者向けの導入2章と、ラボの基盤を理解する4章へ再構成しました。最初の依頼、導入後の動作確認、日常の引継ぎ、更新と復元を加え、本リポジトリのIssue画面と解析の再現確認の例を通して共同作業を説明しました。図、章間の導線、画面幅に応じた表示も整えました。
 - research-rの可視化文書を、研究上の判断、project-local実装、Skillへのルーティングへ絞り、一般的なggplot2・patchwork APIと重複する実装例を公式正本への導線へ置き換えました。

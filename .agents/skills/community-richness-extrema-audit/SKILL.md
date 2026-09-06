@@ -5,7 +5,9 @@ description: "Sum binary feature presence by unit and report the minimum and max
 
 # Summarize observed richness extrema
 
-Use this Skill only for the analysis family described by its module contracts. Stop when a required role or author decision is unresolved.
+Use this Skill only for the analysis family described by its module contracts. Here, a role is an input's semantic role, not an agent persona.
+
+Reuse the user's explicit choices and project records that establish input facts or record the same decision for unchanged inputs and analysis; do not ask again about resolved conditions. Read only applicable modules, and do not request decisions for modules marked outside the callable scope. If a required input role or applicable author decision is unresolved, hold the steps that depend on it while continuing authorized read-only inspection and independent work. Do not invent missing values, defaults or author consent. Revisit a decision when its inputs or analysis conditions change.
 
 - Read [preprocessing workflow](references/data_preprocessing_workflow.md) with [preprocessing parameters](references/data_preprocessing_params.json) for preparation work.
 - Read [visualization workflow](references/data_visualization_workflow.md) with [visualization parameters](references/data_visualization_params.json) for drawing work.
