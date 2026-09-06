@@ -1,4 +1,4 @@
 interface:
   display_name: "Consolidate CSV Outputs"
   short_description: "Merge compatible CSV outputs into stable tables"
-  default_prompt: "Use $consolidate-csv-outputs to consolidate homogeneous CSV outputs and update the producing scripts."
+  default_prompt: "Use $consolidate-csv-outputs to consolidate the specified CSV outputs, preserving values and metadata within the requested scope."
