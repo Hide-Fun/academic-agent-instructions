@@ -813,7 +813,7 @@
     "href": "sol-to-astra.html",
     "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
     "section": "",
-    "text": "仕事に応じて選ぶ\n研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。 medium／high程度で使う際は、回答の質に大差を期待して全面移行するより、任せる仕事で分けるのが本章の運用上の目安です。\nAstraの強みとして期待するのは、調査・実装・検証・失敗からの復旧をつなぎ、複雑な仕事を進めるagenticな性能です。 ## 設定を切り替える\nAstraを選択できる環境で、実行先のconfig.tomlにある該当キーを更新します。個人設定は通常~/.codex/config.tomlです。同じキーを追記せず、既存の値を編集してください。\nこの4行は、[features]などの見出しより前に置きます。後半2行は、文脈容量を100万token、自動圧縮の基準を40万tokenに指定する本プロジェクトの方針です。実際の容量にはモデル側の上限が適用されます。 公式推奨値や品質保証ではありません。\n保存後は新しい実行で、選択モデル・effortと読込みエラーを確認します。反映されない場合は、プロジェクト設定や実行時の指定を調べます。SSH先で動かすなら、接続先の設定が対象です。\n詳しくは設定の置き場所と優先順位、容量の計算例へ。実験的なcontext managementは、必要に応じて試す追加設定です。\nこの使い分けは暫定的です。既存の評価はmedium／high同士の全面比較ではなく、長時間の継続性や実コストも未測定です。Solの費用対効果は、報告書の回答品質とAPI単価からの判断であり、実測した総費用の比較ではありません。\n比較の根拠は研究相談・文章編集の評価とリポジトリ作業の評価を参照してください。",
+    "text": "公開評価から見える強み\n研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。 回答の質だけで全面移行するより、任せる仕事で分けるのが本章の目安です。\n後半2点はOpenAI公表値で、各モデルの最高成績です。作業の継続性やBlenderでの品質を直接保証するものではありません。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
@@ -823,8 +823,30 @@
     "objectID": "sol-to-astra.html#仕事に応じて選ぶ",
     "href": "sol-to-astra.html#仕事に応じて選ぶ",
     "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
+    "section": "仕事に応じて選ぶ",
+    "text": "仕事に応じて選ぶ\n\n\n\n\n\n\n\n今日の仕事\n選択の目安\n\n\n\n\n研究の議論、仮説の整理、解析方針の相談\nSolで十分。難しい方法論ではeffortを上げる\n\n\n調査・実装・検証・復旧を繰り返す複雑な作業\nAstraを選ぶ。まずlow、検証を厚くしたい場合はhighを試す\n\n\n重要な研究判断の見落としを確かめる\nSol＋Astraで独立に検討する\n\n\n\n使い分けは暫定的です。Solの費用対効果は、研究相談の評価とAPI単価からの判断です。低effortが必ず安いとは限らず、実際の総費用は処理量にも依存します。\n比較の根拠は研究相談・文章編集の評価とリポジトリ作業の評価を参照してください。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
+    ]
+  },
+  {
+    "objectID": "sol-to-astra.html#公開評価から見える強み",
+    "href": "sol-to-astra.html#公開評価から見える強み",
+    "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
     "section": "",
-    "text": "今日の仕事\n選択の目安\n\n\n\n\n研究の議論、仮説の整理、解析方針の相談\nSolで十分。難しい方法論ではeffortを上げる\n\n\n調査・実装・検証・復旧を繰り返す複雑な作業\nAstraを選ぶ。まずlow、検証を厚くしたい場合はhighを試す\n\n\n重要な研究判断の見落としを確かめる\nSol＋Astraで独立に検討する",
+    "text": "低いeffortでも高い得点。 Artificial Analysis v4.2では、同じeffortでの差はlowの8点からmaxの4点へ縮小。Astra lowは49点でSol highの48点に並び、少ない推論設定で高水準に届く強みが見えます。AAの公開値\n複雑な科学研究の作業。 Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。調査・修正・実行・復旧・検証をつなぐ仕事でAstraを選ぶ判断を支えます。\n長文脈と画面操作。 MRCR 512K–1Mは96.3%対73.8%、ScreenSpot-Proは92.7%対76.9%。長い資料の参照やGUI作業にも改善が見られます。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
+    ]
+  },
+  {
+    "objectID": "sol-to-astra.html#設定を切り替える",
+    "href": "sol-to-astra.html#設定を切り替える",
+    "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
+    "section": "設定を切り替える",
+    "text": "設定を切り替える\n実行先のconfig.toml（個人設定は通常~/.codex/config.toml）で、既存の該当キーを更新します。\nmodel = \"gpt-6-astra\"\nmodel_reasoning_effort = \"low\"\nmodel_context_window = 1000000\nmodel_auto_compact_token_limit = 400000\n4行は[features]などの見出しより前に置きます。容量100万・圧縮基準40万tokenは本プロジェクトの方針で、公式推奨ではありません。実際の容量はモデル側の上限に制限されます。\n保存後は新しい実行でモデル・effortを確認します。反映されなければ、プロジェクト設定や実行時の指定を確認。SSH利用時は接続先を編集します。\n詳しくは設定の置き場所と優先順位、容量の計算例へ。実験的なcontext managementは、必要に応じて試す追加設定です。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"

@@ -415,7 +415,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#仕事に応じて選ぶ" id="toc-仕事に応じて選ぶ" class="nav-link active" data-scroll-target="#仕事に応じて選ぶ">仕事に応じて選ぶ</a></li>
+  <li><a href="#公開評価から見える強み" id="toc-公開評価から見える強み" class="nav-link active" data-scroll-target="#公開評価から見える強み">公開評価から見える強み</a></li>
+  <li><a href="#設定を切り替える" id="toc-設定を切り替える" class="nav-link" data-scroll-target="#設定を切り替える">設定を切り替える</a></li>
+  <li><a href="#仕事に応じて選ぶ" id="toc-仕事に応じて選ぶ" class="nav-link" data-scroll-target="#仕事に応じて選ぶ">仕事に応じて選ぶ</a></li>
   </ul>
 </nav>
     </div>
@@ -442,16 +444,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。</strong> medium／high程度で使う際は、回答の質に大差を期待して全面移行するより、任せる仕事で分けるのが本章の運用上の目安です。</p>
-<p>Astraの強みとして期待するのは、調査・実装・検証・失敗からの復旧をつなぎ、複雑な仕事を進める<strong>agenticな性能</strong>です。 ## 設定を切り替える</p>
-<p>Astraを選択できる環境で、実行先の<code>config.toml</code>にある該当キーを更新します。個人設定は通常<code>~/.codex/config.toml</code>です。同じキーを追記せず、既存の値を編集してください。</p>
+<p><strong>研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。</strong> 回答の質だけで全面移行するより、任せる仕事で分けるのが本章の目安です。</p>
+<section id="公開評価から見える強み" class="level2">
+<h2 class="anchored" data-anchor-id="公開評価から見える強み">公開評価から見える強み</h2>
+<ul>
+<li><strong>低いeffortでも高い得点。</strong> Artificial Analysis v4.2では、同じeffortでの差はlowの8点からmaxの4点へ縮小。Astra lowは49点でSol highの48点に並び、少ない推論設定で高水準に届く強みが見えます。<a href="https://artificialanalysis.ai/changelog">AAの公開値</a></li>
+<li><strong>複雑な科学研究の作業。</strong> Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。調査・修正・実行・復旧・検証をつなぐ仕事でAstraを選ぶ判断を支えます。</li>
+<li><strong>長文脈と画面操作。</strong> MRCR 512K–1Mは96.3%対73.8%、ScreenSpot-Proは92.7%対76.9%。長い資料の参照やGUI作業にも改善が見られます。</li>
+</ul>
+<p>後半2点は<a href="https://openai.com/index/gpt-6-astra/">OpenAI公表値</a>で、各モデルの最高成績です。作業の継続性やBlenderでの品質を直接保証するものではありません。</p>
+</section>
+<section id="設定を切り替える" class="level2">
+<h2 class="anchored" data-anchor-id="設定を切り替える">設定を切り替える</h2>
+<p>実行先の<code>config.toml</code>（個人設定は通常<code>~/.codex/config.toml</code>）で、既存の該当キーを更新します。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">model</span> <span class="op">=</span> <span class="st">"gpt-6-astra"</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">model_reasoning_effort</span> <span class="op">=</span> <span class="st">"low"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">model_context_window</span> <span class="op">=</span> <span class="dv">1000000</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">model_auto_compact_token_limit</span> <span class="op">=</span> <span class="dv">400000</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>この4行は、<code>[features]</code>などの見出しより前に置きます。後半2行は、文脈容量を100万token、自動圧縮の基準を40万tokenに指定する本プロジェクトの方針です。<strong>実際の容量にはモデル側の上限が適用されます。</strong> 公式推奨値や品質保証ではありません。</p>
-<p>保存後は新しい実行で、選択モデル・effortと読込みエラーを確認します。反映されない場合は、プロジェクト設定や実行時の指定を調べます。SSH先で動かすなら、接続先の設定が対象です。</p>
+<p>4行は<code>[features]</code>などの見出しより前に置きます。容量100万・圧縮基準40万tokenは本プロジェクトの方針で、公式推奨ではありません。<strong>実際の容量はモデル側の上限に制限されます。</strong></p>
+<p>保存後は新しい実行でモデル・effortを確認します。反映されなければ、プロジェクト設定や実行時の指定を確認。SSH利用時は接続先を編集します。</p>
 <p>詳しくは<a href="./setup.html#codex-config">設定の置き場所と優先順位</a>、<a href="./setup.html#astra-context-policy">容量の計算例</a>へ。実験的な<a href="./setup.html#astra-context-management">context management</a>は、必要に応じて試す追加設定です。</p>
+</section>
 <section id="仕事に応じて選ぶ" class="level2">
 <h2 class="anchored" data-anchor-id="仕事に応じて選ぶ">仕事に応じて選ぶ</h2>
 <table class="caption-top table">
@@ -480,7 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>この使い分けは暫定的です。既存の評価はmedium／high同士の全面比較ではなく、長時間の継続性や実コストも未測定です。Solの費用対効果は、報告書の回答品質とAPI単価からの判断であり、実測した総費用の比較ではありません。</p>
+<p>使い分けは暫定的です。Solの費用対効果は、研究相談の評価とAPI単価からの判断です。低effortが必ず安いとは限らず、実際の総費用は処理量にも依存します。</p>
 <p>比較の根拠は<a href="./model-benchmark.html">研究相談・文章編集の評価</a>と<a href="./agentic-benchmark.html">リポジトリ作業の評価</a>を参照してください。</p>
 
 
