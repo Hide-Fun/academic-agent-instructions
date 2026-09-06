@@ -81,13 +81,13 @@ Gitが保持するのは、追跡してcommitしたファイルの履歴です�
 ```{mermaid}
 %%| label: fig-git-sharing
 %%| fig-cap: "編集から共有まで。pushとPR統合は、許可された共有作業で行う。"
-flowchart TB
+flowchart LR
   accTitle: Gitで編集と共有を分ける
   accDescr: 編集した差分を確認してstageし、commitでローカルに保存する。共有が許可されているときにpushし、PRを検証して統合する。
-  A["編集したファイル"] --> B["diffで確認・検証"]
-  B --> C["stage<br/>今回の差分だけ選ぶ"] --> D["commit<br/>ローカル履歴へ保存"]
-  D -->|"共有の許可がある場合"| E["push<br/>作業branchを共有"]
-  E --> F["PRの確認・検証"] --> G["統合"]
+  A["編集<br/>diff・検証"] --> B["stage<br/>差分を選ぶ"]
+  B --> C["commit<br/>ローカル保存"]
+  C -->|"共有の許可"| D["push<br/>branchを共有"]
+  D --> E["PR<br/>検証・統合"]
 ```
 
 生データ、外部データベース、会話、途中の実行ログがすべて自動で保存されるわけではありません。
