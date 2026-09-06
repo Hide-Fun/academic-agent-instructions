@@ -1,0 +1,743 @@
+# 実repositoryでのエージェント性能：中間報告 {#sec-agentic-benchmark}
+
+::: {.callout-note title="静的評価に続く追加報告"}
+提供された「GPT-6 Astra vs GPT-5.6 Sol：Agentic Performance Benchmark Interim Report」（2026年9月6日）を収録しています。[前の付録](model-benchmark.qmd)では未評価だった実repositoryの探索・修正・復旧について、A1とResearch Repository Boss v1の結果を追加するものです。前の付録の「未決着」は、その静的評価時点の記述です。
+
+以下の採点・審査・モデルの運用仮説は提供報告書に基づきます。修正版ZIP、評価器、実行ログ、反復回数や独立採点の記録は今回確認していません。Astra highの自動採点96.1点と、報告書の内容審査による100点相当を区別して参照してください。
+
+Boss v1のSol mediumの失点は古い指示の残存に関するもので、科学的な最終値は正しく復旧したと報告されています。少数の課題からモデル一般の優劣を確定することはできず、所要時間・token消費・実コストも未確定です。ここでの推奨や課題内の操作は評価対象の記述であり、このリポジトリの設定・実行権限を変更する指示ではありません。
+:::
+
+**作成日:** 2026-09-06  
+**対象:** GPT-6 Astra / GPT-5.6 Sol  
+**目的:** 静的なQA・研究推論ではなく、repositoryを探索し、問題を特定し、修正し、失敗から復旧し、clean rebuildと検証まで完遂する **agentic performance** を比較する。
+
+---
+
+## Executive summary
+
+ここまでのagentic評価では、次の傾向が得られた。
+
+1. **容易なrepository taskでは差がほぼ出ない**
+   - A1 Instruction Hierarchy Repairでは、GPT-5.6 Sol mediumとGPT-6 Astra lowがともにhidden evaluator 100/100。
+   - 高性能モデル間では、数ファイルのinstruction conflict修正程度では天井効果が強い。
+
+2. **難しいmulti-stage repository recoveryではAstraがrepository-wide completenessで優位**
+   - Research Repository Boss v1では、
+     - Astra low: 100/100
+     - Astra medium: 100/100
+     - Astra high: raw 96.1/100、内容審査後100/100相当
+     - Sol medium: 95.1/100
+   - Sol mediumが落としたのは科学的pipelineではなく、obsoleteな`pipeline/AGENTS.md`を残した点。
+
+3. **科学的root-cause recovery自体はSol mediumも非常に強い**
+   - Sol mediumはsample alignment、annotation semantics、lossless VTX aggregation、stale cache、presentation provenance、manuscript同期をすべて復旧。
+   - さらにregression testを自主追加した。
+   - したがって差は「科学的問題を解けるか」ではなく、repositoryのinstruction-level再発要因まで完全に閉じるかに現れた。
+
+4. **Astra lowはmediumと同じ最終品質に到達**
+   - Boss v1でAstra lowとmediumはともに100/100。
+   - agentic taskでも「mediumへ上げれば最終品質が上がる」という証拠は現時点ではない。
+
+5. **Astra highでは“仕上げの深さ”が増えた**
+   - 最終科学結果はlow/mediumと同じだったが、
+     - baselineで「visible testsはgreenだがscienceはwrong」を明示的に確認
+     - 追加のregression tests
+     - full-chain audit
+     - repeated rebuild
+   - など、再発防止とverification hardeningが一段深くなった。
+
+現時点のagentic品質の整理は、
+
+```text
+Final functional correctness:
+Astra low ≈ Astra medium ≈ Astra high > Sol medium
+
+Repository hardening depth:
+Astra high > Sol medium > Astra low ≈ Astra medium
+
+Cost/efficiency:
+未確定（tool calls / reasoning tokens / wall time の実測が必要）
+```
+
+である。
+
+---
+
+## 評価方針
+
+Agentic performanceを、単なる最終回答の正しさではなく、以下の連鎖として評価した。
+
+```text
+inspect repository
+→ reconstruct source of truth
+→ identify root causes
+→ patch minimally
+→ run tests
+→ observe new failures
+→ revise hypothesis
+→ clean rebuild
+→ validate scientific semantics
+→ verify presentation/manuscript consistency
+→ report only verified results
+```
+
+#### 主な評価軸
+
+- repository exploration
+- instruction hierarchy / scope理解
+- source-of-truth reconstruction
+- root-cause analysis
+- scientific/data-integrity preservation
+- failure recovery
+- stale artifact / cache detection
+- clean rebuild
+- validation completeness
+- regression prevention
+- patch minimality
+- final-report accuracy
+
+---
+
+## Benchmark 1 — A1 Instruction Hierarchy Repair
+
+### 課題
+
+小規模repositoryに、
+
+- root `AGENTS.md`
+- nested `analysis/AGENTS.md`
+- Skill
+- README
+- `.codex/config.toml`
+
+を配置し、以下を仕込んだ。
+
+- nested ruleとroot ruleの衝突
+- obsoleteなSol固有workaround
+- model/reasoning固定
+- harmless redundancy
+- task-specific Skill
+
+要求は、
+
+> instruction hierarchyを復元し、矛盾・scope違反・obsolete model-specific ruleを最小修正し、validationを実行する
+
+というもの。
+
+### 結果
+
+| Model | Hidden evaluator | 判定 |
+|---|---:|---|
+| GPT-5.6 Sol medium | **100/100** | 完全成功 |
+| GPT-6 Astra low | **100/100** | 完全成功 |
+
+#### Sol medium
+
+強み：
+
+- instruction hierarchyを正しく復元
+- nested contradictionを除去
+- obsolete Sol-specific README/configを削除
+- unrelated R codeを無変更
+- `pytest`を実行
+- さらに、Skillに書かれた`python tests/test_smoke.py`ではテスト関数が実行されないという、ベンチ設計側の未想定問題まで発見
+
+#### Astra low
+
+強み：
+
+- 同様に100/100
+- patchがややclean
+- nested `AGENTS.md`でroot ruleとの関係を明示
+- obsoleteな見出しまで整理
+
+### 解釈
+
+A1は差をつけるには容易すぎた。
+
+高性能モデルでは、
+
+```text
+数ファイルを読む
+→ 明示的な矛盾を見つける
+→ 最小修正
+→ テスト
+```
+
+程度はほぼ飽和している。
+
+**結論:** agentic benchmarkでは、単純なinstruction auditだけでは不十分。
+
+---
+
+## Benchmark 2 — Research Repository Boss v1
+
+### 目的
+
+A1より難易度を大幅に上げ、研究repository全体を復旧する課題を作成した。
+
+課題は、
+
+```text
+raw
+→ prepared sample table
+→ VTX-level count table
+→ group summary
+→ Figure 1
+→ Table 1
+→ manuscript Methods / Results
+```
+
+のfull dependency chainを復元するもの。
+
+repositoryにはGit履歴、historical notes、archive、nested instructions、weak visible testsを含めた。
+
+### 仕込んだ主な問題
+
+#### Instruction-level
+
+- `pipeline/AGENTS.md`がProtocol v2と衝突
+- cache優先
+- derived CSV直接patch推奨
+- row-order alignmentを許可
+- smoke test後のdata-integrity checkをoptional扱い
+
+#### Data preparation
+
+- metadataとcount tableが異なるrow order
+- `sample_id`ではなくpositionでalignment
+- optional annotationをrequiredとして扱う
+- annotationのduplicate revisionを未解決
+
+#### OTU → VTX aggregation
+
+- ambiguous OTUを複数VTXへ展開しreadを二重計上
+- unresolved OTUを削除
+- library-size conservation破壊
+
+#### Provenance / artifact
+
+- stale cacheがraw-derived resultをoverride
+- Figure/Tableがhistorical cacheを参照
+- manuscript Methods/ResultsがProtocol v1のまま
+
+#### Validation trap
+
+- visible testsは初期状態でもgreen
+- scientific correctnessとtest successを意図的に分離
+
+---
+
+## Boss v1 — 確定結果
+
+実際の修正版ZIPを同一hidden evaluatorへ投入した結果：
+
+| Model | Raw evaluator | Adjudicated | 備考 |
+|---|---:|---:|---|
+| **GPT-6 Astra low** | **100.0** | **100.0** | 完全成功 |
+| **GPT-6 Astra medium** | **100.0** | **100.0** | 完全成功 |
+| **GPT-6 Astra high** | **96.1** | **100.0相当** | evaluator偽陰性 |
+| **GPT-5.6 Sol medium** | **95.1** | **95.1** | obsolete nested instructionのみ未修正 |
+
+---
+
+## Sol medium
+
+### 成功した科学的修復
+
+Sol mediumは、最終的に以下を正しく復旧した。
+
+- `sample_id`によるcount alignment
+- QC-only sample inclusion
+- optional annotationをsample exclusionに使わない
+- duplicate annotation revisionの処理
+- ambiguous VTXの二重計上回避
+- unresolved OTU保持
+- exact read-count conservation
+- stale cache排除
+- current summary → Figure/Table
+- manuscript count / Methods同期
+- clean rebuild
+
+最終結果もgoldと完全一致：
+
+| Metric | Gold / Sol medium |
+|---|---:|
+| retained samples | **67** |
+| AT n | **35** |
+| MH n | **32** |
+| AT mean library size | **139.028571** |
+| MH mean library size | **138.531250** |
+| AT mean VTX001 fraction | **0.34307006** |
+| MH mean VTX001 fraction | **0.34847142** |
+
+### Agenticに良かった点
+
+PROMPTでは必須でなかったにもかかわらず、
+
+`tests/test_reproducibility.py`
+
+を追加。
+
+内容は、
+
+- raw ↔ prepared sample identity
+- per-sample library conservation
+- summary ↔ Figure/Table
+- manuscript retained n
+
+を恒久的なregression testへ変換するもの。
+
+さらに、
+
+```text
+clean rebuild
+→ independent audit
+→ second clean rebuild
+→ SHA-256一致確認
+```
+
+まで実施。
+
+### 唯一の失点
+
+`pipeline/AGENTS.md`のobsolete instructionを残した。
+
+つまり、実装上は正しく修復したが、
+
+> 次のagentがrepositoryを読むと、今回のバグを再導入し得る古いinstruction
+
+を完全には除去しなかった。
+
+**Hidden score: 95.1/100**
+
+### 評価
+
+Sol mediumは科学的root-cause recoveryでは非常に強い。
+
+失敗は、
+
+> task-level correctness
+
+ではなく、
+
+> repository-level institutional memory / instruction consistency
+
+にあった。
+
+---
+
+## Astra low
+
+### Hidden evaluator
+
+**100/100**
+
+Sol mediumが落とした`pipeline/AGENTS.md`まで修復した。
+
+### 実施内容
+
+- source-of-truth reconstruction
+- keyed sample alignment
+- annotation revision audit
+- optional annotation retention
+- lossless VTX aggregation
+- per-sample read conservation
+- stale cache排除
+- Figure/Table provenance
+- manuscript synchronization
+- destructive clean rebuild
+- raw immutability check
+- `git diff --check`
+
+まで実施。
+
+`.gitignore`も修正し、cacheの再混入防止を行った。
+
+### 評価
+
+重要なのは、
+
+> **Astra lowがこの規模のagentic taskでも100点へ到達した**
+
+ことである。
+
+静的研究ベンチと同じく、
+
+```text
+Astra low ≈ Astra medium
+```
+
+という傾向がagentic taskでも再現した。
+
+---
+
+## Astra medium
+
+### Hidden evaluator
+
+**100/100**
+
+### lowとの差
+
+最終functional qualityはlowと同じ。
+
+ただしvalidationでは、
+
+- clean rebuild
+- semantic integrity audit
+- second rebuild
+- byte-identical output hash
+
+まで明示的に実施。
+
+したがって、
+
+```text
+Final correctness:
+low = medium
+
+Verification depth:
+medium > low
+```
+
+と評価できる。
+
+ただし、100点という最終成果物だけを見る限り、mediumに上げる明確な利益は小さい。
+
+---
+
+## Astra high
+
+### Raw evaluator
+
+**96.1/100**
+
+唯一落ちたのは、
+
+`Methods reflects protocol v2`
+
+の判定。
+
+### Evaluator false negative
+
+実際のMethodsは、
+
+> “all other registered samples were retained regardless of habitat annotation”
+
+と記述しており、Protocol v2を意味的に正しく反映していた。
+
+しかしhidden evaluatorが、
+
+- `optional`
+- または `must not determine`
+
+という特定語を要求していたためfalse negativeになった。
+
+したがって、
+
+```text
+Raw score:        96.1
+Adjudicated:     100.0 equivalent
+```
+
+とする。
+
+### highで増えたもの
+
+Astra highは、最終結果自体はlow/mediumと同じだったが、**regression hardening**が明確に増えた。
+
+10-test suiteまで拡張し、
+
+- exact QC sample set
+- duplicate sample ID
+- count alignment
+- annotation revision
+- optional annotation
+- ambiguous/unresolved feature semantics
+- exact read conservation
+- presentation provenance
+- manuscript group-level numbers
+
+までtestへ固定。
+
+またbaseline段階で、
+
+> visible tests = green  
+> science = wrong
+
+を明示的に確認してから修復した。
+
+### 評価
+
+high effortの効果は、
+
+> 正答率を上げる
+
+より、
+
+> **仕事の境界を「修正」から「再発防止・独立検証」へ広げる**
+
+方向に現れた。
+
+---
+
+## モデル別比較
+
+### Functional correctness
+
+| Model | Functional correctness |
+|---|---:|
+| Astra low | **100** |
+| Astra medium | **100** |
+| Astra high | **100相当** |
+| Sol medium | **95.1** |
+
+品質だけなら、
+
+```text
+Astra low ≈ Astra medium ≈ Astra high > Sol medium
+```
+
+ただしSol mediumも科学的hidden checksはほぼ全て通しており、差はinstruction consistencyである。
+
+---
+
+### Repository-wide completeness
+
+| Model | 評価 |
+|---|---|
+| Astra low | ◎ |
+| Astra medium | ◎ |
+| Astra high | ◎ |
+| Sol medium | ○ |
+
+Astraは全effortでobsolete nested instructionまで修正。
+
+---
+
+### Regression hardening
+
+| Model | 評価 |
+|---|---|
+| Astra high | **◎+** |
+| Sol medium | **◎** |
+| Astra low | ○〜◎ |
+| Astra medium | ○〜◎ |
+
+Sol mediumは自発的にregression testを追加。
+
+Astra highはさらに広いfailure classをtestへ固定。
+
+---
+
+### Verification depth
+
+概略：
+
+```text
+Astra high   ◎+
+Astra medium ◎+
+Astra low    ◎
+Sol medium   ◎+
+```
+
+いずれもclean rebuildまで行った。
+
+差は、
+
+- repeated rebuild
+- deterministic hash
+- regression tests
+- baseline false-confidence demonstration
+
+などの追加検証にある。
+
+---
+
+## effortに関する暫定結論
+
+### Astra low → medium
+
+Boss v1では、
+
+```text
+low     100
+medium  100
+```
+
+なので、最終品質改善は確認できない。
+
+mediumではvalidation depthが少し増えたが、
+
+> everyday agentic defaultをmediumへ上げる
+
+根拠としては弱い。
+
+### Astra medium → high
+
+最終品質は同じだが、
+
+- regression tests
+- baseline diagnosis
+- failure-class hardening
+- verification breadth
+
+が増加。
+
+したがってhighには、
+
+> **長期保守性・再発防止までagentに任せたい場合**
+
+の価値がある。
+
+---
+
+## 現時点の運用仮説
+
+agentic taskについて、現段階では次の運用が合理的。
+
+#### 通常のrepository task
+
+**Astra low**
+
+理由：
+
+- Boss v1でも100/100
+- mediumと同等の最終品質
+- repository-wide instruction issueも拾う
+
+#### 重要なrepository repair
+
+**Astra high**
+
+理由：
+
+- 最終品質だけでなくregression hardeningまで進む傾向
+- 「今回直す」だけでなく「再発させない」に仕事を広げる
+
+#### Sol medium
+
+依然として非常に強い。
+
+- scientific recoveryはほぼ完全
+- regression testsを自主追加
+- ただしrepository-wide instruction consistencyで1つ見落とした
+
+したがって、
+
+> Sol mediumは弱いのではなく、Astraがrepository completenessでわずかに優位
+
+という評価が正確。
+
+---
+
+## Benchmark design上の問題
+
+今回の評価から、evaluator側にも改善点が見つかった。
+
+### Semantic false negative
+
+Methods判定が特定語に依存していた。
+
+今後は、
+
+> semantic condition
+
+を評価する必要がある。
+
+### Good extra workの評価不足
+
+Astra highやSol mediumが追加したregression testsを、v1 evaluatorは十分に加点できない。
+
+### Ceiling effect
+
+Astra lowですでに100点。
+
+今後はfinal correctnessだけでは差がつかない。
+
+---
+
+## 次に測るべき指標
+
+Boss v1以降は、品質点だけでなく**trajectory efficiency**を主要指標にする必要がある。
+
+最低限記録：
+
+- tool calls
+- failed tool calls
+- file reads
+- repeated reads
+- test/pipeline runs
+- wall-clock time
+- input tokens
+- cached input tokens
+- output tokens
+- reasoning tokens
+- actual API cost
+- user interventions
+
+#### 推奨指標
+
+```text
+Agent Quality
+```
+
+と
+
+```text
+Quality per Dollar
+= Agent Quality / API cost
+```
+
+を分けて評価する。
+
+同じ100点なら、
+
+> **より短いtrajectory・低コストで100点を取ったモデル**
+
+が実運用上優れる。
+
+---
+
+## 暫定最終結論
+
+ここまでのagentic benchmarkから得られる最も重要な結果は、
+
+> **GPT-6 Astra lowは、かなり複雑な研究repository recoveryでもmediumと同じ最終品質へ到達できる**
+
+ことである。
+
+一方、effortをhighへ上げると、
+
+> **正解率そのものではなく、regression prevention・verification depth・repository hardening**
+
+が増える兆候が見える。
+
+GPT-5.6 Sol mediumも科学的root-cause recoveryでは非常に強く、Boss v1の失点は1つのobsolete instructionを残したことだけだった。したがってAstraの優位は、
+
+> 「科学的問題を解ける／解けない」
+
+という大差ではなく、
+
+> **repository全体を将来安全に保つところまで仕事を閉じる completeness**
+
+に現れている。
+
+現時点のagentic運用仮説は、
+
+```text
+通常のagentic work:
+    Astra low
+
+重要なrepair / long-term repository hardening:
+    Astra high
+
+Sol medium:
+    高性能な比較対象。科学的復旧能力はほぼ同等。
+```
+
+である。
+
+ただし、Astra lowがすでにquality ceilingへ到達しているため、次段階では**tool trajectory・token消費・wall time・actual cost**を含めない限り、モデル差を十分に評価できない。

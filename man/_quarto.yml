@@ -20,6 +20,7 @@ book:
         - examples.qmd
   appendices:
     - model-benchmark.qmd
+    - agentic-benchmark.qmd
   page-navigation: true
   search: true
 

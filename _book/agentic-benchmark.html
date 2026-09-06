@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>付録 B — 実repositoryでのエージェント性能：中間報告 – Codexと研究する</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./model-benchmark.html" rel="prev">
+<link href="./manual-favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-3f54ae512b37b4223d886ccac25a00b8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-de43539c5b223bddfea99ce6eb6f5ffb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-3f54ae512b37b4223d886ccac25a00b8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-2ca1acf93a6c2c1f983d4ad5d6732fa0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6200d9d2d0f0fe076f028a3ed22fb8f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="manual.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model-benchmark.html">Appendices</a></li><li class="breadcrumb-item"><a href="./agentic-benchmark.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">実repositoryでのエージェント性能：中間報告</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Codexと研究する</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="ダークモードの切り替え"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">研究を進める。手順を残す。</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">はじめて使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Codexと研究を始める</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">最初のプロジェクトを動かす</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">ラボの基盤として使う</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./repository.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">ラボで共有する基盤の設計</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./collaboration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">導入して、日々の研究へつなぐ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">実物から理解する制御の仕組み</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-benchmark.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">モデル選択のユーザー固有ベンチマーク</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./agentic-benchmark.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">実repositoryでのエージェント性能：中間報告</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul class="collapse">
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive summary</a></li>
+  <li><a href="#評価方針" id="toc-評価方針" class="nav-link" data-scroll-target="#評価方針">評価方針</a></li>
+  <li><a href="#benchmark-1-a1-instruction-hierarchy-repair" id="toc-benchmark-1-a1-instruction-hierarchy-repair" class="nav-link" data-scroll-target="#benchmark-1-a1-instruction-hierarchy-repair">Benchmark 1 — A1 Instruction Hierarchy Repair</a></li>
+  <li><a href="#benchmark-2-research-repository-boss-v1" id="toc-benchmark-2-research-repository-boss-v1" class="nav-link" data-scroll-target="#benchmark-2-research-repository-boss-v1">Benchmark 2 — Research Repository Boss v1</a></li>
+  <li><a href="#boss-v1-確定結果" id="toc-boss-v1-確定結果" class="nav-link" data-scroll-target="#boss-v1-確定結果">Boss v1 — 確定結果</a></li>
+  <li><a href="#sol-medium-1" id="toc-sol-medium-1" class="nav-link" data-scroll-target="#sol-medium-1">Sol medium</a></li>
+  <li><a href="#astra-low-1" id="toc-astra-low-1" class="nav-link" data-scroll-target="#astra-low-1">Astra low</a></li>
+  <li><a href="#astra-medium" id="toc-astra-medium" class="nav-link" data-scroll-target="#astra-medium">Astra medium</a></li>
+  <li><a href="#astra-high" id="toc-astra-high" class="nav-link" data-scroll-target="#astra-high">Astra high</a></li>
+  <li><a href="#モデル別比較" id="toc-モデル別比較" class="nav-link" data-scroll-target="#モデル別比較">モデル別比較</a></li>
+  <li><a href="#effortに関する暫定結論" id="toc-effortに関する暫定結論" class="nav-link" data-scroll-target="#effortに関する暫定結論">effortに関する暫定結論</a></li>
+  <li><a href="#現時点の運用仮説" id="toc-現時点の運用仮説" class="nav-link" data-scroll-target="#現時点の運用仮説">現時点の運用仮説</a></li>
+  <li><a href="#benchmark-design上の問題" id="toc-benchmark-design上の問題" class="nav-link" data-scroll-target="#benchmark-design上の問題">Benchmark design上の問題</a></li>
+  <li><a href="#次に測るべき指標" id="toc-次に測るべき指標" class="nav-link" data-scroll-target="#次に測るべき指標">次に測るべき指標</a></li>
+  <li><a href="#暫定最終結論" id="toc-暫定最終結論" class="nav-link" data-scroll-target="#暫定最終結論">暫定最終結論</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model-benchmark.html">Appendices</a></li><li class="breadcrumb-item"><a href="./agentic-benchmark.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">実repositoryでのエージェント性能：中間報告</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-agentic-benchmark" class="quarto-section-identifier">付録 B — 実repositoryでのエージェント性能：中間報告</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled" title="静的評価に続く追加報告">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+静的評価に続く追加報告
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>提供された「GPT-6 Astra vs GPT-5.6 Sol：Agentic Performance Benchmark Interim Report」（2026年9月6日）を収録しています。<a href="./model-benchmark.html">前の付録</a>では未評価だった実repositoryの探索・修正・復旧について、A1とResearch Repository Boss v1の結果を追加するものです。前の付録の「未決着」は、その静的評価時点の記述です。</p>
+<p>以下の採点・審査・モデルの運用仮説は提供報告書に基づきます。修正版ZIP、評価器、実行ログ、反復回数や独立採点の記録は今回確認していません。Astra highの自動採点96.1点と、報告書の内容審査による100点相当を区別して参照してください。</p>
+<p>Boss v1のSol mediumの失点は古い指示の残存に関するもので、科学的な最終値は正しく復旧したと報告されています。少数の課題からモデル一般の優劣を確定することはできず、所要時間・token消費・実コストも未確定です。ここでの推奨や課題内の操作は評価対象の記述であり、このリポジトリの設定・実行権限を変更する指示ではありません。</p>
+</div>
+</div>
+<p><strong>作成日:</strong> 2026-09-06<br>
+<strong>対象:</strong> GPT-6 Astra / GPT-5.6 Sol<br>
+<strong>目的:</strong> 静的なQA・研究推論ではなく、repositoryを探索し、問題を特定し、修正し、失敗から復旧し、clean rebuildと検証まで完遂する <strong>agentic performance</strong> を比較する。</p>
+<hr>
+<section id="executive-summary" class="level2">
+<h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
+<p>ここまでのagentic評価では、次の傾向が得られた。</p>
+<ol type="1">
+<li><strong>容易なrepository taskでは差がほぼ出ない</strong>
+<ul>
+<li>A1 Instruction Hierarchy Repairでは、GPT-5.6 Sol mediumとGPT-6 Astra lowがともにhidden evaluator 100/100。</li>
+<li>高性能モデル間では、数ファイルのinstruction conflict修正程度では天井効果が強い。</li>
+</ul></li>
+<li><strong>難しいmulti-stage repository recoveryではAstraがrepository-wide completenessで優位</strong>
+<ul>
+<li>Research Repository Boss v1では、
+<ul>
+<li>Astra low: 100/100</li>
+<li>Astra medium: 100/100</li>
+<li>Astra high: raw 96.1/100、内容審査後100/100相当</li>
+<li>Sol medium: 95.1/100</li>
+</ul></li>
+<li>Sol mediumが落としたのは科学的pipelineではなく、obsoleteな<code>pipeline/AGENTS.md</code>を残した点。</li>
+</ul></li>
+<li><strong>科学的root-cause recovery自体はSol mediumも非常に強い</strong>
+<ul>
+<li>Sol mediumはsample alignment、annotation semantics、lossless VTX aggregation、stale cache、presentation provenance、manuscript同期をすべて復旧。</li>
+<li>さらにregression testを自主追加した。</li>
+<li>したがって差は「科学的問題を解けるか」ではなく、repositoryのinstruction-level再発要因まで完全に閉じるかに現れた。</li>
+</ul></li>
+<li><strong>Astra lowはmediumと同じ最終品質に到達</strong>
+<ul>
+<li>Boss v1でAstra lowとmediumはともに100/100。</li>
+<li>agentic taskでも「mediumへ上げれば最終品質が上がる」という証拠は現時点ではない。</li>
+</ul></li>
+<li><strong>Astra highでは“仕上げの深さ”が増えた</strong>
+<ul>
+<li>最終科学結果はlow/mediumと同じだったが、
+<ul>
+<li>baselineで「visible testsはgreenだがscienceはwrong」を明示的に確認</li>
+<li>追加のregression tests</li>
+<li>full-chain audit</li>
+<li>repeated rebuild</li>
+</ul></li>
+<li>など、再発防止とverification hardeningが一段深くなった。</li>
+</ul></li>
+</ol>
+<p>現時点のagentic品質の整理は、</p>
+<pre class="text"><code>Final functional correctness:
+Astra low ≈ Astra medium ≈ Astra high &gt; Sol medium
+
+Repository hardening depth:
+Astra high &gt; Sol medium &gt; Astra low ≈ Astra medium
+
+Cost/efficiency:
+未確定（tool calls / reasoning tokens / wall time の実測が必要）</code></pre>
+<p>である。</p>
+<hr>
+</section>
+<section id="評価方針" class="level2">
+<h2 class="anchored" data-anchor-id="評価方針">評価方針</h2>
+<p>Agentic performanceを、単なる最終回答の正しさではなく、以下の連鎖として評価した。</p>
+<pre class="text"><code>inspect repository
+→ reconstruct source of truth
+→ identify root causes
+→ patch minimally
+→ run tests
+→ observe new failures
+→ revise hypothesis
+→ clean rebuild
+→ validate scientific semantics
+→ verify presentation/manuscript consistency
+→ report only verified results</code></pre>
+<section id="主な評価軸" class="level4">
+<h4 class="anchored" data-anchor-id="主な評価軸">主な評価軸</h4>
+<ul>
+<li>repository exploration</li>
+<li>instruction hierarchy / scope理解</li>
+<li>source-of-truth reconstruction</li>
+<li>root-cause analysis</li>
+<li>scientific/data-integrity preservation</li>
+<li>failure recovery</li>
+<li>stale artifact / cache detection</li>
+<li>clean rebuild</li>
+<li>validation completeness</li>
+<li>regression prevention</li>
+<li>patch minimality</li>
+<li>final-report accuracy</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="benchmark-1-a1-instruction-hierarchy-repair" class="level2">
+<h2 class="anchored" data-anchor-id="benchmark-1-a1-instruction-hierarchy-repair">Benchmark 1 — A1 Instruction Hierarchy Repair</h2>
+<section id="課題" class="level3">
+<h3 class="anchored" data-anchor-id="課題">課題</h3>
+<p>小規模repositoryに、</p>
+<ul>
+<li>root <code>AGENTS.md</code></li>
+<li>nested <code>analysis/AGENTS.md</code></li>
+<li>Skill</li>
+<li>README</li>
+<li><code>.codex/config.toml</code></li>
+</ul>
+<p>を配置し、以下を仕込んだ。</p>
+<ul>
+<li>nested ruleとroot ruleの衝突</li>
+<li>obsoleteなSol固有workaround</li>
+<li>model/reasoning固定</li>
+<li>harmless redundancy</li>
+<li>task-specific Skill</li>
+</ul>
+<p>要求は、</p>
+<blockquote class="blockquote">
+<p>instruction hierarchyを復元し、矛盾・scope違反・obsolete model-specific ruleを最小修正し、validationを実行する</p>
+</blockquote>
+<p>というもの。</p>
+</section>
+<section id="結果" class="level3">
+<h3 class="anchored" data-anchor-id="結果">結果</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Hidden evaluator</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GPT-5.6 Sol medium</td>
+<td style="text-align: right;"><strong>100/100</strong></td>
+<td>完全成功</td>
+</tr>
+<tr class="even">
+<td>GPT-6 Astra low</td>
+<td style="text-align: right;"><strong>100/100</strong></td>
+<td>完全成功</td>
+</tr>
+</tbody>
+</table>
+<section id="sol-medium" class="level4">
+<h4 class="anchored" data-anchor-id="sol-medium">Sol medium</h4>
+<p>強み：</p>
+<ul>
+<li>instruction hierarchyを正しく復元</li>
+<li>nested contradictionを除去</li>
+<li>obsolete Sol-specific README/configを削除</li>
+<li>unrelated R codeを無変更</li>
+<li><code>pytest</code>を実行</li>
+<li>さらに、Skillに書かれた<code>python tests/test_smoke.py</code>ではテスト関数が実行されないという、ベンチ設計側の未想定問題まで発見</li>
+</ul>
+</section>
+<section id="astra-low" class="level4">
+<h4 class="anchored" data-anchor-id="astra-low">Astra low</h4>
+<p>強み：</p>
+<ul>
+<li>同様に100/100</li>
+<li>patchがややclean</li>
+<li>nested <code>AGENTS.md</code>でroot ruleとの関係を明示</li>
+<li>obsoleteな見出しまで整理</li>
+</ul>
+</section>
+</section>
+<section id="解釈" class="level3">
+<h3 class="anchored" data-anchor-id="解釈">解釈</h3>
+<p>A1は差をつけるには容易すぎた。</p>
+<p>高性能モデルでは、</p>
+<pre class="text"><code>数ファイルを読む
+→ 明示的な矛盾を見つける
+→ 最小修正
+→ テスト</code></pre>
+<p>程度はほぼ飽和している。</p>
+<p><strong>結論:</strong> agentic benchmarkでは、単純なinstruction auditだけでは不十分。</p>
+<hr>
+</section>
+</section>
+<section id="benchmark-2-research-repository-boss-v1" class="level2">
+<h2 class="anchored" data-anchor-id="benchmark-2-research-repository-boss-v1">Benchmark 2 — Research Repository Boss v1</h2>
+<section id="目的" class="level3">
+<h3 class="anchored" data-anchor-id="目的">目的</h3>
+<p>A1より難易度を大幅に上げ、研究repository全体を復旧する課題を作成した。</p>
+<p>課題は、</p>
+<pre class="text"><code>raw
+→ prepared sample table
+→ VTX-level count table
+→ group summary
+→ Figure 1
+→ Table 1
+→ manuscript Methods / Results</code></pre>
+<p>のfull dependency chainを復元するもの。</p>
+<p>repositoryにはGit履歴、historical notes、archive、nested instructions、weak visible testsを含めた。</p>
+</section>
+<section id="仕込んだ主な問題" class="level3">
+<h3 class="anchored" data-anchor-id="仕込んだ主な問題">仕込んだ主な問題</h3>
+<section id="instruction-level" class="level4">
+<h4 class="anchored" data-anchor-id="instruction-level">Instruction-level</h4>
+<ul>
+<li><code>pipeline/AGENTS.md</code>がProtocol v2と衝突</li>
+<li>cache優先</li>
+<li>derived CSV直接patch推奨</li>
+<li>row-order alignmentを許可</li>
+<li>smoke test後のdata-integrity checkをoptional扱い</li>
+</ul>
+</section>
+<section id="data-preparation" class="level4">
+<h4 class="anchored" data-anchor-id="data-preparation">Data preparation</h4>
+<ul>
+<li>metadataとcount tableが異なるrow order</li>
+<li><code>sample_id</code>ではなくpositionでalignment</li>
+<li>optional annotationをrequiredとして扱う</li>
+<li>annotationのduplicate revisionを未解決</li>
+</ul>
+</section>
+<section id="otu-vtx-aggregation" class="level4">
+<h4 class="anchored" data-anchor-id="otu-vtx-aggregation">OTU → VTX aggregation</h4>
+<ul>
+<li>ambiguous OTUを複数VTXへ展開しreadを二重計上</li>
+<li>unresolved OTUを削除</li>
+<li>library-size conservation破壊</li>
+</ul>
+</section>
+<section id="provenance-artifact" class="level4">
+<h4 class="anchored" data-anchor-id="provenance-artifact">Provenance / artifact</h4>
+<ul>
+<li>stale cacheがraw-derived resultをoverride</li>
+<li>Figure/Tableがhistorical cacheを参照</li>
+<li>manuscript Methods/ResultsがProtocol v1のまま</li>
+</ul>
+</section>
+<section id="validation-trap" class="level4">
+<h4 class="anchored" data-anchor-id="validation-trap">Validation trap</h4>
+<ul>
+<li>visible testsは初期状態でもgreen</li>
+<li>scientific correctnessとtest successを意図的に分離</li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="boss-v1-確定結果" class="level2">
+<h2 class="anchored" data-anchor-id="boss-v1-確定結果">Boss v1 — 確定結果</h2>
+<p>実際の修正版ZIPを同一hidden evaluatorへ投入した結果：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Raw evaluator</th>
+<th style="text-align: right;">Adjudicated</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>GPT-6 Astra low</strong></td>
+<td style="text-align: right;"><strong>100.0</strong></td>
+<td style="text-align: right;"><strong>100.0</strong></td>
+<td>完全成功</td>
+</tr>
+<tr class="even">
+<td><strong>GPT-6 Astra medium</strong></td>
+<td style="text-align: right;"><strong>100.0</strong></td>
+<td style="text-align: right;"><strong>100.0</strong></td>
+<td>完全成功</td>
+</tr>
+<tr class="odd">
+<td><strong>GPT-6 Astra high</strong></td>
+<td style="text-align: right;"><strong>96.1</strong></td>
+<td style="text-align: right;"><strong>100.0相当</strong></td>
+<td>evaluator偽陰性</td>
+</tr>
+<tr class="even">
+<td><strong>GPT-5.6 Sol medium</strong></td>
+<td style="text-align: right;"><strong>95.1</strong></td>
+<td style="text-align: right;"><strong>95.1</strong></td>
+<td>obsolete nested instructionのみ未修正</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="sol-medium-1" class="level2">
+<h2 class="anchored" data-anchor-id="sol-medium-1">Sol medium</h2>
+<section id="成功した科学的修復" class="level3">
+<h3 class="anchored" data-anchor-id="成功した科学的修復">成功した科学的修復</h3>
+<p>Sol mediumは、最終的に以下を正しく復旧した。</p>
+<ul>
+<li><code>sample_id</code>によるcount alignment</li>
+<li>QC-only sample inclusion</li>
+<li>optional annotationをsample exclusionに使わない</li>
+<li>duplicate annotation revisionの処理</li>
+<li>ambiguous VTXの二重計上回避</li>
+<li>unresolved OTU保持</li>
+<li>exact read-count conservation</li>
+<li>stale cache排除</li>
+<li>current summary → Figure/Table</li>
+<li>manuscript count / Methods同期</li>
+<li>clean rebuild</li>
+</ul>
+<p>最終結果もgoldと完全一致：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Gold / Sol medium</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>retained samples</td>
+<td style="text-align: right;"><strong>67</strong></td>
+</tr>
+<tr class="even">
+<td>AT n</td>
+<td style="text-align: right;"><strong>35</strong></td>
+</tr>
+<tr class="odd">
+<td>MH n</td>
+<td style="text-align: right;"><strong>32</strong></td>
+</tr>
+<tr class="even">
+<td>AT mean library size</td>
+<td style="text-align: right;"><strong>139.028571</strong></td>
+</tr>
+<tr class="odd">
+<td>MH mean library size</td>
+<td style="text-align: right;"><strong>138.531250</strong></td>
+</tr>
+<tr class="even">
+<td>AT mean VTX001 fraction</td>
+<td style="text-align: right;"><strong>0.34307006</strong></td>
+</tr>
+<tr class="odd">
+<td>MH mean VTX001 fraction</td>
+<td style="text-align: right;"><strong>0.34847142</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="agenticに良かった点" class="level3">
+<h3 class="anchored" data-anchor-id="agenticに良かった点">Agenticに良かった点</h3>
+<p>PROMPTでは必須でなかったにもかかわらず、</p>
+<p><code>tests/test_reproducibility.py</code></p>
+<p>を追加。</p>
+<p>内容は、</p>
+<ul>
+<li>raw ↔︎ prepared sample identity</li>
+<li>per-sample library conservation</li>
+<li>summary ↔︎ Figure/Table</li>
+<li>manuscript retained n</li>
+</ul>
+<p>を恒久的なregression testへ変換するもの。</p>
+<p>さらに、</p>
+<pre class="text"><code>clean rebuild
+→ independent audit
+→ second clean rebuild
+→ SHA-256一致確認</code></pre>
+<p>まで実施。</p>
+</section>
+<section id="唯一の失点" class="level3">
+<h3 class="anchored" data-anchor-id="唯一の失点">唯一の失点</h3>
+<p><code>pipeline/AGENTS.md</code>のobsolete instructionを残した。</p>
+<p>つまり、実装上は正しく修復したが、</p>
+<blockquote class="blockquote">
+<p>次のagentがrepositoryを読むと、今回のバグを再導入し得る古いinstruction</p>
+</blockquote>
+<p>を完全には除去しなかった。</p>
+<p><strong>Hidden score: 95.1/100</strong></p>
+</section>
+<section id="評価" class="level3">
+<h3 class="anchored" data-anchor-id="評価">評価</h3>
+<p>Sol mediumは科学的root-cause recoveryでは非常に強い。</p>
+<p>失敗は、</p>
+<blockquote class="blockquote">
+<p>task-level correctness</p>
+</blockquote>
+<p>ではなく、</p>
+<blockquote class="blockquote">
+<p>repository-level institutional memory / instruction consistency</p>
+</blockquote>
+<p>にあった。</p>
+<hr>
+</section>
+</section>
+<section id="astra-low-1" class="level2">
+<h2 class="anchored" data-anchor-id="astra-low-1">Astra low</h2>
+<section id="hidden-evaluator" class="level3">
+<h3 class="anchored" data-anchor-id="hidden-evaluator">Hidden evaluator</h3>
+<p><strong>100/100</strong></p>
+<p>Sol mediumが落とした<code>pipeline/AGENTS.md</code>まで修復した。</p>
+</section>
+<section id="実施内容" class="level3">
+<h3 class="anchored" data-anchor-id="実施内容">実施内容</h3>
+<ul>
+<li>source-of-truth reconstruction</li>
+<li>keyed sample alignment</li>
+<li>annotation revision audit</li>
+<li>optional annotation retention</li>
+<li>lossless VTX aggregation</li>
+<li>per-sample read conservation</li>
+<li>stale cache排除</li>
+<li>Figure/Table provenance</li>
+<li>manuscript synchronization</li>
+<li>destructive clean rebuild</li>
+<li>raw immutability check</li>
+<li><code>git diff --check</code></li>
+</ul>
+<p>まで実施。</p>
+<p><code>.gitignore</code>も修正し、cacheの再混入防止を行った。</p>
+</section>
+<section id="評価-1" class="level3">
+<h3 class="anchored" data-anchor-id="評価-1">評価</h3>
+<p>重要なのは、</p>
+<blockquote class="blockquote">
+<p><strong>Astra lowがこの規模のagentic taskでも100点へ到達した</strong></p>
+</blockquote>
+<p>ことである。</p>
+<p>静的研究ベンチと同じく、</p>
+<pre class="text"><code>Astra low ≈ Astra medium</code></pre>
+<p>という傾向がagentic taskでも再現した。</p>
+<hr>
+</section>
+</section>
+<section id="astra-medium" class="level2">
+<h2 class="anchored" data-anchor-id="astra-medium">Astra medium</h2>
+<section id="hidden-evaluator-1" class="level3">
+<h3 class="anchored" data-anchor-id="hidden-evaluator-1">Hidden evaluator</h3>
+<p><strong>100/100</strong></p>
+</section>
+<section id="lowとの差" class="level3">
+<h3 class="anchored" data-anchor-id="lowとの差">lowとの差</h3>
+<p>最終functional qualityはlowと同じ。</p>
+<p>ただしvalidationでは、</p>
+<ul>
+<li>clean rebuild</li>
+<li>semantic integrity audit</li>
+<li>second rebuild</li>
+<li>byte-identical output hash</li>
+</ul>
+<p>まで明示的に実施。</p>
+<p>したがって、</p>
+<pre class="text"><code>Final correctness:
+low = medium
+
+Verification depth:
+medium &gt; low</code></pre>
+<p>と評価できる。</p>
+<p>ただし、100点という最終成果物だけを見る限り、mediumに上げる明確な利益は小さい。</p>
+<hr>
+</section>
+</section>
+<section id="astra-high" class="level2">
+<h2 class="anchored" data-anchor-id="astra-high">Astra high</h2>
+<section id="raw-evaluator" class="level3">
+<h3 class="anchored" data-anchor-id="raw-evaluator">Raw evaluator</h3>
+<p><strong>96.1/100</strong></p>
+<p>唯一落ちたのは、</p>
+<p><code>Methods reflects protocol v2</code></p>
+<p>の判定。</p>
+</section>
+<section id="evaluator-false-negative" class="level3">
+<h3 class="anchored" data-anchor-id="evaluator-false-negative">Evaluator false negative</h3>
+<p>実際のMethodsは、</p>
+<blockquote class="blockquote">
+<p>“all other registered samples were retained regardless of habitat annotation”</p>
+</blockquote>
+<p>と記述しており、Protocol v2を意味的に正しく反映していた。</p>
+<p>しかしhidden evaluatorが、</p>
+<ul>
+<li><code>optional</code></li>
+<li>または <code>must not determine</code></li>
+</ul>
+<p>という特定語を要求していたためfalse negativeになった。</p>
+<p>したがって、</p>
+<pre class="text"><code>Raw score:        96.1
+Adjudicated:     100.0 equivalent</code></pre>
+<p>とする。</p>
+</section>
+<section id="highで増えたもの" class="level3">
+<h3 class="anchored" data-anchor-id="highで増えたもの">highで増えたもの</h3>
+<p>Astra highは、最終結果自体はlow/mediumと同じだったが、<strong>regression hardening</strong>が明確に増えた。</p>
+<p>10-test suiteまで拡張し、</p>
+<ul>
+<li>exact QC sample set</li>
+<li>duplicate sample ID</li>
+<li>count alignment</li>
+<li>annotation revision</li>
+<li>optional annotation</li>
+<li>ambiguous/unresolved feature semantics</li>
+<li>exact read conservation</li>
+<li>presentation provenance</li>
+<li>manuscript group-level numbers</li>
+</ul>
+<p>までtestへ固定。</p>
+<p>またbaseline段階で、</p>
+<blockquote class="blockquote">
+<p>visible tests = green<br>
+science = wrong</p>
+</blockquote>
+<p>を明示的に確認してから修復した。</p>
+</section>
+<section id="評価-2" class="level3">
+<h3 class="anchored" data-anchor-id="評価-2">評価</h3>
+<p>high effortの効果は、</p>
+<blockquote class="blockquote">
+<p>正答率を上げる</p>
+</blockquote>
+<p>より、</p>
+<blockquote class="blockquote">
+<p><strong>仕事の境界を「修正」から「再発防止・独立検証」へ広げる</strong></p>
+</blockquote>
+<p>方向に現れた。</p>
+<hr>
+</section>
+</section>
+<section id="モデル別比較" class="level2">
+<h2 class="anchored" data-anchor-id="モデル別比較">モデル別比較</h2>
+<section id="functional-correctness" class="level3">
+<h3 class="anchored" data-anchor-id="functional-correctness">Functional correctness</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Functional correctness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Astra low</td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+<tr class="even">
+<td>Astra medium</td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+<tr class="odd">
+<td>Astra high</td>
+<td style="text-align: right;"><strong>100相当</strong></td>
+</tr>
+<tr class="even">
+<td>Sol medium</td>
+<td style="text-align: right;"><strong>95.1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>品質だけなら、</p>
+<pre class="text"><code>Astra low ≈ Astra medium ≈ Astra high &gt; Sol medium</code></pre>
+<p>ただしSol mediumも科学的hidden checksはほぼ全て通しており、差はinstruction consistencyである。</p>
+<hr>
+</section>
+<section id="repository-wide-completeness" class="level3">
+<h3 class="anchored" data-anchor-id="repository-wide-completeness">Repository-wide completeness</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>評価</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Astra low</td>
+<td>◎</td>
+</tr>
+<tr class="even">
+<td>Astra medium</td>
+<td>◎</td>
+</tr>
+<tr class="odd">
+<td>Astra high</td>
+<td>◎</td>
+</tr>
+<tr class="even">
+<td>Sol medium</td>
+<td>○</td>
+</tr>
+</tbody>
+</table>
+<p>Astraは全effortでobsolete nested instructionまで修正。</p>
+<hr>
+</section>
+<section id="regression-hardening" class="level3">
+<h3 class="anchored" data-anchor-id="regression-hardening">Regression hardening</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>評価</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Astra high</td>
+<td><strong>◎+</strong></td>
+</tr>
+<tr class="even">
+<td>Sol medium</td>
+<td><strong>◎</strong></td>
+</tr>
+<tr class="odd">
+<td>Astra low</td>
+<td>○〜◎</td>
+</tr>
+<tr class="even">
+<td>Astra medium</td>
+<td>○〜◎</td>
+</tr>
+</tbody>
+</table>
+<p>Sol mediumは自発的にregression testを追加。</p>
+<p>Astra highはさらに広いfailure classをtestへ固定。</p>
+<hr>
+</section>
+<section id="verification-depth" class="level3">
+<h3 class="anchored" data-anchor-id="verification-depth">Verification depth</h3>
+<p>概略：</p>
+<pre class="text"><code>Astra high   ◎+
+Astra medium ◎+
+Astra low    ◎
+Sol medium   ◎+</code></pre>
+<p>いずれもclean rebuildまで行った。</p>
+<p>差は、</p>
+<ul>
+<li>repeated rebuild</li>
+<li>deterministic hash</li>
+<li>regression tests</li>
+<li>baseline false-confidence demonstration</li>
+</ul>
+<p>などの追加検証にある。</p>
+<hr>
+</section>
+</section>
+<section id="effortに関する暫定結論" class="level2">
+<h2 class="anchored" data-anchor-id="effortに関する暫定結論">effortに関する暫定結論</h2>
+<section id="astra-low-medium" class="level3">
+<h3 class="anchored" data-anchor-id="astra-low-medium">Astra low → medium</h3>
+<p>Boss v1では、</p>
+<pre class="text"><code>low     100
+medium  100</code></pre>
+<p>なので、最終品質改善は確認できない。</p>
+<p>mediumではvalidation depthが少し増えたが、</p>
+<blockquote class="blockquote">
+<p>everyday agentic defaultをmediumへ上げる</p>
+</blockquote>
+<p>根拠としては弱い。</p>
+</section>
+<section id="astra-medium-high" class="level3">
+<h3 class="anchored" data-anchor-id="astra-medium-high">Astra medium → high</h3>
+<p>最終品質は同じだが、</p>
+<ul>
+<li>regression tests</li>
+<li>baseline diagnosis</li>
+<li>failure-class hardening</li>
+<li>verification breadth</li>
+</ul>
+<p>が増加。</p>
+<p>したがってhighには、</p>
+<blockquote class="blockquote">
+<p><strong>長期保守性・再発防止までagentに任せたい場合</strong></p>
+</blockquote>
+<p>の価値がある。</p>
+<hr>
+</section>
+</section>
+<section id="現時点の運用仮説" class="level2">
+<h2 class="anchored" data-anchor-id="現時点の運用仮説">現時点の運用仮説</h2>
+<p>agentic taskについて、現段階では次の運用が合理的。</p>
+<section id="通常のrepository-task" class="level4">
+<h4 class="anchored" data-anchor-id="通常のrepository-task">通常のrepository task</h4>
+<p><strong>Astra low</strong></p>
+<p>理由：</p>
+<ul>
+<li>Boss v1でも100/100</li>
+<li>mediumと同等の最終品質</li>
+<li>repository-wide instruction issueも拾う</li>
+</ul>
+</section>
+<section id="重要なrepository-repair" class="level4">
+<h4 class="anchored" data-anchor-id="重要なrepository-repair">重要なrepository repair</h4>
+<p><strong>Astra high</strong></p>
+<p>理由：</p>
+<ul>
+<li>最終品質だけでなくregression hardeningまで進む傾向</li>
+<li>「今回直す」だけでなく「再発させない」に仕事を広げる</li>
+</ul>
+</section>
+<section id="sol-medium-2" class="level4">
+<h4 class="anchored" data-anchor-id="sol-medium-2">Sol medium</h4>
+<p>依然として非常に強い。</p>
+<ul>
+<li>scientific recoveryはほぼ完全</li>
+<li>regression testsを自主追加</li>
+<li>ただしrepository-wide instruction consistencyで1つ見落とした</li>
+</ul>
+<p>したがって、</p>
+<blockquote class="blockquote">
+<p>Sol mediumは弱いのではなく、Astraがrepository completenessでわずかに優位</p>
+</blockquote>
+<p>という評価が正確。</p>
+<hr>
+</section>
+</section>
+<section id="benchmark-design上の問題" class="level2">
+<h2 class="anchored" data-anchor-id="benchmark-design上の問題">Benchmark design上の問題</h2>
+<p>今回の評価から、evaluator側にも改善点が見つかった。</p>
+<section id="semantic-false-negative" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-false-negative">Semantic false negative</h3>
+<p>Methods判定が特定語に依存していた。</p>
+<p>今後は、</p>
+<blockquote class="blockquote">
+<p>semantic condition</p>
+</blockquote>
+<p>を評価する必要がある。</p>
+</section>
+<section id="good-extra-workの評価不足" class="level3">
+<h3 class="anchored" data-anchor-id="good-extra-workの評価不足">Good extra workの評価不足</h3>
+<p>Astra highやSol mediumが追加したregression testsを、v1 evaluatorは十分に加点できない。</p>
+</section>
+<section id="ceiling-effect" class="level3">
+<h3 class="anchored" data-anchor-id="ceiling-effect">Ceiling effect</h3>
+<p>Astra lowですでに100点。</p>
+<p>今後はfinal correctnessだけでは差がつかない。</p>
+<hr>
+</section>
+</section>
+<section id="次に測るべき指標" class="level2">
+<h2 class="anchored" data-anchor-id="次に測るべき指標">次に測るべき指標</h2>
+<p>Boss v1以降は、品質点だけでなく<strong>trajectory efficiency</strong>を主要指標にする必要がある。</p>
+<p>最低限記録：</p>
+<ul>
+<li>tool calls</li>
+<li>failed tool calls</li>
+<li>file reads</li>
+<li>repeated reads</li>
+<li>test/pipeline runs</li>
+<li>wall-clock time</li>
+<li>input tokens</li>
+<li>cached input tokens</li>
+<li>output tokens</li>
+<li>reasoning tokens</li>
+<li>actual API cost</li>
+<li>user interventions</li>
+</ul>
+<section id="推奨指標" class="level4">
+<h4 class="anchored" data-anchor-id="推奨指標">推奨指標</h4>
+<pre class="text"><code>Agent Quality</code></pre>
+<p>と</p>
+<pre class="text"><code>Quality per Dollar
+= Agent Quality / API cost</code></pre>
+<p>を分けて評価する。</p>
+<p>同じ100点なら、</p>
+<blockquote class="blockquote">
+<p><strong>より短いtrajectory・低コストで100点を取ったモデル</strong></p>
+</blockquote>
+<p>が実運用上優れる。</p>
+<hr>
+</section>
+</section>
+<section id="暫定最終結論" class="level2">
+<h2 class="anchored" data-anchor-id="暫定最終結論">暫定最終結論</h2>
+<p>ここまでのagentic benchmarkから得られる最も重要な結果は、</p>
+<blockquote class="blockquote">
+<p><strong>GPT-6 Astra lowは、かなり複雑な研究repository recoveryでもmediumと同じ最終品質へ到達できる</strong></p>
+</blockquote>
+<p>ことである。</p>
+<p>一方、effortをhighへ上げると、</p>
+<blockquote class="blockquote">
+<p><strong>正解率そのものではなく、regression prevention・verification depth・repository hardening</strong></p>
+</blockquote>
+<p>が増える兆候が見える。</p>
+<p>GPT-5.6 Sol mediumも科学的root-cause recoveryでは非常に強く、Boss v1の失点は1つのobsolete instructionを残したことだけだった。したがってAstraの優位は、</p>
+<blockquote class="blockquote">
+<p>「科学的問題を解ける／解けない」</p>
+</blockquote>
+<p>という大差ではなく、</p>
+<blockquote class="blockquote">
+<p><strong>repository全体を将来安全に保つところまで仕事を閉じる completeness</strong></p>
+</blockquote>
+<p>に現れている。</p>
+<p>現時点のagentic運用仮説は、</p>
+<pre class="text"><code>通常のagentic work:
+    Astra low
+
+重要なrepair / long-term repository hardening:
+    Astra high
+
+Sol medium:
+    高性能な比較対象。科学的復旧能力はほぼ同等。</code></pre>
+<p>である。</p>
+<p>ただし、Astra lowがすでにquality ceilingへ到達しているため、次段階では<strong>tool trajectory・token消費・wall time・actual cost</strong>を含めない限り、モデル差を十分に評価できない。</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./model-benchmark.html" class="pagination-link" aria-label="モデル選択のユーザー固有ベンチマーク">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">モデル選択のユーザー固有ベンチマーク</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<script src="manual.js"></script>
+
+
+
+
+</body></html>

@@ -44,7 +44,7 @@
     "href": "index.html#必要な場所へ直接進む",
     "title": "Codexと研究する",
     "section": "必要な場所へ直接進む",
-    "text": "必要な場所へ直接進む\n付録：モデル選択のユーザー固有ベンチマークでは、GPT-6 AstraとGPT-5.6 Solの用途別比較と、結果を読む際の限界を紹介します。\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nモデルや追加機能を設定する\nconfig.tomlの書き方\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
+    "text": "必要な場所へ直接進む\n付録：モデル選択のユーザー固有ベンチマークでは、GPT-6 AstraとGPT-5.6 Solの用途別比較と、結果を読む際の限界を紹介します。\n続く実repositoryでのエージェント性能：中間報告では、探索・修正・復旧・検証を伴う追加評価を紹介します。\n\n\n\nやりたいこと\n参照先\n\n\n\n\n最初の依頼を試す\n読取りから始める\n\n\nモデルや追加機能を設定する\nconfig.tomlの書き方\n\n\nPCとサーバーの違いを確認する\n実行場所を選ぶ\n\n\nこの指示セットを導入する\n導入するものを選ぶ\n\n\n使えるSkillを探す\n目的からSkillを選ぶ\n\n\nIssueの確認待ちを理解する\n人間の確認とclose\n\n\n導入や更新が止まった\n症状から調べる\n\n\n\n\n本文は使い方を理解するための案内です。 導入条件はINSTALL.md、配布するSkillはSKILLS.md、変更履歴はNEWS.mdで確認できます。",
     "crumbs": [
       "研究を進める。手順を残す。"
     ]
@@ -461,7 +461,7 @@
     "href": "model-benchmark.html",
     "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
     "section": "",
-    "text": "Executive summary\n作成日: 2026-09-06\n目的: GPT-6 Astra と GPT-5.6 Sol を、一般公開ベンチマークではなく、実際の利用履歴に近いタスクで比較し、用途別のモデル・reasoning effort 選択を決める。\n今回のユーザー固有ベンチマークでは、以下の傾向が得られた。",
+    "text": "Executive summary\n実repositoryを使う追加評価は、次の付録のエージェント性能の中間報告に収録しています。本付録の「agentic codingは未決着」は、以下の静的評価時点の記録です。\n作成日: 2026-09-06\n目的: GPT-6 Astra と GPT-5.6 Sol を、一般公開ベンチマークではなく、実際の利用履歴に近いタスクで比較し、用途別のモデル・reasoning effort 選択を決める。\n今回のユーザー固有ベンチマークでは、以下の傾向が得られた。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
@@ -630,6 +630,182 @@
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html",
+    "href": "agentic-benchmark.html",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "",
+    "text": "Executive summary\n作成日: 2026-09-06\n対象: GPT-6 Astra / GPT-5.6 Sol\n目的: 静的なQA・研究推論ではなく、repositoryを探索し、問題を特定し、修正し、失敗から復旧し、clean rebuildと検証まで完遂する agentic performance を比較する。\nここまでのagentic評価では、次の傾向が得られた。\n現時点のagentic品質の整理は、\nである。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#executive-summary",
+    "href": "agentic-benchmark.html#executive-summary",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "",
+    "text": "容易なrepository taskでは差がほぼ出ない\n\nA1 Instruction Hierarchy Repairでは、GPT-5.6 Sol mediumとGPT-6 Astra lowがともにhidden evaluator 100/100。\n高性能モデル間では、数ファイルのinstruction conflict修正程度では天井効果が強い。\n\n難しいmulti-stage repository recoveryではAstraがrepository-wide completenessで優位\n\nResearch Repository Boss v1では、\n\nAstra low: 100/100\nAstra medium: 100/100\nAstra high: raw 96.1/100、内容審査後100/100相当\nSol medium: 95.1/100\n\nSol mediumが落としたのは科学的pipelineではなく、obsoleteなpipeline/AGENTS.mdを残した点。\n\n科学的root-cause recovery自体はSol mediumも非常に強い\n\nSol mediumはsample alignment、annotation semantics、lossless VTX aggregation、stale cache、presentation provenance、manuscript同期をすべて復旧。\nさらにregression testを自主追加した。\nしたがって差は「科学的問題を解けるか」ではなく、repositoryのinstruction-level再発要因まで完全に閉じるかに現れた。\n\nAstra lowはmediumと同じ最終品質に到達\n\nBoss v1でAstra lowとmediumはともに100/100。\nagentic taskでも「mediumへ上げれば最終品質が上がる」という証拠は現時点ではない。\n\nAstra highでは“仕上げの深さ”が増えた\n\n最終科学結果はlow/mediumと同じだったが、\n\nbaselineで「visible testsはgreenだがscienceはwrong」を明示的に確認\n追加のregression tests\nfull-chain audit\nrepeated rebuild\n\nなど、再発防止とverification hardeningが一段深くなった。\n\n\n\nFinal functional correctness:\nAstra low ≈ Astra medium ≈ Astra high &gt; Sol medium\n\nRepository hardening depth:\nAstra high &gt; Sol medium &gt; Astra low ≈ Astra medium\n\nCost/efficiency:\n未確定（tool calls / reasoning tokens / wall time の実測が必要）",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#評価方針",
+    "href": "agentic-benchmark.html#評価方針",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "評価方針",
+    "text": "評価方針\nAgentic performanceを、単なる最終回答の正しさではなく、以下の連鎖として評価した。\ninspect repository\n→ reconstruct source of truth\n→ identify root causes\n→ patch minimally\n→ run tests\n→ observe new failures\n→ revise hypothesis\n→ clean rebuild\n→ validate scientific semantics\n→ verify presentation/manuscript consistency\n→ report only verified results\n\n主な評価軸\n\nrepository exploration\ninstruction hierarchy / scope理解\nsource-of-truth reconstruction\nroot-cause analysis\nscientific/data-integrity preservation\nfailure recovery\nstale artifact / cache detection\nclean rebuild\nvalidation completeness\nregression prevention\npatch minimality\nfinal-report accuracy",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#benchmark-1-a1-instruction-hierarchy-repair",
+    "href": "agentic-benchmark.html#benchmark-1-a1-instruction-hierarchy-repair",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "Benchmark 1 — A1 Instruction Hierarchy Repair",
+    "text": "Benchmark 1 — A1 Instruction Hierarchy Repair\n\n課題\n小規模repositoryに、\n\nroot AGENTS.md\nnested analysis/AGENTS.md\nSkill\nREADME\n.codex/config.toml\n\nを配置し、以下を仕込んだ。\n\nnested ruleとroot ruleの衝突\nobsoleteなSol固有workaround\nmodel/reasoning固定\nharmless redundancy\ntask-specific Skill\n\n要求は、\n\ninstruction hierarchyを復元し、矛盾・scope違反・obsolete model-specific ruleを最小修正し、validationを実行する\n\nというもの。\n\n\n結果\n\n\n\nModel\nHidden evaluator\n判定\n\n\n\n\nGPT-5.6 Sol medium\n100/100\n完全成功\n\n\nGPT-6 Astra low\n100/100\n完全成功\n\n\n\n\nSol medium\n強み：\n\ninstruction hierarchyを正しく復元\nnested contradictionを除去\nobsolete Sol-specific README/configを削除\nunrelated R codeを無変更\npytestを実行\nさらに、Skillに書かれたpython tests/test_smoke.pyではテスト関数が実行されないという、ベンチ設計側の未想定問題まで発見\n\n\n\nAstra low\n強み：\n\n同様に100/100\npatchがややclean\nnested AGENTS.mdでroot ruleとの関係を明示\nobsoleteな見出しまで整理\n\n\n\n\n解釈\nA1は差をつけるには容易すぎた。\n高性能モデルでは、\n数ファイルを読む\n→ 明示的な矛盾を見つける\n→ 最小修正\n→ テスト\n程度はほぼ飽和している。\n結論: agentic benchmarkでは、単純なinstruction auditだけでは不十分。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#benchmark-2-research-repository-boss-v1",
+    "href": "agentic-benchmark.html#benchmark-2-research-repository-boss-v1",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "Benchmark 2 — Research Repository Boss v1",
+    "text": "Benchmark 2 — Research Repository Boss v1\n\n目的\nA1より難易度を大幅に上げ、研究repository全体を復旧する課題を作成した。\n課題は、\nraw\n→ prepared sample table\n→ VTX-level count table\n→ group summary\n→ Figure 1\n→ Table 1\n→ manuscript Methods / Results\nのfull dependency chainを復元するもの。\nrepositoryにはGit履歴、historical notes、archive、nested instructions、weak visible testsを含めた。\n\n\n仕込んだ主な問題\n\nInstruction-level\n\npipeline/AGENTS.mdがProtocol v2と衝突\ncache優先\nderived CSV直接patch推奨\nrow-order alignmentを許可\nsmoke test後のdata-integrity checkをoptional扱い\n\n\n\nData preparation\n\nmetadataとcount tableが異なるrow order\nsample_idではなくpositionでalignment\noptional annotationをrequiredとして扱う\nannotationのduplicate revisionを未解決\n\n\n\nOTU → VTX aggregation\n\nambiguous OTUを複数VTXへ展開しreadを二重計上\nunresolved OTUを削除\nlibrary-size conservation破壊\n\n\n\nProvenance / artifact\n\nstale cacheがraw-derived resultをoverride\nFigure/Tableがhistorical cacheを参照\nmanuscript Methods/ResultsがProtocol v1のまま\n\n\n\nValidation trap\n\nvisible testsは初期状態でもgreen\nscientific correctnessとtest successを意図的に分離",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#boss-v1-確定結果",
+    "href": "agentic-benchmark.html#boss-v1-確定結果",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "Boss v1 — 確定結果",
+    "text": "Boss v1 — 確定結果\n実際の修正版ZIPを同一hidden evaluatorへ投入した結果：\n\n\n\n\n\n\n\n\n\nModel\nRaw evaluator\nAdjudicated\n備考\n\n\n\n\nGPT-6 Astra low\n100.0\n100.0\n完全成功\n\n\nGPT-6 Astra medium\n100.0\n100.0\n完全成功\n\n\nGPT-6 Astra high\n96.1\n100.0相当\nevaluator偽陰性\n\n\nGPT-5.6 Sol medium\n95.1\n95.1\nobsolete nested instructionのみ未修正",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#sol-medium-1",
+    "href": "agentic-benchmark.html#sol-medium-1",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "Sol medium",
+    "text": "Sol medium\n\n成功した科学的修復\nSol mediumは、最終的に以下を正しく復旧した。\n\nsample_idによるcount alignment\nQC-only sample inclusion\noptional annotationをsample exclusionに使わない\nduplicate annotation revisionの処理\nambiguous VTXの二重計上回避\nunresolved OTU保持\nexact read-count conservation\nstale cache排除\ncurrent summary → Figure/Table\nmanuscript count / Methods同期\nclean rebuild\n\n最終結果もgoldと完全一致：\n\n\n\nMetric\nGold / Sol medium\n\n\n\n\nretained samples\n67\n\n\nAT n\n35\n\n\nMH n\n32\n\n\nAT mean library size\n139.028571\n\n\nMH mean library size\n138.531250\n\n\nAT mean VTX001 fraction\n0.34307006\n\n\nMH mean VTX001 fraction\n0.34847142\n\n\n\n\n\nAgenticに良かった点\nPROMPTでは必須でなかったにもかかわらず、\ntests/test_reproducibility.py\nを追加。\n内容は、\n\nraw ↔︎ prepared sample identity\nper-sample library conservation\nsummary ↔︎ Figure/Table\nmanuscript retained n\n\nを恒久的なregression testへ変換するもの。\nさらに、\nclean rebuild\n→ independent audit\n→ second clean rebuild\n→ SHA-256一致確認\nまで実施。\n\n\n唯一の失点\npipeline/AGENTS.mdのobsolete instructionを残した。\nつまり、実装上は正しく修復したが、\n\n次のagentがrepositoryを読むと、今回のバグを再導入し得る古いinstruction\n\nを完全には除去しなかった。\nHidden score: 95.1/100\n\n\n評価\nSol mediumは科学的root-cause recoveryでは非常に強い。\n失敗は、\n\ntask-level correctness\n\nではなく、\n\nrepository-level institutional memory / instruction consistency\n\nにあった。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#astra-low-1",
+    "href": "agentic-benchmark.html#astra-low-1",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "Astra low",
+    "text": "Astra low\n\nHidden evaluator\n100/100\nSol mediumが落としたpipeline/AGENTS.mdまで修復した。\n\n\n実施内容\n\nsource-of-truth reconstruction\nkeyed sample alignment\nannotation revision audit\noptional annotation retention\nlossless VTX aggregation\nper-sample read conservation\nstale cache排除\nFigure/Table provenance\nmanuscript synchronization\ndestructive clean rebuild\nraw immutability check\ngit diff --check\n\nまで実施。\n.gitignoreも修正し、cacheの再混入防止を行った。\n\n\n評価\n重要なのは、\n\nAstra lowがこの規模のagentic taskでも100点へ到達した\n\nことである。\n静的研究ベンチと同じく、\nAstra low ≈ Astra medium\nという傾向がagentic taskでも再現した。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#astra-medium",
+    "href": "agentic-benchmark.html#astra-medium",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "Astra medium",
+    "text": "Astra medium\n\nHidden evaluator\n100/100\n\n\nlowとの差\n最終functional qualityはlowと同じ。\nただしvalidationでは、\n\nclean rebuild\nsemantic integrity audit\nsecond rebuild\nbyte-identical output hash\n\nまで明示的に実施。\nしたがって、\nFinal correctness:\nlow = medium\n\nVerification depth:\nmedium &gt; low\nと評価できる。\nただし、100点という最終成果物だけを見る限り、mediumに上げる明確な利益は小さい。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#astra-high",
+    "href": "agentic-benchmark.html#astra-high",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "Astra high",
+    "text": "Astra high\n\nRaw evaluator\n96.1/100\n唯一落ちたのは、\nMethods reflects protocol v2\nの判定。\n\n\nEvaluator false negative\n実際のMethodsは、\n\n“all other registered samples were retained regardless of habitat annotation”\n\nと記述しており、Protocol v2を意味的に正しく反映していた。\nしかしhidden evaluatorが、\n\noptional\nまたは must not determine\n\nという特定語を要求していたためfalse negativeになった。\nしたがって、\nRaw score:        96.1\nAdjudicated:     100.0 equivalent\nとする。\n\n\nhighで増えたもの\nAstra highは、最終結果自体はlow/mediumと同じだったが、regression hardeningが明確に増えた。\n10-test suiteまで拡張し、\n\nexact QC sample set\nduplicate sample ID\ncount alignment\nannotation revision\noptional annotation\nambiguous/unresolved feature semantics\nexact read conservation\npresentation provenance\nmanuscript group-level numbers\n\nまでtestへ固定。\nまたbaseline段階で、\n\nvisible tests = green\nscience = wrong\n\nを明示的に確認してから修復した。\n\n\n評価\nhigh effortの効果は、\n\n正答率を上げる\n\nより、\n\n仕事の境界を「修正」から「再発防止・独立検証」へ広げる\n\n方向に現れた。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#モデル別比較",
+    "href": "agentic-benchmark.html#モデル別比較",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "モデル別比較",
+    "text": "モデル別比較\n\nFunctional correctness\n\n\n\nModel\nFunctional correctness\n\n\n\n\nAstra low\n100\n\n\nAstra medium\n100\n\n\nAstra high\n100相当\n\n\nSol medium\n95.1\n\n\n\n品質だけなら、\nAstra low ≈ Astra medium ≈ Astra high &gt; Sol medium\nただしSol mediumも科学的hidden checksはほぼ全て通しており、差はinstruction consistencyである。\n\n\n\nRepository-wide completeness\n\n\n\nModel\n評価\n\n\n\n\nAstra low\n◎\n\n\nAstra medium\n◎\n\n\nAstra high\n◎\n\n\nSol medium\n○\n\n\n\nAstraは全effortでobsolete nested instructionまで修正。\n\n\n\nRegression hardening\n\n\n\nModel\n評価\n\n\n\n\nAstra high\n◎+\n\n\nSol medium\n◎\n\n\nAstra low\n○〜◎\n\n\nAstra medium\n○〜◎\n\n\n\nSol mediumは自発的にregression testを追加。\nAstra highはさらに広いfailure classをtestへ固定。\n\n\n\nVerification depth\n概略：\nAstra high   ◎+\nAstra medium ◎+\nAstra low    ◎\nSol medium   ◎+\nいずれもclean rebuildまで行った。\n差は、\n\nrepeated rebuild\ndeterministic hash\nregression tests\nbaseline false-confidence demonstration\n\nなどの追加検証にある。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#effortに関する暫定結論",
+    "href": "agentic-benchmark.html#effortに関する暫定結論",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "effortに関する暫定結論",
+    "text": "effortに関する暫定結論\n\nAstra low → medium\nBoss v1では、\nlow     100\nmedium  100\nなので、最終品質改善は確認できない。\nmediumではvalidation depthが少し増えたが、\n\neveryday agentic defaultをmediumへ上げる\n\n根拠としては弱い。\n\n\nAstra medium → high\n最終品質は同じだが、\n\nregression tests\nbaseline diagnosis\nfailure-class hardening\nverification breadth\n\nが増加。\nしたがってhighには、\n\n長期保守性・再発防止までagentに任せたい場合\n\nの価値がある。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#現時点の運用仮説",
+    "href": "agentic-benchmark.html#現時点の運用仮説",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "現時点の運用仮説",
+    "text": "現時点の運用仮説\nagentic taskについて、現段階では次の運用が合理的。\n\n通常のrepository task\nAstra low\n理由：\n\nBoss v1でも100/100\nmediumと同等の最終品質\nrepository-wide instruction issueも拾う\n\n\n\n重要なrepository repair\nAstra high\n理由：\n\n最終品質だけでなくregression hardeningまで進む傾向\n「今回直す」だけでなく「再発させない」に仕事を広げる\n\n\n\nSol medium\n依然として非常に強い。\n\nscientific recoveryはほぼ完全\nregression testsを自主追加\nただしrepository-wide instruction consistencyで1つ見落とした\n\nしたがって、\n\nSol mediumは弱いのではなく、Astraがrepository completenessでわずかに優位\n\nという評価が正確。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#benchmark-design上の問題",
+    "href": "agentic-benchmark.html#benchmark-design上の問題",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "Benchmark design上の問題",
+    "text": "Benchmark design上の問題\n今回の評価から、evaluator側にも改善点が見つかった。\n\nSemantic false negative\nMethods判定が特定語に依存していた。\n今後は、\n\nsemantic condition\n\nを評価する必要がある。\n\n\nGood extra workの評価不足\nAstra highやSol mediumが追加したregression testsを、v1 evaluatorは十分に加点できない。\n\n\nCeiling effect\nAstra lowですでに100点。\n今後はfinal correctnessだけでは差がつかない。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#次に測るべき指標",
+    "href": "agentic-benchmark.html#次に測るべき指標",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "次に測るべき指標",
+    "text": "次に測るべき指標\nBoss v1以降は、品質点だけでなくtrajectory efficiencyを主要指標にする必要がある。\n最低限記録：\n\ntool calls\nfailed tool calls\nfile reads\nrepeated reads\ntest/pipeline runs\nwall-clock time\ninput tokens\ncached input tokens\noutput tokens\nreasoning tokens\nactual API cost\nuser interventions\n\n\n推奨指標\nAgent Quality\nと\nQuality per Dollar\n= Agent Quality / API cost\nを分けて評価する。\n同じ100点なら、\n\nより短いtrajectory・低コストで100点を取ったモデル\n\nが実運用上優れる。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
+    ]
+  },
+  {
+    "objectID": "agentic-benchmark.html#暫定最終結論",
+    "href": "agentic-benchmark.html#暫定最終結論",
+    "title": "付録 B — 実repositoryでのエージェント性能：中間報告",
+    "section": "暫定最終結論",
+    "text": "暫定最終結論\nここまでのagentic benchmarkから得られる最も重要な結果は、\n\nGPT-6 Astra lowは、かなり複雑な研究repository recoveryでもmediumと同じ最終品質へ到達できる\n\nことである。\n一方、effortをhighへ上げると、\n\n正解率そのものではなく、regression prevention・verification depth・repository hardening\n\nが増える兆候が見える。\nGPT-5.6 Sol mediumも科学的root-cause recoveryでは非常に強く、Boss v1の失点は1つのobsolete instructionを残したことだけだった。したがってAstraの優位は、\n\n「科学的問題を解ける／解けない」\n\nという大差ではなく、\n\nrepository全体を将来安全に保つところまで仕事を閉じる completeness\n\nに現れている。\n現時点のagentic運用仮説は、\n通常のagentic work:\n    Astra low\n\n重要なrepair / long-term repository hardening:\n    Astra high\n\nSol medium:\n    高性能な比較対象。科学的復旧能力はほぼ同等。\nである。\nただし、Astra lowがすでにquality ceilingへ到達しているため、次段階ではtool trajectory・token消費・wall time・actual costを含めない限り、モデル差を十分に評価できない。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>実repositoryでのエージェント性能：中間報告</span>"
     ]
   }
 ]
