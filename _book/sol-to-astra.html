@@ -444,7 +444,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。</strong> 回答の質だけで全面移行するより、任せる仕事で分けるのが本章の目安です。</p>
+<p><strong>普段使いはAstra low。論文の吟味やDeepResearch系の研究タスクはSol high以上。解析・ツール使用・長時間実行を伴う作業はAstra medium以上。</strong> 品質と費用の釣り合いを考え、この3段階で使い分けます。</p>
 <section id="公開評価で見る使い分け" class="level2">
 <h2 class="anchored" data-anchor-id="公開評価で見る使い分け">公開評価で見る使い分け</h2>
 <div id="fig-public-comparison" class="quarto-float quarto-figure quarto-figure-center anchored" alt="上段：AstraとSolの得点差はlowの8点からmaxの4点へ縮小。下段：研究・情報探索4指標は僅差で、Terminal-Bench Science、MRCR、ScreenSpot-Proでは差が広がる。">
@@ -491,20 +491,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>研究の議論、仮説の整理、解析方針の相談</td>
-<td><strong>Sol</strong>で十分。難しい方法論ではeffortを上げる</td>
+<td>日常の相談、短い調査、文章編集</td>
+<td><strong>Astra low</strong>を普段使いにする</td>
 </tr>
 <tr class="even">
-<td>調査・実装・検証・復旧を繰り返す複雑な作業</td>
-<td><strong>Astra</strong>を選ぶ。まずlow、検証を厚くしたい場合はhighを試す</td>
+<td>論文の吟味、DeepResearch系の調査、仮説・方法論の検討</td>
+<td><strong>Sol high</strong>を基本に、難度に応じて<strong>xhighなどSol系列の高effort</strong>を選ぶ</td>
 </tr>
 <tr class="odd">
-<td>重要な研究判断の見落としを確かめる</td>
-<td><strong>Sol＋Astra</strong>で独立に検討する</td>
+<td>解析やツール使用を含む作業、長時間の実行</td>
+<td><strong>Astra medium以上</strong>で、実行・復旧・検証まで進める</td>
 </tr>
 </tbody>
 </table>
-<p>Solの費用対効果は、研究相談の評価とAPI単価からの判断です。実際の総費用は処理量にも依存します。</p>
+<p>手元の評価でAstra lowとSol mediumが概ね同等だったことを踏まえると、普段はAstra lowで十分です。研究内容を深く考える仕事にはSolの高effortを、ツールを動かして成果まで仕上げる仕事にはAstraのmedium以上を割り当てる使い方が、費用対効果に優れそうです。</p>
 <p>比較の根拠は<a href="./model-benchmark.html">研究相談・文章編集の評価</a>と<a href="./agentic-benchmark.html">リポジトリ作業の評価</a>を参照してください。</p>
 
 
