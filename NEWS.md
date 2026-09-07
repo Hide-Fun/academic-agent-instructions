@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- Pull Requestでグローバル配布物とSkill配布物の既存検査を自動実行し、status checkとして報告するGitHub Actions workflowを追加しました。Quarto、R、Windows、network依存の検証はローカル確認として分離しています。
+
 ## v0.9.1 - 2026-09-07
 
 - `github-issue-collaboration`のセットアップ後に再起動・新しいタスクを一律に要求する規定を廃止しました。設定検証と実行環境の許可を区別し、条件を満たせば同じタスクで作業・PR統合へ進めます。実行環境の拒否や権限未反映は回避しません。

@@ -144,6 +144,8 @@ bash scripts/check-global-distribution.sh
 
 この検査では、生成後のグローバル `AGENTS.md` が 8 KiB 以下であること、未解決のプレースホルダーや不正な相対参照がないこと、R 固有規則がグローバル配布物へ混入していないことなどを確認します。
 
+Pull Requestでは [`.github/workflows/validation.yml`](.github/workflows/validation.yml) がUbuntu上でこの検査と `scripts/check-skills.sh` を実行し、`Global distribution` と `Skill distribution` のstatus checkを報告します。Quarto Bookの再生成、Rのmock解析、native Windows・WSLでの確認、networkを伴う導入・rollback、生成物の目視確認はCIに含めず、変更内容に応じてローカルで実施します。
+
 導入処理を変更した場合は、Bash 版と PowerShell 版のインターフェース、および `.agents/skills/manage-academic-agent-instructions/` の安全境界を一致させてください。Skill配布は `scripts/check-skills.sh` で個人Skill構造、lock、管理スクリプトを検査し、一時的な `CODEX_HOME` でリンクと固定Skillの退避、配置、検証、rollbackを回帰確認します。R テンプレートを変更した場合の確認項目は [`templates/research-r/README.md`](templates/research-r/README.md) にあります。
 
 原子的解析Skillだけをオフライン検証する場合は、次を実行します。
