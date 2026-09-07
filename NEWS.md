@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+## v0.9.1 - 2026-09-07
+
 - `github-issue-collaboration`のセットアップ後に再起動・新しいタスクを一律に要求する規定を廃止しました。設定検証と実行環境の許可を区別し、条件を満たせば同じタスクで作業・PR統合へ進めます。実行環境の拒否や権限未反映は回避しません。
 
 - `tsutawaru-slide-design`を追加しました。「伝わるデザイン」を参考に、スライド設計・改善・レビューの判断と表示検証をまとめ、出典と環境依存の目安を分離しました。
@@ -19,9 +21,11 @@
 
 ### Deprecated
 
-- 4誌のsubmission-check Skillと専用の`journal-submission-shared`を非推奨にしました。説明とUI表示に非推奨を明記し、自動選択を無効化します。互換性のため実体と全件導入経路を残し、明示的な旧Skill利用を維持します。個人Skillは通常利用対象77件と非推奨5件の計82件です。後継Skillは指定せず、新規の投稿確認では現在の公式規定を直接確認します。
+- 4誌のsubmission-check Skillと専用の`journal-submission-shared`を非推奨にしました。説明とUI表示に非推奨を明記し、自動選択を無効化します。互換性のため実体と全件導入経路を残し、明示的な旧Skill利用を維持します。本リリースの個人Skillは通常利用対象68件と非推奨5件の計73件です。後継Skillは指定せず、新規の投稿確認では現在の公式規定を直接確認します。
 
 ### Added
+
+- 成果物全体の目的・構造・内容・根拠・表現・実装を合わせて設計・批評する`integrated-artifact-design` Skillを追加しました（#43）。
 
 - 付録Aの概要・用途別推奨・運用方針・結論を付録Cの3段階の使い分けに統一しました。元の採点は保持しています。
 - 付録Aに論文紹介スライド制作のagentic評価事例を追加し、22枚の完成PDFと制作・修正記録を参照できるようにしました。
@@ -73,6 +77,8 @@
 - `isotope-plot-delta`と`isotope-plot-epsilon`の固定軸を既定から外し、表示データから軸範囲を決める`ggbothbar::fix_limit()`を既定にしました。research-rの同位体図ガイド、Skill索引、回帰テストも同じ既定へ揃えました。
 
 ### Fixed
+
+- Skill統合テストの固定件数への依存と、退避・復元テストでimport時のキャッシュが一時repoをdirtyにする問題を修正しました。
 
 - `collective-orchestrator`の作業rootを明示した対象projectまたは登録済みworktreeへ限定し、OS一時領域に調査記録・成果物を分離する運用を修正しました。worktree作成計画は`git worktree add`と実行ツールの`cwd`を分け、保存済み承認prefixと異なる`git -C`形式を生成しません。
 - `collective-orchestrator`で、状態初期化や編集より先に現在のsandbox境界から作業場所を計画し、承認済みの専用worktreeへ移る手順を追加しました。書込み試行による権限確認を避け、各operatorへ実際の作業rootを渡します。
