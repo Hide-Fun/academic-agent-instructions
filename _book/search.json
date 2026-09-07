@@ -846,7 +846,7 @@
     "href": "sol-to-astra.html#仕事に応じて選ぶ",
     "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
     "section": "仕事に応じて選ぶ",
-    "text": "仕事に応じて選ぶ\n\n\n\n\n\n\n\n今日の仕事\n選択の目安\n\n\n\n\n日常の相談、短い調査、文章編集\nAstra lowを普段使いにする\n\n\n論文の吟味、DeepResearch系の調査、仮説・方法論の検討\nSol highを基本に、難度に応じてxhighなどSol系列の高effortを選ぶ\n\n\n解析やツール使用を含む作業、長時間の実行\nAstra medium以上で、実行・復旧・検証まで進める\n\n\n\n手元の評価でAstra lowとSol mediumが概ね同等だったことを踏まえると、普段はAstra lowで十分です。研究内容を深く考える仕事にはSolの高effortを、ツールを動かして成果まで仕上げる仕事にはAstraのmedium以上を割り当てる使い方が、費用対効果に優れそうです。\n比較の根拠は研究相談・文章編集の評価とリポジトリ作業の評価を参照してください。",
+    "text": "仕事に応じて選ぶ\n\n\n\n\n\n\n\n今日の仕事\n選択の目安\n\n\n\n\n日常の相談、短い調査、文章編集\nAstra lowを普段使いにする\n\n\n論文の吟味、DeepResearch系の調査、仮説・方法論の検討\nSol highを基本に、難度に応じてxhighなどSol系列の高effortを選ぶ\n\n\n解析やツール使用を含む作業、長時間の実行\nAstra medium以上で、実行・復旧・検証まで進める\n\n\n\n付録Aの評価でAstra lowとSol mediumが概ね同等だったことを踏まえると、普段はAstra lowで十分です。研究内容を深く考える仕事にはSolの高effortを、ツールを動かして成果まで仕上げる仕事にはAstraのmedium以上を割り当てる使い方が、費用対効果に優れそうです。\n比較の根拠は研究相談・文章編集の評価とリポジトリ作業の評価を参照してください。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"

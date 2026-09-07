@@ -38,6 +38,6 @@ model_auto_compact_token_limit = 400000
 | 論文の吟味、DeepResearch系の調査、仮説・方法論の検討 | **Sol high**を基本に、難度に応じて**xhighなどSol系列の高effort**を選ぶ |
 | 解析やツール使用を含む作業、長時間の実行 | **Astra medium以上**で、実行・復旧・検証まで進める |
 
-手元の評価でAstra lowとSol mediumが概ね同等だったことを踏まえると、普段はAstra lowで十分です。研究内容を深く考える仕事にはSolの高effortを、ツールを動かして成果まで仕上げる仕事にはAstraのmedium以上を割り当てる使い方が、費用対効果に優れそうです。
+[付録Aの評価](model-benchmark.qmd)でAstra lowとSol mediumが概ね同等だったことを踏まえると、普段はAstra lowで十分です。研究内容を深く考える仕事にはSolの高effortを、ツールを動かして成果まで仕上げる仕事にはAstraのmedium以上を割り当てる使い方が、費用対効果に優れそうです。
 
 比較の根拠は[研究相談・文章編集の評価](model-benchmark.qmd)と[リポジトリ作業の評価](agentic-benchmark.qmd)を参照してください。
