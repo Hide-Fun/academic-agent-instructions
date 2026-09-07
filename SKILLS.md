@@ -6,13 +6,13 @@
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 73 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 72 |
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
 Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。plot・保存系Skillを一括Plugin化する案は[設計評価](docs/design/plot-save-plugin.md)に整理し、正本、namespace、移行・rollbackの条件が未確定な現段階では保留しています。
 
-個人作成Skillは計73件（通常利用対象68件、非推奨5件）です。現行の独立した原子的解析仕様37件、その他のSkill36件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
+個人作成Skillは計72件（通常利用対象67件、非推奨5件）です。現行の独立した原子的解析仕様37件、その他のSkill35件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
 
 同位体統計SkillはLMを初期候補として確認を求めるLM/LMMの統合プロセスです。GLM・GLMM Skillは `formula`・`family`・`link` の推奨案をユーザーと確定して基礎モデルを適合し、`summary(mod)` とDHARMa診断を示します。その後、過分散、`dispformula`、`ziformula`、priorを再確認して改訂し、モデルの明示的な承認後だけemmeans比較（Tukeyを既定候補）とモデルRDS・tidy CSV・emmeans CSV保存へ進みます。旧仕様の構造検査は、新しい統合実装の数値的な互換性を保証しません。
 
@@ -30,11 +30,9 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 `tsutawaru-slide-design` は、[伝わるデザイン](https://tsutawarudesign.com/)を参考に、スライドの配置・文字・図表・配色と実出力の検証を扱います。原文や図版を同梱せず、出典と適用上の留保を付けています。
 
-`integrated-artifact-design`は、複数の要素を持つ成果物を、目的・構造・意味・根拠・表現・実装の関係から設計・レビューするSkillです。生成モードと批評モードを分け、見た目の統一に偏らず、要素間の矛盾や不足する接続を優先して検討します。
-
 ## 非推奨の個人Skill
 
-2026年9月6日から、次の5件を非推奨（deprecated）とします。統廃合後の個人作成73件のうち68件が通常利用対象、5件が互換性維持用です。
+2026年9月6日から、次の5件を非推奨（deprecated）とします。統廃合後の個人作成72件のうち67件が通常利用対象、5件が互換性維持用です。
 
 | Skill | 状態 |
 | --- | --- |
