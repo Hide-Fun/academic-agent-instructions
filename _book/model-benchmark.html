@@ -434,7 +434,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>提供された「GPT-6 Astra vs GPT-5.6 Sol：ユーザー固有ベンチマーク報告書」（2026年9月6日）を収録しています。採点・推奨は同報告書の評価です。</p>
+<p>提供された「GPT-6 Astra vs GPT-5.6 Sol：ユーザー固有ベンチマーク報告書」（2026年9月6日）を収録しています。採点は同報告書の評価です。用途別推奨と結論は、追加評価を踏まえた<a href="./sol-to-astra.html">付録Cの運用方針</a>に統一しています。</p>
 <p>報告書の収録部分では、API価格・公開ベンチマーク値は作成時点の記載値を掲載しています。評価は単一runの主観採点で、対象は静的な回答です。</p>
 </div>
 </div>
@@ -465,12 +465,11 @@ ul.task-list li input[type="checkbox"] {
 <li>competing hypotheses を識別する実験設計が具体化した。</li>
 <li>ただし Sol xhigh と直接比較すると、静的研究推論での明確な品質優位は確認できなかった。</li>
 </ul></li>
-<li><strong>現時点の推奨ルーティング</strong>
+<li><strong>現時点の使い分け</strong>
 <ul>
-<li>日常会話・検索・通常研究・文章編集: <strong>Astra low</strong></li>
-<li>難しい統計・population genetics・解析設計: <strong>Sol xhigh</strong></li>
-<li>agentic coding / repo操作 / 長期tool-driven workflow: <strong>Astra優位の可能性が高いが、本ベンチでは未検証</strong></li>
-<li>非常に重要な研究判断: <strong>Sol xhigh を主解析、Astra xhigh を独立 second opinion</strong> が合理的。</li>
+<li>日常の相談・短い調査・文章編集：<strong>Astra low</strong></li>
+<li>論文の吟味・DeepResearch系の調査・仮説や方法論の検討：<strong>Sol high以上</strong></li>
+<li>解析・ツール使用・長時間実行：<strong>Astra medium以上</strong></li>
 </ul></li>
 </ol>
 <hr>
@@ -1071,7 +1070,7 @@ xhigh    97.5</code></pre>
 <li>low → medium: 利益ほぼなし</li>
 <li>medium → xhigh: 明確な改善</li>
 </ul>
-<p>この結果からは、<strong>Astraはlowを通常利用し、必要な場合にmediumを飛ばしてxhighへ切り替える</strong>運用が合理的と考えられる。</p>
+<p>この静的研究課題では、lowからmediumへの得点増加は小さく、xhighで改善した。実行を伴う作業では、後述の使い分けに沿ってmedium以上を選ぶ。</p>
 </section>
 <section id="sol" class="level3">
 <h3 class="anchored" data-anchor-id="sol">Sol</h3>
@@ -1098,90 +1097,28 @@ xhigh    98.5</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>日常会話</td>
+<td>日常の相談、短い調査、文章編集</td>
 <td><strong>Astra low</strong></td>
-<td>精度・不確実性管理・簡潔さ</td>
+<td>Sol mediumと概ね同等の品質を保ち、簡潔に応答する</td>
 </tr>
 <tr class="even">
-<td>Web調査</td>
-<td><strong>Astra low</strong></td>
-<td>speculative gap fillingが少ない</td>
+<td>論文の吟味、DeepResearch系の調査、仮説・方法論の検討</td>
+<td><strong>Sol high以上</strong></td>
+<td>研究内容を深く検討する仕事に、Sol系列の高effortを使う</td>
 </tr>
 <tr class="odd">
-<td>通常の研究相談</td>
-<td><strong>Astra low</strong></td>
-<td>十分高品質で効率的</td>
-</tr>
-<tr class="even">
-<td>論文原稿の最小修正</td>
-<td><strong>Astra low</strong></td>
-<td>high effortより簡潔</td>
-</tr>
-<tr class="odd">
-<td>文献のclaim–evidence監査</td>
-<td>Astra low / xhigh</td>
-<td>lowでも強い。重要時のみxhigh</td>
-</tr>
-<tr class="even">
-<td>仮説生成・競合仮説設計</td>
-<td>Sol xhigh ≈ Astra xhigh</td>
-<td>両者非常に強い</td>
-</tr>
-<tr class="odd">
-<td>統計解析設計</td>
-<td><strong>Sol xhigh</strong></td>
-<td>hidden assumptionsに強い</td>
-</tr>
-<tr class="even">
-<td>population genetics</td>
-<td><strong>Sol xhigh</strong></td>
-<td>ascertainment / identifiability等</td>
-</tr>
-<tr class="odd">
-<td>最重要研究判断</td>
-<td><strong>Sol xhigh + Astra xhigh</strong></td>
-<td>独立second opinion</td>
-</tr>
-<tr class="even">
-<td>agentic coding</td>
-<td><strong>未決着</strong></td>
-<td>実repo benchmarkが必要</td>
-</tr>
-<tr class="odd">
-<td>長期tool-driven research</td>
-<td>Astraが有望</td>
-<td>公開ベンチ上の強みだが本試験未検証</td>
+<td>解析、ツール使用、長時間実行</td>
+<td><strong>Astra medium以上</strong></td>
+<td>調査・実装・実行・復旧・検証をつなぎ、成果物まで仕上げる</td>
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
 <section id="推奨運用ポリシー" class="level2">
 <h2 class="anchored" data-anchor-id="推奨運用ポリシー">推奨運用ポリシー</h2>
-<section id="基本" class="level3">
-<h3 class="anchored" data-anchor-id="基本">基本</h3>
-<pre class="text"><code>Default
-└─ GPT-6 Astra low</code></pre>
-</section>
-<section id="難しい研究方法論" class="level3">
-<h3 class="anchored" data-anchor-id="難しい研究方法論">難しい研究方法論</h3>
-<pre class="text"><code>Astra low
-└─ 判断が解析方針を変えるほど重要
-   └─ GPT-5.6 Sol xhigh</code></pre>
-</section>
-<section id="非常に重要な判断" class="level3">
-<h3 class="anchored" data-anchor-id="非常に重要な判断">非常に重要な判断</h3>
-<pre class="text"><code>Sol xhigh
-├─ primary methodological review
-└─ Astra xhigh
-   └─ independent literature / hypothesis / omission audit</code></pre>
-</section>
-<section id="astra-effort" class="level3">
-<h3 class="anchored" data-anchor-id="astra-effort">Astra effort</h3>
-<pre class="text"><code>low → xhigh</code></pre>
-<p>今回のデータではmediumを挟む明確なメリットが見られない。</p>
+<p>通常はAstra lowを使う。研究内容の吟味が中心ならSol highへ切り替え、難度に応じてxhighなどを選ぶ。解析やアプリ操作を含む仕事、長時間の実行を想定する仕事ではAstra medium以上を使う。</p>
+<p>この方針は、静的な回答の比較、<a href="./agentic-benchmark.html">付録Bのリポジトリ復旧評価</a>、本付録末尾の<a href="#sec-agentic-presentation">スライド制作事例</a>を踏まえたものだ。設定例は<a href="./sol-to-astra.html">付録C</a>にまとめている。</p>
 <hr>
-</section>
 </section>
 <section id="解釈上の限界" class="level2">
 <h2 class="anchored" data-anchor-id="解釈上の限界">解釈上の限界</h2>
@@ -1251,18 +1188,8 @@ Sol xhigh</code></pre>
 </section>
 <section id="最終結論" class="level2">
 <h2 class="anchored" data-anchor-id="最終結論">最終結論</h2>
-<p>本ユーザーの利用パターンでは、「新世代のAstraを常に最大effortで使う」という運用は支持されなかった。報告書が最も合理的と評価したのは、次の役割分担である。</p>
-<blockquote class="blockquote">
-<p><strong>日常・通常研究 = Astra low</strong><br>
-<strong>難しい方法論 = Sol xhigh</strong><br>
-<strong>非常に重要な判断 = Sol xhigh + Astra xhigh</strong></p>
-</blockquote>
-<p>Astraの強みは、low effortでも高い総合品質・不確実性管理・簡潔さを維持する点にある。一方Solは、xhighに上げると統計・集団遺伝・methodological assumptionsの監査で非常に強い。</p>
-<p>Astra xhighは、静的研究推論でSol xhighを明確に上回らなかったため、常用高品質モードというより、</p>
-<blockquote class="blockquote">
-<p><strong>広い文献探索、重要な見落とし検出、agentic/tool-driven workflowで追加コストを払うモード</strong></p>
-</blockquote>
-<p>として位置づけるのが現時点では妥当である。</p>
+<p><strong>普段使いはAstra low、研究の吟味はSol high以上、解析・ツール使用・長時間作業はAstra medium以上。</strong> <a href="./sol-to-astra.html">付録C</a>と同じ3段階で使い分ける。</p>
+<p>Astra lowとSol mediumが概ね同等だった評価から、普段の相談や文章編集はAstra lowで十分と考えられる。論文の吟味やDeepResearch系の調査にはSol highを基本とし、難しい方法論ではxhighなどSol系列の高effortを選ぶ。解析やツール使用を含む仕事はAstra medium以上へ切り替え、実行・復旧・検証まで任せる。この分担が、品質と費用の釣り合いに優れそうだ。</p>
 <hr>
 </section>
 <section id="評価に使用した出力ファイル" class="level2">

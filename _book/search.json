@@ -472,7 +472,7 @@
     "href": "model-benchmark.html#評価結果の概要",
     "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
     "section": "",
-    "text": "通常利用の最有力候補は GPT-6 Astra low\n\n日常会話・Web調査では Sol medium より明確に良好。\n研究でも Sol medium と同等以上。\n原稿編集では medium/xhigh より簡潔で、最小修正という指示への適合が良かった。\nAstra low → medium は今回ほぼ性能向上が見られず、medium の常用メリットは小さい。\n\n深い研究推論では GPT-5.6 Sol xhigh が非常に強い\n\nAstra xhigh とほぼ同等、今回の主観採点ではわずかに上。\n特に population genetics / statistical methodology で、SNP ascertainment、identifiability、callable sites、continuous gene flow などの hidden assumptions をよく拾った。\nAPI単価は Astra より大幅に低く、静的な研究推論では高い費用対効果を示す。\n\nGPT-6 Astra xhigh は low/medium では拾えなかった重要情報を拾う\n\nCremastra variabilis における mycobiont identity と COR formation の既存実験を発見。\nMIG-seq → fastsimcoal2 で低effortが落としていた ascertainment bias を拾った。\ncompeting hypotheses を識別する実験設計が具体化した。\nただし Sol xhigh と直接比較すると、静的研究推論での明確な品質優位は確認できなかった。\n\n現時点の推奨ルーティング\n\n日常会話・検索・通常研究・文章編集: Astra low\n難しい統計・population genetics・解析設計: Sol xhigh\nagentic coding / repo操作 / 長期tool-driven workflow: Astra優位の可能性が高いが、本ベンチでは未検証\n非常に重要な研究判断: Sol xhigh を主解析、Astra xhigh を独立 second opinion が合理的。",
+    "text": "通常利用の最有力候補は GPT-6 Astra low\n\n日常会話・Web調査では Sol medium より明確に良好。\n研究でも Sol medium と同等以上。\n原稿編集では medium/xhigh より簡潔で、最小修正という指示への適合が良かった。\nAstra low → medium は今回ほぼ性能向上が見られず、medium の常用メリットは小さい。\n\n深い研究推論では GPT-5.6 Sol xhigh が非常に強い\n\nAstra xhigh とほぼ同等、今回の主観採点ではわずかに上。\n特に population genetics / statistical methodology で、SNP ascertainment、identifiability、callable sites、continuous gene flow などの hidden assumptions をよく拾った。\nAPI単価は Astra より大幅に低く、静的な研究推論では高い費用対効果を示す。\n\nGPT-6 Astra xhigh は low/medium では拾えなかった重要情報を拾う\n\nCremastra variabilis における mycobiont identity と COR formation の既存実験を発見。\nMIG-seq → fastsimcoal2 で低effortが落としていた ascertainment bias を拾った。\ncompeting hypotheses を識別する実験設計が具体化した。\nただし Sol xhigh と直接比較すると、静的研究推論での明確な品質優位は確認できなかった。\n\n現時点の使い分け\n\n日常の相談・短い調査・文章編集：Astra low\n論文の吟味・DeepResearch系の調査・仮説や方法論の検討：Sol high以上\n解析・ツール使用・長時間実行：Astra medium以上",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
@@ -549,7 +549,7 @@
     "href": "model-benchmark.html#effortの限界効用",
     "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
     "section": "effortの限界効用",
-    "text": "effortの限界効用\n\nAstra\nlow      93.5\nmedium   93.0\nxhigh    97.5\n今回、effortを上げたときの得点の変化は一様ではなかった。\n\nlow → medium: 利益ほぼなし\nmedium → xhigh: 明確な改善\n\nこの結果からは、Astraはlowを通常利用し、必要な場合にmediumを飛ばしてxhighへ切り替える運用が合理的と考えられる。\n\n\nSol\nmedium   92.0\nxhigh    98.5\nSolでは、mediumからxhighへ上げたときの得点の増加が大きかった。特に、方法論上の注意点や集団遺伝学の検討で改善が目立った。",
+    "text": "effortの限界効用\n\nAstra\nlow      93.5\nmedium   93.0\nxhigh    97.5\n今回、effortを上げたときの得点の変化は一様ではなかった。\n\nlow → medium: 利益ほぼなし\nmedium → xhigh: 明確な改善\n\nこの静的研究課題では、lowからmediumへの得点増加は小さく、xhighで改善した。実行を伴う作業では、後述の使い分けに沿ってmedium以上を選ぶ。\n\n\nSol\nmedium   92.0\nxhigh    98.5\nSolでは、mediumからxhighへ上げたときの得点の増加が大きかった。特に、方法論上の注意点や集団遺伝学の検討で改善が目立った。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
@@ -560,7 +560,7 @@
     "href": "model-benchmark.html#用途別推奨",
     "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
     "section": "用途別推奨",
-    "text": "用途別推奨\n\n\n\n\n\n\n\n\n用途\n推奨\n理由\n\n\n\n\n日常会話\nAstra low\n精度・不確実性管理・簡潔さ\n\n\nWeb調査\nAstra low\nspeculative gap fillingが少ない\n\n\n通常の研究相談\nAstra low\n十分高品質で効率的\n\n\n論文原稿の最小修正\nAstra low\nhigh effortより簡潔\n\n\n文献のclaim–evidence監査\nAstra low / xhigh\nlowでも強い。重要時のみxhigh\n\n\n仮説生成・競合仮説設計\nSol xhigh ≈ Astra xhigh\n両者非常に強い\n\n\n統計解析設計\nSol xhigh\nhidden assumptionsに強い\n\n\npopulation genetics\nSol xhigh\nascertainment / identifiability等\n\n\n最重要研究判断\nSol xhigh + Astra xhigh\n独立second opinion\n\n\nagentic coding\n未決着\n実repo benchmarkが必要\n\n\n長期tool-driven research\nAstraが有望\n公開ベンチ上の強みだが本試験未検証",
+    "text": "用途別推奨\n\n\n\n\n\n\n\n\n用途\n推奨\n理由\n\n\n\n\n日常の相談、短い調査、文章編集\nAstra low\nSol mediumと概ね同等の品質を保ち、簡潔に応答する\n\n\n論文の吟味、DeepResearch系の調査、仮説・方法論の検討\nSol high以上\n研究内容を深く検討する仕事に、Sol系列の高effortを使う\n\n\n解析、ツール使用、長時間実行\nAstra medium以上\n調査・実装・実行・復旧・検証をつなぎ、成果物まで仕上げる",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
@@ -571,7 +571,7 @@
     "href": "model-benchmark.html#推奨運用ポリシー",
     "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
     "section": "推奨運用ポリシー",
-    "text": "推奨運用ポリシー\n\n基本\nDefault\n└─ GPT-6 Astra low\n\n\n難しい研究方法論\nAstra low\n└─ 判断が解析方針を変えるほど重要\n   └─ GPT-5.6 Sol xhigh\n\n\n非常に重要な判断\nSol xhigh\n├─ primary methodological review\n└─ Astra xhigh\n   └─ independent literature / hypothesis / omission audit\n\n\nAstra effort\nlow → xhigh\n今回のデータではmediumを挟む明確なメリットが見られない。",
+    "text": "推奨運用ポリシー\n通常はAstra lowを使う。研究内容の吟味が中心ならSol highへ切り替え、難度に応じてxhighなどを選ぶ。解析やアプリ操作を含む仕事、長時間の実行を想定する仕事ではAstra medium以上を使う。\nこの方針は、静的な回答の比較、付録Bのリポジトリ復旧評価、本付録末尾のスライド制作事例を踏まえたものだ。設定例は付録Cにまとめている。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
@@ -604,7 +604,7 @@
     "href": "model-benchmark.html#最終結論",
     "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
     "section": "最終結論",
-    "text": "最終結論\n本ユーザーの利用パターンでは、「新世代のAstraを常に最大effortで使う」という運用は支持されなかった。報告書が最も合理的と評価したのは、次の役割分担である。\n\n日常・通常研究 = Astra low\n難しい方法論 = Sol xhigh\n非常に重要な判断 = Sol xhigh + Astra xhigh\n\nAstraの強みは、low effortでも高い総合品質・不確実性管理・簡潔さを維持する点にある。一方Solは、xhighに上げると統計・集団遺伝・methodological assumptionsの監査で非常に強い。\nAstra xhighは、静的研究推論でSol xhighを明確に上回らなかったため、常用高品質モードというより、\n\n広い文献探索、重要な見落とし検出、agentic/tool-driven workflowで追加コストを払うモード\n\nとして位置づけるのが現時点では妥当である。",
+    "text": "最終結論\n普段使いはAstra low、研究の吟味はSol high以上、解析・ツール使用・長時間作業はAstra medium以上。 付録Cと同じ3段階で使い分ける。\nAstra lowとSol mediumが概ね同等だった評価から、普段の相談や文章編集はAstra lowで十分と考えられる。論文の吟味やDeepResearch系の調査にはSol highを基本とし、難しい方法論ではxhighなどSol系列の高effortを選ぶ。解析やツール使用を含む仕事はAstra medium以上へ切り替え、実行・復旧・検証まで任せる。この分担が、品質と費用の釣り合いに優れそうだ。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
