@@ -633,7 +633,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>agentは <code>pass_check</code> を付与しません。 作業結果ができたこと、PRがmergeされたこと、人間が最終確認したことを別々に記録します。</p>
+<p>完了時は<code>need_final_check</code>を付け、自分の<code>in-progress</code>を外します。close後は<code>need_final_check</code>を外し、<code>pass_check</code>を確認済みの記録として残します。 agentは <code>pass_check</code> を付与しません。 作業結果ができたこと、PRがmergeされたこと、人間が最終確認したことを別々に記録します。</p>
 </section>
 <section id="一つのissueで成果までたどる" class="level3">
 <h3 class="anchored" data-anchor-id="一つのissueで成果までたどる">一つのIssueで成果までたどる</h3>
@@ -657,6 +657,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="作業仕様と実行者を分ける" class="level3">
 <h3 class="anchored" data-anchor-id="作業仕様と実行者を分ける">作業仕様と実行者を分ける</h3>
 <p>仕事全体を受け持つCodexを <strong>Root</strong>、必要な作業のために起動する実行者を <strong>operator</strong> と呼びます。 Rootは実行者を増やす前に、作業の範囲と、完了を判断する根拠を定めます。</p>
+<p>初期化やagentへの依頼の前に、<code>workspace_plan.py</code>で対象プロジェクトと書込み先を確認します。承認済みの専用worktreeがある変更作業では、元のcheckoutがcleanでもそのworktreeを使い、<code>.collective/</code>、成果物、各operatorの作業場所を揃えます。</p>
 <p>Root Codexが目標をoperationへ分解し、依存関係と必要な能力に基づいて実行対象を選びます。 operationは「該当するコード経路を調べる」「結果を一次資料から再現する」など、目的、証拠、完了条件を持つ作業仕様です。 instanceは、その仕様を実行する一時的な試行です。</p>
 <p>operationには、目的、必要なcapability、証拠要件、検証方法、依存先、並列実行の可否、実行区分、停止条件、出力契約を記述します。 固定の分析担当、批判担当などを常設せず、実行可能なoperationにだけoperatorを割り当てます。 小さく完結した作業はRootが単独で進められます。</p>
 <div class="cell" data-layout-align="default">
@@ -822,6 +823,10 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>この例の再計算と照合には順序があり、最初から並列にはできません。 一方、互いに独立した入力ファイルの確認は、書込みが重ならず契約上も許されるなら並行して進められます。</p>
 <p>「スクリプトが終了した」と「結果が再現した」も別の主張です。 たとえば入力hashと数値の一致が確かめられても、図の文字が欠けているなら、図の受入条件は未達のままです。 どの証拠がどの主張を支えるかを残すことで、次の担当者は未解決の箇所から再開できます。</p>
+</section>
+<section id="作業中の発見を次の作業へつなぐ" class="level3">
+<h3 class="anchored" data-anchor-id="作業中の発見を次の作業へつなぐ">作業中の発見を次の作業へつなぐ</h3>
+<p>operatorは、作業中に見つけた観測・疑問・矛盾を、証拠への参照を付けたsignalとして記録できます。追加作業は目的・完了条件・見積りを持つproposalとして提案し、Rootが依頼範囲、依存関係、残り予算を照合して採用・統合・保留・却下を決めます。採用したoperationを計画へ組み込んでから実行します。</p>
 </section>
 <section id="rootの交代と再開" class="level3">
 <h3 class="anchored" data-anchor-id="rootの交代と再開">Rootの交代と再開</h3>

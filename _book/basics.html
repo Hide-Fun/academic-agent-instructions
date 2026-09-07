@@ -439,7 +439,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>説明、診断、レビュー</td>
-<td>対象を読み、根拠を示す。編集や再実行は明示依頼がある場合だけ</td>
+<td>対象を読み、根拠を示す。報告書の作成・保存や修正も依頼された場合は、その範囲を実行</td>
 <td>参照箇所、問題の理由、未確認事項</td>
 </tr>
 <tr class="even">
@@ -616,6 +616,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>AGENTS.mdやSkillはCodexが読んで判断に使います。 hookはGitなどが実行するコードです。 自然言語で作業方針を伝え、コマンドで判定できる条件は自動検査にすることで、手順と検証を対応づけます。</p>
+<p>ユーザーの具体的な依頼と適用中のAGENTS.mdを、Skillの既定手順より優先します。同じ対象・操作・入力条件で確認済みの許可や判断は再利用します。未確定条件があれば、それに依存する工程を保留し、独立して進められる作業を続けます。</p>
 <section id="skill-operations" class="level3">
 <h3 class="anchored" data-anchor-id="skill-operations">Skillを呼び出す</h3>
 <p>同じ作業を繰り返すときは、名前を指定してSkillを使えます。 <code>SKILL.md</code> に書かれた対象作業や入力条件に従い、必要な参考資料や付属スクリプトを使います。</p>

@@ -139,7 +139,7 @@ bash scripts/install-pdf-svg-hook.sh
 
 共同作業を始めるには、対象repoとremote、GitHubの認証と権限、rules、trust、一時領域、必要なworktree配置を確認します。
 manifestは運用の対象と予算を固定するため、ラボで決めた条件を使います。
-設定が必要な範囲をまとめて承認し、新しいrunで反映を確認してから通常サイクルへ進みます。
+設定が必要な範囲をまとめて承認し、現在の実行環境が示す書込み範囲と操作許可を確認して通常サイクルへ進みます。再読込みが必要な設定は、その対象と理由を確認します。
 
 詳細は[共同作業Skillの初回セットアップ](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/setup-and-authorization.md)が正本です。
 Skillを置いただけでIssueへの投稿や定期実行が始まることはありません。
@@ -223,6 +223,10 @@ bash scripts/manage-global.sh rollback --backup /absolute/path/to/backup
 導入全体を一つのコマンドで一括rollbackする仕様ではないため、[INSTALL.mdの復元手順](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md)で対象を確認してください。
 復元後も、新しいrunで指示の反映を確認します。
 
+### 統廃合したSkillの旧名リンクを整理する
+
+旧名リンクは、`manage-personal-skills`の`retire-inspect` → `retire-dry-run` → `retire` → `retire-validate`で確認・退避します。対象は移行台帳に登録された、このリポジトリの削除済み正本へのリンクです。復元には`retire-rollback`と退避先を指定します。後継Skillは通常の選択導入で配置します。引数とOS別の例は[INSTALL.mdの旧名リンク整理](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md#統廃合済みの旧名リンクを退避する)を参照してください。
+
 ## 症状から調べる {#troubleshooting}
 
 <details>
@@ -282,10 +286,16 @@ agent自身の判断で確認済みに変えない設計です。
 |---|---|
 | グローバル指示と配線 | `scripts/check-global-distribution.sh` |
 | Rテンプレート | `templates/research-r/README.md` の確認手順 |
-| 個人Skill | 全Skillの構造検査、対応する機能検査、一時的な導入先でリンクと退避、復元の確認 |
+| 個人Skillの局所的な文面修正 | 対象Skillの構造・参照先・指示の整合と差分を確認 |
+| 個人Skill内の判断・処理の変更 | 対象の契約と、正常例・異常例や既存テストで振る舞いを確認 |
+| Skillの追加・統廃合・発動条件・共有helper・導入処理の変更 | 全Skillの構造検査、影響先の契約、一時的な導入先でリンク作成・退避・検証・復元を確認 |
 | 公式や第三者Skillのlockと導入処理 | `scripts/check-skills.sh` と一時的な導入先でのarchive検証、配置、復元 |
 | 導入スクリプト | BashとPowerShellの対応、安全境界、一時的な導入先での配置と復元 |
 | このBook | `quarto render man`、章間リンク、図の描画、狭い画面での表示 |
+
+Skillの検証範囲は、変更行数ではなく利用時の判断・実行と共有境界への影響で選びます。`description`の変更で発動条件が変わる場合は、全体構造と導入・復元まで確認します。
+
+Bookの比較図は、本文の表を使う`generate-manual-charts.py`と、公開評価のJSONを使う`generate-public-comparison.py`で生成します。どちらも`scripts/`にあり、`--check`で図との一致を検査できます。Book同梱のSkill一覧は`python3 scripts/sync-book-skill-indexes.py`で同期します。
 
 導入検証に使う一時的なCODEX_HOMEは、管理スクリプトの引数で明示します。
 利用中の環境を試験用に置き換えません。

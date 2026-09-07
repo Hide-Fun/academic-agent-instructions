@@ -572,7 +572,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>既存hookや <code>core.hooksPath</code> があれば、installerは停止することがあります。 既存の処理を確認して統合方針を決めます。 図の保存コードを検査する <code>check-figure-output.R</code> は、このhookへ自動では組み込まれません。</p>
 <section id="github共同作業は対象repoでセットアップする" class="level3">
 <h3 class="anchored" data-anchor-id="github共同作業は対象repoでセットアップする">GitHub共同作業は対象repoでセットアップする</h3>
-<p>共同作業を始めるには、対象repoとremote、GitHubの認証と権限、rules、trust、一時領域、必要なworktree配置を確認します。 manifestは運用の対象と予算を固定するため、ラボで決めた条件を使います。 設定が必要な範囲をまとめて承認し、新しいrunで反映を確認してから通常サイクルへ進みます。</p>
+<p>共同作業を始めるには、対象repoとremote、GitHubの認証と権限、rules、trust、一時領域、必要なworktree配置を確認します。 manifestは運用の対象と予算を固定するため、ラボで決めた条件を使います。 設定が必要な範囲をまとめて承認し、現在の実行環境が示す書込み範囲と操作許可を確認して通常サイクルへ進みます。再読込みが必要な設定は、その対象と理由を確認します。</p>
 <p>詳細は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/setup-and-authorization.md">共同作業Skillの初回セットアップ</a>が正本です。 Skillを置いただけでIssueへの投稿や定期実行が始まることはありません。</p>
 </section>
 </section>
@@ -687,6 +687,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>個人Skillと固定版の外部Skillは別の退避記録を使います。 導入全体を一つのコマンドで一括rollbackする仕様ではないため、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md">INSTALL.mdの復元手順</a>で対象を確認してください。 復元後も、新しいrunで指示の反映を確認します。</p>
+<section id="統廃合したskillの旧名リンクを整理する" class="level3">
+<h3 class="anchored" data-anchor-id="統廃合したskillの旧名リンクを整理する">統廃合したSkillの旧名リンクを整理する</h3>
+<p>旧名リンクは、<code>manage-personal-skills</code>の<code>retire-inspect</code> → <code>retire-dry-run</code> → <code>retire</code> → <code>retire-validate</code>で確認・退避します。対象は移行台帳に登録された、このリポジトリの削除済み正本へのリンクです。復元には<code>retire-rollback</code>と退避先を指定します。後継Skillは通常の選択導入で配置します。引数とOS別の例は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md#統廃合済みの旧名リンクを退避する">INSTALL.mdの旧名リンク整理</a>を参照してください。</p>
+</section>
 </section>
 <section id="troubleshooting" class="level2">
 <h2 class="anchored" data-anchor-id="troubleshooting">症状から調べる</h2>
@@ -751,8 +755,16 @@ Issueが確認待ちのまま進まない
 <td><code>templates/research-r/README.md</code> の確認手順</td>
 </tr>
 <tr class="odd">
-<td>個人Skill</td>
-<td>全Skillの構造検査、対応する機能検査、一時的な導入先でリンクと退避、復元の確認</td>
+<td>個人Skillの局所的な文面修正</td>
+<td>対象Skillの構造・参照先・指示の整合と差分を確認</td>
+</tr>
+<tr class="even">
+<td>個人Skill内の判断・処理の変更</td>
+<td>対象の契約と、正常例・異常例や既存テストで振る舞いを確認</td>
+</tr>
+<tr class="odd">
+<td>Skillの追加・統廃合・発動条件・共有helper・導入処理の変更</td>
+<td>全Skillの構造検査、影響先の契約、一時的な導入先でリンク作成・退避・検証・復元を確認</td>
 </tr>
 <tr class="even">
 <td>公式や第三者Skillのlockと導入処理</td>
@@ -768,6 +780,8 @@ Issueが確認待ちのまま進まない
 </tr>
 </tbody>
 </table>
+<p>Skillの検証範囲は、変更行数ではなく利用時の判断・実行と共有境界への影響で選びます。<code>description</code>の変更で発動条件が変わる場合は、全体構造と導入・復元まで確認します。</p>
+<p>Bookの比較図は、本文の表を使う<code>generate-manual-charts.py</code>と、公開評価のJSONを使う<code>generate-public-comparison.py</code>で生成します。どちらも<code>scripts/</code>にあり、<code>--check</code>で図との一致を検査できます。Book同梱のSkill一覧は<code>python3 scripts/sync-book-skill-indexes.py</code>で同期します。</p>
 <p>導入検証に使う一時的なCODEX_HOMEは、管理スクリプトの引数で明示します。 利用中の環境を試験用に置き換えません。 保守時の最終条件は、リポジトリの<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md">AGENTS.md</a>を確認してください。</p>
 <div class="chapter-next">
 <p><a href="./examples.html">実物から理解する制御の仕組み →</a></p>

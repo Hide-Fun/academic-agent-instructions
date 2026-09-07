@@ -459,13 +459,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>次の例は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in"><code>global/AGENTS.md.in</code></a> にある変更権限の節を短く抜粋したものです。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 依頼範囲と変更権限</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>回答、説明、レビュー、診断、状況報告では、変更や再実行を</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  明示的に求められていない限り、ファイル、成果物、外部状態を変更しない。</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>変更または構築を依頼された場合は、依頼範囲の変更を実装し、</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  リスクに見合う検証まで行う。</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  無関係な変更を修正、削除、commitに混入しない。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>一つ目は「状況報告なら変更しない」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。 <strong>条件と行動</strong>が一文の中で対応しています。</p>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>回答、説明、レビュー、診断、状況報告だけの依頼では、</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  ファイル、成果物、外部状態を変更しない。報告書の作成・保存や修正が</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  依頼に含まれる場合は、その範囲を実行する。</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>変更または構築を依頼された場合は、依頼範囲の変更を実装し、</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  リスクに見合う検証まで行う。</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  無関係な変更を修正、削除、commitに混入しない。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>一つ目は「説明だけなら読取り、報告書の保存まで頼まれたら保存する」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。 <strong>条件と行動</strong>が一文の中で対応しています。</p>
 <p>もし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。 この抜粋では、依頼の種類に応じて何をしてよいかを具体的に定めています。</p>
 <p>変更してよい範囲を定めたら、変更後の検査も決める必要があります。 この配布リポジトリ自身の <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md"><code>AGENTS.md</code></a> では、変更対象と検査を次のように対応づけています。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 変更時の確認</span></span>
