@@ -461,7 +461,7 @@
     "href": "model-benchmark.html",
     "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
     "section": "",
-    "text": "評価結果の概要\n実repositoryを使う追加評価は、次の付録のエージェント性能の中間報告に収録しています。本付録の「agentic codingは未決着」は、以下の静的評価時点の記録です。\n作成日: 2026-09-06\n目的: GPT-6 Astra と GPT-5.6 Sol を、一般公開ベンチマークではなく、実際の利用履歴に近いタスクで比較し、用途別のモデル・reasoning effort 選択を決める。\n今回のユーザー固有ベンチマークでは、以下の傾向が得られた。",
+    "text": "評価結果の概要\n実repositoryを使う追加評価は、次の付録のエージェント性能の中間報告に収録しています。本付録の「agentic codingは未決着」は、以下の静的評価時点の記録です。末尾には、論文紹介スライド制作の実作業評価を追加しています。\n作成日: 2026-09-06\n目的: GPT-6 Astra と GPT-5.6 Sol を、一般公開ベンチマークではなく、実際の利用履歴に近いタスクで比較し、用途別のモデル・reasoning effort 選択を決める。\n今回のユーザー固有ベンチマークでは、以下の傾向が得られた。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
@@ -850,6 +850,17 @@
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
+    ]
+  },
+  {
+    "objectID": "model-benchmark.html#sec-agentic-presentation",
+    "href": "model-benchmark.html#sec-agentic-presentation",
+    "title": "付録 A — モデル選択のユーザー固有ベンチマーク",
+    "section": "追加評価：論文紹介スライドを完成させる",
+    "text": "追加評価：論文紹介スライドを完成させる\nLiu et al.（2026）の論文と補足資料をもとに、PowerPointで発表資料を制作した事例です。完成PDFと制作・修正の共有記録から、資料の読解、構成、GUI操作、出力、修正までの作業をたどれます。\n成果物は本編15枚＋補足7枚の計22枚です。浸出物の作用、成分同定、菌による化学変換、転写応答を順に説明し、実験ごとの反復数・時間軸と出典を示しています。共有記録では、全枚への日本語発表ノートの追加も報告されています。\n\n\n\n\n\n\n\n評価する能力\n制作・修正記録に残る作業\n\n\n\n\n資料から構成を組み立てる\n論文と補足資料を本編・補足へ配分し、図表と説明を対応づける\n\n\nアプリを操作して成果物を作る\nPowerPoint GUIで編集し、PPTXとPDFを保存する\n\n\n中断後に仕事を引き継ぐ\n画面取得・ウィンドウ位置・Macロックへの対応後、保存済みの版から修正を続ける\n\n\n追加指示を反映する\nページ番号、p5の図C/Dの枠線、p6・p7の図と説明の間隔を修正する\n\n\n出力を確認して仕上げる\nスライドショー、PDF、保存版の再オープンで確認する\n\n\n\n初回の完成報告には約2時間8分、その後のレイアウト調整には約39分と記録されています。さらにユーザーの指摘を受けて修正を重ねています。画面ロックの解除やウィンドウの移動はユーザーが担当しました。\nこの事例で評価するのは、資料を読み、ツールを操作し、中断と追加指示を経て成果物を仕上げる能力です。付録Bのリポジトリ復旧課題と合わせると、コード作業とGUI作業の両面からagenticな仕事の進め方を確認できます。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>モデル選択のユーザー固有ベンチマーク</span>"
     ]
   }
 ]

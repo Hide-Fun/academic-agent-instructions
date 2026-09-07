@@ -396,6 +396,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#最終結論" id="toc-最終結論" class="nav-link" data-scroll-target="#最終結論">最終結論</a></li>
   <li><a href="#評価に使用した出力ファイル" id="toc-評価に使用した出力ファイル" class="nav-link" data-scroll-target="#評価に使用した出力ファイル">評価に使用した出力ファイル</a></li>
   <li><a href="#外部情報" id="toc-外部情報" class="nav-link" data-scroll-target="#外部情報">外部情報</a></li>
+  <li><a href="#sec-agentic-presentation" id="toc-sec-agentic-presentation" class="nav-link" data-scroll-target="#sec-agentic-presentation">追加評価：論文紹介スライドを完成させる</a></li>
   </ul>
 </nav>
     </div>
@@ -422,7 +423,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>実repositoryを使う追加評価は、次の付録の<a href="./agentic-benchmark.html">エージェント性能の中間報告</a>に収録しています。本付録の「agentic codingは未決着」は、以下の静的評価時点の記録です。</p>
+<p>実repositoryを使う追加評価は、次の付録の<a href="./agentic-benchmark.html">エージェント性能の中間報告</a>に収録しています。本付録の「agentic codingは未決着」は、以下の静的評価時点の記録です。末尾には、<a href="#sec-agentic-presentation">論文紹介スライド制作の実作業評価</a>を追加しています。</p>
 <div class="callout callout-style-default callout-note callout-titled" title="この付録の位置づけ">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -434,7 +435,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-body-container callout-body">
 <p>提供された「GPT-6 Astra vs GPT-5.6 Sol：ユーザー固有ベンチマーク報告書」（2026年9月6日）を収録しています。採点・推奨は同報告書の評価です。</p>
-<p>本付録は提供報告書の収録版です。API価格・公開ベンチマーク値は作成時点の記載値を掲載しています。評価は単一runの主観採点で、対象は静的な回答です。</p>
+<p>報告書の収録部分では、API価格・公開ベンチマーク値は作成時点の記載値を掲載しています。評価は単一runの主観採点で、対象は静的な回答です。</p>
 </div>
 </div>
 <p><strong>作成日:</strong> 2026-09-06<br>
@@ -1295,6 +1296,47 @@ Sol xhigh</code></pre>
 </ul></li>
 </ul>
 <p>外部指標はユーザー固有ベンチとは別物であり、一般能力・価格の参考値としてのみ使用した。</p>
+</section>
+<section id="sec-agentic-presentation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-agentic-presentation">追加評価：論文紹介スライドを完成させる</h2>
+<p>Liu et al.（2026）の論文と補足資料をもとに、PowerPointで発表資料を制作した事例です。<a href="https://drive.google.com/file/d/1v7lhl2DIQZN2-ppqv_5n1FAbbnOiQ1sF/view?usp=sharing">完成PDF</a>と<a href="https://chatgpt.com/s/cx_6a9e04d92870819186c5daef808b4f41">制作・修正の共有記録</a>から、資料の読解、構成、GUI操作、出力、修正までの作業をたどれます。</p>
+<p>成果物は<strong>本編15枚＋補足7枚の計22枚</strong>です。浸出物の作用、成分同定、菌による化学変換、転写応答を順に説明し、実験ごとの反復数・時間軸と出典を示しています。共有記録では、全枚への日本語発表ノートの追加も報告されています。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>評価する能力</th>
+<th>制作・修正記録に残る作業</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>資料から構成を組み立てる</td>
+<td>論文と補足資料を本編・補足へ配分し、図表と説明を対応づける</td>
+</tr>
+<tr class="even">
+<td>アプリを操作して成果物を作る</td>
+<td>PowerPoint GUIで編集し、PPTXとPDFを保存する</td>
+</tr>
+<tr class="odd">
+<td>中断後に仕事を引き継ぐ</td>
+<td>画面取得・ウィンドウ位置・Macロックへの対応後、保存済みの版から修正を続ける</td>
+</tr>
+<tr class="even">
+<td>追加指示を反映する</td>
+<td>ページ番号、p5の図C/Dの枠線、p6・p7の図と説明の間隔を修正する</td>
+</tr>
+<tr class="odd">
+<td>出力を確認して仕上げる</td>
+<td>スライドショー、PDF、保存版の再オープンで確認する</td>
+</tr>
+</tbody>
+</table>
+<p>初回の完成報告には約2時間8分、その後のレイアウト調整には約39分と記録されています。さらにユーザーの指摘を受けて修正を重ねています。画面ロックの解除やウィンドウの移動はユーザーが担当しました。</p>
+<p>この事例で評価するのは、<strong>資料を読み、ツールを操作し、中断と追加指示を経て成果物を仕上げる能力</strong>です。付録Bの<a href="./agentic-benchmark.html">リポジトリ復旧課題</a>と合わせると、コード作業とGUI作業の両面からagenticな仕事の進め方を確認できます。</p>
 
 
 </section>
