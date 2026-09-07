@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -49,7 +50,9 @@ class RetiredSkillLinksTests(unittest.TestCase):
     def module(self):
         spec = importlib.util.spec_from_file_location("retired", self.repo / "scripts" / "manage-retired-skill-links.py")
         module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        # Import must not dirty the committed fixture before the transaction.
+        with patch.object(sys, "dont_write_bytecode", True):
+            spec.loader.exec_module(module)
         return module
 
     def test_retire_and_restore_only_selected_links(self):

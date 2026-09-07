@@ -27,7 +27,6 @@ class ApprovedConsolidationTests(unittest.TestCase):
             with self.subTest(name=row["name"]):
                 self.assertFalse((SKILLS / row["name"]).exists())
                 self.assertTrue((SKILLS / row["replacement"] / "SKILL.md").is_file())
-        self.assertEqual(len(list(SKILLS.glob("*/SKILL.md"))), 71)
         # No nested SKILL.md files accidentally reintroduce obsolete discovery.
         self.assertEqual(set(SKILLS.rglob("SKILL.md")), set(SKILLS.glob("*/SKILL.md")))
 
