@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="630" viewBox="0 0 760 630" role="img" aria-labelledby="title desc">
+<title id="title">AstraとSol：公開評価の比較</title>
+<desc id="desc">上段は同じreasoning effortでのIntelligence Index。下段は科学、情報探索、作業遂行、長文脈、画面操作の評価。数値はAstra、Solの順。</desc>
+<rect width="760" height="630" rx="12" fill="#ffffff"/>
+<style>text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;fill:#243847;font-size:13px}.head{font-size:16px;font-weight:700}.small{font-size:11px;fill:#516474}</style>
+<text x="24" y="28" class="head">低いeffortで高水準へ</text>
+<text x="24" y="48" class="small">Artificial Analysis Intelligence Index v4.2（点）</text>
+<circle cx="573" cy="25" r="4" fill="#196bb1"/>
+<text x="585" y="30" >Astra</text>
+<rect x="656" y="21" width="8" height="8" fill="#b56513"/>
+<text x="672" y="30" >Sol</text>
+<line x1="74" y1="192" x2="697" y2="192" stroke="#dce4e9" stroke-width="1"/>
+<text x="61" y="196" text-anchor="end" class="small">0</text>
+<line x1="74" y1="152" x2="697" y2="152" stroke="#dce4e9" stroke-width="1"/>
+<text x="61" y="156" text-anchor="end" class="small">20</text>
+<line x1="74" y1="112" x2="697" y2="112" stroke="#dce4e9" stroke-width="1"/>
+<text x="61" y="116" text-anchor="end" class="small">40</text>
+<line x1="74" y1="72" x2="697" y2="72" stroke="#dce4e9" stroke-width="1"/>
+<text x="61" y="76" text-anchor="end" class="small">60</text>
+<polyline points="110,94 245,88 380,86 515,84 650,82" fill="none" stroke="#196bb1" stroke-width="2"/>
+<circle cx="110" cy="94" r="4" fill="#196bb1"/>
+<text x="110" y="84" text-anchor="middle">49</text>
+<circle cx="245" cy="88" r="4" fill="#196bb1"/>
+<text x="245" y="78" text-anchor="middle">52</text>
+<circle cx="380" cy="86" r="4" fill="#196bb1"/>
+<text x="380" y="76" text-anchor="middle">53</text>
+<circle cx="515" cy="84" r="4" fill="#196bb1"/>
+<text x="515" y="74" text-anchor="middle">54</text>
+<circle cx="650" cy="82" r="4" fill="#196bb1"/>
+<text x="650" y="72" text-anchor="middle">55</text>
+<polyline points="110,110 245,100 380,96 515,92 650,90" fill="none" stroke="#b56513" stroke-width="2"/>
+<rect x="106" y="106" width="8" height="8" fill="#b56513"/>
+<text x="110" y="129" text-anchor="middle">41</text>
+<rect x="241" y="96" width="8" height="8" fill="#b56513"/>
+<text x="245" y="119" text-anchor="middle">46</text>
+<rect x="376" y="92" width="8" height="8" fill="#b56513"/>
+<text x="380" y="115" text-anchor="middle">48</text>
+<rect x="511" y="88" width="8" height="8" fill="#b56513"/>
+<text x="515" y="111" text-anchor="middle">50</text>
+<rect x="646" y="86" width="8" height="8" fill="#b56513"/>
+<text x="650" y="109" text-anchor="middle">51</text>
+<text x="110" y="216" text-anchor="middle">low</text>
+<text x="110" y="235" text-anchor="middle" class="small">差 +8</text>
+<text x="245" y="216" text-anchor="middle">medium</text>
+<text x="245" y="235" text-anchor="middle" class="small">差 +6</text>
+<text x="380" y="216" text-anchor="middle">high</text>
+<text x="380" y="235" text-anchor="middle" class="small">差 +5</text>
+<text x="515" y="216" text-anchor="middle">xhigh</text>
+<text x="515" y="235" text-anchor="middle" class="small">差 +4</text>
+<text x="650" y="216" text-anchor="middle">max</text>
+<text x="650" y="235" text-anchor="middle" class="small">差 +4</text>
+<text x="24" y="275" class="head">何を任せるかで差が変わる</text>
+<text x="24" y="295" class="small">OpenAI公表値：各モデルの最高成績（%）</text>
+<line x1="260.0" y1="330" x2="260.0" y2="592" stroke="#e5eaee" stroke-width="1"/>
+<text x="260.0" y="321" text-anchor="middle" class="small">0</text>
+<line x1="348.75" y1="330" x2="348.75" y2="592" stroke="#e5eaee" stroke-width="1"/>
+<text x="348.75" y="321" text-anchor="middle" class="small">25</text>
+<line x1="437.5" y1="330" x2="437.5" y2="592" stroke="#e5eaee" stroke-width="1"/>
+<text x="437.5" y="321" text-anchor="middle" class="small">50</text>
+<line x1="526.25" y1="330" x2="526.25" y2="592" stroke="#e5eaee" stroke-width="1"/>
+<text x="526.25" y="321" text-anchor="middle" class="small">75</text>
+<line x1="615.0" y1="330" x2="615.0" y2="592" stroke="#e5eaee" stroke-width="1"/>
+<text x="615.0" y="321" text-anchor="middle" class="small">100</text>
+<text x="660" y="321" text-anchor="middle">Astra</text>
+<text x="721" y="321" text-anchor="middle">Sol</text>
+<line x1="24" y1="333" x2="737" y2="333" stroke="#d4dde4" stroke-width="1"/>
+<text x="24" y="354" >GPQA Diamond</text>
+<line x1="595.8299999999999" y1="350" x2="600.8" y2="350" stroke="#95a8b5" stroke-width="3"/>
+<rect x="591.8299999999999" y="346" width="8" height="8" fill="#b56513"/>
+<circle cx="600.8" cy="350" r="4" fill="#196bb1"/>
+<text x="660" y="354" text-anchor="middle">96.0</text>
+<text x="721" y="354" text-anchor="middle">94.6</text>
+<text x="24" y="392" >LifeSciBench</text>
+<line x1="472.645" y1="388" x2="474.06499999999994" y2="388" stroke="#95a8b5" stroke-width="3"/>
+<rect x="468.645" y="384" width="8" height="8" fill="#b56513"/>
+<circle cx="474.06499999999994" cy="388" r="4" fill="#196bb1"/>
+<text x="660" y="392" text-anchor="middle">60.3</text>
+<text x="721" y="392" text-anchor="middle">59.9</text>
+<text x="24" y="430" >MedChemBench</text>
+<line x1="428.27" y1="426" x2="435.015" y2="426" stroke="#95a8b5" stroke-width="3"/>
+<rect x="424.27" y="422" width="8" height="8" fill="#b56513"/>
+<circle cx="435.015" cy="426" r="4" fill="#196bb1"/>
+<text x="660" y="430" text-anchor="middle">49.3</text>
+<text x="721" y="430" text-anchor="middle">47.4</text>
+<text x="24" y="468" >BrowseComp</text>
+<line x1="580.9200000000001" y1="464" x2="584.825" y2="464" stroke="#95a8b5" stroke-width="3"/>
+<rect x="576.9200000000001" y="460" width="8" height="8" fill="#b56513"/>
+<circle cx="584.825" cy="464" r="4" fill="#196bb1"/>
+<text x="660" y="468" text-anchor="middle">91.5</text>
+<text x="721" y="468" text-anchor="middle">90.4</text>
+<line x1="24" y1="485" x2="737" y2="485" stroke="#d4dde4" stroke-width="1"/>
+<text x="24" y="506" >Terminal-Bench Science 0.1</text>
+<line x1="339.52" y1="502" x2="489.3299999999999" y2="502" stroke="#95a8b5" stroke-width="3"/>
+<rect x="335.52" y="498" width="8" height="8" fill="#b56513"/>
+<circle cx="489.3299999999999" cy="502" r="4" fill="#196bb1"/>
+<text x="660" y="506" text-anchor="middle">64.6</text>
+<text x="721" y="506" text-anchor="middle">22.4</text>
+<line x1="24" y1="523" x2="737" y2="523" stroke="#d4dde4" stroke-width="1"/>
+<text x="24" y="544" >MRCR 512K–1M</text>
+<line x1="521.99" y1="540" x2="601.865" y2="540" stroke="#95a8b5" stroke-width="3"/>
+<rect x="517.99" y="536" width="8" height="8" fill="#b56513"/>
+<circle cx="601.865" cy="540" r="4" fill="#196bb1"/>
+<text x="660" y="544" text-anchor="middle">96.3</text>
+<text x="721" y="544" text-anchor="middle">73.8</text>
+<line x1="24" y1="561" x2="737" y2="561" stroke="#d4dde4" stroke-width="1"/>
+<text x="24" y="582" >ScreenSpot-Pro</text>
+<line x1="532.995" y1="578" x2="589.085" y2="578" stroke="#95a8b5" stroke-width="3"/>
+<rect x="528.995" y="574" width="8" height="8" fill="#b56513"/>
+<circle cx="589.085" cy="578" r="4" fill="#196bb1"/>
+<text x="660" y="582" text-anchor="middle">92.7</text>
+<text x="721" y="582" text-anchor="middle">76.9</text>
+<text x="24" y="616" class="small">出典：Artificial Analysis / OpenAI · 指標ごとに2モデルを比較</text>
+</svg>

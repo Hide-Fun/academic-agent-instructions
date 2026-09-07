@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "effort": "https://artificialanalysis.ai/changelog",
+    "benchmarks": "https://openai.com/index/gpt-6-astra/"
+  },
+  "effort": [
+    {"label":"low","astra":49,"sol":41},
+    {"label":"medium","astra":52,"sol":46},
+    {"label":"high","astra":53,"sol":48},
+    {"label":"xhigh","astra":54,"sol":50},
+    {"label":"max","astra":55,"sol":51}
+  ],
+  "benchmarks": [
+    {"label":"GPQA Diamond","astra":96.0,"sol":94.6},
+    {"label":"LifeSciBench","astra":60.3,"sol":59.9},
+    {"label":"MedChemBench","astra":49.3,"sol":47.4},
+    {"label":"BrowseComp","astra":91.5,"sol":90.4},
+    {"label":"Terminal-Bench Science 0.1","astra":64.6,"sol":22.4},
+    {"label":"MRCR 512K–1M","astra":96.3,"sol":73.8},
+    {"label":"ScreenSpot-Pro","astra":92.7,"sol":76.9}
+  ]
+}

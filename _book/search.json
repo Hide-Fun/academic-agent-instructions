@@ -857,7 +857,7 @@
     "href": "sol-to-astra.html#公開評価で見る使い分け",
     "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
     "section": "",
-    "text": "研究の議論に関わる性能は近い。 Astra／Solの順に、GPQA Diamondは96.0%／94.6%、LifeSciBenchは60.3%／59.9%、MedChemBenchは49.3%／47.4%。情報探索のBrowseCompも91.5%／90.4%で、特にLifeSciBenchはほぼ同じです。\n低いeffortでも高い得点。 Artificial Analysis v4.2では、同じeffortでの差はlowの8点からmaxの4点へ縮小。Astra lowは49点でSol highの48点に並び、少ない推論設定で高水準に届く強みが見えます。AAの公開値\nツールを使って一連の作業を完遂する力。 Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。コードや端末を使い、実行・復旧・検証まで進める能力の評価です。\n長文脈と画面操作。 MRCR 512K–1Mは96.3%対73.8%、ScreenSpot-Proは92.7%対76.9%。長い資料の参照やGUI作業にも改善が見られます。",
+    "text": "図 C.1: AstraとSolの公開評価。上段はeffort別の得点、下段は用途別の評価。青丸がAstra、橙四角がSol。\n\n\n\n\n研究の議論に関わる性能は近い。 Astra／Solの順に、GPQA Diamondは96.0%／94.6%、LifeSciBenchは60.3%／59.9%、MedChemBenchは49.3%／47.4%。情報探索のBrowseCompも91.5%／90.4%で、特にLifeSciBenchはほぼ同じです。\n低いeffortでも高い得点。 Artificial Analysis v4.2では、同じeffortでの差はlowの8点からmaxの4点へ縮小。Astra lowは49点でSol highの48点に並び、少ない推論設定で高水準に届く強みが見えます。AAの公開値\nツールを使って一連の作業を完遂する力。 Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。コードや端末を使い、実行・復旧・検証まで進める能力の評価です。\n長文脈と画面操作。 MRCR 512K–1Mは96.3%対73.8%、ScreenSpot-Proは92.7%対76.9%。長い資料の参照やGUI作業にも改善が見られます。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
