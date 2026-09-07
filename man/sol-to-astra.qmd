@@ -2,13 +2,14 @@
 
 **研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。** 回答の質だけで全面移行するより、任せる仕事で分けるのが本章の目安です。
 
-## 公開評価から見える強み
+## 公開評価で見る使い分け
 
+- **研究の議論に関わる性能は近い。** Astra／Solの順に、GPQA Diamondは96.0%／94.6%、LifeSciBenchは60.3%／59.9%、MedChemBenchは49.3%／47.4%。情報探索のBrowseCompも91.5%／90.4%で、特にLifeSciBenchはほぼ同じです。
 - **低いeffortでも高い得点。** Artificial Analysis v4.2では、同じeffortでの差はlowの8点からmaxの4点へ縮小。Astra lowは49点でSol highの48点に並び、少ない推論設定で高水準に届く強みが見えます。[AAの公開値](https://artificialanalysis.ai/changelog)
 - **ツールを使って一連の作業を完遂する力。** Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。コードや端末を使い、実行・復旧・検証まで進める能力の評価です。
 - **長文脈と画面操作。** MRCR 512K–1Mは96.3%対73.8%、ScreenSpot-Proは92.7%対76.9%。長い資料の参照やGUI作業にも改善が見られます。
 
-後半2点は[OpenAI公表値](https://openai.com/index/gpt-6-astra/)で、各モデルの最高成績です。
+AA以外の数値は[OpenAI公表値](https://openai.com/index/gpt-6-astra/)で、各モデルの最高成績です。
 
 ## 設定を切り替える
 

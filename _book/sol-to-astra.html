@@ -415,7 +415,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#公開評価から見える強み" id="toc-公開評価から見える強み" class="nav-link active" data-scroll-target="#公開評価から見える強み">公開評価から見える強み</a></li>
+  <li><a href="#公開評価で見る使い分け" id="toc-公開評価で見る使い分け" class="nav-link active" data-scroll-target="#公開評価で見る使い分け">公開評価で見る使い分け</a></li>
   <li><a href="#設定を切り替える" id="toc-設定を切り替える" class="nav-link" data-scroll-target="#設定を切り替える">設定を切り替える</a></li>
   <li><a href="#仕事に応じて選ぶ" id="toc-仕事に応じて選ぶ" class="nav-link" data-scroll-target="#仕事に応じて選ぶ">仕事に応じて選ぶ</a></li>
   </ul>
@@ -445,14 +445,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。</strong> 回答の質だけで全面移行するより、任せる仕事で分けるのが本章の目安です。</p>
-<section id="公開評価から見える強み" class="level2">
-<h2 class="anchored" data-anchor-id="公開評価から見える強み">公開評価から見える強み</h2>
+<section id="公開評価で見る使い分け" class="level2">
+<h2 class="anchored" data-anchor-id="公開評価で見る使い分け">公開評価で見る使い分け</h2>
 <ul>
+<li><strong>研究の議論に関わる性能は近い。</strong> Astra／Solの順に、GPQA Diamondは96.0%／94.6%、LifeSciBenchは60.3%／59.9%、MedChemBenchは49.3%／47.4%。情報探索のBrowseCompも91.5%／90.4%で、特にLifeSciBenchはほぼ同じです。</li>
 <li><strong>低いeffortでも高い得点。</strong> Artificial Analysis v4.2では、同じeffortでの差はlowの8点からmaxの4点へ縮小。Astra lowは49点でSol highの48点に並び、少ない推論設定で高水準に届く強みが見えます。<a href="https://artificialanalysis.ai/changelog">AAの公開値</a></li>
 <li><strong>ツールを使って一連の作業を完遂する力。</strong> Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。コードや端末を使い、実行・復旧・検証まで進める能力の評価です。</li>
 <li><strong>長文脈と画面操作。</strong> MRCR 512K–1Mは96.3%対73.8%、ScreenSpot-Proは92.7%対76.9%。長い資料の参照やGUI作業にも改善が見られます。</li>
 </ul>
-<p>後半2点は<a href="https://openai.com/index/gpt-6-astra/">OpenAI公表値</a>で、各モデルの最高成績です。</p>
+<p>AA以外の数値は<a href="https://openai.com/index/gpt-6-astra/">OpenAI公表値</a>で、各モデルの最高成績です。</p>
 </section>
 <section id="設定を切り替える" class="level2">
 <h2 class="anchored" data-anchor-id="設定を切り替える">設定を切り替える</h2>

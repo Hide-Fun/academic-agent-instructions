@@ -813,7 +813,7 @@
     "href": "sol-to-astra.html",
     "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
     "section": "",
-    "text": "公開評価から見える強み\n研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。 回答の質だけで全面移行するより、任せる仕事で分けるのが本章の目安です。\n後半2点はOpenAI公表値で、各モデルの最高成績です。",
+    "text": "公開評価で見る使い分け\n研究の議論は、費用との釣り合いを考えるとSolで十分。複雑な処理を長時間続ける仕事ではAstraを選びます。 回答の質だけで全面移行するより、任せる仕事で分けるのが本章の目安です。\nAA以外の数値はOpenAI公表値で、各モデルの最高成績です。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
@@ -847,6 +847,17 @@
     "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
     "section": "仕事に応じて選ぶ",
     "text": "仕事に応じて選ぶ\n\n\n\n\n\n\n\n今日の仕事\n選択の目安\n\n\n\n\n研究の議論、仮説の整理、解析方針の相談\nSolで十分。難しい方法論ではeffortを上げる\n\n\n調査・実装・検証・復旧を繰り返す複雑な作業\nAstraを選ぶ。まずlow、検証を厚くしたい場合はhighを試す\n\n\n重要な研究判断の見落としを確かめる\nSol＋Astraで独立に検討する\n\n\n\nSolの費用対効果は、研究相談の評価とAPI単価からの判断です。実際の総費用は処理量にも依存します。\n比較の根拠は研究相談・文章編集の評価とリポジトリ作業の評価を参照してください。",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
+    ]
+  },
+  {
+    "objectID": "sol-to-astra.html#公開評価で見る使い分け",
+    "href": "sol-to-astra.html#公開評価で見る使い分け",
+    "title": "付録 C — SolからAstraへ：2分で確認する移行ポイント",
+    "section": "",
+    "text": "研究の議論に関わる性能は近い。 Astra／Solの順に、GPQA Diamondは96.0%／94.6%、LifeSciBenchは60.3%／59.9%、MedChemBenchは49.3%／47.4%。情報探索のBrowseCompも91.5%／90.4%で、特にLifeSciBenchはほぼ同じです。\n低いeffortでも高い得点。 Artificial Analysis v4.2では、同じeffortでの差はlowの8点からmaxの4点へ縮小。Astra lowは49点でSol highの48点に並び、少ない推論設定で高水準に届く強みが見えます。AAの公開値\nツールを使って一連の作業を完遂する力。 Terminal-Bench Science 0.1はAstra 64.6%、Sol 22.4%。コードや端末を使い、実行・復旧・検証まで進める能力の評価です。\n長文脈と画面操作。 MRCR 512K–1Mは96.3%対73.8%、ScreenSpot-Proは92.7%対76.9%。長い資料の参照やGUI作業にも改善が見られます。",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>SolからAstraへ：2分で確認する移行ポイント</span>"
