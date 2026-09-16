@@ -70,7 +70,7 @@ native WindowsではPowerShell版を使います。
 
 公式・第三者Skillは、固定したGitHub commitから一時領域へ取得します。全対象について安全なarchive path、link不在、frontmatter名、内容ハッシュを確認した後だけ配置します。既存の同名パスは `$CODEX_HOME/backups/locked-skills/<timestamp>/existing/` へ退避し、配置途中の失敗時は同じ実行内で復元します。
 
-取得したSkill内のスクリプト、外部CLIインストーラー、package managerは自動実行しません。Plugin由来Skillもこのスクリプトではコピーせず、CodexのPlugin管理機構を使います。対象一覧と固定した配布元は [`SKILLS.md`](SKILLS.md) を確認してください。
+取得したSkill内のスクリプト、外部CLIインストーラー、package managerは自動実行しません。Plugin由来Skillもこのスクリプトではコピーせず、CodexのPlugin管理機構を使います。対象一覧と固定した配布元は [`SKILLS.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md) を確認してください。
 
 繰り返し導入用のarchive cacheと、networkを使わない導入も選択できます。
 
@@ -102,7 +102,7 @@ python3 scripts/manage-locked-skills.py rollback \
 $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 ```
 
-リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様46件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill82件を検出します。名前を別の導入リストへ追加する必要はありません。通常は依頼されたSkillだけを指定し、全件導入を依頼された場合だけ名前指定を省略します。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
+リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/ATOMIC_ANALYSIS_SKILLS.md) の解析仕様37件と、対話型の [`glm-glmm-modeling`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill71件を検出します。名前を別の導入リストへ追加する必要はありません。通常は依頼されたSkillだけを指定し、全件導入を依頼された場合だけ名前指定を省略します。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
 
 OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。
 リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。
@@ -149,7 +149,7 @@ bash scripts/manage-personal-skills.sh rollback --backup /absolute/path/to/backu
 このリンク配線は、実体ファイルだけを配置するグローバルAGENTSの導入とは独立しています。
 グローバルAGENTSと詳細文書ライブラリには、引き続きシンボリックリンクを許可しません。
 
-追加・統合したSkillの検出は、新しいCodex runで確認してください。同位体統計の旧3件は `isotope-statistical-processing` へ、GLM・GLMM・二項前処理・診断・多重比較の旧15件は `glm-glmm-modeling` へ統合済みです。旧名と変更点は [GLM・GLMM移行記録](.agents/skills/glm-glmm-modeling/references/migration.md) を参照してください。現在の正本だけをリンクし、過去の受入台帳から旧Skillを再配置しないでください。
+追加・統合したSkillの検出は、新しいCodex runで確認してください。同位体統計の旧3件は `isotope-statistical-processing` へ、GLM・GLMM・二項前処理・診断・多重比較の旧15件は `glm-glmm-modeling` へ統合済みです。旧名と変更点は [GLM・GLMM移行記録](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/glm-glmm-modeling/references/migration.md) を参照してください。現在の正本だけをリンクし、過去の受入台帳から旧Skillを再配置しないでください。
 
 統合によってグローバル環境を自動変更することはありません。リンク管理スクリプトは正本に存在しない旧名を自動削除しないため、以前のグローバルリンクが残る場合は対象・リンク先・利用者変更を確認して別途整理します。異なるリンクや実体ファイルを無断で削除せず、置換が必要なら退避して復元可能にしてください。
 
@@ -222,7 +222,7 @@ $GlobalCodexHome = "C:\absolute\path\to\.codex"
 ## 導入
 
 dry runが成功した後、導入を実行します。
-導入は既存のグローバルAGENTSと詳細文書を変更するため、skillまたはagentは実行直前に利用者の明示的な許可を確認します。
+導入は既存のグローバルAGENTSと詳細文書を変更するため、skillまたはagentは解決された導入先と操作を利用者の明示的な依頼・承認に照合します。同じ対象・操作が許可済みなら追加の会話承認は求めず、対象の変更や実行環境上の承認が必要な場合だけ確認します。
 
 ```sh
 bash scripts/manage-global.sh install
@@ -295,7 +295,7 @@ bash scripts/validate-global-install.sh \
 導入時の出力または `install-metadata.txt` で `backup_directory` を確認します。
 以下では、その値を `BACKUP_DIRECTORY` と表記します。
 
-ロールバックも現在の導入物を変更するため、skillまたはagentは対象となる導入先と退避先を提示し、実行直前に利用者の明示的な許可を確認します。
+ロールバックでは導入先・退避先・復元操作を既存の依頼・承認に照合します。同じ範囲が許可済みなら、実行直前という理由だけで会話承認を取り直しません。対象が未確定または変更された場合は、その不足だけを確認します。
 OS別スクリプトのrollback機能を使います。
 
 ```sh
@@ -315,3 +315,26 @@ OS別スクリプトを実行できない場合は、手作業でファイルを
 導入先、`install-metadata.txt`、退避先、ロックの状態を変更せずに記録し、対応できない環境として停止します。
 
 ロールバック後も、新しいCodex runでinstruction chainを確認します。
+
+### 統廃合済みの旧名リンクを退避する
+
+旧名は通常の `--skill` 導入では選択できません。移行台帳に登録した旧名を明示し、同じ選択で `retire-inspect` → `retire-dry-run` → `retire` → `retire-validate` を実行します。Bash・PowerShellともこの5つの `retire-*` / `retire` モードを共通Python 3 helperへ渡します。
+
+```sh
+bash scripts/manage-personal-skills.sh retire-inspect --codex-home /path/to/codex-home --skill cognitive-rhythm-writing
+bash scripts/manage-personal-skills.sh retire-dry-run --codex-home /path/to/codex-home --skill cognitive-rhythm-writing
+bash scripts/manage-personal-skills.sh retire --codex-home /path/to/codex-home --skill cognitive-rhythm-writing
+bash scripts/manage-personal-skills.sh retire-validate --codex-home /path/to/codex-home --skill cognitive-rhythm-writing
+```
+
+PowerShellでは例として `./scripts/manage-personal-skills.ps1 retire-inspect -CodexHome C:\path\to\codex-home -Skill cognitive-rhythm-writing` を使います。既存実体や独自リンクは退避対象にせず、このrepoの削除済み正本への絶対リンクだけを扱います。退避先は `backups/retired-personal-skills/` です。復元は `retire-rollback --backup PATH`（PowerShellは `-Backup PATH`）で行い、新しい同名パスがあれば停止します。後継Skillは通常の選択導入で別途導入します。
+
+worktreeから正本checkoutのリンクを管理する場合は、retirementモードだけに `--source-repo PATH`（PowerShellは `-SourceRepo PATH`）を指定できます。同じGitリポジトリのcheckoutであることを検証し、退避時は実装側・正本側ともcleanであることを要求します。inspectからrollbackまで同じ正本指定を使います。正本の独立したcommitを移動・改変しません。
+
+BookのSkill一覧コピーは `python3 scripts/sync-book-skill-indexes.py` で同期し、`--check` で正本との内容対応と参照先を検査します。配布BookからはGitHub上の正本へリンクし、古い同梱Skillコピーへ誘導しません。
+
+## Astra最適化後のSkill移行
+
+[現行Skill一覧](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md#astra向けの入口整理2026-09-17)と[移行表](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/skill-consolidation-2026-09.md)で必要な名前を選び、個人Skillの既存install/validateを使います。統合前のグローバルリンクは依頼された名前だけをretireし、退避を残します。リポジトリの更新だけで利用者のリンクを削除・付け替えしません。
+
+研究用Rテンプレートのdocsを選んで読む入口は `research-r-workflow` です。Skillを導入しない環境でも、テンプレートのAGENTSから直接docsを参照できます。グローバルAGENTSへのR固有規則の導入はありません。導入後は新しいCodex runでSkill発見とinstruction chainを確認します。

@@ -216,15 +216,19 @@ def check_skill(root: Path, diagnostics: Diagnostics) -> None:
         diagnostics.add(relative, "skill-description", "description must be nonempty")
     elif PLACEHOLDER_RE.search(description):
         diagnostics.add(relative, "skill-description", "description contains placeholder text")
-    for reference in (
-        "data_preprocessing_workflow.md",
-        "data_preprocessing_params.json",
-        "data_visualization_workflow.md",
-        "data_visualization_params.json",
-        "statistical_analysis_workflow.md",
-        "statistical_analysis_params.json",
-        "source_provenance.json",
-    ):
+    references = ["source_provenance.json"]
+    for stem in ("data_preprocessing", "data_visualization", "statistical_analysis"):
+        params_path = root / "references" / f"{stem}_params.json"
+        try:
+            params = json.loads(params_path.read_text(encoding="utf-8"))
+            applicable = params.get("module_applicability", {}).get("status") == "applicable"
+        except (OSError, ValueError, AttributeError):
+            # Module validation reports malformed contracts; never suppress routing
+            # requirements when applicability itself cannot be determined.
+            applicable = True
+        if applicable:
+            references.extend((f"{stem}_workflow.md", f"{stem}_params.json"))
+    for reference in references:
         if f"references/{reference}" not in text:
             diagnostics.add(relative, "skill-reference-routing", f"missing relative routing link for references/{reference}")
     check_context_text(text, relative, diagnostics)

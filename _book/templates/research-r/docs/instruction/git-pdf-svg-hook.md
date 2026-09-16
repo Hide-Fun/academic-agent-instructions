@@ -19,6 +19,18 @@ commit時に、stage済みPDFと同じ基底名のSVGを探します。
 この処理は、SVGに表現上の差分がないのにPDF metadataなどの差だけがcommitへ入る状況を減らします。
 PDFとSVGの視覚的同一性を検証するhookではありません。
 
+## commitの完了確認
+
+このhookは、PDFのメタデータだけが変わった場合と、PDFだけの文字・フォント・ページなどが実質的に変わった場合を区別しません。どちらもSVGにstage済み差分がなければPDFをstageから外します。他のstage済みファイルが残れば、そのファイルだけでcommitが成功します。
+
+commitの直前と直後を照合し、終了codeだけで成果物の共有を判断しないでください。
+
+1. 直前の`git diff --cached --name-only`と`git diff --cached`で、意図した対象と変更を確認する。
+2. commit後に`git show --stat --oneline HEAD`、`git show --format= --name-only HEAD`、`git status --short --untracked-files=all`を確認し、記録対象に含まれたか・作業ツリーに残ったかを照合する。部分stageやhookによる書換えがある場合はファイル名だけでなく差分・内容も比較する。
+3. PDFが除外されていれば、PDFの新しい内容は未commitであると報告する。メタデータ差分と確認できた場合も、commit済みとは表現しない。実質的な変更または判定不能なら残作業として明記し、対応するSVGと保存条件を確認する。
+
+PDFを通すためだけに無関係なSVG変更を作らず、無条件の再stage、強制追加、hook回避を行いません。元のPDFと作業ツリー上の成果物を保護し、hookの変更が必要なら別途判断します。
+
 ## 導入
 
 プロジェクトルートで次を実行します。

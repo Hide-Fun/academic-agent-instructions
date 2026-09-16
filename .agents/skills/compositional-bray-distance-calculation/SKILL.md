@@ -5,11 +5,14 @@ description: "Calculate Bray dissimilarity from a supplied composition matrix. U
 
 # Calculate Bray dissimilarity from composition
 
-Use this Skill only for the analysis family described by its module contracts. Here, a role is an input's semantic role, not an agent persona.
+依頼された処理に対応する契約だけを読む。対象外モジュールは実行しない。
 
-Reuse the user's explicit choices and project records that establish input facts or record the same decision for unchanged inputs and analysis; do not ask again about resolved conditions. Read only applicable modules, and do not request decisions for modules marked outside the callable scope. If a required input role or applicable author decision is unresolved, hold the steps that depend on it while continuing authorized read-only inspection and independent work. Do not invent missing values, defaults or author consent. Revisit a decision when its inputs or analysis conditions change.
+- [preprocessing契約](references/data_preprocessing_workflow.md)と[パラメータ](references/data_preprocessing_params.json)
 
-- Read [preprocessing workflow](references/data_preprocessing_workflow.md) with [preprocessing parameters](references/data_preprocessing_params.json) for preparation work.
-- Read [visualization workflow](references/data_visualization_workflow.md) with [visualization parameters](references/data_visualization_params.json) for drawing work.
-- Read [statistical workflow](references/statistical_analysis_workflow.md) with [statistical parameters](references/statistical_analysis_params.json) for inference work.
-- Read [source provenance](references/source_provenance.json) only when reviewing evidence and family decisions.
+## 環境・裁量・完了条件
+
+対象プロジェクトの既存環境で、原本を保護して処理する。入力の役割と研究上の判断は同じ入力に対するユーザー指定・記録を再利用する。未解決の条件に依存する処理だけを保留し、独立した作業を続ける。欠測・重複・方法を推測で補完しない。
+
+契約が定める出力（`bray_distance`）と、その意味・対応関係を検証できれば完了。変更した処理の失敗を修正し、新しい変更や未解決の懸念がなければ検査を繰り返さない。
+
+出典を点検するときだけ[source provenance](references/source_provenance.json)を読む。資料は処理仕様であり、元研究の実行や環境導入を指示しない。

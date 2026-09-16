@@ -1,6 +1,6 @@
 ---
 name: organize-project-artifacts
-description: Organize project analysis outputs, generated artifacts, intermediate files, duplicate or parameter-sweep results, preview files, and temporary scripts into a clear canonical state. Use when a user asks Codex to clean up a project so final deliverables, reproducible inputs, scripts, configs, and metadata remain clear while redundant outputs and safe-to-remove intermediates are consolidated, deleted, committed, and reported.
+description: 研究プロジェクトの成果物・中間ファイル・重複出力を整理するときに使う。再現に必要な入力・コード・設定と役割不明のファイルを保護する。
 ---
 
 # Organize Project Artifacts
@@ -13,7 +13,7 @@ Never use destructive history or worktree reset commands such as `git reset --ha
 
 ## Workflow
 
-Repeat this cycle until there are no clear cleanup candidates left.
+Work within the requested cleanup area. Finish when canonical outputs and their producers are traceable, selected redundant artifacts are handled, and unresolved candidates are reported. Do not expand into repeated whole-repository discovery.
 
 1. Inspect the current repository state.
    - Run `git status --short` and `git diff --stat` before changing files.
@@ -44,7 +44,7 @@ Repeat this cycle until there are no clear cleanup candidates left.
    - Do not delete raw data, primary inputs, code or configs needed to regenerate outputs, provenance manifests, notebooks or scripts that document the analysis, or files referenced by current documentation or scripts.
    - Before removing generated files, check whether build scripts, reports, notebooks, or downstream steps still reference them.
 
-5. Verify after each cleanup group.
+5. Verify the affected data and reference boundaries.
    - Run `git status --short` and `git diff --stat`.
    - Use `git diff`, file previews, checksums, row counts, schema checks, or project-specific tests when needed.
    - Inspect unexpected binary diffs, deletions, or large output rewrites before proceeding.
@@ -54,7 +54,7 @@ Repeat this cycle until there are no clear cleanup candidates left.
    - Stage only intended changes.
    - Keep each commit focused on one cleanup theme, such as consolidating one output family or removing one class of render artifacts.
    - Use specific commit messages, for example `Organize redundant analysis outputs`, `Remove intermediate render artifacts`, or `Consolidate parameter sweep results`.
-   - After committing, return to repository-state inspection before looking for the next cleanup group.
+   - Once the requested groups are complete and verified, report the result without starting another discovery cycle.
 
 ## Judgment Guidelines
 

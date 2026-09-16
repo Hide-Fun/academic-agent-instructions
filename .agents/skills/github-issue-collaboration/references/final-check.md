@@ -22,3 +22,9 @@ agentは `pass_check` を自分で付けない。ユーザーによる付与を�
 
 確認前にIssueを閉じる `Closes #...`・`Fixes #...` などのキーワードやPRの自動close連携は使わず、通常のIssue URLや `Refs #...` で参照する。既存PRのmerge時も、ユーザー確認前にIssueが閉じる設定がないか確認する。close・ラベル整理だけでコードやrepo調査を伴わない回は、形式的なpull・空commit・pushを行わない。
 
+
+## 明示的に依頼されたmeta issueの完了連動
+
+ユーザーが「全子issueのclose後に親を自動close」と依頼し、repoで親子の正本と実行環境を定めた場合は、その親だけを連動対象にできる。これは通常の子issueの`pass_check`確認を代替しない。子を自動的に承認・closeしたり、空の子一覧を完了と解釈したりしない。
+
+この配布repoの構成例は[meta issue運用](../../../../docs/meta-issue-lifecycle.md)。親子の番号とrepoを固定した台帳を使い、取得失敗・未完了の子・対象不一致では親を変更しない。依頼されていないrepoへworkflowやwrite権限を導入しない。

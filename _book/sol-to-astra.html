@@ -418,6 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#公開評価で見る使い分け" id="toc-公開評価で見る使い分け" class="nav-link active" data-scroll-target="#公開評価で見る使い分け">公開評価で見る使い分け</a></li>
   <li><a href="#設定を切り替える" id="toc-設定を切り替える" class="nav-link" data-scroll-target="#設定を切り替える">設定を切り替える</a></li>
   <li><a href="#仕事に応じて選ぶ" id="toc-仕事に応じて選ぶ" class="nav-link" data-scroll-target="#仕事に応じて選ぶ">仕事に応じて選ぶ</a></li>
+  <li><a href="#指示を整理して完了条件を伝える" id="toc-指示を整理して完了条件を伝える" class="nav-link" data-scroll-target="#指示を整理して完了条件を伝える">指示を整理して完了条件を伝える</a></li>
   </ul>
 </nav>
     </div>
@@ -506,6 +507,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><a href="./model-benchmark.html">付録Aの評価</a>でAstra lowとSol mediumが概ね同等だったことを踏まえると、普段はAstra lowで十分です。研究内容を深く考える仕事にはSolの高effortを、ツールを動かして成果まで仕上げる仕事にはAstraのmedium以上を割り当てる使い方が、費用対効果に優れそうです。</p>
 <p>比較の根拠は<a href="./model-benchmark.html">研究相談・文章編集の評価</a>と<a href="./agentic-benchmark.html">リポジトリ作業の評価</a>を参照してください。</p>
+</section>
+<section id="指示を整理して完了条件を伝える" class="level2">
+<h2 class="anchored" data-anchor-id="指示を整理して完了条件を伝える">指示を整理して完了条件を伝える</h2>
+<p>モデル設定を変えるときは、Skillの説明と常時読むAGENTSも見直します。発動条件が重複する入口を統合し、必要な詳しさはタスクに応じて選びます。細かな操作順を固定するより、使う環境、守る境界、必要な成果と確認を伝えます。<a href="https://note.com/npaka/n/naadacc239bc8">設計方針の解説</a></p>
+<p>このリポジトリでは、UniFrac距離、解析表比較、準備済み座標の図、群別記述図の入口を統合しました。異なるalpha、行列方向、SDと箱ひげなどの解析契約はモードごとに保持しています。単一の処理を依頼したときに全モードを実行する必要はありません。</p>
+<p>研究用Rテンプレートでは<code>research-r-workflow</code>が、対象プロジェクトの<code>docs/instruction/</code>から必要な規則を案内します。SkillがなくてもAGENTSのリンクから直接参照できます。グローバルAGENTSにR固有の規則は入れません。</p>
+<p>例えば「図を修正して確認を求める」ではなく、「この作業用ディレクトリで図と再現コードを修正し、実出力の見切れと凡例を確認して、関連する不具合が解消した状態まで進める」と依頼します。同じ対象・操作の承認は再利用し、未確定の研究判断に依存する工程だけを保留します。検証成功後に、新しい変更や未解決の懸念がなければ同じ検証を繰り返しません。</p>
+<p>具体的な移行先は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">Skill一覧</a>、今回の点検範囲と限界は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/astra-optimization-audit.md">全件点検記録</a>を参照してください。これは指示構成の改善であり、モデル性能の向上を実測した結果ではありません。</p>
 
 
 </section>

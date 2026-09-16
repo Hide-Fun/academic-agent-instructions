@@ -22,7 +22,7 @@ SPEC.loader.exec_module(VALIDATOR)
 
 class ApprovedConsolidationTests(unittest.TestCase):
     def test_retired_entrypoints_are_absent_and_replacements_discoverable(self):
-        self.assertEqual(len(MIGRATION["retired_skills"]), 13)
+        self.assertEqual(len(MIGRATION["retired_skills"]), 22)
         for row in MIGRATION["retired_skills"]:
             with self.subTest(name=row["name"]):
                 self.assertFalse((SKILLS / row["name"]).exists())
@@ -30,8 +30,8 @@ class ApprovedConsolidationTests(unittest.TestCase):
         # No nested SKILL.md files accidentally reintroduce obsolete discovery.
         self.assertEqual(set(SKILLS.rglob("SKILL.md")), set(SKILLS.glob("*/SKILL.md")))
 
-    def test_all_nine_migrated_contracts_preserve_reference_bytes_and_semantics(self):
-        self.assertEqual(len(MIGRATION["migrated_atomic"]), 9)
+    def test_all_migrated_contracts_preserve_reference_bytes_and_semantics(self):
+        self.assertEqual(len(MIGRATION["migrated_atomic"]), 18)
         for row in MIGRATION["migrated_atomic"]:
             with self.subTest(name=row["name"]):
                 directory = ROOT / row["references"]
@@ -71,7 +71,7 @@ class ApprovedConsolidationTests(unittest.TestCase):
         active_names = {row["family_id"] for row in active["families"]}
         migrated_names = {row["name"] for row in MIGRATION["migrated_atomic"]}
         self.assertTrue(active_names.isdisjoint(migrated_names))
-        self.assertEqual(len(active_names), 37)
+        self.assertEqual(len(active_names), 28)
         self.assertEqual(active["create_new_count"], len(active_names))
         text = (ROOT / "ATOMIC_ANALYSIS_SKILLS.md").read_text()
         reported = set(re.findall(r"^\| \[([a-z0-9-]+)\]\(", text, re.M))

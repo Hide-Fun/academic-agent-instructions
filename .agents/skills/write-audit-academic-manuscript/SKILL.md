@@ -1,6 +1,6 @@
 ---
 name: write-audit-academic-manuscript
-description: Design, draft, revise, and critically audit evidence-based academic manuscripts, especially Introduction, Materials and Methods, Results, Discussion, and their cross-section integration. Use when Codex is asked to plan or write an IMRaD paper; revise or review a manuscript section; map research questions, hypotheses, analyses, claims, figures, and evidence; assess methodological or statistical adequacy and reproducibility; verify numerical and terminology consistency; calibrate claim strength, alternatives, and limitations; analyze reference papers without imitation; or perform a whole-manuscript traceability audit. Supports Japanese and English scholarly writing from user-supplied drafts, data, analysis outputs, figures, tables, protocols, and literature.
+description: 学術原稿の設計・執筆・改訂、または問い・方法・証拠・解釈の整合性を監査するときに使う。対象セクションと証拠範囲を保つ。
 ---
 
 # 学術論文を設計・執筆・監査する
@@ -21,7 +21,7 @@ description: Design, draft, revise, and critically audit evidence-based academic
 
 ## 参照先を選ぶ
 
-最初に [common-framework.md](references/common-framework.md) を読む。その後、依頼範囲に応じて必要なものだけを読む。
+論証の設計や監査には [common-framework.md](references/common-framework.md) を使う。局所改訂では以下から対象節の資料だけを選ぶ。
 
 - Introduction: [introduction.md](references/introduction.md)
 - Materials and Methods: [methods.md](references/methods.md)
@@ -54,7 +54,7 @@ description: Design, draft, revise, and critically audit evidence-based academic
 
 ### 3. 論文設計を作る
 
-依頼範囲に応じて研究課題マップ、仮説・予測マップ、主張―証拠マップ、Figure・Table マップ、セクション契約を作る。各項目へ安定した ID を付け、後続の問題台帳と改訂差分で再利用する。
+複数セクションや証拠の対応が複雑なときは、必要な主張―証拠マップや問題台帳を残す。局所改訂に一式の内部表やIDを課さない。
 
 ### 4. 構造から文章へ進む
 
@@ -75,7 +75,7 @@ description: Design, draft, revise, and critically audit evidence-based academic
 
 ### 7. 回帰監査して停止する
 
-重要な改訂後に、解決確認、新規矛盾、情報喪失、数値・用語・図表、主張強度を再検査する。全文自動監査では、材料が十分ならもう一度独立した重要問題探索を行う。次を満たしたら停止する。
+重要な改訂後に、解決確認、新規矛盾、情報喪失、数値・用語・図表、主張強度を再検査する。新しい矛盾・証拠不足が見つからなければ、全文の独立探索を機械的に繰り返さない。次を満たしたら停止する。
 
 - 致命的問題がない。
 - 重要問題が解消済み、著者判断待ち、追加情報待ちのいずれかである。

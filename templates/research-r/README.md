@@ -17,6 +17,7 @@
 ## 導入
 
 新規プロジェクトでは、このディレクトリの内容をプロジェクトルートへコピーします。
+個人Skill `research-r-workflow` は配布元の `scripts/manage-personal-skills.sh install --skill research-r-workflow`（WindowsはPowerShell版の `-Skill`）で導入できます。SkillがなくてもAGENTS.mdからdocsを直接参照できます。
 既存プロジェクトでは、`AGENTS.md`、README、CI、formatter設定を先に確認し、競合するファイルを機械的に上書きしないでください。
 
 `air.toml` はプロジェクトルートに置いた場合だけ、このプロジェクトのAir設定として働きます。
@@ -27,7 +28,7 @@
 ## 文書の選択
 
 Codexは `AGENTS.md` からリンクされた文書を自動では読みません。
-作業ごとに `docs/instruction/README.md` の索引から必要な1〜3本だけを開きます。
+作業ごとに `research-r-workflow` または `docs/instruction/README.md` から必要な入口だけを開きます。
 短い入口文書で判断できない場合だけ、同じ索引から詳細資料を一つ追加します。
 
 図を作る場合は共通作図ガイドに加え、`docs/visualization/README.md` から該当する図種別ガイドまたは個人作成Skillを選びます。

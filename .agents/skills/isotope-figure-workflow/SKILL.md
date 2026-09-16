@@ -1,6 +1,6 @@
 ---
 name: isotope-figure-workflow
-description: "Design and build stable-isotope delta or epsilon figures by routing raw or prepared R inputs to the matching processing and plotting contracts, coordinating comparable panels, and handing completed plots to the project export workflow. Use when the request spans input preparation, isotope quantity choice, reference display, labels, or multiple panels; use the specialized delta or epsilon plot Skill directly for inputs that already match its single-project contract."
+description: 同位体図で入力準備、delta/epsilon、基準群、複数panelの判断を調整するときに使う。契約適合済みの単一図は専用作図Skillへ渡す。
 ---
 
 # Isotope Figure Workflow

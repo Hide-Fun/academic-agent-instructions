@@ -1,6 +1,6 @@
 ---
 name: community-permanova-analysis
-description: Run explicitly selected community PERMANOVA or pairwise permutation tests on prepared distances or raw Bray composition, preserving the chosen engine, blocked exchangeability, separate-predictor interpretation and multiplicity scope. Use for overall, pairwise or separate single-predictor community tests, not distance calculation or joint multivariable model selection.
+description: 群集の全体・pairwise・個別予測子のPERMANOVAを行うときに使う。選択した距離・交換可能性・多重性の契約を保ち、モデル選択はしない。
 ---
 
 # Community PERMANOVA and permutation comparisons

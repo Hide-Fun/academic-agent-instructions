@@ -6,13 +6,13 @@
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 72 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 69 |
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
 Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。plot・保存系Skillを一括Plugin化する案は[設計評価](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/design/plot-save-plugin.md)に整理し、正本、namespace、移行・rollbackの条件が未確定な現段階では保留しています。
 
-個人作成Skillは計72件（通常利用対象67件、非推奨5件）です。現行の独立した原子的解析仕様37件、その他のSkill35件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
+個人作成Skillは計69件（通常利用対象64件、非推奨5件）です。現行の独立した原子的解析仕様28件、その他のSkill41件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
 
 同位体統計SkillはLMを初期候補として確認を求めるLM/LMMの統合プロセスです。GLM・GLMM Skillは `formula`・`family`・`link` の推奨案をユーザーと確定して基礎モデルを適合し、`summary(mod)` とDHARMa診断を示します。その後、過分散、`dispformula`、`ziformula`、priorを再確認して改訂し、モデルの明示的な承認後だけemmeans比較（Tukeyを既定候補）とモデルRDS・tidy CSV・emmeans CSV保存へ進みます。旧仕様の構造検査は、新しい統合実装の数値的な互換性を保証しません。
 
@@ -30,9 +30,11 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 `tsutawaru-slide-design` は、[伝わるデザイン](https://tsutawarudesign.com/)を参考に、スライドの配置・文字・図表・配色と実出力の検証を扱います。原文や図版を同梱せず、出典と適用上の留保を付けています。
 
+`integrated-artifact-design`は、成果物の目的・構造・内容・根拠・表現・実装を合わせて設計・批評するSkillです。
+
 ## 非推奨の個人Skill
 
-2026年9月6日から、次の5件を非推奨（deprecated）とします。統廃合後の個人作成72件のうち67件が通常利用対象、5件が互換性維持用です。
+2026年9月6日から、次の5件を非推奨（deprecated）とします。統廃合後の個人作成69件のうち64件が通常利用対象、5件が互換性維持用です。
 
 | Skill | 状態 |
 | --- | --- |
@@ -120,3 +122,15 @@ tree hashは管理スクリプトと同じ実装で計算できます。
 ```sh
 python3 scripts/manage-locked-skills.py hash-tree --tree /absolute/path/to/skill
 ```
+
+## Astra向けの入口整理（2026-09-17）
+
+| 用途 | 現行Skill | 選択する契約 |
+| --- | --- | --- |
+| UniFrac距離 | [community-phylogenetic-distance](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/community-phylogenetic-distance/SKILL.md) | 特徴量整列またはmetadata整列 |
+| 解析表比較 | [pipeline-table-comparison](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/pipeline-table-comparison/SKILL.md) | 総数または構造・値 |
+| 計算済み座標の図 | [prepared-ordination-visualization](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/prepared-ordination-visualization/SKILL.md) | PCA・UMAP・NMDS |
+| 群別記述図 | [grouped-response-visualization](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/grouped-response-visualization/SKILL.md) | 平均±SDまたは箱ひげ+jitter |
+| 研究用Rのローカル規約 | [research-r-workflow](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/research-r-workflow/SKILL.md) | 対象プロジェクトのdocs |
+
+旧入口からの移行は[統廃合台帳](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/scripts/skill-consolidation-2026-09.json)で確認する。旧グローバルリンクは自動削除せず、既存のretireモードで明示選択して退避・復元する。新入口も明示選択して導入する。個人Skill以外のlockやpluginの実体はこの最適化で変更しない。
