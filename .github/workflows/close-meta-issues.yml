@@ -1,0 +1,35 @@
+name: Close completed meta issues
+
+on:
+  issues:
+    types: [closed, reopened]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/meta-issues.json
+      - .github/workflows/close-meta-issues.yml
+      - scripts/close-completed-meta-issues.py
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: close-meta-issues
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    if: github.repository == 'Hide-Fun/academic-agent-instructions'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Close only registered parents with all children closed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/close-completed-meta-issues.py --repo Hide-Fun/academic-agent-instructions --apply
