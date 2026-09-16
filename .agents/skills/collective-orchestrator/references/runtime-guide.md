@@ -219,4 +219,3 @@ Then:
 3. retain failed methods when they materially constrain the conclusion;
 4. preserve unresolved alternatives when evidence does not discriminate them;
 5. integrate only artifacts needed to answer the user's goal.
-

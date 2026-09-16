@@ -22,4 +22,3 @@
 - Short ITS fragments can leave query sequences with more than 50% gaps or ambiguity after alignment, making placements unstable.
 - A single-marker ITS tree may be insufficient for species-level claims in difficult groups.
 - Public database labels can lag behind current taxonomy or propagate earlier misidentifications.
-

@@ -110,4 +110,3 @@ Rscript scripts/focus_plot_tree.R \
 ```
 
 The output names remain `<out-prefix>.<focus-mode>.<extension>`. The tips sidecar remains `<out-prefix>.<focus-mode>.tips.tsv`. Runs that previously consumed the implicit PNG must add `--formats pdf,svg,png` and update downstream expectations only if they relied on PNG being created without an explicit request.
-

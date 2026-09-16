@@ -139,4 +139,3 @@ For a critical review or interpretation request, explicitly discuss:
 - Whether trimming may remove true indel signal or retain non-homologous noise.
 - Whether high support values may be an artifact of over-trimming, model choice, or alignment-sensitive sites.
 - Whether topology changes across aligners or trimming strategies make the conclusion alignment-sensitive.
-
