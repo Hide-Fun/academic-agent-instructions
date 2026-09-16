@@ -1,6 +1,6 @@
 ---
 name: collective-manuscript-writing
-description: Write and iteratively revise academic manuscripts using independent literature surveys, majority-gated editorial review, expert-facing prose assessment, grilling-assisted user decisions for ambiguous findings, and durable decision history. Use for manuscript-scale drafting or revision with subagents, not isolated proofreading or literature search alone.
+description: 独立した文献調査と複数agentの編集評価を使い、原稿全体を執筆・反復改訂するときに使う。単なる校正や文献検索は対象外。
 ---
 
 # Collective Manuscript Writing

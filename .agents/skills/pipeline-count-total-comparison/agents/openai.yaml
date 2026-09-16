@@ -1,4 +1,0 @@
-interface:
-  display_name: "Compare supplied pipeline count totals"
-  short_description: "Compare supplied pipeline count totals"
-  default_prompt: "Use $pipeline-count-total-comparison to calculate separate total counts for two supplied denoised count tables."

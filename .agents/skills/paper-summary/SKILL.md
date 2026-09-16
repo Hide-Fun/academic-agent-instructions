@@ -1,6 +1,6 @@
 ---
 name: paper-summary
-description: Use when the user wants a research paper, preprint, abstract, DOI, PMID, manuscript draft, or PDF summarized with attention to the research question, methods, main findings, and strength of evidence. Trigger for requests such as summarizing a paper, extracting the takeaways, explaining a study in plain language, comparing multiple papers, or critically reviewing whether the paper's claims are supported by its design and results.
+description: 論文・プレプリント・抄録・PDFを要約または比較し、研究課題・方法・主要結果・証拠の限界を説明するときに使う。
 ---
 
 # Paper Summary
@@ -19,7 +19,7 @@ Summarize academic papers in a way that is useful for researchers, not just for 
    - Capture the research question, study design, data source or cohort, key methods, main results, and the paper's main conclusion.
    - Preserve important qualifiers such as organism, setting, sample size, follow-up period, model type, and uncertainty estimates when available.
 4. Write a structured answer.
-   - Present the summary first, then a brief bottom line.
+   - Lead with the main finding and provide the explanation needed for the requested depth.
    - If the user asks for a comparison, use the same headings across papers so differences are easy to inspect.
 
 ## Output Rules
@@ -73,16 +73,9 @@ Use when the user provides multiple papers.
 - Keep headings identical across papers.
 - End with a synthesis of agreement, disagreement, methodological differences, and which claims appear strongest.
 
-## Suggested Output Template
+## 完了条件
 
-Use this as the default structure for most full-text paper summaries.
-
-- `文献情報`: 著者、年、タイトル、掲載先。
-- `エビデンス範囲`: 全文、抄録のみ、抜粋、メモなど。
-- `研究課題`: その研究が問うていること。
-- `アプローチ`: 研究デザイン、対象データや材料、主要手法。
-- `主な結果`: もっとも重要な結果。
-- `一言でいうと`: 強すぎない結論を1-2文で。
+依頼された深さで問い・方法・結果・証拠の限界を説明し、参照した資料の範囲を明示できること。短い要約に全項目の見出しを課さない。資料不足は該当する結論に限定して示し、確認できる部分を完成させる。
 
 ## Good Defaults
 

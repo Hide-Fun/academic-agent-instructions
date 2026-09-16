@@ -332,3 +332,9 @@ PowerShellでは例として `./scripts/manage-personal-skills.ps1 retire-inspec
 worktreeから正本checkoutのリンクを管理する場合は、retirementモードだけに `--source-repo PATH`（PowerShellは `-SourceRepo PATH`）を指定できます。同じGitリポジトリのcheckoutであることを検証し、退避時は実装側・正本側ともcleanであることを要求します。inspectからrollbackまで同じ正本指定を使います。正本の独立したcommitを移動・改変しません。
 
 BookのSkill一覧コピーは `python3 scripts/sync-book-skill-indexes.py` で同期し、`--check` で正本との内容対応と参照先を検査します。配布BookからはGitHub上の正本へリンクし、古い同梱Skillコピーへ誘導しません。
+
+## Astra最適化後のSkill移行
+
+[現行Skill一覧](SKILLS.md#astra向けの入口整理2026-09-17)と[移行表](docs/skill-consolidation-2026-09.md)で必要な名前を選び、個人Skillの既存install/validateを使います。統合前のグローバルリンクは依頼された名前だけをretireし、退避を残します。リポジトリの更新だけで利用者のリンクを削除・付け替えしません。
+
+研究用Rテンプレートのdocsを選んで読む入口は `research-r-workflow` です。Skillを導入しない環境でも、テンプレートのAGENTSから直接docsを参照できます。グローバルAGENTSへのR固有規則の導入はありません。導入後は新しいCodex runでSkill発見とinstruction chainを確認します。

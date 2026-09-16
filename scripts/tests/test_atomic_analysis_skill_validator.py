@@ -215,6 +215,21 @@ class AtomicAnalysisSkillValidatorTests(unittest.TestCase):
         self.assertEqual((central.returncode, central.stdout, central.stderr), (0, "", ""))
         self.assertEqual((copied.returncode, copied.stdout, copied.stderr), (0, "", ""))
 
+    def test_routing_requires_only_applicable_modules(self) -> None:
+        skill = self.root / "SKILL.md"
+        text = skill.read_text()
+        for stem in ("data_visualization", "statistical_analysis"):
+            for suffix in ("workflow.md", "params.json"):
+                text = text.replace(f"references/{stem}_{suffix}", "not-required")
+        skill.write_text(text)
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        # Removing an active preparation contract is still a genuine routing failure.
+        skill.write_text(skill.read_text().replace("references/data_preprocessing", "removed-active"))
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("skill-reference-routing", result.stdout)
+
     def test_step_parity_failure_is_reported(self) -> None:
         path, data = self.read_params("data_preprocessing")
         data["step_order"] = ["PREP-02"]

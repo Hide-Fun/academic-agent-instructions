@@ -1,6 +1,6 @@
 ---
 name: community-data-preparation
-description: Prepare community counts, binary presence records or feature labels through separately selected operations. Use for long-to-wide count tables with aligned metadata, positive-count presence encoding, or annotation-based feature renaming; do not infer a mandatory pipeline or alter counts during renaming.
+description: 群集のlong count表の行列化、正値のpresence化、または特徴量名の置換を行うときに使う。依頼された処理だけを選ぶ。
 ---
 
 # Community data preparation

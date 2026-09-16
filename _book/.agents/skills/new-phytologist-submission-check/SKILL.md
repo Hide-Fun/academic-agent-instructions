@@ -1,9 +1,15 @@
 ---
 name: new-phytologist-submission-check
-description: Use when auditing or preparing a New Phytologist manuscript, title page, display-item budget, Summary, references, figures, tables, or Supporting Information against the current official submission requirements, without changing scientific conclusions.
+description: Deprecated journal-specific submission checker retained for compatibility. Use only when this legacy skill is explicitly requested or maintained, not for routine submission preparation.
 ---
 
 # New Phytologist submission check
+
+## Deprecated (2026-09-06)
+
+Retained for compatibility with existing manifests and explicit legacy invocations. Do not select this skill automatically for new submission-check requests. No replacement submission-check skill is designated. For a new submission review, inspect the current official journal requirements directly; use a manuscript-writing or document-editing skill only for its own scope.
+
+The workflow below applies only to explicitly requested legacy use or maintenance. Bundled journal rules remain reference material and require runtime verification against official sources. Existing scripts, manifests, paths and installation links are preserved; deprecation does not certify current journal compliance.
 
 Use Full Paper only as the leading candidate when the article type has not been confirmed. Keep article-type-dependent outcomes unverified until the author or current submission context establishes the type.
 

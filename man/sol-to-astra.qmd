@@ -41,3 +41,15 @@ model_auto_compact_token_limit = 400000
 [付録Aの評価](model-benchmark.qmd)でAstra lowとSol mediumが概ね同等だったことを踏まえると、普段はAstra lowで十分です。研究内容を深く考える仕事にはSolの高effortを、ツールを動かして成果まで仕上げる仕事にはAstraのmedium以上を割り当てる使い方が、費用対効果に優れそうです。
 
 比較の根拠は[研究相談・文章編集の評価](model-benchmark.qmd)と[リポジトリ作業の評価](agentic-benchmark.qmd)を参照してください。
+
+## 指示を整理して完了条件を伝える
+
+モデル設定を変えるときは、Skillの説明と常時読むAGENTSも見直します。発動条件が重複する入口を統合し、必要な詳しさはタスクに応じて選びます。細かな操作順を固定するより、使う環境、守る境界、必要な成果と確認を伝えます。[設計方針の解説](https://note.com/npaka/n/naadacc239bc8)
+
+このリポジトリでは、UniFrac距離、解析表比較、準備済み座標の図、群別記述図の入口を統合しました。異なるalpha、行列方向、SDと箱ひげなどの解析契約はモードごとに保持しています。単一の処理を依頼したときに全モードを実行する必要はありません。
+
+研究用Rテンプレートでは`research-r-workflow`が、対象プロジェクトの`docs/instruction/`から必要な規則を案内します。SkillがなくてもAGENTSのリンクから直接参照できます。グローバルAGENTSにR固有の規則は入れません。
+
+例えば「図を修正して確認を求める」ではなく、「この作業用ディレクトリで図と再現コードを修正し、実出力の見切れと凡例を確認して、関連する不具合が解消した状態まで進める」と依頼します。同じ対象・操作の承認は再利用し、未確定の研究判断に依存する工程だけを保留します。検証成功後に、新しい変更や未解決の懸念がなければ同じ検証を繰り返しません。
+
+具体的な移行先は[Skill一覧](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)、今回の点検範囲と限界は[全件点検記録](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/astra-optimization-audit.md)を参照してください。これは指示構成の改善であり、モデル性能の向上を実測した結果ではありません。

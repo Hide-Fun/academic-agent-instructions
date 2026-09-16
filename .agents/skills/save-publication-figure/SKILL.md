@@ -20,7 +20,7 @@ description: "Save an already completed R plot or patchwork object as publicatio
 3. 別のproject helperがある場合は、そのAPIと形式契約に従う。
 4. helperもproject規則もない場合だけ、完成object、device、物理寸法、単位、背景、出力pathをすべて明示する再現可能な保存処理を使う。下流制約がなければPDF/SVGのvector pairを候補とするが、普遍的な既定とはしない。
 
-paired formatでは同じ完成objectと同じ物理寸法を使う。必要なpackageやdeviceがない場合は自動導入せず停止して報告する。無関係な既存ファイルを上書きしない。
+paired formatでは同じ完成objectと同じ物理寸法を使う。必要なpackageやdeviceがない場合は、依頼に環境導入が含まれるかを確認する。未許可の導入は行わず、その形式の保存だけを保留して利用可能な形式や独立した確認を進める。無関係な既存ファイルを上書きしない。
 
 research-rでは、project-local helperを次の形で呼び出す。
 

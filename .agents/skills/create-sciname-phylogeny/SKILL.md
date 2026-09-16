@@ -1,6 +1,6 @@
 ---
 name: create-sciname-phylogeny
-description: Create publication-ready phylogenetic tree figures from Newick, IQ-TREE .treefile, or ape::phylo inputs, with scientific-name tip labels, Markdown italics, node support filtering, aligned or unaligned labels, clipping control, lower geom_treescale scale bars, and optional reversed tree panels. Use when Codex needs to plot or adapt R/ggtree/ggbipartite workflows for readable phylogenetic trees with scientific names, mycobiont-style labels, accession suffix cleanup, SH-aLRT/UFBoot support labels, scale bars, or cophylogeny side panels.
+description: 推定済みNewick・IQ-TREE・apeの樹を、学名ラベルと支持値を保った編集可能な論文図へ描くときに使う。系統推定は含まない。
 ---
 
 # Create Scientific-Name Phylogeny

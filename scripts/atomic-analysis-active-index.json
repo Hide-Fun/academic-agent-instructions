@@ -6,155 +6,119 @@
     "packaging_contract_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
     "verification_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1"
   },
-  "create_new_count": 37,
+  "create_new_count": 28,
   "families": [
     {
       "family_id": "amplicon-type-feature-abundance-summary",
-      "tree_sha256": "15e4b9d8d7ff0dc2f7daca6d27ffe9bac752010c0918ce8e2f0b8b384dd247ef"
+      "tree_sha256": "a5e5bc389bf89d82b14e38774a04e00d2478142f41a4c1560b11e9c9563df12a"
     },
     {
       "family_id": "annotated-fungal-otu-assembly",
-      "tree_sha256": "dc833e170791e553a5f39a15408cf41291ffe75663577f84237d75b4c8bcc9c5"
+      "tree_sha256": "20abce1f945b963e8a03e9e27168548dfc37d5f938519d6882e49aac9e971ccb"
     },
     {
       "family_id": "camera-event-interval-outlier-filtering",
-      "tree_sha256": "012ed25909bc69708e38f88627ee2faa81101b10296aeee8cfa148508de86ca3"
+      "tree_sha256": "931420a84de38ea72390187b0400ed5058269c82a314ea4788a1af38df638475"
     },
     {
       "family_id": "categorical-evidence-priority-aggregation",
-      "tree_sha256": "884e29e86d19b5d9fde6fb4b9871f88e5f464a44291fa05869c295a754876204"
-    },
-    {
-      "family_id": "community-gunifrac-distance-preparation",
-      "tree_sha256": "f4215d84ff892fcfce547e946ec6504d2424ff9cb4859b9215777e6522064aaa"
-    },
-    {
-      "family_id": "community-gunifrac-metadata-alignment",
-      "tree_sha256": "06466b9fb917359f1d25c0c1fb324f07ed39a92b254e4dff160f4ed011ac80ea"
+      "tree_sha256": "7e726d370938a0a3c51dafe10d35a07a40ef3340c9f18fd7c970fc76fd2bfc6b"
     },
     {
       "family_id": "community-log-abundance-heatmap-visualization",
-      "tree_sha256": "ce9ff6f19dfcecc2934665762e0b6bad8604a6c510fa685bf8e946839441ab5c"
+      "tree_sha256": "d1a288659a2d74b14b653052508df39ef9d38398e1ed73269c1b1b3a9a70aee4"
     },
     {
       "family_id": "community-pcoa-embedding-preparation",
-      "tree_sha256": "ba275a9bd827541c2cec423d7b510f923f558783c8d6b62b0afbd049ed6ef628"
+      "tree_sha256": "877aa696e78ef230d5104bd8d2d1c4dd4ce9be32296568d6b3e507854aa1d638"
     },
     {
       "family_id": "community-richness-extrema-audit",
-      "tree_sha256": "2e4275b7cc471c7821c698a4067bbc2489394f86ae8ea5e94faf25dc53e0aafd"
+      "tree_sha256": "1a5a170e70076ba2227796e545a473806b80b4437e2c3b74343e904da01cd37c"
     },
     {
       "family_id": "compositional-bray-distance-calculation",
-      "tree_sha256": "ecdc9b483f408294f77d462e51cdb48e8e9e9a53e8e7bf1ed8d86160572ddc05"
+      "tree_sha256": "db90a544cb22806350c51635ecaf0b800b719ef4d7cfb8a0a33677bac233b7c6"
     },
     {
       "family_id": "compositional-clr-transformation",
-      "tree_sha256": "a0cbbe2401374542f5f025d67af046bead80def1c78d7657a8f6fb5e4341448a"
+      "tree_sha256": "b6c03713c120994b45c8a006530e304f9149368746ba3bc93d2a4545daf64db2"
     },
     {
       "family_id": "compositional-simper-analysis",
-      "tree_sha256": "29176de1bf4076248df6e4884749e9a07981a10dbfaaed6d578fd1f9ef0d9718"
+      "tree_sha256": "a9a6d84ad38a6eb208ac8b1fe8781b7eb16bdaaa3c4ca7c08c8ed85067f90580"
     },
     {
       "family_id": "count-response-reshape-preparation",
-      "tree_sha256": "d2593e380864adfa4f8ffe95d0c9891f95b37efa026e1ceb9938804e389363b0"
+      "tree_sha256": "2cc253f93a23c0f3429079ac88460b900d8bd2232aa1ba6ed797f8bf840f8cf5"
     },
     {
       "family_id": "demultiplexed-length-total-summary",
-      "tree_sha256": "1a2fb116b96888b75ba295205c59e5a5b8c43b8552aee7f41f6f8c9a1baaf9e2"
+      "tree_sha256": "d84f92bc98e1e3b05182356f8938757d4ddc84c8cb159526f22612e6de09654a"
     },
     {
       "family_id": "direct-category-comparison-preparation",
-      "tree_sha256": "1d085cf89173d7fe5336201c1ddba6c8c2568d87184af95180c9d1f8a59b0245"
+      "tree_sha256": "5a31cb66e2dbdde4dea1d859bff903f4c1166415fc5cf6af321f50e0e3b475b3"
     },
     {
       "family_id": "diversity-stratified-outgroup-sampling",
-      "tree_sha256": "9227c730d1764c2cb1ce5ab99041ea004f0fa197f126cb884e6dc2a95ac12aa7"
+      "tree_sha256": "25c13cfc6f03abe393f2dba5e61ff5bfe249425598eedd9433dcf0056138a079"
     },
     {
       "family_id": "embedding-coordinate-metadata-join",
-      "tree_sha256": "cc361b0eea63afaf0889d4cd546839e6f47dbd968e075e60d362c6bcaf3d0baf"
+      "tree_sha256": "cc982545db6f25f704411bcaed8784f58a218f03f348579ccfb1bf8ec200204a"
     },
     {
       "family_id": "event-interval-timeline-visualization",
-      "tree_sha256": "d0ad9ba4d35e531b6e7e90d47a43fe831376bd015006a576d979fbd6425101f0"
+      "tree_sha256": "cdbdced582feff41c532a00783061e9b3faaece0176cfd90bfe048fd9322daa5"
     },
     {
       "family_id": "fungal-eligibility-filtering",
-      "tree_sha256": "1ace0683bb5f75ef7653ca14cd6927c3f623ea9fb3141c92ef64772359b9e3ad"
-    },
-    {
-      "family_id": "grouped-rate-mean-sd-visualization",
-      "tree_sha256": "0a210f94da3e0ff69113ce31ae4eb635b30d71a18fa683ab0e60c1ba6e80aac1"
-    },
-    {
-      "family_id": "grouped-response-box-jitter-visualization",
-      "tree_sha256": "e4fddaec94c6a3746e9560bc1c4b5039534baa476df15ddee0957b8b4ff06470"
+      "tree_sha256": "071b22f092ca055388ff63b1ff854544ce07ea1e2c2fed155327919bf4c0f05e"
     },
     {
       "family_id": "kingdom-abundance-summary",
-      "tree_sha256": "4f33ecbb43784325a14c214ecf8ac35f2f5f7de7b10ab99d75eb9462677d819a"
+      "tree_sha256": "781188ea0752fa4017a398a75933c24a52b5e416c295853cdf572e7a9002c5c0"
     },
     {
       "family_id": "multiresponse-category-analysis-preparation",
-      "tree_sha256": "2845736d92e7a1a1083f92a180942e3ea715c6377871f5b41f4024a3b307e53e"
+      "tree_sha256": "481eedd269807b415c48f6b0284f9dbb1eb634601a0edb0429ee71fb9ad7a7d0"
     },
     {
       "family_id": "multiresponse-category-model-preparation",
-      "tree_sha256": "03c1d706af63026c92428e2b094ddd9acf5a8360dd1986a77cb9827cb02f6b02"
+      "tree_sha256": "c4e6388dd005327a1808fcc8a4ff3fded07e800ef41ab1b827da18956adca49b"
     },
     {
       "family_id": "multivariate-dispersion-analysis",
-      "tree_sha256": "29e2c1ed6deb40f6c2970aebb306c771d515b80ecd881e8bf9b1fb8f6992cd36"
-    },
-    {
-      "family_id": "nmds-group-hull-visualization",
-      "tree_sha256": "355a4befcf60f227128c8a3ef6c6b81bf93fa86abbca5bf8680c69881d925cec"
+      "tree_sha256": "7d9dca9bcf284f8ae7cf29762d417c07b83c292e75364be516699d8f6fd98ca6"
     },
     {
       "family_id": "occurrence-coordinate-point-preparation",
-      "tree_sha256": "dec1039357c8d607a5eb546209e467ef142d853140744623f970fbeb6ac43c50"
+      "tree_sha256": "f509f150b0ee9116465a0df72085ad3af945d957577d6515c9e1b34691807061"
     },
     {
       "family_id": "phylogeny-reference-record-preparation",
-      "tree_sha256": "7b6794595cc87481e694b29ad5ba3169376c41c6916b771185041ecec1ed444f"
-    },
-    {
-      "family_id": "pipeline-count-total-comparison",
-      "tree_sha256": "882412ad39baa6c933d3761cfa3fd516b4e9aedb822d7c7af29b9b910b2f1181"
-    },
-    {
-      "family_id": "pipeline-structural-table-comparison",
-      "tree_sha256": "a46ad6e31c45549a342a879dc66e1c922113e70f5b3c4399993460364228acac"
+      "tree_sha256": "543f41b613c2c30244b5f5b54574d7b46286f1457a5b3ca94ed237bc953376fd"
     },
     {
       "family_id": "pre-experimental-isotope-subset-preparation",
-      "tree_sha256": "398b2a0ecc342123bd91f5df9e5d0c285b3274e16fc8f0d4fb6599bc77d8efbb"
+      "tree_sha256": "b26639f15293f95cdf8222fe74bafba3329a7fdbd84f0ce8270cdb1bbf6dca75"
     },
     {
       "family_id": "prepared-backbone-rank-subsetting",
-      "tree_sha256": "5adfa44f6a9401f5f2f47371760364dc6d091a8bc805cd7bdd2892d6cb30e503"
-    },
-    {
-      "family_id": "prepared-umap-coordinate-visualization",
-      "tree_sha256": "bd921f9b2fbe4bf090fff4befcd14d3d3d5257c0c85793cb57513f9931b21bc7"
-    },
-    {
-      "family_id": "rnaseq-pca-score-visualization",
-      "tree_sha256": "056cc9f0bf939b0fbfb45209bb9df6394f47d537e8074dc907ed680c02f276d6"
+      "tree_sha256": "19fe44ab5e870bd27ecefca26f8f89b8d1b92b2bd25e9bf2976be35cc88e9db0"
     },
     {
       "family_id": "transition-scenario-sensitivity-heatmap",
-      "tree_sha256": "0c2a4544ce3d84d4490698133d27c21608779d8c5dc08104cc69301df57f087d"
+      "tree_sha256": "87782b2557b03ac2282a1ca12b688171ffc66f0b2940c034e93e61bd10dd8ede"
     },
     {
       "family_id": "two-group-welch-audit",
-      "tree_sha256": "c29e3a49e85c06a2c223ffab23dbf725b553eda873c0b0136bae3b5585935b55"
+      "tree_sha256": "c82d0a071912fa477e6e2921d475e84bf085d56d93a0f8979b7e1aa47a30ccf9"
     },
     {
       "family_id": "two-row-tagged-plot-composition",
-      "tree_sha256": "cff5a298994b9dc49deb90af3e11a22ee70e8289920beff27da74b91412844e7"
+      "tree_sha256": "13212563769f90fe84b47f88c4ca52bc7384031f9c05ad960cf4b78b9e54a7ab"
     }
   ]
 }

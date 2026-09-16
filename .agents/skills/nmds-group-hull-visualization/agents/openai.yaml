@@ -1,4 +1,0 @@
-interface:
-  display_name: "Draw NMDS groups with hulls and labels"
-  short_description: "Draw NMDS groups with hulls and labels"
-  default_prompt: "Use $nmds-group-hull-visualization to specify the prepared-input drawing steps after resolving the applicable role and branch decisions."

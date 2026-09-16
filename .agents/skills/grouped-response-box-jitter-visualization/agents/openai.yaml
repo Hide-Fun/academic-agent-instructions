@@ -1,4 +1,0 @@
-interface:
-  display_name: "Draw response boxplots with jittered points"
-  short_description: "Draw response boxplots with jittered points"
-  default_prompt: "Use $grouped-response-box-jitter-visualization to draw grouped responses using a boxplot followed by jittered observations and explicit classic-theme typography."

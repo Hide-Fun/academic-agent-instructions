@@ -42,3 +42,23 @@ SkillOptとAstraの既存評価JSONは旧構成のスナップショットとし
 この変更はリポジトリの配布正本が対象です。旧名へのグローバルリンクがある場合は参照先がなくなります。導入先の実体・コピー・リンクを一律に削除せず、`manage-personal-skills`の`inspect`で後継の状態を確認し、必要な後継名を`--skill`または`-Skill`で指定して導入します。旧名の残存pathは、同helperの `retire-inspect` / `retire-dry-run` で明示した名前だけを調べ、承認後に `retire` で復元可能な退避を行います。登録済みの削除された正本への絶対リンクだけが対象です。`retire-rollback` は記録済みbackupを復元し、新しく作られた同名パスを保護します。
 
 新しいCodex runで、71件構成、新入口の選択、旧名の解消、submission-check系5件の非推奨・自動選択抑止を確認してください。既存のsubmission-check導入経路は維持します。
+
+## 2026-09-17: Astra向けの追加統合
+
+解析仕様を変更せず、9入口を4つのモード選択入口へ統合した。
+
+| 旧Skill | 移行先 / モード |
+| --- | --- |
+| community-gunifrac-distance-preparation | community-phylogenetic-distance / feature-alignment |
+| community-gunifrac-metadata-alignment | community-phylogenetic-distance / metadata-alignment |
+| pipeline-count-total-comparison | pipeline-table-comparison / count-totals |
+| pipeline-structural-table-comparison | pipeline-table-comparison / structure |
+| rnaseq-pca-score-visualization | prepared-ordination-visualization / pca |
+| prepared-umap-coordinate-visualization | prepared-ordination-visualization / umap |
+| nmds-group-hull-visualization | prepared-ordination-visualization / nmds |
+| grouped-rate-mean-sd-visualization | grouped-response-visualization / mean-sd |
+| grouped-response-box-jitter-visualization | grouped-response-visualization / box-jitter |
+
+各モードのworkflow・parameters・provenanceは移行前と同じbytesを保持し、既存の移行検査で照合する。元のhelper契約・欠測・科学的判断を新しい既定値で補わない。統合Skillの全モードを順番に実行する必要はない。
+
+Rテンプレートの文書配線には `research-r-workflow` を追加した。現行は個人Skill 69件（通常64、非推奨5）、独立した原子的Skillは28件。過去の受入台帳や評価結果は履歴として保持し、現行の性能評価と混同しない。

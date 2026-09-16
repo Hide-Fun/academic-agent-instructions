@@ -1,0 +1,4202 @@
+{
+  "baseline_commit": "c66f7d6d5b21c392f212c219ffb993ae751c3593",
+  "baseline_documents": 442,
+  "baseline_skills": 73,
+  "current_skills": 69,
+  "baseline_entry_bytes": 288008,
+  "current_entry_bytes": 225526,
+  "new_skills": [
+    "community-phylogenetic-distance",
+    "grouped-response-visualization",
+    "pipeline-table-comparison",
+    "prepared-ordination-visualization",
+    "research-r-workflow"
+  ],
+  "documents": [
+    {
+      "path": ".agents/skills/amplicon-type-feature-abundance-summary/SKILL.md",
+      "title": "Summarize abundance by type and feature",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "11c386314de99ce5436cc49c491665c0269b3f3a22984e8441594a831b171d24",
+      "baseline_bytes": 1634,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/amplicon-type-feature-abundance-summary/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "dc7fd573630a7b1535c78e29e712897019c62e3d82c7115f0ac1bf37e006f40b",
+      "baseline_bytes": 2396,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/amplicon-type-feature-abundance-summary/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "0874454cbb2b3101ea9405f2a759b8a29759b9681a46887001a7cf015c5216e4",
+      "baseline_bytes": 631,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/amplicon-type-feature-abundance-summary/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "78384b186a2b0eb13ee98c01e6c966ca841d36138e823167ec048fff212eabe1",
+      "baseline_bytes": 687,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/annals-of-botany-submission-check/SKILL.md",
+      "title": "Annals of Botany submission check",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "9277718cc488122d66807bac9bcd8d316b70c464b5ff097be68f33e5279ec031",
+      "baseline_bytes": 7065,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/annals-of-botany-submission-check/references/official-sources.md",
+      "title": "Official sources",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "f8013480f46a1755e5b40e1495cb68bc87178c599f4c2facee4703c5d0a5efc9",
+      "baseline_bytes": 710,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/annotated-fungal-otu-assembly/SKILL.md",
+      "title": "Assemble counts with fungal annotations",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "f2e95a168de507c2244f0ceffaebefc61e4ab19c579130e7a51dbe496ed4d859",
+      "baseline_bytes": 1659,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/annotated-fungal-otu-assembly/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "873863aede97cb88a4487b4affffbeb74e91f9bb66e5bfbdaa755dabef7547a9",
+      "baseline_bytes": 6006,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/annotated-fungal-otu-assembly/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "ed6f08131bb63d6156abb08546346031c6350376c418870fa48f82a489fa269a",
+      "baseline_bytes": 625,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/annotated-fungal-otu-assembly/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "4725465f6c6c4f483cb46916cc4f5099ece75602e2df55c9feb2ad26411f48b3",
+      "baseline_bytes": 681,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/bmc-plant-biology-submission-check/SKILL.md",
+      "title": "BMC Plant Biology submission check",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "f23fd58b1b50b01e0763e84e1bcf2243ee62e2c304dff78da1de67b133befb87",
+      "baseline_bytes": 7048,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/bmc-plant-biology-submission-check/references/official-sources.md",
+      "title": "Official sources",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "f249a3c061fb1c827b7fce72e20c2f2afcc56e9c00cf9b9555dd0eabf3e3b7eb",
+      "baseline_bytes": 800,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/camera-event-interval-outlier-filtering/SKILL.md",
+      "title": "Remove interval-tail event candidates",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "fd24ed93336e96267a99fbf3c629337351b984f062257c881b571a07f31adc34",
+      "baseline_bytes": 1686,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/camera-event-interval-outlier-filtering/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "e41aa97d0063afe142aecfeb1d1055d7eeb583f92ace7a1f09504c5bff3c01a1",
+      "baseline_bytes": 4580,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/camera-event-interval-outlier-filtering/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "b4f9695ba14f789ef7ea9a743494d6caa030d9d7a37f208d03f1af015fb288d1",
+      "baseline_bytes": 673,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/camera-event-interval-outlier-filtering/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "d310823b7dfa82db9cab35e7073a1a04900da29a3cddc2e47913c7a8345d7bfd",
+      "baseline_bytes": 729,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/categorical-evidence-priority-aggregation/SKILL.md",
+      "title": "Reduce evidence codes by explicit priority",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "c0c24f34fa79eb95c8a2a0b359f2d6047193c5cefc1188acf965fec81cb4e42a",
+      "baseline_bytes": 1659,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/categorical-evidence-priority-aggregation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "d5a04b0650deb61207884ad75bfddd59fd64ab9d953c4cf43688a1dcc5daca72",
+      "baseline_bytes": 1885,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/categorical-evidence-priority-aggregation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1231351ef32aa5068a0b8551cf3447d4cea4135b6b52266a1b0a4de3c1985d1c",
+      "baseline_bytes": 621,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/categorical-evidence-priority-aggregation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "78b6ef3643f065a0e7f8c28e9a90880b01d07fc87b03471ce57cad2b5b1501f3",
+      "baseline_bytes": 677,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-manuscript-writing/SKILL.md",
+      "title": "Collective Manuscript Writing",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "28aa794e269649b335a3307968828dff9dd6418b91634487f71fa292662698a9",
+      "baseline_bytes": 9284,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-manuscript-writing/references/architecture.md",
+      "title": "Architecture and invariants",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "486a29f7e03e3d7c597a1bf3e974d487a47f9e44bfd5b5b7dd1fc613fad19711",
+      "baseline_bytes": 8890,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-manuscript-writing/references/contracts.md",
+      "title": "Manifest, operation and artifact contracts",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "63c453b234ea406a5e15ce96c3b43328c2373f71b2180f87d0f859aea50e6e5a",
+      "baseline_bytes": 16635,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-manuscript-writing/references/grilling.md",
+      "title": "Resolve ambiguous findings with the user",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2afadce4b9bd38c0b167f51dc3bf4699267cd81679d26f9046d0d42da45d760a",
+      "baseline_bytes": 8191,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-manuscript-writing/references/writing-policy.md",
+      "title": "Writing policy",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "52a51dd7bae6342c33051024c88e350890194f8a712bebc05e34167253069b83",
+      "baseline_bytes": 8604,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-orchestrator/SKILL.md",
+      "title": "Collective Orchestrator",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "3768e1e9133812021053594a2f897b5a88401f1ef0ffdb8a5e735ae99fbe6bb4",
+      "baseline_bytes": 17462,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-orchestrator/references/discovery-protocol.md",
+      "title": "Discovery and proposal protocol",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "5b4efffecc1b84989abad98bfb42bf16af60997b2d6fd7fa9862456c0676475f",
+      "baseline_bytes": 9780,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-orchestrator/references/domain-profiles.md",
+      "title": "Domain Profiles",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7b50af9f31e4138d9c77b1d242bbdcce7374b5fae1af71a17474d1b292376901",
+      "baseline_bytes": 512,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-orchestrator/references/evidence-model.md",
+      "title": "Evidence Model",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "c531681e1a2df771a286d502f18d2d3129063983acb65f399af37c88d0428830",
+      "baseline_bytes": 1981,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-orchestrator/references/operation-model.md",
+      "title": "Operation Model",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "4bd7568345667abe6938229bc077396b8656940c3b43b5d3c7334a7214bb05fe",
+      "baseline_bytes": 3932,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-orchestrator/references/safety-contract.md",
+      "title": "Safety Contract",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "70b7d2a061ade3fa7fafc0153ae377994f842dc6524ad94690e2b06ead7acbfd",
+      "baseline_bytes": 2172,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-orchestrator/references/state-schema.md",
+      "title": "Shared State Schema",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "6a669d798a92ccb8ccebb899c71e0194e86c006701378f16fb1397bbedd4be1b",
+      "baseline_bytes": 5245,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/collective-orchestrator/references/workspace-selection.md",
+      "title": "Workspace selection before collective writes",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "3ad02817a435415ba73886be60a335a5b864d003d9011c98d61f30feadc25737",
+      "baseline_bytes": 8768,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/SKILL.md",
+      "title": "Community data preparation",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "18ed4af4c2292754163d6bcbff373baa227220256d60848730f16c3d05220e51",
+      "baseline_bytes": 2898,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/count-matrix/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "f0f658ce322692effdce43cf2b1b15a81e6ef232b8a0ae28a7b3cd01a72f678e",
+      "baseline_bytes": 4509,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/count-matrix/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2979b37a73c343ea45f2f2aee523fdee039a574ac613a5b63277f1e1c1054ae4",
+      "baseline_bytes": 665,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/count-matrix/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7d60df42b0f014c937676b6e5014726c5f58fbb4eb1be01d7c6ef3208480c358",
+      "baseline_bytes": 721,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/feature-labels/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "c58534c274ef145efb0ae6dc639d83dde8be4253770da543625a469a3deec372",
+      "baseline_bytes": 3459,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/feature-labels/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "965998ddc49c43c362e799834f05a1195e3fb84456839b7e8b60252fba9a971a",
+      "baseline_bytes": 639,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/feature-labels/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1f244021aaf3c9643c781a2883fc6eae52c194030f8bea4a59aa2c41e3bbcaa1",
+      "baseline_bytes": 695,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/presence-absence/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "a3543d1cf2790bf9695d9ec28d8b659932180799bc23d16004778a5c268a58f6",
+      "baseline_bytes": 2345,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/presence-absence/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "5d3412f1856006ba4473dc319141aa72d63d5553155a92c753d2babc8bee1584",
+      "baseline_bytes": 619,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-data-preparation/references/modes/presence-absence/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "c6d6fc881fed0b8e7900f9cf8050948dfc13445ae4b09629bf93622e9d83d755",
+      "baseline_bytes": 675,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-gunifrac-distance-preparation/SKILL.md",
+      "title": "Align features and calculate UniFrac variants",
+      "decision": "統合",
+      "reason": "発動入口をcommunity-phylogenetic-distanceへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "d1b1036f4f3ed047121b7b5a9b3411cb3a3d5c0763b0b5ed34b15992b1e310f7",
+      "baseline_bytes": 1691,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/community-gunifrac-distance-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をcommunity-phylogenetic-distanceへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "377bc6a0527c2a92d0a1296827326a5ca6b090cfe1602759c80285c01e1cf7fa",
+      "baseline_bytes": 4401,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/community-gunifrac-distance-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をcommunity-phylogenetic-distanceへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "d0dad416d8e30a994aede4e04eb1e5ae722dae4cb9fa601a11e799ad80c18039",
+      "baseline_bytes": 657,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/community-gunifrac-distance-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をcommunity-phylogenetic-distanceへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "a262616052e2e5220065e2faa593a193327a093962d6db2f8bc2f7476f12a07a",
+      "baseline_bytes": 713,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/community-gunifrac-metadata-alignment/SKILL.md",
+      "title": "Align a UniFrac distance with metadata",
+      "decision": "統合",
+      "reason": "発動入口をcommunity-phylogenetic-distanceへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "d6695c2148f5ec52fb0b3574e19cbe603b171bef9f06157a8a5f48590f37f3cd",
+      "baseline_bytes": 1662,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/community-gunifrac-metadata-alignment/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をcommunity-phylogenetic-distanceへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "21d2fe170971fde23272639519146ff8ff5847eee6a17bf285162a8c22e11325",
+      "baseline_bytes": 4611,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/community-gunifrac-metadata-alignment/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をcommunity-phylogenetic-distanceへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "e369589e5b11d29e70322c85bf6630878fcc27fd4c83a35f6ce4c6c0830b4d1c",
+      "baseline_bytes": 781,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/community-gunifrac-metadata-alignment/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をcommunity-phylogenetic-distanceへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "8bd6edab0a8e2b20e0f50088bf7a586df25e0cdc1890a978f183f37c81332301",
+      "baseline_bytes": 837,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/community-log-abundance-heatmap-visualization/SKILL.md",
+      "title": "Draw a faceted log-abundance heatmap",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "c1b0b8b6e1ba56a3c350075ad89181c4fc50e672b86751544dcd0dd611df87fa",
+      "baseline_bytes": 1659,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-log-abundance-heatmap-visualization/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7626fe73b1e39ff0f129f8d4179fc9a5d1dd7226ae51d95f4507facf8374556c",
+      "baseline_bytes": 581,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-log-abundance-heatmap-visualization/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "379a37577d1498d4dc21a57f0c4d53b5bfa349e3d2f0674fb8e658fad0ffc219",
+      "baseline_bytes": 5531,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-log-abundance-heatmap-visualization/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "55c1398234dbec9539da18b21e02d81557684329d9bbe1c05944978fbfbb4095",
+      "baseline_bytes": 589,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-pcoa-embedding-preparation/SKILL.md",
+      "title": "Derive corrected PCoA scores and diagnostics",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "8218a66f0a052e2d2d907a702f0798d2b42d72350d4a51e9bb322f863ee4e49a",
+      "baseline_bytes": 1660,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-pcoa-embedding-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "f5b899edccc993d7012abfaf544200c04ebb03bf78c857bd29be785ba4c8333e",
+      "baseline_bytes": 7393,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-pcoa-embedding-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "108d4a70b5362b8279828b0ae499647d348d62c29581f573e197a7ac5375dff3",
+      "baseline_bytes": 697,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-pcoa-embedding-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "74fa5b3827526f44e0c0a93eff6e9b103ca4c2210f7aa65de7d25e1597dfa7cc",
+      "baseline_bytes": 753,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/SKILL.md",
+      "title": "Community PERMANOVA and permutation comparisons",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "dbe7ada5a45b23978181c6d80010e4b791944e4020836b9f87ea52d6c9ab06a7",
+      "baseline_bytes": 4193,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/blocked-overall/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+      "baseline_bytes": 595,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/blocked-overall/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+      "baseline_bytes": 617,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/blocked-overall/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "6edc772e6ce4e54575d95f1c0bbb5e45b042f55617467eafc31cda9e91a77c1a",
+      "baseline_bytes": 2752,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/blocked-pairwise/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+      "baseline_bytes": 595,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/blocked-pairwise/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+      "baseline_bytes": 617,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/blocked-pairwise/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "925cac014f5f53585bec0853eb628206748494e3e582f8498c8a7d694663d653",
+      "baseline_bytes": 4680,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/raw-bray/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+      "baseline_bytes": 595,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/raw-bray/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+      "baseline_bytes": 617,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/raw-bray/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7249e05c02934a88dfc0843acfc6ba671d68655daedc05495e2772106ea0ac6e",
+      "baseline_bytes": 4220,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/single-predictor/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+      "baseline_bytes": 595,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/single-predictor/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+      "baseline_bytes": 617,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-permanova-analysis/references/modes/single-predictor/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "0967f9ebe36487504c7eed91f37e2f307ffe25078941066ed844a56d212043ab",
+      "baseline_bytes": 2344,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-richness-extrema-audit/SKILL.md",
+      "title": "Summarize observed richness extrema",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "1be00a359e6dd4a574bde7e280a424c37b3909efa8178c81f3da8ff28f785df6",
+      "baseline_bytes": 1602,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-richness-extrema-audit/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "460e86ce1b07d112b0e254d9dcc872b2855a08b08fb65b2e0cd0d95e95e1c81b",
+      "baseline_bytes": 2832,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-richness-extrema-audit/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1c1dfb20135706daf38ca452386866307ca228f140ba753927a0aa3db9252c2a",
+      "baseline_bytes": 655,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/community-richness-extrema-audit/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "af9ac073ecaf056a8a7a6a5f4134d7f2d76322bf47932dafb776d1e45352ec64",
+      "baseline_bytes": 711,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-bray-distance-calculation/SKILL.md",
+      "title": "Calculate Bray dissimilarity from composition",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "60b1751edeb3dfcb5d1d91e789f5ace6cd133bdec3481f9ca1998dd59095bb65",
+      "baseline_bytes": 1640,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-bray-distance-calculation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "df026fa6e9d57017e59b91cf7297a8bfb29a95417bd8dfb1270c24978112a5ee",
+      "baseline_bytes": 1794,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-bray-distance-calculation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "5b510b72c0b09ec44224d4e70b5fb3067f7f76a1978d19ca094e8eb2d8a9c24c",
+      "baseline_bytes": 619,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-bray-distance-calculation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "31bb70ca4a7217a7d0968939d43f80d7cda9a44ab04bdb3a8093970a451e1b69",
+      "baseline_bytes": 675,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-clr-transformation/SKILL.md",
+      "title": "Apply an all-value pseudocount CLR transform",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "abbb6c8dd9a1c73c32eee4246c0e2cd181f6a3dd1b75b8782abb229dba9a8a62",
+      "baseline_bytes": 1660,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-clr-transformation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "e0ff31a073c487fe57c02522d128112f2fa3bab2a53aa7e25848e19ca460c617",
+      "baseline_bytes": 4289,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-clr-transformation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "14dde6f4647d0e4747c0e55d9a395071e6feb8a6bad85e9c7a06bcc77f2d2edb",
+      "baseline_bytes": 613,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-clr-transformation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "54a3ef473fc39de2e7798d19b192810d0de913469526bd31efc1bc624f25cd2a",
+      "baseline_bytes": 669,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-simper-analysis/SKILL.md",
+      "title": "Compute SIMPER composition contributions",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "282f6afba6a92f506f3a6ce352866e06147ec12583b32b5d0b21924d9b71f01a",
+      "baseline_bytes": 1661,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-simper-analysis/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+      "baseline_bytes": 595,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-simper-analysis/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+      "baseline_bytes": 617,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/compositional-simper-analysis/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "da4a14a8967f718bbe8c944085adf773ef123a235b3369879d04a1cafd742e94",
+      "baseline_bytes": 2369,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/consolidate-csv-outputs/SKILL.md",
+      "title": "Consolidate CSV Outputs",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "7f59d8e6b64957cb2d76e508dd629bee052ded3c28e08f5a09b614815ae26252",
+      "baseline_bytes": 7384,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/count-response-reshape-preparation/SKILL.md",
+      "title": "Reshape and parse integer response counts",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "ff8c0e0e154c6242c3a2bcd02baa033c2edd1c76899eada5443e6dfdbccfdf60",
+      "baseline_bytes": 1632,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/count-response-reshape-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "83571429f2b50d5124939d20f756faa7cd0429be11d448ac4543f7b067b5736c",
+      "baseline_bytes": 3320,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/count-response-reshape-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "182d8afcc6aa127b8ecd9af2e5e2ab3e375d342b06e7eb3177e1e4ac4364b736",
+      "baseline_bytes": 633,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/count-response-reshape-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "5fb9ff93cbbea9575825125126dec1db2bf725e06932e131766c87a1861d7d9f",
+      "baseline_bytes": 689,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/create-docx-redline-diff/SKILL.md",
+      "title": "Create DOCX Redline Diff",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "b51d469f7c871fabac58a6e577b6053a30c66c2f07ed6e2b98ae697176173244",
+      "baseline_bytes": 7583,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/create-sciname-phylogeny/SKILL.md",
+      "title": "Create Scientific-Name Phylogeny",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "9677ffca614edc49314a654cbe2014acc08a7263c3dbcc10fa737a44560d4e87",
+      "baseline_bytes": 9779,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/create-sciname-phylogeny/references/ggbipartite-sciname-tree.md",
+      "title": "ggbipartite Scientific-Name Tree Pattern",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "3def84cf8baf32e197e6a1ce96e7b039ad36736050873d79a9f3dcb8536f0c0f",
+      "baseline_bytes": 8316,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/demultiplexed-length-total-summary/SKILL.md",
+      "title": "Sum sequence lengths within each sample",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "99793a9d401956540e4d221248732e63afb4407ce2cb61a7a9b54a4dbf35410b",
+      "baseline_bytes": 1604,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/demultiplexed-length-total-summary/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "6653042f0d96d357812a8336e08c5727cfa1bd2f88490afcc6266c177e46fdc0",
+      "baseline_bytes": 1765,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/demultiplexed-length-total-summary/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "988685db390a721a623c4d5023b3a9590d69570a2136e0b3074d42ffad52179e",
+      "baseline_bytes": 633,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/demultiplexed-length-total-summary/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "43f05df5dde4aed687b9d1cbd99251d44798acb55d9bbd2d49b4b953199e69ed",
+      "baseline_bytes": 689,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/direct-category-comparison-preparation/SKILL.md",
+      "title": "Filter and collapse direct-comparison groups",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "e7c9622474d48efe150bb200bc08efcd99327dfd0f8fa12377e4b53f6a1cc0cc",
+      "baseline_bytes": 1681,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/direct-category-comparison-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "ea99d03398bae1d135ff2ed7589eb11c5cffbd57c8fb3ad5d85fa5dcf7fc4b38",
+      "baseline_bytes": 2975,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/direct-category-comparison-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "cc1653f4ac48481d61c1addd478c0c226d716abff0f4e1a9e6d044f9673ef1f8",
+      "baseline_bytes": 637,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/direct-category-comparison-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "4bf6bc8262b49bd3eeb1e3a44d2d7e4888ced0d77f5b3b2bc6975a5375b3a85e",
+      "baseline_bytes": 693,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/diversity-stratified-outgroup-sampling/SKILL.md",
+      "title": "Select diversity-stratified reference records",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "5fbbbabddf7e8d083739e96e10c5e289050830b6a2259024d4b26ac42e7b1e83",
+      "baseline_bytes": 1676,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/diversity-stratified-outgroup-sampling/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "03aa0c3257aecc45bef9b7b30984ef1c9bbd710b75ba03a212e3e9418051623d",
+      "baseline_bytes": 7201,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/diversity-stratified-outgroup-sampling/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "5022ac5faf49e74c2d3a85733a24d331008c25a7e92d13511eae046f4103fef3",
+      "baseline_bytes": 659,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/diversity-stratified-outgroup-sampling/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "ee011b334ec0aadb69b6dda5eda3f9b0cefa1cb05eb4d1f72149c9d67917737e",
+      "baseline_bytes": 715,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/edit-xlsx-preserving-format/SKILL.md",
+      "title": "Edit XLSX While Preserving Format",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "6ec899668cd0f0fa59eda65ef579e0fc2aea14adff896967b40a7ef8376614f9",
+      "baseline_bytes": 5949,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/embedding-coordinate-metadata-join/SKILL.md",
+      "title": "Join normalized embedding IDs to metadata",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "5a1d9ee1b6f2083d5cb5acdde1681a1f79baf3d657c9df3bf5333de91a53566d",
+      "baseline_bytes": 1609,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/embedding-coordinate-metadata-join/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "ef0ad28a57b3cef0a67f66bec6727ca453bfc71957a3e28b1a9411a659676441",
+      "baseline_bytes": 3880,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/embedding-coordinate-metadata-join/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "3abded8cda3b6a74ed6a0e0ce090ff61171eb12c56a77f805241ce494e114714",
+      "baseline_bytes": 631,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/embedding-coordinate-metadata-join/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "598063ea63c4dfe2146d78d7d2863199d2efb61283d3bc84b7dd92e49aad2c2c",
+      "baseline_bytes": 687,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/event-interval-timeline-visualization/SKILL.md",
+      "title": "Draw prepared event intervals and time bands",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "95bd9d1e11969987e88da465e7ca729eea129f4389c74fca5653c94d4940044b",
+      "baseline_bytes": 1628,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/event-interval-timeline-visualization/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7626fe73b1e39ff0f129f8d4179fc9a5d1dd7226ae51d95f4507facf8374556c",
+      "baseline_bytes": 581,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/event-interval-timeline-visualization/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "19adeeef3a6a375ccb19332537569ee35094cb95e5d02aa7447e67e5625d6248",
+      "baseline_bytes": 8290,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/event-interval-timeline-visualization/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "55c1398234dbec9539da18b21e02d81557684329d9bbe1c05944978fbfbb4095",
+      "baseline_bytes": 589,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/fungal-eligibility-filtering/SKILL.md",
+      "title": "Filter fungal identifications by authority",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "60c9d8469874c36456b15ef69c2064730a9b09110c0a015850ab26e6998f54a8",
+      "baseline_bytes": 1652,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/fungal-eligibility-filtering/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "bbd7d2411bdfafc0f47084a9c4fd559c66a42a9d5cb2ed7a842e9d4262320501",
+      "baseline_bytes": 2886,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/fungal-eligibility-filtering/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "46e5a6fea0cb01afd8c7a4b71e04958e1427ff78ac720e6bd3e1b5e81db98e8f",
+      "baseline_bytes": 641,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/fungal-eligibility-filtering/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "a06490051002b4f512cda5bc1e85d3b94e08e91cfbf8e2e5c53bccf9babb0d09",
+      "baseline_bytes": 697,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/ggbipartite-visualization/SKILL.md",
+      "title": "ggbipartite Visualization",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "af23d6a6bb21abc5ea7ac95941a822923f96b2847c5d16f6840256b9c06afb35",
+      "baseline_bytes": 5827,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/ggbipartite-visualization/references/annotation-and-export.md",
+      "title": "Annotation and export checks",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "887a779d4874bae400ed4e900fc68081fcd1cc9c42add6daf8555e1692d4f12b",
+      "baseline_bytes": 4493,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/ggbipartite-visualization/references/manual-network-layers.md",
+      "title": "Direct shared-layout network layers",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "9143dfce9045989c01abe5fbb674c0a99a12dd99d7a4ace615aaa0cfe49d9ac7",
+      "baseline_bytes": 6517,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/ggbipartite-visualization/references/manual-tree-composition.md",
+      "title": "Manual tree and connector composition",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "e479ca1ab45699b89af85b10bb10de9ca793890285ceafbe6c0c986d38de0055",
+      "baseline_bytes": 8747,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/ggbipartite-visualization/references/original-scale-binary.md",
+      "title": "Original branch-length units with binary interactions",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "cd9169e8662ec99f8098fa0004bfa346070197265954e009f0269741889f8d59",
+      "baseline_bytes": 5775,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/SKILL.md",
+      "title": "GitHub Issue Collaboration",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "65538663a0d02633129c9107e17ee4636048f47c136894e8bb3bc66e0d3cf51a",
+      "baseline_bytes": 8164,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/references/autonomous-runtime.md",
+      "title": "自律runtimeの運用契約",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "347aefeefc9722e29541188938bacc11acad090aca6a26c26a30f1e581542ad2",
+      "baseline_bytes": 11263,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/references/cycle-storage.md",
+      "title": "サイクルデータの保存と復旧",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "ff1f35c2881c7a027b1aa89ef4edfcce3bce7c0b940a9f155a2877a62df275c3",
+      "baseline_bytes": 4354,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/references/cycle-workflow.md",
+      "title": "通常の作業サイクル",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "7e1285953443b8747b26c7e5cc059ba7fb358463ba40a6255562e9ce74b696bc",
+      "baseline_bytes": 15726,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/references/discovery.md",
+      "title": "候補がない回の課題探索",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "80d33c0ffb338d777a884f5f7540f5f368e52e87bdd29a8384cf2749a06acf44",
+      "baseline_bytes": 3315,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/references/final-check.md",
+      "title": "最終確認済みIssueの整理",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "a773861907b466f3370633cbb7f1f4141868970cf91260e50f47d09ddedf3b20",
+      "baseline_bytes": 3225,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/references/issue-writing.md",
+      "title": "Concise GitHub issues",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "02c28aed0ce675dc7bf6d623946bbfa765091081332ee77c93ef388538c5ed23",
+      "baseline_bytes": 3639,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/references/operating-boundaries.md",
+      "title": "実行範囲と変更前の確認",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "9a93d4d0f02ec233d56a40cdcc94505939a2f5971306eeef98e9d763eb7c3e75",
+      "baseline_bytes": 12068,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/github-issue-collaboration/references/setup-and-authorization.md",
+      "title": "初回セットアップと認可",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "b585aab4b64b70f3de6be199c5b9a17bb4adc0e34db5b9169c231175aeb93457",
+      "baseline_bytes": 23704,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/glm-glmm-modeling/SKILL.md",
+      "title": "GLM / GLMM modeling",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "6044831466a79c1a51a52eb0429fd80c4a1a0877654f1e06653e7b85d2f1bb3e",
+      "baseline_bytes": 5370,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/glm-glmm-modeling/references/decisions.md",
+      "title": "推奨を作るための判断メモ",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "0544f868e6c81bd2446d7225a9061cea6293b7daf3e0e8ab9f0f6be2ce526331",
+      "baseline_bytes": 3163,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/glm-glmm-modeling/references/example.md",
+      "title": "架空データによる実行例",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "98429d5a0c5a20ff09d323aa4ebd4c604ba6a67218c4a318f47932d41737d56e",
+      "baseline_bytes": 2022,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/glm-glmm-modeling/references/migration.md",
+      "title": "GLM・GLMM Skillの統合",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1f5489faa3824062fdffe32e8a45f91c5e1e3cffd4e8aa04570f51bda2a9b526",
+      "baseline_bytes": 4850,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/glm-glmm-modeling/references/project-template.md",
+      "title": "実データ用の解析スクリプト雛形",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "418962a356de351479c15afe3fa21c8054158c2ac9216af82ae771df5e3993be",
+      "baseline_bytes": 4216,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/glm-glmm-modeling/references/r-interface.md",
+      "title": "R実行インターフェース",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "d9f6191d5b9f98406dce4abf299e8a59220238bd7f626419e4e1a15eae14d064",
+      "baseline_bytes": 7239,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/glm-glmm-modeling/references/workflow.md",
+      "title": "GLM / GLMM：3段階の対話ワークフロー",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "24617331f4b3f2e8897159d65d0c51b0865c7e536873ac834264da6fd0060061",
+      "baseline_bytes": 7838,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/grouped-rate-mean-sd-visualization/SKILL.md",
+      "title": "Draw grouped rates with mean and SD",
+      "decision": "統合",
+      "reason": "発動入口をgrouped-response-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "1c1b62132f18fc1ca521191fb3c852ad8f805112b84dbf615eaacd6239bcd337",
+      "baseline_bytes": 1663,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/grouped-rate-mean-sd-visualization/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をgrouped-response-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "7626fe73b1e39ff0f129f8d4179fc9a5d1dd7226ae51d95f4507facf8374556c",
+      "baseline_bytes": 581,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/grouped-rate-mean-sd-visualization/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をgrouped-response-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "2c349f8016e5d4c77f113e82f61ab4ab7ef1031133edd7022d14246459a4f36b",
+      "baseline_bytes": 4104,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/grouped-rate-mean-sd-visualization/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をgrouped-response-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "55c1398234dbec9539da18b21e02d81557684329d9bbe1c05944978fbfbb4095",
+      "baseline_bytes": 589,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/grouped-response-box-jitter-visualization/SKILL.md",
+      "title": "Draw response boxplots with jittered points",
+      "decision": "統合",
+      "reason": "発動入口をgrouped-response-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "624aef95d05d3a07f01b56344958b77dda853c4a9b7902fe1d37f7803e340a93",
+      "baseline_bytes": 1665,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/grouped-response-box-jitter-visualization/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をgrouped-response-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "7626fe73b1e39ff0f129f8d4179fc9a5d1dd7226ae51d95f4507facf8374556c",
+      "baseline_bytes": 581,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/grouped-response-box-jitter-visualization/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をgrouped-response-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "fe12a8d5f85cfaa42c5a751a4107748f3721172acd84c8b04f5debafa14faf33",
+      "baseline_bytes": 4304,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/grouped-response-box-jitter-visualization/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をgrouped-response-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "55c1398234dbec9539da18b21e02d81557684329d9bbe1c05944978fbfbb4095",
+      "baseline_bytes": 589,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/integrated-artifact-design/SKILL.md",
+      "title": "Integrated Artifact Design",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "f7f8751399347fb69b4274fc4be15050d48c1cbfab2e92786db01b36f497d3d8",
+      "baseline_bytes": 11957,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-data-processing/SKILL.md",
+      "title": "isotope_data_processing",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "1093f12b44882a77870ec03896b7c1b17a43931364bb7ed9750fd23ffe9e1b13",
+      "baseline_bytes": 2083,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-data-processing/references/input-contract.md",
+      "title": "Input contract",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "8b47db022b04bdfa4353f94337b527e6e8e6fb977b505cce6a9e583ea01e07d8",
+      "baseline_bytes": 1057,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-data-processing/references/workflow.md",
+      "title": "同位体データ処理：ε計算と群要約",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "4faba19721649880ba2998ad6c750bacbd035b8c690007e7b9438bf1afd6451a",
+      "baseline_bytes": 4927,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-figure-workflow/SKILL.md",
+      "title": "Isotope Figure Workflow",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "666de0793c59c2a57454b861602a7b4d04cddbbdf4925449576fab90b86fa184",
+      "baseline_bytes": 3628,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-figure-workflow/references/figure-contract.md",
+      "title": "同位体図の共通契約",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "e743e38dc4ae03464759483d90e35ff19f0a092bdd7978c7101cb90b4a14a3c1",
+      "baseline_bytes": 7242,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-delta/SKILL.md",
+      "title": "isotope_plot_delta",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "b5308f345722cf874f16aee79f6f620e3a9f3ff59c9060602c2159d1a11cfd32",
+      "baseline_bytes": 4250,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-delta/references/input-contract.md",
+      "title": "Input contract",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "5174cdde68e2c38e1d29fbb77720b97ae0b87d03e62c88deeb502d50fceb8bf5",
+      "baseline_bytes": 1730,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-delta/references/modes/dynamic-spec/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "6abbfeb7861edabbc59075b27ac3c1d2378af51db5cd98f0f03be61ff000495f",
+      "baseline_bytes": 613,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-delta/references/modes/dynamic-spec/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "c7d40e22e0b6f5d81836eab0dc328307c001bb2b39ba27fe48ec66a5c88566e4",
+      "baseline_bytes": 10215,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-delta/references/modes/dynamic-spec/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "0ca4113892024c8ec5aacd6f9c4206281db3575b40c6151e90584c7e850bfb0b",
+      "baseline_bytes": 606,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-epsilon/SKILL.md",
+      "title": "isotope_plot_epsilon",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "9acc4395bde6937ac1c09180916f0037a1f1bef6cf20e7c828b62a5056cfe842",
+      "baseline_bytes": 4382,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-epsilon/references/input-contract.md",
+      "title": "Input contract",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "220745aab5aebe2c98613d678e48b0cf0ba170d623045ecdf94e1a122f8c89f9",
+      "baseline_bytes": 1952,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-epsilon/references/modes/dynamic-spec/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "6abbfeb7861edabbc59075b27ac3c1d2378af51db5cd98f0f03be61ff000495f",
+      "baseline_bytes": 613,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-epsilon/references/modes/dynamic-spec/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "5a1c3e5f1a9f73b3cb27641c0d10778291fd4b815e2e96094f5283930e07fb1e",
+      "baseline_bytes": 11360,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-plot-epsilon/references/modes/dynamic-spec/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "0ca4113892024c8ec5aacd6f9c4206281db3575b40c6151e90584c7e850bfb0b",
+      "baseline_bytes": 606,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-statistical-processing/SKILL.md",
+      "title": "isotope_statistical_processing",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "1ed17130c84ad4b503544136aa6c66a58b5575759cd28bcdef640530b1cbe109",
+      "baseline_bytes": 3167,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-statistical-processing/references/example.md",
+      "title": "実行例",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "15543dd47b92f2a49833ec4fc575c5d8fe331e9b2781daf6fa636b0fce917dff",
+      "baseline_bytes": 2507,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-statistical-processing/references/input-contract.md",
+      "title": "Input contract",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2fadda5bbe0eeeb5af641396eb65e427406decd4ee81f605f244383547545712",
+      "baseline_bytes": 3812,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-statistical-processing/references/migration.md",
+      "title": "同位体統計Skillの統合",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "024dc947e01288c3f110f1b60114aa2b42604239d961a0768d7fffc0cb87f423",
+      "baseline_bytes": 1855,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/isotope-statistical-processing/references/workflow.md",
+      "title": "同位体統計：モデル適合から多重比較まで",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "3c046346108260b3578991f5a6081bb67e79e133df2fd6ae68e47b5d91c3cb71",
+      "baseline_bytes": 4660,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/japanese-tech-writing/SKILL.md",
+      "title": "日本語の執筆と推敲",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "1cfbadd9ee97c3ec35c63a6cf69391f1c8c7278fa7d8c7d83a2a3f4c5269be6d",
+      "baseline_bytes": 2470,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/japanese-tech-writing/references/cognitive-rhythm.md",
+      "title": "認知リズムを生むための日本語ライティング規範",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7d3fc1aff64877dbc4d0726d38bdf324388ec24e039ccb29dcd1deda0a8ff3e6",
+      "baseline_bytes": 16433,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/japanese-tech-writing/references/naturalize-prose.md",
+      "title": "Naturalize Japanese Prose",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "9e9468e817f4523ce40c7b79a248d2643c3a530117ae8151066602c12f479d78",
+      "baseline_bytes": 9849,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/japanese-tech-writing/references/technical-style.md",
+      "title": "日本語技術文書の文章規範",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "20b950dbac79dce3584999de967e1ab951231d0edc8e208c92d6f37556963352",
+      "baseline_bytes": 19870,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/journal-submission-shared/SKILL.md",
+      "title": "Journal submission shared engine",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "d8e4d6f189552d4bb10e5aabe3ea7931018c0c5b118ec8aec4286ccf12aaf447",
+      "baseline_bytes": 2254,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/journal-submission-shared/references/common-contract.md",
+      "title": "Common execution contract",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "5d9aeb42c57f5ae88ef720a6baef6118cbcce8d45d7579ee516f0629b2684e1c",
+      "baseline_bytes": 2548,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/journal-submission-shared/references/manifest-schema.md",
+      "title": "Manifest field guide",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "ffcac9bba14d21b086b2cea8237a3bafd977e042eaf4c4d52be78e64db27a65e",
+      "baseline_bytes": 3857,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/journal-submission-shared/references/report-schema.md",
+      "title": "Report fields",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "551d4ef868193c4b8ec76253ba74fc189e0e610c7b313025428283eee6dee25e",
+      "baseline_bytes": 616,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/journal-submission-shared/references/supplementary-table-guidelines.md",
+      "title": "Supplementary table guidelines",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7e1b4b60d1f387dc89ce3e1606cd3ce9c69e61267a29ac016cda2b3757ed82c1",
+      "baseline_bytes": 2394,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/kingdom-abundance-summary/SKILL.md",
+      "title": "Summarize abundance by unit and kingdom",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "23b10308637026a0cc892a186f528344adf9fdd87565f25508f821fc75f126c9",
+      "baseline_bytes": 1602,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/kingdom-abundance-summary/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "84967dcabf88a219c164d4c1beeae7c0544245fa70b5fc15ee6f62cecfd420db",
+      "baseline_bytes": 1812,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/kingdom-abundance-summary/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1527881c85b6c30d004e4d61963c752331a01e4e58566ee8b713919342c02974",
+      "baseline_bytes": 621,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/kingdom-abundance-summary/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "320abf345377a5f515afc5d131dd30778015e8ed1889810828ac3aec18d1e313",
+      "baseline_bytes": 677,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/manage-academic-agent-instructions/SKILL.md",
+      "title": "Manage Academic Agent Instructions",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "068c0fe39fb98f9cf86855d79d09fb59e6e9709fda41e587192c7653ac308c85",
+      "baseline_bytes": 10056,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/manage-academic-agent-instructions/references/safety-invariants.md",
+      "title": "Safety invariants",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "4d7609e400ff22a97d07d0af03fa2d23906c098729cc113ef95adce539dae20e",
+      "baseline_bytes": 6812,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multiresponse-category-analysis-preparation/SKILL.md",
+      "title": "Prepare category-coded response-wise tables",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "de27c8f728a3582f21e7b7e793d56133ae2f6f818857cad8ffc568c73f2bee42",
+      "baseline_bytes": 1709,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multiresponse-category-analysis-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "62342b8ee093cae5c8ae6a008c5408584587e5a0b0bc3f8a9a842b6713475911",
+      "baseline_bytes": 7204,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multiresponse-category-analysis-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "8e1ec35cc868703bd53a3e596ab51a75d6c9d714d33eb2da5f93ee9818d2e6d4",
+      "baseline_bytes": 669,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multiresponse-category-analysis-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "290b79840d7f163c0199ba27412391b5ac273e20f5b7756d6a1c0a4e6aedd1c0",
+      "baseline_bytes": 725,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multiresponse-category-model-preparation/SKILL.md",
+      "title": "Prepare category-by-response input bundles",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "14523ed7e55f64d7310e7a6bc7a132b9adc3ae08974c552f482c9b33dcfbf638",
+      "baseline_bytes": 1649,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multiresponse-category-model-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "9e8dc3d6e4e66ea1a631097afc3fc2a0a96efb43caeddb7ece51b745f547d3c3",
+      "baseline_bytes": 7342,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multiresponse-category-model-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "3c155e158dbd39942de0499ac104aa32d25c65d006042e2a2888188f5305f1c3",
+      "baseline_bytes": 691,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multiresponse-category-model-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "204e028be70f8e466d8b5ec81d7a5e41348d2c963749b95292f4fbe32af5fac5",
+      "baseline_bytes": 747,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multivariate-dispersion-analysis/SKILL.md",
+      "title": "Test dispersion of a supplied distance",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "08d6aa46744365c0e5f7488a41d46bbe963cebda706fb0bd8c04ed644f1d5740",
+      "baseline_bytes": 1667,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multivariate-dispersion-analysis/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2412f9d46a3ab6f166a0eee9c3b134ca0ab88a4edb0d4cebbcc785da4f3c1829",
+      "baseline_bytes": 595,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multivariate-dispersion-analysis/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+      "baseline_bytes": 617,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/multivariate-dispersion-analysis/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "e0f040dc956aea9b0b3200ccfed86b0bd83ca7d7f6702be0728964a241bd97d4",
+      "baseline_bytes": 2325,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/mycorrhiza-submission-check/SKILL.md",
+      "title": "Mycorrhiza submission check",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "6e462f6970e78ecede364629a30f271ec6f0fda9584e53d7072c5f99696f6227",
+      "baseline_bytes": 6867,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/mycorrhiza-submission-check/references/official-sources.md",
+      "title": "Official sources",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "235533bb839ab2c75f0105e8500801b7ecbdde79daba7f04a3181bc286b1e4d1",
+      "baseline_bytes": 706,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/new-phytologist-submission-check/SKILL.md",
+      "title": "New Phytologist submission check",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "62b76f560e053e332b965dec16e492a1aeced223c397b29207136480674d822d",
+      "baseline_bytes": 6716,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/new-phytologist-submission-check/references/official-sources.md",
+      "title": "Official sources",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "9b792fb01a57bc400f733ebc001feafdc9d53ed4e6c5753114232524660386d3",
+      "baseline_bytes": 771,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/nmds-group-hull-visualization/SKILL.md",
+      "title": "Draw NMDS groups with hulls and labels",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "1c7ed1ace9a4cbc35d8f1dc34b4e3ddb519668f306ed3aa9b96f699129e0d5a6",
+      "baseline_bytes": 1664,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/nmds-group-hull-visualization/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "6abbfeb7861edabbc59075b27ac3c1d2378af51db5cd98f0f03be61ff000495f",
+      "baseline_bytes": 613,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/nmds-group-hull-visualization/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "a378c96cb2b4aa0c7b86caf686beee3fad22a4e976c87656e85800859d033751",
+      "baseline_bytes": 13653,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/nmds-group-hull-visualization/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "0ca4113892024c8ec5aacd6f9c4206281db3575b40c6151e90584c7e850bfb0b",
+      "baseline_bytes": 606,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/occurrence-coordinate-point-preparation/SKILL.md",
+      "title": "Prepare occurrence points from supplied tables",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "c0123bf0e6b6e7915fea54bcf3b1c7d29b49f9a1d6b7687e98211ce5022c53c7",
+      "baseline_bytes": 1670,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/occurrence-coordinate-point-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2003755b330129a31f8d69ac84a89aac483298c9b8a8c1f27336ed4fea26a98c",
+      "baseline_bytes": 3400,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/occurrence-coordinate-point-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "a4048246cdc3e0f9a8dcc1ab5825f33383349f5a4ed53b93d8fe05fa761d7bd1",
+      "baseline_bytes": 627,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/occurrence-coordinate-point-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "19e156b8a3fe26d545434271e2068d29d3d25ff91ca9e166a94727f258aa4e5a",
+      "baseline_bytes": 683,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/optimize-map-labels/SKILL.md",
+      "title": "Optimize Map Labels",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "6a92f20aa4e40ef9fbe29cb1293bdd7e7df1ab292f58407503bf36a16c83c3ba",
+      "baseline_bytes": 4446,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/organize-project-artifacts/SKILL.md",
+      "title": "Organize Project Artifacts",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "8c1356a374318240a275bb1b22877f0ea101185d987828d4a35a7d01e1fa03d9",
+      "baseline_bytes": 5494,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/paper-summary/SKILL.md",
+      "title": "Paper Summary",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "4e128268b547844174a76df94f6caccac49c595e7fcef4a3bac729147f60f608",
+      "baseline_bytes": 5024,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/phylogeny-reference-record-preparation/SKILL.md",
+      "title": "Normalize supplied phylogeny references",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "718624d0ae3758eac1fa438f0b252b2c96d85c5858cba62c95373927959fc052",
+      "baseline_bytes": 1673,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/phylogeny-reference-record-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "3181d6c8548d6531eee73701c4af8edce4996d559abeba668b675eed44a97d04",
+      "baseline_bytes": 9705,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/phylogeny-reference-record-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "8750f950efc738be4b2fd27cd8d9c0a08d436f81472a9ef904ce9c6a79ef0de4",
+      "baseline_bytes": 645,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/phylogeny-reference-record-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "382fb1005ee508c43e15f8d01b3eb60dbe41332acf701225f32fbaf9ede9bc4e",
+      "baseline_bytes": 701,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/pipeline-count-total-comparison/SKILL.md",
+      "title": "Compare supplied pipeline count totals",
+      "decision": "統合",
+      "reason": "発動入口をpipeline-table-comparisonへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "84393f619d3304bfbd2051d3cf356cbdcf0f2b95e70c260a42f61e05aade4a1e",
+      "baseline_bytes": 1673,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/pipeline-count-total-comparison/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をpipeline-table-comparisonへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "19186b2baf2c423d615c053c83b12088a0549d54eaea64857a23d0ce4fb65041",
+      "baseline_bytes": 3379,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/pipeline-count-total-comparison/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をpipeline-table-comparisonへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "20364a1d86ad8c0f5176833395220aa4b987e2a0123bde42ae2aebc57b5d5b16",
+      "baseline_bytes": 643,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/pipeline-count-total-comparison/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をpipeline-table-comparisonへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "325d267425de47dcd4d3107767a0150be9f9fa3719565e4cbc8ba601e8fbef28",
+      "baseline_bytes": 699,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/pipeline-structural-table-comparison/SKILL.md",
+      "title": "Inspect structural differences between tables",
+      "decision": "統合",
+      "reason": "発動入口をpipeline-table-comparisonへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "d25274dd1fa0d3b0245f382991479e6b37909af5f992c4b9f217e26cb08206d7",
+      "baseline_bytes": 1634,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/pipeline-structural-table-comparison/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をpipeline-table-comparisonへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "0bf22b31733343c41a3307a81982dd7527119aba52e456c5506bc2306c488e48",
+      "baseline_bytes": 1841,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/pipeline-structural-table-comparison/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をpipeline-table-comparisonへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "8df7d9e5ea90c983efdcbf8ec7daaf4a079cf98c54ab93205cabded26ba69548",
+      "baseline_bytes": 637,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/pipeline-structural-table-comparison/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をpipeline-table-comparisonへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "d44ec97ae11cecb7d999b6910c74de642799cc84281de7694429e35bedf743a5",
+      "baseline_bytes": 693,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/pre-experimental-isotope-subset-preparation/SKILL.md",
+      "title": "Prepare a selected-time isotope subset",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "d315a3e31443aa3b8d52247856f924c64a22fb46ec96372a929fb0ccda016e23",
+      "baseline_bytes": 1667,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/pre-experimental-isotope-subset-preparation/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2943f97a990df75cb8e3fec277269df1fda16a5b840a175449b3f1742990db1c",
+      "baseline_bytes": 4421,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/pre-experimental-isotope-subset-preparation/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "c0413a6d74a89f26999596aa986d9516213adfc3f44761bb478543bdcd583d70",
+      "baseline_bytes": 621,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/pre-experimental-isotope-subset-preparation/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "b7e43026e1a8dfdacce8a130283649fb1189d7832a578cc0f2d5bbfa927a0af9",
+      "baseline_bytes": 677,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/prepared-backbone-rank-subsetting/SKILL.md",
+      "title": "Subset a prepared taxonomy backbone by rank",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "22c0f5094b8ab0b395c3cfe2af81925efc48225f3a3b5c6a340b7a164b37f1ef",
+      "baseline_bytes": 1678,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/prepared-backbone-rank-subsetting/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "92e471f883da68ca1a17cbccb1e5b253a86d51dc23deea70c7a6c3920a24b85c",
+      "baseline_bytes": 2422,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/prepared-backbone-rank-subsetting/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "991b044e6444aca5f9c74eb1c743cb2f9c1c720e5c79a14f7b8ed6cae4eb65e5",
+      "baseline_bytes": 615,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/prepared-backbone-rank-subsetting/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "09f09abcde5731e85983cd914075da2d7980671503ee5694ce44b5b92c125714",
+      "baseline_bytes": 671,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/prepared-umap-coordinate-visualization/SKILL.md",
+      "title": "Draw one prepared UMAP view",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "56cfb710e315a55959a9b06eff02e7dbed699a17909bdc306d3ef6758b3629f3",
+      "baseline_bytes": 1633,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/prepared-umap-coordinate-visualization/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "7626fe73b1e39ff0f129f8d4179fc9a5d1dd7226ae51d95f4507facf8374556c",
+      "baseline_bytes": 581,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/prepared-umap-coordinate-visualization/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "abfede082dc9b53f4c913b249c855471d838a75166fecabafe5c36c2d0bec8e8",
+      "baseline_bytes": 3724,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/prepared-umap-coordinate-visualization/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "55c1398234dbec9539da18b21e02d81557684329d9bbe1c05944978fbfbb4095",
+      "baseline_bytes": 589,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/rdna-phylogeny/SKILL.md",
+      "title": "rDNA Phylogeny",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "0e934027b3ae3de4b739f12f875e6d055f07540877e469ed7664c843214daa80",
+      "baseline_bytes": 13145,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/reproducible-bar-plot/SKILL.md",
+      "title": "Reproducible bar plot",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "d76154234a6ddf73d38497cd8311bd585ce2228cda38f7d91625a6cb3ca873c8",
+      "baseline_bytes": 4456,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/reproducible-jitter-plot/SKILL.md",
+      "title": "Reproducible jitter plot",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "f2fdd9abe0edb331c2e04d889bd96d78b490ed04148b3788ee8f07db93aabc5a",
+      "baseline_bytes": 2512,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/reproducible-upset-plot/SKILL.md",
+      "title": "Reproducible UpSet plot",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "baa5f16d4abaa13b089e6a02eb7e4a630b846cd7b3375482142c79cdcfdca31f",
+      "baseline_bytes": 3090,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/rnaseq-pca-score-visualization/SKILL.md",
+      "title": "Draw supplied PCA scores and variance labels",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "2ae55e64164c7ab132ab5ac253f7305bc5d36366ab1de2cf353a09b6c3593de7",
+      "baseline_bytes": 1621,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/rnaseq-pca-score-visualization/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "7626fe73b1e39ff0f129f8d4179fc9a5d1dd7226ae51d95f4507facf8374556c",
+      "baseline_bytes": 581,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/rnaseq-pca-score-visualization/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "569849b25f78b63489f3061167413162486c5beec34ae57379381f74cefb1919",
+      "baseline_bytes": 3451,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/rnaseq-pca-score-visualization/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "統合",
+      "reason": "発動入口をprepared-ordination-visualizationへ移し、モード別の数値・入出力契約を保持。",
+      "baseline_sha256": "55c1398234dbec9539da18b21e02d81557684329d9bbe1c05944978fbfbb4095",
+      "baseline_bytes": 589,
+      "issue": 59
+    },
+    {
+      "path": ".agents/skills/save-publication-figure/SKILL.md",
+      "title": "Save Publication Figure",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "7b5d6f9e2d514ad3a46069de14266d8e3e5f631c8c930afd9826a66c6ae4a569",
+      "baseline_bytes": 2752,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/select-phylogeny-sequences/SKILL.md",
+      "title": "Select Phylogeny Sequences",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "d7040b0bdb985bb4467e8454f7276e1699388448170859d9a18ba080ddec0aff",
+      "baseline_bytes": 3718,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/select-phylogeny-sequences/references/selection-rubric.md",
+      "title": "Sequence Selection Rubric",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "37188328fc9dee39540c57c778c5b30f1cb3b674bc81063a7d21fb0a932441fb",
+      "baseline_bytes": 4826,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/transition-scenario-sensitivity-heatmap/SKILL.md",
+      "title": "Draw a prepared scenario probability heatmap",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "3ee20e8760470bd326bb01577efba7ac5cb4fe110a41dbbe29001fc8da0ff11a",
+      "baseline_bytes": 1678,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/transition-scenario-sensitivity-heatmap/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7626fe73b1e39ff0f129f8d4179fc9a5d1dd7226ae51d95f4507facf8374556c",
+      "baseline_bytes": 581,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/transition-scenario-sensitivity-heatmap/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "8d9c30616fd1f6294be60f99215fb6477ad5e3fdf336c2a122d58138079fa1a8",
+      "baseline_bytes": 5308,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/transition-scenario-sensitivity-heatmap/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "55c1398234dbec9539da18b21e02d81557684329d9bbe1c05944978fbfbb4095",
+      "baseline_bytes": 589,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/tsutawaru-slide-design/SKILL.md",
+      "title": "伝わるスライドの設計",
+      "decision": "維持",
+      "reason": "固有の利用目的と既存契約を維持。研究判断・原本保護・保存形式などの条件は単なる進行手順として削除しない。",
+      "baseline_sha256": "24167b6b032f867b662788eb12f3eeb1ff52d6047b183e4058231ffc051479dd",
+      "baseline_bytes": 4654,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/tsutawaru-slide-design/references/sources.md",
+      "title": "出典と適用の境界",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "83ff5751190873f9e1441cc148d7f102fffe8c796461a517d60b9adeb83f4c43",
+      "baseline_bytes": 2803,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/two-group-welch-audit/SKILL.md",
+      "title": "Audit a declared two-group Welch mean difference",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "2156d7de8d76c21f9d4ce75a2a76abc3fad878a0c4da1fec481415873af42245",
+      "baseline_bytes": 1700,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/two-group-welch-audit/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "806a3665184a02e5d06b7532c8ff232d8a9390a917cb023ae3caa0977c831ab4",
+      "baseline_bytes": 2794,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/two-group-welch-audit/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "1b8e936abdb3e0551fb641626455ff9c1b446e4cbc6225dc4286c333a12ababd",
+      "baseline_bytes": 617,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/two-group-welch-audit/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "542dcec22e8ae9e5ddf44c3081e6fd8cad8882c6c05de55ce7688cfce78a35ce",
+      "baseline_bytes": 3124,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/two-row-tagged-plot-composition/SKILL.md",
+      "title": "Compose two prepared plots with semantic tags",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "d42cc6ebe4cabad0587ebf6bb728c814a607a65c6ca78ae1bf02f154273e60f3",
+      "baseline_bytes": 1658,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/two-row-tagged-plot-composition/references/data_preprocessing_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "7626fe73b1e39ff0f129f8d4179fc9a5d1dd7226ae51d95f4507facf8374556c",
+      "baseline_bytes": 581,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/two-row-tagged-plot-composition/references/data_visualization_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "f6d64737dc6fef363375b597ce399980b9f9f629be6b27e6fb5bd5b3de852d84",
+      "baseline_bytes": 13631,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/two-row-tagged-plot-composition/references/statistical_analysis_workflow.md",
+      "title": "対象範囲",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "55c1398234dbec9539da18b21e02d81557684329d9bbe1c05944978fbfbb4095",
+      "baseline_bytes": 589,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/unite-taxon-phylogeny/SKILL.md",
+      "title": "UNITE Taxon Phylogeny",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "ee8b750db9f6ac4a87062f213ca5129b344217d0d3306370e65167a52d88724f",
+      "baseline_bytes": 13073,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/unite-taxon-phylogeny/references/curation-manifest-schema.md",
+      "title": "Curation Manifest Schema",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "27bc62082f4fdb0f8239431fbb88364aebc4d485ce47b16dfe3c99b3444d0bb1",
+      "baseline_bytes": 1480,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/unite-taxon-phylogeny/references/metadata-schema.md",
+      "title": "Metadata Schema",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "a2401787b860565074ed668d22293aa5d464f4d8635394e4586b9317c6488875",
+      "baseline_bytes": 2760,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/unite-taxon-phylogeny/references/run-manifest-schema.md",
+      "title": "Run Manifest Schema",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "e5bb12d2961f5a383cdad67d82bc656f81cc1f519dcb9081358f8fd4a4664682",
+      "baseline_bytes": 2118,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/unite-taxon-phylogeny/references/source-priority.md",
+      "title": "Source Priority",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "321274dcfc721d673823257ec255c8e83989f6d4c9c84253ad6284c1ad64a4b8",
+      "baseline_bytes": 2959,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/SKILL.md",
+      "title": "学術論文を設計・執筆・監査する",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "bca56348bbed358ecf117c9778f3e4df1dabd782c3e2acb573077ea6de8b1345",
+      "baseline_bytes": 8549,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/common-framework.md",
+      "title": "共通論文設計フレームワーク",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "eb42a2c946554b32bd8fe65df99ba66d31d81e3dcdb1ad2032e8d822a01b2934",
+      "baseline_bytes": 5679,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/discussion.md",
+      "title": "Discussion の設計・執筆・監査",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "aece1484611553f91128603a205191d2a91ff9d52a975c4550f9e18b2a789fd7",
+      "baseline_bytes": 3936,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/integration-audit.md",
+      "title": "セクション間の統合監査",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "ac7299ba574c20fca5a2e256b48f677040115f54bdd623f5cc9954aa6188a6f4",
+      "baseline_bytes": 3646,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/introduction.md",
+      "title": "Introduction の設計・執筆・監査",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "34b0b8c2fb3f65eb35b8245084738c4460297e1c6e7bd30c879899475c487a4c",
+      "baseline_bytes": 3256,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/methods.md",
+      "title": "Materials and Methods の設計・執筆・監査",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "774eb548dc3b3223207665f2d85963ed06d4749b474d4920fc42ad13f828f85c",
+      "baseline_bytes": 3486,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/mycoheterotrophy/guide.md",
+      "title": "Mycoheterotrophy Manuscript Writer",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "9bbb2ba1082ebce1b8fae4542342dfacac9077ed6a47130bb6cc08c558a1b6c0",
+      "baseline_bytes": 2355,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/mycoheterotrophy/introduction-patterns.md",
+      "title": "Introduction Patterns",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "bc1ad201e1964f1a12d95b0ce1098d71b43f680bd46a86f47a6fa82fc58967af",
+      "baseline_bytes": 3085,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/mycoheterotrophy/omics-mechanism-patterns.md",
+      "title": "Omics and Mechanism Patterns",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "f9f0488f0f1391253a9177f28d0ba09cea571e91159528836998319b963f3f58",
+      "baseline_bytes": 2845,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/mycoheterotrophy/results-discussion-patterns.md",
+      "title": "Results and Discussion Patterns",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "ee726b7085aa34b6479e8ef2f2f21ec5023e6502b6a230d3fc00eb071d92b7e8",
+      "baseline_bytes": 3173,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/mycoheterotrophy/revision-checklist.md",
+      "title": "Revision Checklist",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "0b22456f3ab82d2c628ee2992ec0d08491110e39b04ce072b9c6b340da65cc67",
+      "baseline_bytes": 1998,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/mycoheterotrophy/style-guide.md",
+      "title": "Style Guide",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "e77b60f3f588aaa4f6545156d04ea1807a618ae8f28b0081f9170fb31e88f3f1",
+      "baseline_bytes": 3922,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/quality-gates.md",
+      "title": "包括的品質ゲート",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "2595e77850bf3c8fac40913dad2ec52b55f59555bc3c25aa4f6d4d6b3177ecf4",
+      "baseline_bytes": 4694,
+      "issue": 61
+    },
+    {
+      "path": ".agents/skills/write-audit-academic-manuscript/references/results.md",
+      "title": "Results の設計・執筆・監査",
+      "decision": "維持",
+      "reason": "タスクに固有の入出力・数値処理・出典・復旧契約。選択した工程だけで参照し、一律の一般手順へ変換しない。",
+      "baseline_sha256": "488c608e3d98b08d0a1cebd14b62fdbe996f693da507b3d85c16e5da508ca94e",
+      "baseline_bytes": 3224,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-classification-discrepancies.md",
+      "title": "Analysis classification discrepancy report",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f3cb6df18f5fd3efe92f4cdd915215fcfd9fca841a2dbb0c3e61a3b6ed779137",
+      "baseline_bytes": 9140,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-summary.md",
+      "title": "Canonical analysis family catalog summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "a6a314c53e347dbaf3b18ba9c6c52c9e0d7b20297989429fdc6f4cdba31c3bf1",
+      "baseline_bytes": 28751,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v10-candidate-corrections.md",
+      "title": "Atomic analysis v10 corrections",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "4818234cd95dd88a381d4402d029664bd60195c6e334cb6c72716fe7814a5c12",
+      "baseline_bytes": 1467,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v10-candidate-summary.md",
+      "title": "Atomic analysis v10 candidate summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "12cb04b0068dc67176c0a20d1bf5717b9e176cd03d2292e27b7dd10b8b7c9073",
+      "baseline_bytes": 1884,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v10-candidate-verification.md",
+      "title": "Independent verification of the atomic v10 candidate",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "7acd3e7dc1004defaf3a0f9022edb304fa240cfd99f8d213a15efa6875d77c7a",
+      "baseline_bytes": 6444,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11-candidate-corrections.md",
+      "title": "Atomic analysis v11 corrections",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "15a2929d4c40fd74669e1050acfaac90bd6a290657000189ae1a469003833180",
+      "baseline_bytes": 2147,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11-candidate-summary.md",
+      "title": "Atomic analysis v11 candidate summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f82f7c9de25e0f45b184716759315806558dd0f53ba7e3755099d2e66e37f235",
+      "baseline_bytes": 2343,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11-candidate-verification.md",
+      "title": "Independent verification of atomic catalog v11 candidate (O060)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "0a271bf6d696f478fd4f1690158a221ad5c221562cb46332acf2d21c1ac9c6a9",
+      "baseline_bytes": 4722,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11-corrections.md",
+      "title": "v11 freeze corrections and preservation proof",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "924a61004e8bdc2b8b16299dfddaf40678ae1b56ebdd351b1fdba7c92b54dc50",
+      "baseline_bytes": 4439,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11-summary.md",
+      "title": "Atomic analysis family catalog v11 — immutable freeze",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "eeb99ae44cf61fca8c887b0c7c87b092f9e8594da71a72c778a6d2e710afa644",
+      "baseline_bytes": 5228,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11-verification.md",
+      "title": "Final v11 catalog and reuse verification — O052 / I052",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "babc0a0ee7e9128976df482d8af10ac74281a64346de38eb1d5b01092b7f64fe",
+      "baseline_bytes": 7956,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11r2-candidate-corrections.md",
+      "title": "Atomic analysis v11r2 corrections",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "363b803ecac3e05676a31054eed65961789dfcc91a8a072dad2b3c7d325d4575",
+      "baseline_bytes": 758,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11r2-candidate-summary.md",
+      "title": "Atomic analysis v11r2 candidate summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "27436bab0b9930c120e0fa043a61894f3c346aee2ec6704f02b452b0afd01538",
+      "baseline_bytes": 3252,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11r2-candidate-verification.md",
+      "title": "Independent verification of atomic catalog v11r2 candidate (O062)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "c7fb80314dbaba65259df69b6a3ce2852cfe9090f5188ec43f7859e91c3e21af",
+      "baseline_bytes": 6662,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11r3-candidate-corrections.md",
+      "title": "Atomic analysis v11r3 corrections",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "bb40d939a67cff327a9da3ee4e6d2b316ed17cefebed6afb70ac2927580641aa",
+      "baseline_bytes": 947,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11r3-candidate-summary.md",
+      "title": "Atomic analysis v11r3 candidate summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "1a97317f9c32cbfa8f64773f511c9a70f72d9488af290cc65f722367245d3129",
+      "baseline_bytes": 2193,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v11r3-candidate-verification.md",
+      "title": "Independent verification of atomic catalog v11r3 candidate (O065)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "61ddb7d4f0b70b44fd09c72fa2dce997a9866e77baa1e7a9a991f1c253b93c12",
+      "baseline_bytes": 5707,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v12-verification.md",
+      "title": "Independent v12 manifest acceptance (O079 / I079)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "1e47d70a6cd4bad791ab5e42083c0f723c4cbe531be6a6b39f7ce1c8800d80b1",
+      "baseline_bytes": 8076,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v2-summary.md",
+      "title": "Analysis family catalog v2 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "a4d41d825d774747885011ff1ea79146b220eb63852278262783e757d5c62028",
+      "baseline_bytes": 8562,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v2-verification.md",
+      "title": "Analysis family catalog v2 independent verification",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "86d6855e1d6a15977c89214b59316b486d088022669009c4d295ea0a269b81a5",
+      "baseline_bytes": 8478,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v3-challenge-a-m.md",
+      "title": "Catalog v3 additional static challenge: A-M families",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "3474d83131775ac32a996af2bfd74378cb546063a9c16e484b63185313bc13ba",
+      "baseline_bytes": 6408,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v3-challenge-n-z.md",
+      "title": "Catalog v3 additional static challenge: N-Z families",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "062552bab68a68286e5e97d11daba9c1261061e03f66e8751f883dc7346c1a5b",
+      "baseline_bytes": 6318,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v3-corrections.md",
+      "title": "Analysis family catalog v3 corrections",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "52f2df034360e300a9f2427158e5f3cc1b4c26e3898edcf4926ed1b093231ded",
+      "baseline_bytes": 2456,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v3-summary.md",
+      "title": "Analysis family catalog v3 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "524a2b9770f9567f8d8348425914938e462af4420db564d87070821a89e80675",
+      "baseline_bytes": 3362,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v3-verification.md",
+      "title": "Analysis family catalog v3 independent verification",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "736725fb7c7f8c72ba4aed49e65b8ebed9ee6ad5d30f36594c2301186f904ba6",
+      "baseline_bytes": 6302,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v4-corrections.md",
+      "title": "Analysis family catalog v4 correction ledger",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "1f2b9df3a35ed62fe265f0816538ef428a9c8182128fd294f53c409fde0b226c",
+      "baseline_bytes": 5275,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v4-summary.md",
+      "title": "Analysis family catalog v4 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "61baf5e6d127c2e51e3da0877085a82bd4087309dd5118e90668c9ff8eceb904",
+      "baseline_bytes": 3903,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v4-verification.md",
+      "title": "Analysis family catalog v4 independent verification",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "99926834bb2e7747ca39eda245813c6aac72844a454a2d7d841563d97f067171",
+      "baseline_bytes": 5884,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v5-corrections.md",
+      "title": "Analysis family catalog v5 correction ledger",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "af4f7949d8a361e47b73f1272c8199ca7b671550927fc5616e1531d5c411428a",
+      "baseline_bytes": 1418,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v5-summary.md",
+      "title": "Analysis family catalog v5 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "0340a4843ca6713ca5da924c49a54e56543f1608fe0d6254e5cd7fb036cef3d0",
+      "baseline_bytes": 3926,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v5-verification.md",
+      "title": "Catalog v5 independent verification",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "1eae32a63e8a25a193b05628b3fa27ec6351c395322b1b9f6c96ad5966587db8",
+      "baseline_bytes": 5570,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v6-corrections.md",
+      "title": "Analysis family catalog v6 correction ledger",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f1a3180b57d5057b17b01d68235827c797607642b3c4ba2c0827370eeb29405a",
+      "baseline_bytes": 1504,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v6-summary.md",
+      "title": "Analysis family catalog v6 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "508d14d96c07aae08cf875f64a10fd791a2576417cdd8668fff649609df2079e",
+      "baseline_bytes": 1471,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v6-verification.md",
+      "title": "Catalog v6 independent verification",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "7ab0b4f834b76d481d47668e9ff2f3ca5317554f11cd455be468259f8964e9b1",
+      "baseline_bytes": 4324,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v7-corrections.md",
+      "title": "Analysis family catalog v7 correction ledger",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "d9557c9c78d98543585745413e8dcddcb61a82b909b2ff00a80b2f68e3302a0c",
+      "baseline_bytes": 1202,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v7-summary.md",
+      "title": "Analysis family catalog v7 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "178b5aee4b9da1acb324e97e7cffa5c7fd53a095b94fc889fd9b2e5ce70c48c1",
+      "baseline_bytes": 1497,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v7-verification.md",
+      "title": "Catalog v7 independent verification",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f54119c94f5014ce861b9592708849c44a9763e0c96adc141e31366fb5b91691",
+      "baseline_bytes": 5220,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v8-corrections.md",
+      "title": "Analysis family catalog v8 correction ledger",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "77b476bb83b5abf31a96c57b5df231cba8b1ca9790e2c331f2f524084174b09e",
+      "baseline_bytes": 12063,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v8-summary.md",
+      "title": "Analysis family catalog v8 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "bc8631b21160ff212ea11519944ed63af46111ea0bf159a59623a48470026846",
+      "baseline_bytes": 1250,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v8-verification.md",
+      "title": "Catalog v8 independent verification",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "71566517b271d87bd550671d7315c1c9e77efef85063d91cb1f0a946c9f5a4a6",
+      "baseline_bytes": 7305,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v9-candidate-corrections.md",
+      "title": "O049 exact operation corrections",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "d2176ebad9f16c45fea7a56612966af70e2438c2364f31cdcdd7a98b6cedd10d",
+      "baseline_bytes": 10273,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v9-candidate-summary.md",
+      "title": "O049 v9 candidate reconciliation summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f87b879bd1c614b88c3ce75cda2d7f6b5afb0a422252923a812b9c2f88e3c73c",
+      "baseline_bytes": 3475,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-v9-semantic-preflight.md",
+      "title": "v9 candidate semantic preflight",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "579a2439be1c47c1c81fa64a69d1b2c90e570ac7f226f4e53a8bb42cb8fabae2",
+      "baseline_bytes": 9846,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-catalog-verification.md",
+      "title": "Independent verification of the canonical analysis-family catalog",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "cd48d47aff1c2b4653ad4daed09a2d48af68ad040ee12ff4e79b3ef433aed4e5",
+      "baseline_bytes": 7676,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-semantic-preflight-v9-a.md",
+      "title": "Analysis-family semantic preflight v9 — shard A",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f0210a1d0765ae44e410adc29302b472363a48dba4371629a0510dc980337777",
+      "baseline_bytes": 34488,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-family-semantic-preflight-v9-b.md",
+      "title": "Analysis family semantic preflight v9 — shard B",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "a250418c027e374d15729a23eee0af55198fd7eba7eb45b4634546fd318dcb55",
+      "baseline_bytes": 35953,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-operation-map-challenge.md",
+      "title": "Independent challenge of operation-source maps",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "c378b521921789ed3ce0c46198a39c85a99fd00807d871cc369e8b72a76c209c",
+      "baseline_bytes": 6792,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-prep-viz-reuse-audit.md",
+      "title": "PREP, VIZ, and reuse family audit",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "9c132f794bcce5be12686c6a1c5d68b702a0a1047843418e1bebea9472c961e7",
+      "baseline_bytes": 9896,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-script-inventory-summary-v2.md",
+      "title": "Analysis-script candidate inventory v2",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "9adaa945be59489e8b5b59a6bc2ef98667ef7aee851e4e464eff7fb423e6ab31",
+      "baseline_bytes": 5056,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-script-inventory-summary.md",
+      "title": "Analysis-script candidate inventory",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "d5b177de675cd04dd9f34636d6b4d91baa11e1a4e5dd3ac246813b892192230c",
+      "baseline_bytes": 4702,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/analysis-statistical-family-audit.md",
+      "title": "Statistical-family audit",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "4c86e701d04b1d3ed8ec4e5719bd1bbb9ca4f9eceda82af3d1d28be388686498",
+      "baseline_bytes": 8654,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-acceptance-report.md",
+      "title": "Atomic analysis Skill acceptance report",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "3a1542b6548bc2c17b944a1cfec77ae3765a1a82adb9300a2c15cd6514b2031a",
+      "baseline_bytes": 7753,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-author-preprocessing-report.md",
+      "title": "O027 PREP manifest authoring report",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "34dcc15840743c9e3518756d2d2093661c37b814911ebd81559068a91af66910",
+      "baseline_bytes": 8198,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-author-statistics-report.md",
+      "title": "O028 STAT manifest authoring report",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "5f2b8ff00ed65d9b910664a638b9c8b27caa81e503d62c146e46e7e2494b9337",
+      "baseline_bytes": 5129,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-author-visualization-report.md",
+      "title": "Visualization manifest authoring (O029 with O074)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "6c77b2e7165483da93872bf1d0d8b94f7f621f606e5a90a3cda0d24781096f12",
+      "baseline_bytes": 2420,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-author-visualization-simple-report.md",
+      "title": "O074 prepared-data visualization authoring report",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "82dc849e97c47e1b8a032d08a6c2ce82eb541073feb15710aa66dc2fbff5c13b",
+      "baseline_bytes": 5851,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-final-batch-gate.md",
+      "title": "Independent final batch gate (O031 / I031)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "cfaf043aea483b1f240d94d0cd808504449e9a751041f5dfefec99fb164ebed5",
+      "baseline_bytes": 6246,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-final-handoff.md",
+      "title": "Final handoff (O085 / I085)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "69ca918b6de1f48a7cd2e334be1195a0132d8022356b84d81534c6c7e621eb5d",
+      "baseline_bytes": 4753,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-forward-test.md",
+      "title": "Fresh-context forward test (O082 / I082)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "65553862700bc69283b3909bcb38d1958417902fdd80746522db218bab0e365b",
+      "baseline_bytes": 4836,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-integration-verification.md",
+      "title": "Repository integration verification (O077 / O083)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "fa172d9033295c073901a31b7c311c6446cd4035decd23facc99584bff437f57",
+      "baseline_bytes": 3438,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-manifest-checks.md",
+      "title": "Final manifest checks (O030 / I030)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "9c4793b8bdf6bf055007868a9c4c47285e7666a680a8e648c2ef5dc0cab275d5",
+      "baseline_bytes": 2554,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-manifest-summary.md",
+      "title": "Accepted atomic manifest assembly (O030)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "c0e670260e05329817c4a9425030719d4cff021f0f8742306281a380f45be195",
+      "baseline_bytes": 1886,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-package-generation.md",
+      "title": "Package generation and promotion (O032 / I032, I032R)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "8e0bd0447aadbf0f493c4f600cb0c27415c53aaac8cef042940b77a8c9d12e3b",
+      "baseline_bytes": 2443,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-prep-stat-independent-review.md",
+      "title": "Independent PREP/STAT review (O073)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "6a9733d9b20e1c9ee0412c6bdaa87e89f78b134259bfc6250f335bbeb19f4acc",
+      "baseline_bytes": 3088,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-v12-correction-report.md",
+      "title": "O075 bounded source/module corrections — pending independent acceptance",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "80b182bc6620a20879db87e01164dd30292ad6c226172f5d26210739d8086242",
+      "baseline_bytes": 8495,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-analysis-visualization-independent-review.md",
+      "title": "Independent visualization review (O076)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "21e44b917edfa7421f4daa128934152be3fb2e5cf9fdd5b0d1863468c64f92c1",
+      "baseline_bytes": 2840,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/atomic-integration-checker-verification.md",
+      "title": "Atomic package integration checker (O069)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "1c77f99260f342de6d77a446690f321aad5798a862ffa608b68eb0174cf142c0",
+      "baseline_bytes": 1382,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/collective-status-recovery-recommendation.md",
+      "title": "Read-only status-record recovery investigation (O081)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f36a05c6ebd4ae328bd8563148c3226f5506a4ca4c3c3cfc3524fbc389ac3220",
+      "baseline_bytes": 2599,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/collective-status-recovery-verification.md",
+      "title": "Status enum recovery verification (O084 / I084, I084R)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "4f34586e19a71bd7f58c62b31f69671102d9f95befed157eeb048bdef9eeba51",
+      "baseline_bytes": 3686,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/existing-skill-reuse-audit-v7-complete-summary.md",
+      "title": "Complete v7 existing-Skill reuse audit summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "66228563ff8c0552a5537f0caa6bdf355cc2ed76b8522ca94e99563c03ac3443",
+      "baseline_bytes": 8295,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/existing-skill-reuse-summary-v11-candidate.md",
+      "title": "Current-contract existing-Skill reuse audit v11",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "166ce53176468387ff62dd2931952a331fa2d35bc8b88e5aaa4acee7686cc41f",
+      "baseline_bytes": 3225,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/isotope-label-inheritance-correction.md",
+      "title": "Isotope label input correction (O078)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "84d01ef6aec6c9347eb79790e98500855233c558528bfb8dfd81058c6a68a141",
+      "baseline_bytes": 1981,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/manifest-author-v11-schema-adapter-verification.md",
+      "title": "v11 manifest scaffold adapter verification (O063)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "58ab7233fc8b721c934944e5f59971deb56e095e4440dfdde494d05355bb229f",
+      "baseline_bytes": 2490,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/operation-module-semantic-audit-v7-summary.md",
+      "title": "Operation/module semantic audit v7 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "6c54c25981cbaf1d60cddb1fcb837f6421d0ad42a1a48335cae77d899e93f443",
+      "baseline_bytes": 3175,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/personal-skill-link-lifecycle-verification.md",
+      "title": "Complete personal Skill link lifecycle regression (O080)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f356a0672ec81c36275cdf0ce7a75c5ebbc8a344d69e99a53ad43aebeb527b8f",
+      "baseline_bytes": 1713,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/plot-geometry-boundary-verification.md",
+      "title": "Plot geometry versus output dimensions (O070)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "2ffc0b8463c7c04dd169a88146adf4c717bc922464929ca62c1df624e795dc9a",
+      "baseline_bytes": 1520,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/prep-viz-locator-boundary-audit-v7-summary.md",
+      "title": "PREP/VIZ locator-boundary audit v7",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "ebf4a1a598376a2c214f8572ae23ba2286e9b158e9b20d5501af218f8892555a",
+      "baseline_bytes": 1815,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/production-manifest-scaffold-verification.md",
+      "title": "Production manifest scaffold (O040)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "defeacbf29c51cba93bcd81b8f06e08246d3d969061d0b26f43f3609b202deec",
+      "baseline_bytes": 1644,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/semantic-shared-role-lint-verification.md",
+      "title": "Shared-role semantic lint correction (O067)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "0288e698ae2bae957a970dd8ae408871a1f0ca4722a4356235e97140606d5b9f",
+      "baseline_bytes": 1510,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/skill-packaging-contract.md",
+      "title": "解析 family の Skill パッケージ契約",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "7327616555b9b02229a4c117b2703502d9cd9463f691dd182a354e692f4c72d2",
+      "baseline_bytes": 29769,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/stat-design-blocker-alignment-verification.md",
+      "title": "Complete STAT design blocker alignment (O066)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "5d8b424a8f880c4314d952fbf0d72311eeaef84f14e33d8cd49c7cb9a3d8d729",
+      "baseline_bytes": 1858,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/summary-and-canvas-geometry-verification.md",
+      "title": "Source-explicit summary and canvas geometry (O072)",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "ef965bf5234dfee7e3106878a521814ca7e514aefef05e8627427da13bb2e5b2",
+      "baseline_bytes": 1198,
+      "issue": 61
+    },
+    {
+      "path": ".collective/artifacts/accepted/survivor-safety-audit-v8-summary.md",
+      "title": "Survivor safety audit v8 summary",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "2e47a65055931abca6eb29228eb52f147495f75f16415bafb22a20027ad437e4",
+      "baseline_bytes": 2661,
+      "issue": 61
+    },
+    {
+      "path": "AGENTS.md",
+      "title": "AGENTS.md",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "2a34b09fa85a081e21816685dfb3826721d4c89cc63e099e79b52cf814caa644",
+      "baseline_bytes": 6045,
+      "issue": 60
+    },
+    {
+      "path": "ATOMIC_ANALYSIS_SKILLS.md",
+      "title": "原子的解析Skill一覧",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "de211ee90304a514160e46cd073095fcbca0532a9e3dfc1d54c458c525d3233b",
+      "baseline_bytes": 15368,
+      "issue": 61
+    },
+    {
+      "path": "INSTALL.md",
+      "title": "グローバル学術指示の導入",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "e9d67263b9d90ef8415e46846c06141a3f5d0c9750431936732dca48d6eaa40d",
+      "baseline_bytes": 19326,
+      "issue": 61
+    },
+    {
+      "path": "NEWS.md",
+      "title": "NEWS",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "e7fba5b00b32ef01427f161c3c0ccc304d42f92d1f0d11bd6fede8d1221762ff",
+      "baseline_bytes": 16989,
+      "issue": 61
+    },
+    {
+      "path": "README.md",
+      "title": "Academic Agent Instructions",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "36dce8382502e39e52acb8c92a586e15eb56109988097a0ba11c18959c53444e",
+      "baseline_bytes": 14068,
+      "issue": 61
+    },
+    {
+      "path": "SKILLS.md",
+      "title": "Skill 配布設計",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "5f217ebd3163ab2116f3f01d158ef2fe31c9377950285078c7857eeb296583aa",
+      "baseline_bytes": 13188,
+      "issue": 61
+    },
+    {
+      "path": "_book/.agents/skills/annals-of-botany-submission-check/SKILL.md",
+      "title": "Annals of Botany submission check",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "6d88794be453e7ae4f28b5be3a4257cd82c39f73172acec71e6431321f98ab47",
+      "baseline_bytes": 6389,
+      "issue": 61
+    },
+    {
+      "path": "_book/.agents/skills/bmc-plant-biology-submission-check/SKILL.md",
+      "title": "BMC Plant Biology submission check",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "423fae841933c81e711c1e3ebbef8af9adf862a26ad7952e96136ff22f94d87b",
+      "baseline_bytes": 6343,
+      "issue": 61
+    },
+    {
+      "path": "_book/.agents/skills/create-docx-redline-diff/SKILL.md",
+      "title": "Create DOCX Redline Diff",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "924205a5f5f9b231c4cd1219e81f8365d06c0f7eda439b5f3b4919b087f55a0f",
+      "baseline_bytes": 7884,
+      "issue": 61
+    },
+    {
+      "path": "_book/.agents/skills/edit-xlsx-preserving-format/SKILL.md",
+      "title": "Edit XLSX While Preserving Format",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "6ec899668cd0f0fa59eda65ef579e0fc2aea14adff896967b40a7ef8376614f9",
+      "baseline_bytes": 5949,
+      "issue": 61
+    },
+    {
+      "path": "_book/.agents/skills/manage-academic-agent-instructions/SKILL.md",
+      "title": "Manage Academic Agent Instructions",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "b5432ab1059df4f77b30b3fe769827c70744d1732e9321ee5db553c924053172",
+      "baseline_bytes": 8216,
+      "issue": 61
+    },
+    {
+      "path": "_book/.agents/skills/mycorrhiza-submission-check/SKILL.md",
+      "title": "Mycorrhiza submission check",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "2dd66a1737dd865bd861356a97e74b15fc2e39a8bd44f1afacdec5aaa85f0da9",
+      "baseline_bytes": 6164,
+      "issue": 61
+    },
+    {
+      "path": "_book/.agents/skills/new-phytologist-submission-check/SKILL.md",
+      "title": "New Phytologist submission check",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "c8ca9f228387e37074b6b6854ca5e0b98fed86badff4c1cebe7f53a0250b734e",
+      "baseline_bytes": 6058,
+      "issue": 61
+    },
+    {
+      "path": "_book/ATOMIC_ANALYSIS_SKILLS.md",
+      "title": "原子的解析Skill一覧",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "d81d2d5565beb6a3187526324e93492b2b807238a1c5632494c05a1f4c941691",
+      "baseline_bytes": 18668,
+      "issue": 61
+    },
+    {
+      "path": "_book/INSTALL.md",
+      "title": "グローバル学術指示の導入",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "44294c078633e13f7fb0340120ac0f7825e5b9e4201e7823fb7b96edcec3a102",
+      "baseline_bytes": 16877,
+      "issue": 61
+    },
+    {
+      "path": "_book/SKILLS.md",
+      "title": "Skill 配布設計",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "943722bf69c7b9cbd4ee7e7106087214c8413f9fe470582dfd1f81c5fd1ef346",
+      "baseline_bytes": 13237,
+      "issue": 61
+    },
+    {
+      "path": "_book/global/AGENTS.md.in",
+      "title": "グローバル既定指示",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "53e652be1902b51f1b1757d0983b818afea92abe0de78e814e4887062c86b5db",
+      "baseline_bytes": 5747,
+      "issue": 61
+    },
+    {
+      "path": "_book/global/docs/README.md",
+      "title": "詳細文書のタスク索引",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "db91d1c0cd4bc40cdc1a38928c7ca183aff3897de657eea6e70d6c4920166196",
+      "baseline_bytes": 2424,
+      "issue": 61
+    },
+    {
+      "path": "_book/prompts/install-or-update-global-instructions.md",
+      "title": "Codex実行プロンプト: グローバル学術指示の導入または更新",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "a9b23f7f21ba7724d05f9fe6faa3095ce9dc3384e71d6e8fe5bc3e98ff791367",
+      "baseline_bytes": 1681,
+      "issue": 61
+    },
+    {
+      "path": "_book/templates/research-r/README.md",
+      "title": "研究用Rプロジェクトテンプレート",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "909f3a0ae9213d50f4678fbe8286d6695fd3c251d4ad964766054b4c966307d2",
+      "baseline_bytes": 3936,
+      "issue": 61
+    },
+    {
+      "path": "_book/templates/research-r/docs/instruction/git-pdf-svg-hook.md",
+      "title": "PDFとSVGを併記する場合のpre-commit hook",
+      "decision": "再生成",
+      "reason": "手編集の正本ではない。対応する配布元とBookから同期する。",
+      "baseline_sha256": "9499aa023a988df082934269afe648e5aeb8d0ef3f3428c8099e20943a032850",
+      "baseline_bytes": 2758,
+      "issue": 61
+    },
+    {
+      "path": "docs/astra-migration-audit.md",
+      "title": "GPT-6 Astra移行監査",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "0fe909b3e02685a455e54785c9b7c158df671319cfd11343b872864e9475d3d2",
+      "baseline_bytes": 20205,
+      "issue": 61
+    },
+    {
+      "path": "docs/astra-migration-updates.md",
+      "title": "Astra監査に基づくAGENTS・Skill更新",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "f1d95b0a685e3c117b74a124f36e3ead6409a63d616334035375241e357d62e7",
+      "baseline_bytes": 6051,
+      "issue": 61
+    },
+    {
+      "path": "docs/design/plot-save-plugin.md",
+      "title": "plot・保存系SkillのPlugin化設計",
+      "decision": "維持",
+      "reason": "導入・設計・利用案内。現行配布との差分が必要な箇所だけ更新する。",
+      "baseline_sha256": "c6d84d699b4f5648327d34f6dd44068df0180d2a3c9d581c19ed7c89e8a240f0",
+      "baseline_bytes": 7992,
+      "issue": 61
+    },
+    {
+      "path": "docs/skill-consolidation-2026-09.md",
+      "title": "Skill統廃合の移行記録",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "b9be13eb873e50115e5ca7bb198851c424981868fdfc1c9726901fda3cc7d75f",
+      "baseline_bytes": 5383,
+      "issue": 61
+    },
+    {
+      "path": "docs/skillopt-all-skills.md",
+      "title": "全個人SkillのSkillOpt評価",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "54aba1bb3acd5e0e3a35761b9e1e4ea352e10518f561dffe679e19129e1522f2",
+      "baseline_bytes": 3917,
+      "issue": 61
+    },
+    {
+      "path": "global/AGENTS.md.in",
+      "title": "グローバル既定指示",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "2fb0ef4b60368a08b958214cd77644a3103ce4fac25f84c3d67cb01574430d75",
+      "baseline_bytes": 6636,
+      "issue": 60
+    },
+    {
+      "path": "global/docs/README.md",
+      "title": "詳細文書のタスク索引",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "db91d1c0cd4bc40cdc1a38928c7ca183aff3897de657eea6e70d6c4920166196",
+      "baseline_bytes": 2424,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/academic-stance.md",
+      "title": "学術的な対話と批判的検討",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "b530b928c88961b0d2f9a057e6b19142b453f956e57bd6dc7978fc7de23cc4b0",
+      "baseline_bytes": 1702,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/analysis-workflow.md",
+      "title": "解析ワークフローの入口と出口",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "577feb9025d182a7921f0d12e2d2f30f4865f0abd333864f001017296823d9b6",
+      "baseline_bytes": 2638,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/codex-instruction-wiring.md",
+      "title": "Codex指示の配線",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "bef00f91aba4b3c3b77b395b9f36b5f7a5e3d2f5196bb25728b54a7f0aa34181",
+      "baseline_bytes": 2761,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/color.md",
+      "title": "科学図表の配色",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "55928036de4ae49ead5279f829c1c5878be9800ae9ba6e7d6ff31a21ecfba9aa",
+      "baseline_bytes": 2055,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/decision-safety.md",
+      "title": "判断範囲と安全境界",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "4261107bae88bc75de25c313cab8ff3728e6bd40884bd52dacb89085d8874fe7",
+      "baseline_bytes": 3804,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/git-workflow.md",
+      "title": "汎用Gitワークフロー",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "3467a2aa768dc8f54958b06dbcdae13d4be10a0d71859902911db586d9dbd20d",
+      "baseline_bytes": 4568,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/reporting-scientific-writing.md",
+      "title": "報告と科学的文章",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "773069ca9cad20c636c0d916a62dfaa400e2de5870ead3b37c318b341c4a59b9",
+      "baseline_bytes": 2812,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/reproducibility.md",
+      "title": "出力と再現性",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "6c932ce2ccce41b5a81f570c9a4ff3fc35ed802ac024c88faf455bb59dbee7e3",
+      "baseline_bytes": 2706,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/research-evidence.md",
+      "title": "文献と研究証拠の整理",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "728db7d45e4d8add4a4764497c7fbb9951579826c16a53b107602a1892ee9e16",
+      "baseline_bytes": 2377,
+      "issue": 61
+    },
+    {
+      "path": "global/docs/scientific-figures-tables.md",
+      "title": "科学論文の図表設計",
+      "decision": "維持",
+      "reason": "言語非依存の学術・権限・再現性の条件付き契約。軽量AGENTSから必要時に選択する。",
+      "baseline_sha256": "4a2e57f8d5df5e10c4109a32e337fb060e508a7e46655bdcf9074cc72aabda0b",
+      "baseline_bytes": 2641,
+      "issue": 61
+    },
+    {
+      "path": "man/agentic-benchmark.qmd",
+      "title": "実repositoryでのエージェント性能：中間報告 {#sec-agentic-benchmark}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "0e101542085cc0a89f370eb382d860b1d83e53fc1a77f65ded7a88b25c643435",
+      "baseline_bytes": 18205,
+      "issue": 61
+    },
+    {
+      "path": "man/basics.qmd",
+      "title": "Codexと研究を始める {#foundations}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "b2dbcd004513be53d6f06817d54d677cb9a6d6794b7fe750b6ca77ea265de97a",
+      "baseline_bytes": 11215,
+      "issue": 61
+    },
+    {
+      "path": "man/collaboration.qmd",
+      "title": "共同作業のアーキテクチャ {#collaboration}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "d2fcf374e750c81e0e8ef961c82371eb675b636e21b900ba713ada09a67db72e",
+      "baseline_bytes": 23926,
+      "issue": 61
+    },
+    {
+      "path": "man/examples.qmd",
+      "title": "実物から理解する制御の仕組み {#implementation-examples}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "a2c51dbe519c943f1bfcd03b44a8327243f814a7661dc298851aa583dcc9c13c",
+      "baseline_bytes": 12736,
+      "issue": 61
+    },
+    {
+      "path": "man/figures/boss-scores.qmd",
+      "title": "boss-scores.qmd",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "a9d1bb4089fe144db6169c18f4124e03574f17cbfb0835bf610caf1f8f74745e",
+      "baseline_bytes": 1374,
+      "issue": 61
+    },
+    {
+      "path": "man/figures/category-scores.qmd",
+      "title": "category-scores.qmd",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "8cbb8c28c7bd3b6ce60fbe84d3a089b68f3406bfd5bfd8be3ae2071a40b5271b",
+      "baseline_bytes": 1334,
+      "issue": 61
+    },
+    {
+      "path": "man/figures/context-capacity.qmd",
+      "title": "context-capacity.qmd",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "7e76b99a87c16d31fdd288b5d0a7bf72611a93687d45b86f93e050858c6487da",
+      "baseline_bytes": 1914,
+      "issue": 61
+    },
+    {
+      "path": "man/figures/output-length.qmd",
+      "title": "output-length.qmd",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "cc40a1e64713b5ce486aa8ab36d1523ddc03cb29b0a9200dcc24b5428776cc96",
+      "baseline_bytes": 1433,
+      "issue": 61
+    },
+    {
+      "path": "man/figures/research-scores.qmd",
+      "title": "research-scores.qmd",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "2f0b38cae4924a5c65f708c9f9552971c1e2a1c7d588b5f3bd552da3517eec3d",
+      "baseline_bytes": 1435,
+      "issue": 61
+    },
+    {
+      "path": "man/index.qmd",
+      "title": "研究を進める。手順を残す。 {.unnumbered}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "3e7587008ef0152afd73f0b28bd22adf6d37d039724dab585648a40b69a2c82e",
+      "baseline_bytes": 4270,
+      "issue": 61
+    },
+    {
+      "path": "man/model-benchmark.qmd",
+      "title": "モデル選択のユーザー固有ベンチマーク {#sec-model-benchmark}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "08612aaeebc63f70dd9f051616eb0a26f77ac435a29add886f7406212da0a2bf",
+      "baseline_bytes": 20745,
+      "issue": 61
+    },
+    {
+      "path": "man/operations.qmd",
+      "title": "導入して、日々の研究へつなぐ {#operations}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "b7a71460fb0f8a54a225a9ac39a2485a68a54ca740c1888edc0355b49a8818f9",
+      "baseline_bytes": 17398,
+      "issue": 61
+    },
+    {
+      "path": "man/repository.qmd",
+      "title": "ラボで共有する基盤の設計 {#repository}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "dd0c0d4895d6902d97a8845227130f7633bc6c3196a087dc691208a3dec4fb05",
+      "baseline_bytes": 11059,
+      "issue": 61
+    },
+    {
+      "path": "man/setup.qmd",
+      "title": "最初のプロジェクトを動かす {#setup}",
+      "decision": "維持",
+      "reason": "利用者向けの説明・実測評価。agentへの一律の実行手順ではなく、記載根拠と履歴を保持する。",
+      "baseline_sha256": "3f5328092d8039270d15b1ebaf82e49da18506882ce793e9f86eb4731ec76107",
+      "baseline_bytes": 14738,
+      "issue": 61
+    },
+    {
+      "path": "man/sol-to-astra.qmd",
+      "title": "SolからAstraへ：2分で確認する移行ポイント {#sec-sol-to-astra}",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "434e6ff666fdd9298f70f3da2777368a9120e49d2698072ce5493f1dd4764cd8",
+      "baseline_bytes": 3805,
+      "issue": 61
+    },
+    {
+      "path": "prompts/install-or-update-global-instructions.md",
+      "title": "Codex実行プロンプト: グローバル学術指示の導入または更新",
+      "decision": "維持",
+      "reason": "導入・設計・利用案内。現行配布との差分が必要な箇所だけ更新する。",
+      "baseline_sha256": "a9b23f7f21ba7724d05f9fe6faa3095ce9dc3384e71d6e8fe5bc3e98ff791367",
+      "baseline_bytes": 1681,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/AGENTS.md",
+      "title": "研究用Rプロジェクト",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "49f6d67170ad009a75e33a9a956c9aaa81c8e656bc2a1cfed1b05b32df76b085",
+      "baseline_bytes": 3925,
+      "issue": 60
+    },
+    {
+      "path": "templates/research-r/README.md",
+      "title": "研究用Rプロジェクトテンプレート",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "1f4aeae94e1e29bcefa06e7c97f0cd0aff38a5f6ffee9a9b43fb3fc14eac7a2c",
+      "baseline_bytes": 3961,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/README.md",
+      "title": "研究用R指示の索引",
+      "decision": "修正",
+      "reason": "入口・参照条件・裁量・完了条件または現行配布案内を改訂。差分と関連検査で確認。",
+      "baseline_sha256": "b3a6a71c9c8bd8425f74c9e222bf964dcf72b12d83aed20aea6834b377174f6e",
+      "baseline_bytes": 2637,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/core/output-and-reproducibility.md",
+      "title": "出力と再現性のガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "52615fc993aa7661035eff945bf648524d567b1f8ef55a7f0af0f82b80d6c151",
+      "baseline_bytes": 18476,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/git-pdf-svg-hook.md",
+      "title": "PDFとSVGを併記する場合のpre-commit hook",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "168e43563c3333253335dc8132d70f10280b9e42ba927fa0371d5b33dc688518",
+      "baseline_bytes": 4272,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/quarto-and-tables.md",
+      "title": "Quartoレポートと共有表",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "cdf929bf08e84561b56d48d1e80708dc2e81164570b41b014f50ad6733c61ebb",
+      "baseline_bytes": 2417,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/reporting/qmd-html-report-guidelines.md",
+      "title": "QMD ベース HTML レポートガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "d1094ad9dfe7002afbf42b0c87f937299201dd081a04fdbf4d36395b1d47477e",
+      "baseline_bytes": 12462,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/reporting/reporting-guidelines.md",
+      "title": "レポーティングガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "109a6904c6777688fbdff0a4b2f3074511012796c3c17490459c904a87b42acc",
+      "baseline_bytes": 11247,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/reporting/scientific-writing.md",
+      "title": "科学的文章ガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "6f57adb96cc61972065ce06e096ad7d3164dae82fdec194dec4bda07a6702a26",
+      "baseline_bytes": 9046,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/reporting/supplementary-table-guidelines.md",
+      "title": "Supplementary table 作成ガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "ae47e65fee26598424ba7b2e96778a7df534057611e4c54ec76bf90891409835",
+      "baseline_bytes": 3620,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/reproducibility.md",
+      "title": "R解析の再現性",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "52fc3c0dc1169397122f38e70173214d35ac07c8af5a5b2fb65b377d7643495c",
+      "baseline_bytes": 2784,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/research-code.md",
+      "title": "研究用Rコード",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "a76ca9b1c7ad0596cd739fdaaf5ad9632159151432081dfcac8ad57bff3214c0",
+      "baseline_bytes": 3215,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/research-code/coding-agent-antipattern-guide.md",
+      "title": "コーディングエージェント向けアンチパターンガイド",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "8d011cf9791b7adb80ef76bc64e40c077f081629cb8aca3e773130d3942946dd",
+      "baseline_bytes": 14274,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/research-code/research-code-guidelines.md",
+      "title": "研究コードガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "1b68206b36b6fb0d1812790483b9f8f17defe9c75f15dc83a47e215365019663",
+      "baseline_bytes": 2815,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/research-code/tidyverse-data-analysis-guidelines.md",
+      "title": "Tidyverseによる研究データ処理",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "41907a75e73138f7a0da1ad27e02a09ab9e9b5916b927a90dc51655daeb175b5",
+      "baseline_bytes": 3785,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/visualization.md",
+      "title": "Rによる科学可視化",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "5f563c71800b837956f8144edbc376d28dcb9d8015d8ace804a9fff524a59e8d",
+      "baseline_bytes": 3383,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/visualization/color-selection-guidelines.md",
+      "title": "科学論文向け色選択ガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "d60e56ec04e2b52a1fbce28eb5918572b4ddc1ffaa1cca39a792faca8bc52d50",
+      "baseline_bytes": 3966,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/visualization/scientific-paper-figure-table-design.md",
+      "title": "論文図表の設計",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "2b82585c537da79f918ec4d9364b74297db3b1ffa02c28ebd984bbf8a3a981d0",
+      "baseline_bytes": 6470,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/instruction/visualization/visualization-guidelines.md",
+      "title": "可視化実装ガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "74e9ae90234bb25fdd70068a078b9f2944252352d7587cf0c7296b5e06282125",
+      "baseline_bytes": 3318,
+      "issue": 61
+    },
+    {
+      "path": "templates/research-r/docs/visualization/README.md",
+      "title": "図種別可視化ガイドライン",
+      "decision": "維持",
+      "reason": "Rプロジェクト固有の条件付き資料。新しい配線Skillから該当判断時だけ参照する。",
+      "baseline_sha256": "365e76176123c473320108d76f63b6b92fe5f9a9303fb9eb0afa0e7ff9c2ec42",
+      "baseline_bytes": 2957,
+      "issue": 61
+    },
+    {
+      "path": "tests/glm-glmm-modeling/README.md",
+      "title": "GLM / GLMM integration checks",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "aee7327d87254ac04210e53ac83da66b2d0bcfed0aa56a115d70a0cf0a8b8d22",
+      "baseline_bytes": 2142,
+      "issue": 61
+    },
+    {
+      "path": "tests/glm-glmm-modeling/template-verification.md",
+      "title": "解析スクリプト雛形の検証",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "14c44ebcb5456f431160dd233df5a2e9f1dc76cb347a04169656ffadf758798a",
+      "baseline_bytes": 3665,
+      "issue": 61
+    },
+    {
+      "path": "tests/glm-glmm-modeling/verification.md",
+      "title": "GLM / GLMM統合の検証記録",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "2661e4515785300161a6a25610c2f7d978cbe4572c7bca05412270cf0d7fb113",
+      "baseline_bytes": 7451,
+      "issue": 61
+    },
+    {
+      "path": "tests/isotope-processing/unified-test-results.md",
+      "title": "同位体統計Skill統合の検証記録",
+      "decision": "維持",
+      "reason": "過去の受入・検証・評価記録。現行の実行指示として再配布せず、当時の証拠を保持する。",
+      "baseline_sha256": "bea20e300c7d0ee410ea9db00fbda22e957e051577c828d70587f969e9ebea7b",
+      "baseline_bytes": 2994,
+      "issue": 61
+    }
+  ],
+  "new_documents": [
+    {
+      "path": ".agents/skills/collective-orchestrator/references/runtime-guide.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/community-phylogenetic-distance/SKILL.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/community-phylogenetic-distance/references/modes/feature-alignment/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/community-phylogenetic-distance/references/modes/feature-alignment/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/community-phylogenetic-distance/references/modes/feature-alignment/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/community-phylogenetic-distance/references/modes/metadata-alignment/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/community-phylogenetic-distance/references/modes/metadata-alignment/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/community-phylogenetic-distance/references/modes/metadata-alignment/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/grouped-response-visualization/SKILL.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/grouped-response-visualization/references/modes/box-jitter/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/grouped-response-visualization/references/modes/box-jitter/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/grouped-response-visualization/references/modes/box-jitter/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/grouped-response-visualization/references/modes/mean-sd/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/grouped-response-visualization/references/modes/mean-sd/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/grouped-response-visualization/references/modes/mean-sd/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/manage-academic-agent-instructions/references/deployment-modes.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/pipeline-table-comparison/SKILL.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/pipeline-table-comparison/references/modes/count-totals/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/pipeline-table-comparison/references/modes/count-totals/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/pipeline-table-comparison/references/modes/count-totals/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/pipeline-table-comparison/references/modes/structure/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/pipeline-table-comparison/references/modes/structure/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/pipeline-table-comparison/references/modes/structure/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/SKILL.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/nmds/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/nmds/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/nmds/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/pca/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/pca/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/pca/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/umap/data_preprocessing_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/umap/data_visualization_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/prepared-ordination-visualization/references/modes/umap/statistical_analysis_workflow.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/rdna-phylogeny/references/command-examples.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/rdna-phylogeny/references/reporting.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/research-r-workflow/SKILL.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/unite-taxon-phylogeny/references/execution.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": ".agents/skills/unite-taxon-phylogeny/references/interpretation.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": "docs/astra-optimization-audit.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": "docs/maintenance-contract.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    },
+    {
+      "path": "docs/meta-issue-lifecycle.md",
+      "decision": "追加",
+      "reason": "統合先のモード契約、条件付き詳細、文書配線または今回の検証・運用記録。"
+    }
+  ]
+}
