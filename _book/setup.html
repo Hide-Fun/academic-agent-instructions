@@ -420,8 +420,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#desktop-setup" id="toc-desktop-setup" class="nav-link active" data-scroll-target="#desktop-setup">アプリを入れて研究フォルダを開く</a></li>
-  <li><a href="#codex-config" id="toc-codex-config" class="nav-link" data-scroll-target="#codex-config">config.tomlで動作を設定する</a></li>
+  <li><a href="#project-and-task" id="toc-project-and-task" class="nav-link" data-scroll-target="#project-and-task">プロジェクトとタスクを使い分ける</a></li>
+  <li><a href="#local-or-worktree" id="toc-local-or-worktree" class="nav-link" data-scroll-target="#local-or-worktree">LocalとWorktreeを選ぶ</a></li>
   <li><a href="#first-task" id="toc-first-task" class="nav-link" data-scroll-target="#first-task">最初の依頼は読取りから</a></li>
+  <li><a href="#daily-task-flow" id="toc-daily-task-flow" class="nav-link" data-scroll-target="#daily-task-flow">依頼から成果の確認まで</a></li>
+  <li><a href="#basic-settings" id="toc-basic-settings" class="nav-link" data-scroll-target="#basic-settings">最初に確認する設定</a></li>
+  <li><a href="#codex-config" id="toc-codex-config" class="nav-link" data-scroll-target="#codex-config">config.tomlで動作を設定する</a></li>
   <li><a href="#remote-ssh-setup" id="toc-remote-ssh-setup" class="nav-link" data-scroll-target="#remote-ssh-setup">必要な場合はサーバーへ接続する</a></li>
   <li><a href="#ready-to-use" id="toc-ready-to-use" class="nav-link" data-scroll-target="#ready-to-use">基本動作が確認できたら</a></li>
   </ul>
@@ -467,6 +471,266 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><code>pwd</code> は現在の場所、<code>git status</code> はbranchと差分、<code>git remote -v</code> は共有先を表示します。 Git管理外ならGitのコマンドはエラーになるため、既存リポジトリの場所をラボ内で確認するか、新しくGit管理する方針を決めます。 未commitの変更がある場合は、その差分が誰の仕事かを確かめてから編集を依頼します。</p>
 </section>
 </section>
+<section id="project-and-task" class="level2">
+<h2 class="anchored" data-anchor-id="project-and-task">プロジェクトとタスクを使い分ける</h2>
+<p><strong>プロジェクトは仕事の置き場所、タスクは一つの成果に向けた会話</strong>と考えると扱いやすくなります。 たとえば「論文A」のプロジェクトに、「図1を修正する」「方法節を確認する」というタスクを作ります。 同じ修正の続きは元のタスクへ、別の成果物を作る仕事は新しいタスクへ依頼すると、経緯を追いやすくなります。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>用語</th>
+<th>このBookでの意味</th>
+<th>最初に確かめること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ローカルプロジェクト</td>
+<td>PC上のフォルダを使う作業単位</td>
+<td>登録したフォルダが研究のルートか</td>
+</tr>
+<tr class="even">
+<td>タスク／チャット</td>
+<td>依頼と応答、作業結果を残す会話</td>
+<td>今回の対象と完了条件が明確か</td>
+</tr>
+<tr class="odd">
+<td>作業ディレクトリ</td>
+<td>コマンドを実行する基準の場所</td>
+<td>目的のホスト・フォルダで動いているか</td>
+</tr>
+<tr class="even">
+<td>リポジトリ</td>
+<td>Gitで履歴を管理するフォルダ</td>
+<td>branchと未commitの変更、共有先は何か</td>
+</tr>
+</tbody>
+</table>
+<section id="フォルダを登録して依頼する" class="level3">
+<h3 class="anchored" data-anchor-id="フォルダを登録して依頼する">フォルダを登録して依頼する</h3>
+<ol type="1">
+<li>アプリのプロジェクト追加から、研究フォルダを選びます。既存のフォルダを使う場合は、READMEや解析用ファイルがあるルートを指定します。</li>
+<li>登録したプロジェクトを開き、新しいタスクを始めます。初回は下の<a href="#first-task">読取りの依頼</a>を試します。</li>
+<li>返答で示されたファイルを開き、目的の研究フォルダを扱っていることを確かめます。</li>
+</ol>
+<p>ChatGPTのアップロード資料をまとめるプロジェクトと、PCのフォルダを扱うローカルプロジェクトは、参照元が異なります。 コードや手元の原稿を直接編集したいときは、対象フォルダを登録したプロジェクトを使います。 複数フォルダを登録できる環境では、主フォルダが新しいタスクの作業場所やGit操作の基準になります。 最初は一つの研究フォルダから始めると、保存先を確認しやすくなります。 <a href="https://learn.chatgpt.com/docs/projects">公式：プロジェクトとチャット</a></p>
+</section>
+<section id="続きを頼む別の仕事を始める" class="level3">
+<h3 class="anchored" data-anchor-id="続きを頼む別の仕事を始める">続きを頼む、別の仕事を始める</h3>
+<p>タスクには「図1の凡例修正」のように成果を表す名前を付け、よく使うプロジェクトはピン留めしておくと探しやすくなります。 別のタスクへ引き継ぐときは、対象ファイル、決まった条件、残作業を短く伝えます。 研究の前提や実行方法をREADMEへ残すと、会話を遡らなくても作業を再開できます。 同じフォルダを使うタスク同士はファイルを変更できるため、同じファイルを同時に編集させる場合は作業場所を分けます。</p>
+</section>
+</section>
+<section id="local-or-worktree" class="level2">
+<h2 class="anchored" data-anchor-id="local-or-worktree">LocalとWorktreeを選ぶ</h2>
+<p><strong>Local</strong>は普段開いている作業フォルダで進める方法です。 <strong>Worktree</strong>はGitリポジトリから別の作業フォルダを作り、変更を分けて進める方法です。 一つの仕事を普段の環境で試すならLocal、別案の実装や並行する修正にはWorktreeを選ぶ、という使い分けから始められます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>作業場所</th>
+<th>向いている場面</th>
+<th>結果を確認する場所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Local</td>
+<td>手元の入力や環境を使った日常の作業</td>
+<td>いつもの研究フォルダ</td>
+</tr>
+<tr class="even">
+<td>Worktree</td>
+<td>既存作業と分けたい修正や並行作業</td>
+<td>そのタスク専用のフォルダと差分</td>
+</tr>
+</tbody>
+</table>
+<p>WorktreeにはGit管理が必要です。新規タスクの作業場所でWorktreeを選べる場合は、開始元のbranchも確認します。 Git管理外の大きなデータや、インストール済みの解析環境がすべて複製されるとは限りません。 必要な入力が見つからないときは、作業場所と入力の所在を確認します。 作成した成果はWorktree側にあるため、元のフォルダへ反映する前に差分を確認し、取り込みを依頼します。 <a href="https://learn.chatgpt.com/docs/environments/git-worktrees">公式：Worktree</a></p>
+<pre class="text"><code>この変更は既存の作業と分けて進めてください。
+作業するフォルダと開始元のbranchを確認し、修正と必要な検証まで行ってください。
+完了時に、成果物の場所と元のプロジェクトへの取り込み状況を示してください。</code></pre>
+</section>
+<section id="first-task" class="level2">
+<h2 class="anchored" data-anchor-id="first-task">最初の依頼は読取りから</h2>
+<p>次の依頼は、手元の研究フォルダを理解するための例です。 外部サービスへの投稿や解析の実行は含めません。</p>
+<pre class="text"><code>この研究フォルダの構成を説明してください。
+入力データ、解析スクリプト、成果物、実行手順の所在を調べ、
+根拠となるファイルを示してください。
+ファイルの変更、解析の再実行、外部への投稿は行わないでください。
+分からない点は推測で埋めず、未確認事項として挙げてください。</code></pre>
+<p>返答にあるファイルを一つ開き、説明と実物が対応しているかを確認します。 「このスクリプトが図を作る」と書かれていれば、入力と出力の指定まで辿れるかを見ると、次に依頼できる範囲が分かります。</p>
+<section id="小さな修正を一つ試す" class="level3">
+<h3 class="anchored" data-anchor-id="小さな修正を一つ試す">小さな修正を一つ試す</h3>
+<p>編集の練習には、実在するREADMEの誤記など、確認しやすい変更を選びます。 下の角括弧は、実際の対象と文言へ置き換えます。</p>
+<pre class="text"><code>README.md の［現在の文言］を［修正後の文言］へ変更してください。
+変更はこの箇所に限り、既存の別の差分を保持してください。
+変更後に差分を確認し、実行した検証を報告してください。
+今回はpushや外部への投稿は行わないでください。</code></pre>
+<p>この指示セットを導入している環境では、変更後に関連する検証を行い、安全に分離できる差分はローカルcommitします。 commitした場合は、そのcommitの差分を開いて確認します。 未commitなら、作業ツリーとstage済みの差分を確認します。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>確認する点</th>
+<th>完了と判断するための材料</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>依頼した変更になったか</td>
+<td>対象ファイルの変更前後</td>
+</tr>
+<tr class="even">
+<td>無関係な変更が混ざっていないか</td>
+<td>変更されたファイルと差分の一覧</td>
+</tr>
+<tr class="odd">
+<td>何を検証したか</td>
+<td>実行した検査と、その結果</td>
+</tr>
+<tr class="even">
+<td>共有まで済んでいるか</td>
+<td>ローカルcommit、push、PRの状態を区別した報告</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="daily-task-flow" class="level2">
+<h2 class="anchored" data-anchor-id="daily-task-flow">依頼から成果の確認まで</h2>
+<p>毎回の依頼では、<strong>対象・欲しい結果・守る条件・完了条件</strong>を伝えます。 細かなクリックやコマンドを全部指定するより、使える環境と成果の条件を示すと、途中の調査や修正を任せやすくなります。 次は、この指示セットを導入した研究プロジェクトで使う依頼例です。ファイル名は実物に置き換えます。</p>
+<pre class="text"><code>figures/figure1.pdf の凡例が切れているので修正してください。
+生成元のコードを調べ、元データと解析方法を保ったまま再出力してください。
+このプロジェクト内で必要な編集・実行・確認を行い、
+図を開いて凡例が読めることを確かめ、変更点と保存先を報告してください。</code></pre>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>場面</th>
+<th>ユーザーがすること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>依頼する</td>
+<td>対象ファイルをパスや添付で示し、保存先や用途を伝える</td>
+</tr>
+<tr class="even">
+<td>作業中に補足する</td>
+<td>「対象は図2です」など訂正を同じタスクへ送る。送信後すぐ反映するか次の実行へ回すかは設定も確認する</td>
+</tr>
+<tr class="odd">
+<td>方針を変える</td>
+<td>大きな変更なら停止してから新しい範囲を伝える。停止前に保存された変更は残り得るため、現在の差分を確認する</td>
+</tr>
+<tr class="even">
+<td>承認が表示される</td>
+<td>操作対象と内容を確認して判断する。何が必要か不明なら、その操作の目的を説明してもらう</td>
+</tr>
+<tr class="odd">
+<td>完了する</td>
+<td>回答中のファイルを開き、差分・実行結果・未確認事項を見る。commit、push、PRの有無も報告で区別する</td>
+</tr>
+</tbody>
+</table>
+<p>「保存しました」という返答だけで終えず、図は開いて見る、表は必要な行や列を見る、HTMLはブラウザで開く、と成果物に合った確認をします。 うまくいかなければ、同じタスクで「どこが期待と違うか」を具体的に伝えます。 <a href="https://learn.chatgpt.com/docs/app">公式：アプリの基本操作</a></p>
+<section id="skillと外部サービスを使う" class="level3">
+<h3 class="anchored" data-anchor-id="skillと外部サービスを使う">Skillと外部サービスを使う</h3>
+<p>Skillは、作業に合った手順を呼び出す入口です。名前を明示する場合は、入力欄で <code>$</code> に続けてSkill名を指定します。 この配布物の <code>gemini-japanese-markdown</code> なら、たとえば次のように依頼できます。</p>
+<pre class="text"><code>$gemini-japanese-markdown を使って、draft.md をGeminiで改稿してください。
+この原稿をGeminiへ送って構いません。結果は draft-gemini.md に保存してください。</code></pre>
+<p>このSkillは内蔵ブラウザのGeminiを使うため、Gemini側で利用できるアカウントとログイン状態が必要です。 外部サービスを使うPluginも、導入とサービスへの接続が別々に必要な場合があります。 Skillが候補に出なければ、利用中のホストへの導入と、新しいタスクでの検出を確認します。</p>
+</section>
+</section>
+<section id="basic-settings" class="level2">
+<h2 class="anchored" data-anchor-id="basic-settings">最初に確認する設定</h2>
+<p>まず設定画面と、タスク開始時の選択欄を確認します。 基本操作を試す段階では、下の高度な <code>config.toml</code> の例をすべて追加する必要はありません。 設定画面はアプリのメニューから開きます。公式案内ではmacOSは <code>Cmd+,</code>、Windowsは <code>Ctrl+,</code> です。 画面名や選択肢はアプリの版、契約、管理者の設定によって異なります（2026年9月17日確認）。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>モデルと推論強度</td>
+<td>そのタスクで選択できるモデルを使う。Astraの用途別の考え方は<a href="./sol-to-astra.html">移行ガイド</a>を参照する</td>
+</tr>
+<tr class="even">
+<td>入力・追加入力</td>
+<td>改行を含む依頼の送信キーと、実行中の追加入力を即時反映するか次回へ回すか</td>
+</tr>
+<tr class="odd">
+<td>通知・スリープ</td>
+<td>完了通知を受け取るか。長いローカル作業では、実行中のスリープ防止設定も確認する</td>
+</tr>
+<tr class="even">
+<td>表示</td>
+<td>本文とコードの文字サイズ、明暗テーマを読みやすく調整する</td>
+</tr>
+<tr class="odd">
+<td>Browser・Computer Use</td>
+<td>使用するブラウザやアプリへのアクセス設定。Gemini等のログインは接続先で行う</td>
+</tr>
+<tr class="even">
+<td>個人向け指示</td>
+<td>継続する好みを書く場所。この配布物が管理するグローバルAGENTSを編集する場合は、更新時の差分にも注意する</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://learn.chatgpt.com/docs/reference/settings">公式：設定画面</a></p>
+<section id="作業範囲と承認を分けて考える" class="level3">
+<h3 class="anchored" data-anchor-id="作業範囲と承認を分けて考える">作業範囲と承認を分けて考える</h3>
+<p>プロジェクトの選択は、作業対象を決める操作です。 実際に使えるファイルやネットワークの範囲はsandboxなどの実行制約で決まり、範囲外の操作は追加の承認が必要な場合があります。 「このフォルダ内で修正と確認まで進めて」と依頼しても、OSや管理者の制限を解除することにはなりません。 設定の変更を頼むときは、個人全体に適用するのか、今回の研究だけなのかを伝えます。</p>
+<pre class="text"><code>このプロジェクトで使っているモデル、作業場所、編集可能な範囲を確認してください。
+設定ファイルはまだ変更せず、現在の設定と不明な点を短く説明してください。</code></pre>
+</section>
+<section id="設定の置き場所を選ぶ" class="level3">
+<h3 class="anchored" data-anchor-id="設定の置き場所を選ぶ">設定の置き場所を選ぶ</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>置き場所</th>
+<th>書く内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>今回の依頼</td>
+<td>対象、保存先、今回だけの制約</td>
+</tr>
+<tr class="even">
+<td>プロジェクトのAGENTS.md／README</td>
+<td>研究ごとの継続的な規則、入力・出力、実行方法</td>
+</tr>
+<tr class="odd">
+<td>個人のAGENTS.md</td>
+<td>複数プロジェクトで共通に使う文章上の方針</td>
+</tr>
+<tr class="even">
+<td>config.toml</td>
+<td>モデルなど、クライアントが解釈する動作設定</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 <section id="codex-config" class="level2">
 <h2 class="anchored" data-anchor-id="codex-config">config.tomlで動作を設定する</h2>
 <p><code>config.toml</code>は、使用するモデルや機能など、Codexの動作設定をTOML形式で記述するファイルです。研究の進め方を文章で伝える<code>AGENTS.md</code>とあわせて使います。</p>
@@ -499,10 +763,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="設定例を読む" class="level3">
 <h3 class="anchored" data-anchor-id="設定例を読む">設定例を読む</h3>
 <p>次は、Astraを利用できる環境でのモデル指定例です。モデルとreasoning effortの値は、利用するCodexで選択可能なものに合わせます。</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">model</span> <span class="op">=</span> <span class="st">"gpt-6-astra"</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">model_reasoning_effort</span> <span class="op">=</span> <span class="st">"low"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">model_context_window</span> <span class="op">=</span> <span class="dv">1000000</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">model_auto_compact_token_limit</span> <span class="op">=</span> <span class="dv">400000</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">model</span> <span class="op">=</span> <span class="st">"gpt-6-astra"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dt">model_reasoning_effort</span> <span class="op">=</span> <span class="st">"low"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="dt">model_context_window</span> <span class="op">=</span> <span class="dv">1000000</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="dt">model_auto_compact_token_limit</span> <span class="op">=</span> <span class="dv">400000</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><code>model</code>はモデル、<code>model_reasoning_effort</code>は推論に割く労力の指定です。利用可能なeffortはモデルに依存します。用途別の比較例は<a href="./model-benchmark.html">ベンチマーク付録</a>を参照してください。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定キーの公式リファレンス</a>には、モデル以外の設定も掲載されています。</p>
 <p>TOMLでは、文字列を引用符で囲み、真偽値は<code>true</code>・<code>false</code>と書きます。<code>[features]</code>のような見出しは設定のまとまりを表し、その後のキーはそのまとまりに属します。<code>model</code>などの最上位キーは、最初の<code>[見出し]</code>より前に置くと読み違いを防げます。</p>
 </section>
@@ -597,8 +861,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="astra-context-management" class="level3">
 <h3 class="anchored" data-anchor-id="astra-context-management">Astra向けの補足：実験的なcontext management</h3>
 <p>Astraで長い作業を進める際に試す追加設定として、次を<code>config.toml</code>へ記載できます。</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[features]</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">context_management</span> <span class="op">=</span> <span class="op">{ </span><span class="dt">experimental_mode</span><span class="op"> =</span> <span class="cn">true</span><span class="op"> }</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[features]</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">context_management</span> <span class="op">=</span> <span class="op">{ </span><span class="dt">experimental_mode</span><span class="op"> =</span> <span class="cn">true</span><span class="op"> }</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>公式リファレンスでは、作業の文脈を一つの要約へ繰り返し圧縮する方式に代わり、ノートと検索可能な履歴を使って蓄積した詳細を保持する実験機能と説明されています。既定は無効で、ChatGPTのPlus・Pro・Pro Liteでのサインインが必要とされています（2026年9月6日確認）。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">公式の機能定義</a></p>
 <p>既に<code>[features]</code>があれば、その中へ<code>context_management</code>の行を追加します。同じ<code>[features]</code>を二重に作らず、既存の<code>context_management</code>設定がある場合はその値を編集してください。この書き方で<code>features.context_management.experimental_mode</code>を有効にします。</p>
 </section>
@@ -641,51 +905,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>設定を保存したら、新しいCodexの実行で、設定読込みのエラーや警告と選択モデルを確認します。反映されない場合は、編集したファイルの場所、プロジェクトの信頼状態、より優先される指定を調べます。サーバーでCodexを動かす場合は、実行先の設定を確認してください。</p>
-</section>
-</section>
-<section id="first-task" class="level2">
-<h2 class="anchored" data-anchor-id="first-task">最初の依頼は読取りから</h2>
-<p>次の依頼は、手元の研究フォルダを理解するための例です。 外部サービスへの投稿や解析の実行は含めません。</p>
-<pre class="text"><code>この研究フォルダの構成を説明してください。
-入力データ、解析スクリプト、成果物、実行手順の所在を調べ、
-根拠となるファイルを示してください。
-ファイルの変更、解析の再実行、外部への投稿は行わないでください。
-分からない点は推測で埋めず、未確認事項として挙げてください。</code></pre>
-<p>返答にあるファイルを一つ開き、説明と実物が対応しているかを確認します。 「このスクリプトが図を作る」と書かれていれば、入力と出力の指定まで辿れるかを見ると、次に依頼できる範囲が分かります。</p>
-<section id="小さな修正を一つ試す" class="level3">
-<h3 class="anchored" data-anchor-id="小さな修正を一つ試す">小さな修正を一つ試す</h3>
-<p>編集の練習には、実在するREADMEの誤記など、確認しやすい変更を選びます。 下の角括弧は、実際の対象と文言へ置き換えます。</p>
-<pre class="text"><code>README.md の［現在の文言］を［修正後の文言］へ変更してください。
-変更はこの箇所に限り、既存の別の差分を保持してください。
-変更後に差分を確認し、実行した検証を報告してください。
-今回はpushや外部への投稿は行わないでください。</code></pre>
-<p>この指示セットを導入している環境では、変更後に関連する検証を行い、安全に分離できる差分はローカルcommitします。 commitした場合は、そのcommitの差分を開いて確認します。 未commitなら、作業ツリーとstage済みの差分を確認します。</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>確認する点</th>
-<th>完了と判断するための材料</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>依頼した変更になったか</td>
-<td>対象ファイルの変更前後</td>
-</tr>
-<tr class="even">
-<td>無関係な変更が混ざっていないか</td>
-<td>変更されたファイルと差分の一覧</td>
-</tr>
-<tr class="odd">
-<td>何を検証したか</td>
-<td>実行した検査と、その結果</td>
-</tr>
-<tr class="even">
-<td>共有まで済んでいるか</td>
-<td>ローカルcommit、push、PRの状態を区別した報告</td>
-</tr>
-</tbody>
-</table>
 </section>
 </section>
 <section id="remote-ssh-setup" class="level2">

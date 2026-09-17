@@ -77,6 +77,10 @@ GitやSSHについても、どのような場面で使うのかを説明しま�
 
 | やりたいこと | 参照先 |
 |---|---|
+| プロジェクトとタスクを使い分ける | [仕事の置き場所と会話](setup.qmd#project-and-task) |
+| LocalとWorktreeを選ぶ | [作業場所の使い分け](setup.qmd#local-or-worktree) |
+| 日々の依頼の仕方を知る | [依頼から成果の確認まで](setup.qmd#daily-task-flow) |
+| 設定画面で何を見るか知る | [最初に確認する設定](setup.qmd#basic-settings) |
 | 最初の依頼を試す | [読取りから始める](setup.qmd#first-task) |
 | モデルや追加機能を設定する | [config.tomlの書き方](setup.qmd#codex-config) |
 | PCとサーバーの違いを確認する | [実行場所を選ぶ](setup.qmd#remote-ssh-setup) |
