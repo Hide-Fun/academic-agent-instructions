@@ -463,11 +463,29 @@ def print_runtime_dependencies(lock: dict) -> None:
             print(f"runtime-{state}\t{dependency['skill']}\t{command}")
 
 
+def system_supplies(codex_home: Path, skill: dict) -> bool:
+    """Prefer a real, same-name system Skill; never mutate app-owned trees."""
+    root = codex_home / "skills"
+    system = root / ".system"
+    candidate = system / skill["name"]
+    if any(p.is_symlink() for p in (root, system, candidate)):
+        fail("system Skill path must not contain symbolic links")
+    if not path_exists(candidate):
+        return False
+    if frontmatter_name(candidate) != skill.get("frontmatter_name", skill["name"]):
+        fail(f"system Skill name mismatch: {skill['name']}")
+    return True
+
+
 def inspect_or_dry_run(lock: dict, codex_home: Path, dry_run: bool) -> None:
     skills_root = codex_home / "skills"
     print(f"codex_home={codex_home}")
     print(f"lock_file={DEFAULT_LOCK}")
     for source, skill in iter_skills(lock):
+        if system_supplies(codex_home, skill):
+            present = path_exists(skills_root / skill["name"])
+            print(f"{'system-conflict-retire-explicitly' if present else 'system-preferred'}\t{skill['name']}")
+            continue
         state, detail = skill_state(skills_root / skill["name"], skill["sha256"])
         if dry_run:
             action = "keep" if state == "ok" else ("install" if state == "missing" else "backup-and-install")
@@ -489,6 +507,13 @@ def validate_installed(lock: dict, codex_home: Path) -> None:
     failures: list[str] = []
     checked = 0
     for _source, skill in iter_skills(lock):
+        if system_supplies(codex_home, skill):
+            if path_exists(skills_root / skill["name"]):
+                failures.append(f"duplicate standalone Skill requires explicit retirement: {skill['name']}")
+            else:
+                print(f"system-preferred\t{skill['name']}")
+                checked += 1
+            continue
         target = skills_root / skill["name"]
         try:
             verify_skill_tree(target, skill)
@@ -501,7 +526,7 @@ def validate_installed(lock: dict, codex_home: Path) -> None:
         skill_file = skills_root / ".system" / name / "SKILL.md"
         if skill_file.is_file() and not skill_file.is_symlink():
             print(f"system-ok\t{name}")
-        else:
+        elif name not in {s["name"] for _, s in iter_skills(lock)}:
             failures.append(f"system Skill is unavailable: {name}")
             print(f"system-missing\t{name}", file=sys.stderr)
     print_runtime_dependencies(lock)
@@ -565,9 +590,24 @@ def install_locked_skills(
             fail(f"skills target must be a real directory: {skills_root}")
     else:
         skills_root.mkdir()
+    fallback_names = {s["name"] for _, s in iter_skills(lock)}
     for name in lock["system_skills"]:
-        if not (skills_root / ".system" / name / "SKILL.md").is_file():
+        if name not in fallback_names and not (skills_root / ".system" / name / "SKILL.md").is_file():
             fail(f"required Codex system Skill is unavailable: {name}")
+
+    selected = []
+    for source in lock["sources"]:
+        remaining = []
+        for skill in source["skills"]:
+            if system_supplies(codex_home, skill):
+                if path_exists(skills_root / skill["name"]):
+                    fail(f"retire duplicate explicitly before install: {skill['name']}")
+                print(f"system-preferred\t{skill['name']}")
+            else:
+                remaining.append(skill)
+        if remaining:
+            selected.append(dict(source, skills=remaining))
+    lock = dict(lock, sources=selected)
 
     descriptor, operation_lock = acquire_lock(codex_home)
     stage_root = Path(tempfile.mkdtemp(prefix=".locked-skills-stage-", dir=codex_home))
@@ -749,6 +789,110 @@ def rollback_locked_skills(codex_home: Path, raw_backup: str) -> None:
             pass
 
 
+def require_real_chain(path: Path) -> None:
+    for part in (path, *path.parents):
+        if not path_exists(part):
+            continue
+        info = part.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            fail(f"symbolic link or reparse point is not allowed: {part}")
+
+
+def retirement(lock: dict, codex_home: Path, name: str, apply: bool) -> None:
+    """Move exactly one verified duplicate out of discovery, never delete it."""
+    skills = {s["name"]: s for _, s in iter_skills(lock)}
+    if name not in skills:
+        fail("retirement requires an explicit locked Skill name")
+    require_real_chain(codex_home / "skills" / name)
+    require_real_chain(codex_home / "skills" / ".system" / name)
+    if not system_supplies(codex_home, skills[name]):
+        fail("retirement requires an available same-name system Skill")
+    target = codex_home / "skills" / name
+    if not path_exists(target):
+        print(f"already-system-only\t{name}")
+        return
+    verify_skill_tree(target, skills[name])
+    if not apply:
+        print(f"backup-and-retire\t{name}\tsystem-retained")
+        return
+    commit = require_clean_repository()
+    parent = codex_home / "backups" / "retired-locked-skills"
+    require_real_chain(parent)
+    descriptor, operation_lock = acquire_lock(codex_home)
+    backup = None
+    moved = False
+    try:
+        # Recheck inside the operation lock.
+        verify_skill_tree(target, skills[name])
+        if not system_supplies(codex_home, skills[name]):
+            fail("system Skill disappeared before retirement")
+        parent.mkdir(parents=True, exist_ok=True)
+        backup = unique_backup_root(parent)
+        backup.mkdir()
+        record = {"schema_version": 1, "codex_home": str(codex_home),
+                  "name": name, "sha256": skills[name]["sha256"],
+                  "source_commit": commit,
+                  "frontmatter_name": skills[name].get("frontmatter_name", name)}
+        (backup / "metadata.json").write_text(json.dumps(record) + "\n", encoding="utf-8")
+        os.replace(target, backup / name)
+        moved = True
+        verify_skill_tree(backup / name, skills[name])
+        (backup / "completed").touch()
+        print(f"retired={name}\nbackup={backup}")
+    except Exception:
+        if moved and backup is not None:
+            if path_exists(target):
+                print(f"recovery-blocked; preserved_backup={backup}", file=sys.stderr)
+            else:
+                os.replace(backup / name, target)
+        raise
+    finally:
+        os.close(descriptor)
+        operation_lock.unlink()
+
+
+def rollback_retirement(codex_home: Path, raw_backup: str) -> None:
+    backup = Path(raw_backup).expanduser()
+    if not backup.is_absolute():
+        fail("backup path must be absolute")
+    require_real_chain(backup)
+    parent = codex_home / "backups" / "retired-locked-skills"
+    if backup.resolve().parent != parent.resolve():
+        fail("not a retired locked Skill backup")
+    if not (backup / "completed").is_file() or path_exists(backup / "rolled-back"):
+        fail("retirement backup is incomplete or already restored")
+    require_real_chain(backup / "metadata.json")
+    data = json.loads((backup / "metadata.json").read_text(encoding="utf-8"))
+    name = data.get("name")
+    if (data.get("schema_version") != 1 or data.get("codex_home") != str(codex_home)
+            or not isinstance(name, str) or not NAME_RE.fullmatch(name)
+            or not isinstance(data.get("sha256"), str)
+            or not SHA_RE.fullmatch(data["sha256"])):
+        fail("invalid retirement metadata")
+    target = codex_home / "skills" / name
+    require_real_chain(target)
+    verify_skill_tree(backup / name, data)
+    if path_exists(target):
+        fail("restore destination is occupied")
+    descriptor, operation_lock = acquire_lock(codex_home)
+    moved = False
+    try:
+        if path_exists(target):
+            fail("restore destination became occupied")
+        os.replace(backup / name, target)
+        moved = True
+        verify_skill_tree(target, data)
+        (backup / "rolled-back").touch()
+        print(f"restored={name}\nbackup={backup}")
+    except Exception:
+        if moved and not path_exists(backup / name):
+            os.replace(target, backup / name)
+        raise
+    finally:
+        os.close(descriptor)
+        operation_lock.unlink()
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Manage commit-pinned official and third-party Codex Skills."
@@ -763,6 +907,10 @@ def parse_args() -> argparse.Namespace:
             "install",
             "validate",
             "rollback",
+            "retire-inspect",
+            "retire-dry-run",
+            "retire",
+            "retire-rollback",
         ],
     )
     parser.add_argument("--codex-home")
@@ -771,6 +919,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--backup")
     parser.add_argument("--tree")
+    parser.add_argument("--skill", help="Exactly one locked Skill for retirement")
     return parser.parse_args()
 
 
@@ -783,10 +932,15 @@ def main() -> int:
         return 0
     if args.tree:
         fail("--tree is valid only with hash-tree")
-    if args.mode == "rollback" and not args.backup:
+    if args.mode in {"rollback", "retire-rollback"} and not args.backup:
         fail("--backup is required for rollback")
-    if args.mode != "rollback" and args.backup:
+    if args.mode not in {"rollback", "retire-rollback"} and args.backup:
         fail("--backup is valid only with rollback")
+    if args.mode in {"retire", "retire-inspect", "retire-dry-run"}:
+        if not args.skill:
+            fail("--skill is required for retirement")
+    elif args.skill:
+        fail("--skill is valid only with retirement")
     try:
         lock_path = Path(args.lock).expanduser().resolve(strict=True)
     except OSError as exc:
@@ -813,6 +967,10 @@ def main() -> int:
         install_locked_skills(lock, codex_home, cache, args.offline)
     elif args.mode == "rollback":
         rollback_locked_skills(codex_home, args.backup)
+    elif args.mode in {"retire", "retire-inspect", "retire-dry-run"}:
+        retirement(lock, codex_home, args.skill, args.mode == "retire")
+    elif args.mode == "retire-rollback":
+        rollback_retirement(codex_home, args.backup)
     return 0
 
 

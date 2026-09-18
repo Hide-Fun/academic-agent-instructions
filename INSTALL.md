@@ -104,7 +104,7 @@ $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 
 リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の解析仕様37件と、対話型の [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill71件を検出します。名前を別の導入リストへ追加する必要はありません。通常は依頼されたSkillだけを指定し、全件導入を依頼された場合だけ名前指定を省略します。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
 
-OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。
+OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。同名system版がある場合の選択とstandalone版の退役・復元は[共存方針](docs/system-skill-coexistence.md)を参照してください。
 リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。
 checkoutを移動または削除した場合、リンクは無効になるため、新しい場所から再導入してください。
 
