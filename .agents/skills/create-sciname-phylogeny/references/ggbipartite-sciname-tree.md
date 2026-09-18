@@ -25,12 +25,14 @@ Core functions:
 
 ## Label Preparation
 
+The bundled renderer routes ordinary names to `style_sciname()` and mixed mycobiont labels to `style_tree_label()`. Applying the latter to every label can leave ordinary epithets upright. The examples below are manual patterns: use the bundled renderer's physical-width fit and support placement for the default workflow.
+
 Normalize labels before plotting:
 
 ```r
 tree_pretty <- tree_rooted
 tree_pretty$tip.label <- tree_rooted$tip.label |>
-  stringr::str_replace_all("_ORM_", "_(ORM)_") |>
+  stringr::str_replace_all(stringr::regex("_+ORM_+", ignore_case = TRUE), "_(ORM)_") |>
   stringr::str_remove("\\.1$") |>
   ggbipartite::style_tree_label(last_taxon_rank = "genus")
 ```
@@ -109,6 +111,8 @@ p <- base_tree +
 ```
 
 ## Clipping Control
+
+The bundled renderer estimates plain/italic text widths with `systemfonts`, fits the label-side extent to the output dimensions and fails when an explicit extent is insufficient. Node supports are placed against branch and text rectangles with reproducible grey leaders. Compare the node/anchor positions in `.supports.csv` if a leader's meaning is unclear. The estimates do not replace opening PDF and SVG; dense trees may need larger dimensions. Manual fixed-expansion examples below remain available for custom layouts.
 
 Long labels need x-axis expansion, not only `plot.margin`:
 
