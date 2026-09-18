@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- 同名のCodex system Skillがある場合はsystem版を優先し、standalone版の再導入を抑止します。inspect・dry-runで競合を表示し、明示したlock管理Skillだけを退避するretireと、内容照合付きのretire-rollbackを追加しました。system・plugin cacheは変更しません。
+
 - 導入済みSkillの由来・同名重複・発動説明文字量を読取り専用で報告する監査を追加。ディスク配置・plugin有効設定と、申告された実行時候補・実測トークン消費を区別します。環境監査の管理親 #67 と子 #68–#70 を完了連動台帳へ登録しました。
 
 - `github-issue-collaboration`の通常サイクルの範囲と、ユーザーが明示依頼したローカル反映を分離しました。`git merge`の一律禁止を実行承認へ変更し、検証済みcommitのcleanな反映先へのfast-forwardに限定した手順を追加しました。履歴改変・force等の禁止は維持します。

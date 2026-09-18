@@ -1,5 +1,7 @@
 # Skill 配布設計
 
+system版とstandalone版が同名の場合は[共存・退役方針](docs/system-skill-coexistence.md)に従い、system版を維持します。lockの32件はfallbackを含む配布候補数であり、各環境へ必ず32件をコピーする意味ではありません。
+
 導入後の同名重複や発動説明量は[導入済みSkillの読取り専用監査](docs/installed-skill-audit.md)で確認します。ディスク配置と実行時候補を区別します。
 
 このリポジトリは、個人作成 Skill の正本に加え、OpenAI 公式カタログと第三者リポジトリから導入する standalone Skill の再現可能な構成を管理します。
