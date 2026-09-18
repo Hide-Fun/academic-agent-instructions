@@ -23,19 +23,19 @@ usage <- function(status = 0) {
     "  --label-size NUMBER            Tip label size [3.2]\n",
     "  --node-size NUMBER             Node label size [2.6]\n",
     "  --offset NUMBER                Tip label offset [0]\n",
-    "  --left-expand NUMBER           Lower x-axis expansion; default depends on --reverse\n",
-    "  --right-expand NUMBER          Upper x-axis expansion; default depends on --reverse\n",
+    "  --left-expand NUMBER           Left display expansion [auto on label side]\n",
+    "  --right-expand NUMBER          Right display expansion [auto on label side]\n",
     "  --treescale TRUE|FALSE         Add geom_treescale() below the tree [TRUE]\n",
     "  --treescale-width NUMBER|auto  Scale bar width; auto uses rounded tree span / 10 [auto]\n",
     "  --treescale-x NUMBER|auto      Scale bar x position [auto]\n",
-    "  --treescale-y NUMBER           Scale bar y position [0]\n",
+    "  --treescale-y NUMBER           Scale bar y position [-0.5]\n",
     "  --treescale-line-size NUMBER   Scale bar line size [0.5]\n",
     "  --treescale-font-size NUMBER   Scale bar font size [3.0]\n",
     "  --treescale-offset NUMBER      Vertical offset from bar to width label [0.35]\n",
     "  --width NUMBER                 Output width in inches [8]\n",
     "  --height NUMBER                Output height in inches [6]\n",
     "  --dpi NUMBER                   Raster DPI [300]\n",
-    "  --label-preview PATH           Optional CSV of raw and styled tip labels\n",
+    "  --label-preview PATH           CSV of raw and styled tips [output_stem.labels.csv]\n",
     "  --help                         Show this help\n",
     sep = ""
   )
@@ -176,6 +176,148 @@ rounded_treescale_width <- function(span) {
   signif(target, digits = 1)
 }
 
+# Measure in physical units; branch-length coordinates remain unchanged.
+text_width_mm <- function(labels, size, family) {
+  plain <- gsub("[*]", "", labels)
+  points <- size * 72.27 / 25.4
+  normal <- systemfonts::string_width(plain, family = family, size = points)
+  italic <- systemfonts::string_width(
+    plain,
+    family = family,
+    size = points,
+    italic = TRUE
+  )
+  pmax(normal, italic) * 25.4 / 72 * 1.03 + 1
+}
+
+place_supports <- function(
+  data,
+  tip_widths,
+  x_limits,
+  panel_width,
+  panel_height,
+  size,
+  tip_size,
+  family,
+  tip_positions
+) {
+  x_per_mm <- diff(x_limits) / panel_width
+  y_per_mm <- (sum(data$isTip) + 2.5) / panel_height
+  parents <- data[match(data$parent, data$node), ]
+  edge <- data$node != data$parent
+  # Horizontal and vertical branch rectangles, inflated by a small clearance.
+  clearance_x <- 0.4 * x_per_mm
+  clearance_y <- 0.4 * y_per_mm
+  boxes <- rbind(
+    data.frame(
+      left = pmin(data$x, parents$x)[edge] - clearance_x,
+      right = pmax(data$x, parents$x)[edge] + clearance_x,
+      bottom = data$y[edge] - clearance_y,
+      top = data$y[edge] + clearance_y
+    ),
+    data.frame(
+      left = parents$x[edge] - clearance_x,
+      right = parents$x[edge] + clearance_x,
+      bottom = pmin(data$y, parents$y)[edge] - clearance_y,
+      top = pmax(data$y, parents$y)[edge] + clearance_y
+    )
+  )
+  tips <- data[data$isTip, ]
+  boxes <- rbind(
+    boxes,
+    data.frame(
+      left = tip_positions,
+      right = tip_positions + tip_widths * x_per_mm,
+      bottom = tips$y - tip_size * y_per_mm / 2,
+      top = tips$y + tip_size * y_per_mm / 2
+    )
+  )
+  nodes <- data[!data$isTip & !is.na(data$label) & nzchar(data$label), ]
+  nodes <- nodes[order(nodes$y), ]
+  nodes$anchor_x <- nodes$x
+  nodes$anchor_y <- nodes$y
+  widths <- text_width_mm(nodes$label, size, family) * x_per_mm
+  nodes$leader_x <- nodes$x
+  half_height <- (size + 0.6) * y_per_mm / 2
+  for (i in seq_len(nrow(nodes))) {
+    # Search nearest free rectangle deterministically; leaders retain node identity.
+    candidates <- expand.grid(
+      dx = seq(0, diff(x_limits) * 0.8, length.out = 100),
+      dy = c(0.35, -0.35, 0.65, -0.65, 1, -1, 1.5, -1.5)
+    )
+    candidates$cx <- nodes$anchor_x[i] -
+      widths[i] / 2 -
+      clearance_x -
+      candidates$dx
+    candidates$cy <- nodes$anchor_y[i] + candidates$dy
+    cost <- (candidates$dx / x_per_mm)^2 +
+      (candidates$dy / y_per_mm)^2
+    found <- FALSE
+    for (j in order(cost)) {
+      cx <- candidates$cx[j]
+      cy <- candidates$cy[j]
+      box <- c(
+        cx - widths[i] / 2,
+        cx + widths[i] / 2,
+        cy - half_height,
+        cy + half_height
+      )
+      if (
+        box[1] < x_limits[1] ||
+          box[2] > x_limits[2] ||
+          box[3] < 0.6 ||
+          box[4] > sum(data$isTip) + 0.8
+      ) {
+        next
+      }
+      overlap <- box[1] < boxes$right &
+        box[2] > boxes$left &
+        box[3] < boxes$top &
+        box[4] > boxes$bottom
+      if (any(overlap)) {
+        next
+      }
+      if (i > 1) {
+        # Avoid crossed node leaders without imposing an artificial node order.
+        cross <- function(a, b, c) {
+          (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
+        }
+        a <- c(nodes$anchor_x[i], nodes$anchor_y[i])
+        b <- c(box[2], cy)
+        crosses <- vapply(
+          seq_len(i - 1),
+          function(k) {
+            c <- c(nodes$anchor_x[k], nodes$anchor_y[k])
+            d <- c(nodes$leader_x[k], nodes$y[k])
+            cross(a, b, c) * cross(a, b, d) < 0 &&
+              cross(c, d, a) * cross(c, d, b) < 0
+          },
+          logical(1)
+        )
+        if (any(crosses)) next
+      }
+      nodes$x[i] <- cx
+      nodes$leader_x[i] <- box[2]
+      nodes$y[i] <- cy
+      boxes <- rbind(
+        boxes,
+        data.frame(left = box[1], right = box[2], bottom = box[3], top = box[4])
+      )
+      found <- TRUE
+      break
+    }
+    if (!found) {
+      stop(
+        "No collision-free support position for node ",
+        nodes$node[i],
+        "; increase --width or --height.",
+        call. = FALSE
+      )
+    }
+  }
+  nodes
+}
+
 output_paths <- function(out_path, formats) {
   out_stem <- output_stem(out_path)
   stats::setNames(paste0(out_stem, ".", formats), formats)
@@ -302,7 +444,8 @@ for (pkg in c(
   "ggtree",
   "marquee",
   "ggbipartite",
-  "stringr"
+  "stringr",
+  "systemfonts"
 )) {
   require_package(pkg)
 }
@@ -328,8 +471,11 @@ if (!single_value %in% c("ufboot", "sh_alrt")) {
 
 missing_mark <- get_opt(opts, "missing-mark", "-")
 font <- get_opt(opts, "font", "Arial")
-label_size <- as_number(get_opt(opts, "label-size", "3.2"), "label-size")
-node_size <- as_number(get_opt(opts, "node-size", "2.6"), "node-size")
+label_size <- as_positive_number(
+  get_opt(opts, "label-size", "3.2"),
+  "label-size"
+)
+node_size <- as_positive_number(get_opt(opts, "node-size", "2.6"), "node-size")
 offset <- as_number(get_opt(opts, "offset", "0"), "offset")
 width <- as_positive_number(get_opt(opts, "width", "8"), "width")
 height <- as_positive_number(get_opt(opts, "height", "6"), "height")
@@ -354,7 +500,7 @@ treescale_x <- as_number_or_auto(
   get_opt(opts, "treescale-x", "auto"),
   "treescale-x"
 )
-treescale_y <- as_number(get_opt(opts, "treescale-y", "0"), "treescale-y")
+treescale_y <- as_number(get_opt(opts, "treescale-y", "-0.5"), "treescale-y")
 treescale_line_size <- as_number(
   get_opt(opts, "treescale-line-size", "0.5"),
   "treescale-line-size"
@@ -394,14 +540,21 @@ if (is.null(treescale_width)) {
 tree_pretty <- tree
 raw_tip_labels <- tree$tip.label
 styled_tip_labels <- raw_tip_labels |>
-  stringr::str_replace_all("_ORM_", "_(ORM)_")
+  stringr::str_replace_all(
+    stringr::regex("_+ORM_+", ignore_case = TRUE),
+    "_(ORM)_"
+  )
 
 if (drop_accession_version) {
   styled_tip_labels <- stringr::str_remove(styled_tip_labels, "\\.\\d+$")
 }
 
-styled_tip_labels <- ggbipartite::style_tree_label(
-  styled_tip_labels,
+mixed_label <- grepl("mycobiont", styled_tip_labels, ignore.case = TRUE)
+styled_tip_labels[!mixed_label] <- ggbipartite::style_sciname(
+  styled_tip_labels[!mixed_label]
+)
+styled_tip_labels[mixed_label] <- ggbipartite::style_tree_label(
+  styled_tip_labels[mixed_label],
   last_taxon_rank = last_taxon_rank
 )
 tree_pretty$tip.label <- styled_tip_labels
@@ -425,15 +578,78 @@ label_preview <- data.frame(
   stringsAsFactors = FALSE
 )
 
-preview_path <- get_opt(opts, "label-preview")
+preview_path <- get_opt(
+  opts,
+  "label-preview",
+  paste0(output_stem(out_path), ".labels.csv")
+)
 if (!is.null(preview_path)) {
+  dir.create(dirname(preview_path), recursive = TRUE, showWarnings = FALSE)
   utils::write.csv(label_preview, preview_path, row.names = FALSE)
 }
 
 tip_hjust <- if (reverse_axis) 1 else 0
-node_hjust <- if (reverse_axis) 0 else 1
 
-p <- ggtree::ggtree(tree_pretty) +
+p <- ggtree::ggtree(tree_pretty)
+panel_width <- width * 25.4 - 4
+panel_height <- height * 25.4 - 4
+tip_data <- p$data[p$data$isTip, ]
+tip_widths <- text_width_mm(tip_data$label, label_size, font)
+if (any(tip_widths >= panel_width * 0.9)) {
+  stop(
+    "Tip labels exceed the available figure width; increase --width.",
+    call. = FALSE
+  )
+}
+root_expand <- if (reverse_axis) right_expand else left_expand
+tip_expand <- if (reverse_axis) left_expand else right_expand
+x_min <- min(p$data$x) - tree_span * root_expand
+tip_x <- if (align) rep(max(tip_data$x), nrow(tip_data)) else tip_data$x
+fraction <- tip_widths / panel_width
+required_max <- max((tip_x + abs(offset) - fraction * x_min) / (1 - fraction))
+tip_option <- if (reverse_axis) "left-expand" else "right-expand"
+x_max <- if (is.null(opts[[tip_option]])) {
+  max(max(p$data$x), required_max)
+} else {
+  max(p$data$x) + tree_span * tip_expand
+}
+if (x_max + 1e-10 < required_max) {
+  stop(
+    "Explicit label-side expansion is too small; increase it or omit it for auto fit.",
+    call. = FALSE
+  )
+}
+limits <- c(x_min, x_max)
+support_data <- place_supports(
+  p$data,
+  tip_widths,
+  limits,
+  panel_width,
+  panel_height,
+  node_size,
+  label_size,
+  font,
+  tip_x + abs(offset)
+)
+dir.create(
+  dirname(output_stem(out_path)),
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+utils::write.csv(
+  support_data[, c(
+    "node",
+    "label",
+    "anchor_x",
+    "anchor_y",
+    "x",
+    "y",
+    "leader_x"
+  )],
+  paste0(output_stem(out_path), ".supports.csv"),
+  row.names = FALSE
+)
+p <- p +
   ggbipartite::geom_tipmarquee(
     align = align,
     hjust = tip_hjust,
@@ -443,14 +659,33 @@ p <- ggtree::ggtree(tree_pretty) +
     family = font,
     offset = offset
   ) +
-  ggbipartite::geom_nodemarquee(
-    mapping = ggplot2::aes(label = label),
-    hjust = node_hjust,
-    vjust = -0.4,
+  ggplot2::geom_segment(
+    data = support_data,
+    mapping = ggplot2::aes(
+      x = anchor_x,
+      y = anchor_y,
+      xend = leader_x,
+      yend = y
+    ),
+    inherit.aes = FALSE,
+    colour = "grey60",
+    linewidth = 0.15
+  ) +
+  ggplot2::geom_text(
+    data = support_data,
+    mapping = ggplot2::aes(x = x, y = y, label = label),
+    inherit.aes = FALSE,
+    hjust = 0.5,
+    vjust = 0.5,
     size = node_size,
     family = font
   ) +
-  ggplot2::coord_cartesian(clip = "off")
+  ggplot2::coord_cartesian(
+    clip = "off",
+    ylim = c(-1.5, length(tree$tip.label) + 1)
+  ) +
+  ggplot2::theme(plot.margin = ggplot2::margin(2, 2, 2, 2, unit = "mm")) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0))
 
 if (treescale) {
   p <- p +
@@ -465,11 +700,11 @@ if (treescale) {
     )
 }
 
-scale_expand <- ggplot2::expansion(mult = c(left_expand, right_expand))
+scale_expand <- ggplot2::expansion(mult = 0)
 if (reverse_axis) {
-  p <- p + ggplot2::scale_x_reverse(expand = scale_expand)
+  p <- p + ggplot2::scale_x_reverse(limits = rev(limits), expand = scale_expand)
 } else {
-  p <- p + ggplot2::scale_x_continuous(expand = scale_expand)
+  p <- p + ggplot2::scale_x_continuous(limits = limits, expand = scale_expand)
 }
 
 save_result <- save_plot_outputs(p, out_path, formats, width, height, dpi)

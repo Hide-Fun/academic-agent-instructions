@@ -38,14 +38,14 @@ By default the script writes both `path/to/tree.pdf` and `path/to/tree.svg`. Add
 1. Confirm the input represents a real inferred tree: Newick, `.treefile`, or an in-memory `ape::phylo`. If only taxon names are provided, state that this is not enough for a defensible phylogeny.
 2. Save the rendering script used for the run into the project before execution. Resolve the bundled script as `scripts/render_sciname_phylogeny.R` relative to this skill directory, create project `scripts/` if needed, and save an exact copy there. If `scripts/render_sciname_phylogeny.R` already exists and is identical, reuse it. If it exists and differs, do not overwrite it silently; save the bundled script under a distinct timestamped project-local name such as `scripts/render_sciname_phylogeny.codex-YYYYMMDD-HHMMSS.R` and run that exact saved copy. Report which project-local script was used.
 3. Check rooting assumptions before changing the tree. Treat rerooting and outgroup choice as biological/model assumptions, not cosmetic layout choices.
-4. Normalize tip labels before plotting: restore `_ORM_` to `_(ORM)_` when relevant, remove terminal accession version suffixes only if they are visual clutter, and keep a raw-to-styled label preview.
-5. Format labels with `ggbipartite::style_tree_label()` for mixed tree labels or `ggbipartite::style_sciname()` for pure scientific names.
+4. Normalize tip labels before plotting: treat case-insensitive ORM tokens surrounded by one or more underscores (including `__OrM__`) as `(ORM)`. Preserve the exact input in the automatically saved `.labels.csv`; terminal accession version removal remains controlled by the existing option.
+5. Use `ggbipartite::style_sciname()` for ordinary scientific names, including explicit subspecies ranks. Use `style_tree_label()` only for mixed mycobiont labels; `--last-taxon-rank` applies to that branch, not ordinary binomials. Do not infer an unstated rank.
 6. Format node support with fixed thresholds, usually `format_node_support(sh_alrt_cutoff = 80, boot_cutoff = 95)`, so figures remain comparable.
-7. Draw labels with `geom_tipmarquee()` and `geom_nodemarquee()` so Markdown italics render correctly. Tip labels are not aligned by default; set `--align TRUE` only when the user explicitly wants aligned labels and dotted guide lines.
-8. Prevent clipping with the smallest sufficient x-axis expansion, plus `coord_cartesian(clip = "off")`. Start from modest values such as `scale_x_continuous(expand = expansion(mult = c(0.15, 0.30)))` for normal trees or `scale_x_reverse(expand = expansion(mult = c(0.30, 0.15)))` for reversed panels, then tune only as far as needed for the longest labels and root-side support.
+7. Draw tips with `geom_tipmarquee()` for Markdown italics. The bundled renderer places numeric supports in free rectangles avoiding branches, tips and previously placed supports, with thin grey leaders to their original nodes. The `.supports.csv` records node identity and both positions. Tip alignment remains opt-in.
+8. Leave the label-side expansion unspecified for automatic physical-width fitting. The renderer measures text for the selected font, size and figure width; it does not rescale individual branches. Explicit expansion is checked against this estimate. Very wide labels or unplaceable supports stop with a request to increase dimensions, instead of reporting a successful clipped export. Font metrics are an estimate: visual verification of both formats remains required.
 9. Add a lower scale bar with `ggtree::geom_treescale()`. Set its width to a rounded value close to one tenth of the tree body's horizontal branch-length span; the script's `--treescale-width auto` does this with one significant digit.
 10. Load `save-publication-figure` before export and follow the target project's output contract. Open every rendered format and visually inspect it; do not treat a successful `Rscript` or save call as sufficient validation.
-11. If any tip label is clipped, truncated, or too close to the figure edge, increase the label-side expansion (`--right-expand` for normal trees, `--left-expand` for reversed trees), rerender, and inspect again. If labels fit with broad empty x-axis space, decrease the expansion and rerender; the accepted value must be necessary and sufficient, not merely conservative.
+11. If any tip label is clipped or too close to the edge, increase figure width or explicitly increase the label-side expansion (`--right-expand` normally, `--left-expand` when reversed), then inspect both formats again. Prefer the automatic fit over a broad fixed safety margin.
 12. Check the lower scale bar position against the tree body. If it overlaps branches, labels, or the plot edge, adjust `--treescale-y`, `--treescale-x`, output height, or label expansion, then rerender and inspect again.
 13. Verify the final image: all tip labels are fully visible, the scale bar is readable and unobtrusive, node supports are interpretable, italics rendered, optional alignment lines are not visually dominant, and root orientation is documented.
 
@@ -67,8 +67,9 @@ Common options:
 - `--sh-cutoff 80 --boot-cutoff 95`: support display thresholds.
 - `--missing-mark -`: replacement mark when one support component fails its threshold.
 - `--drop-accession-version TRUE`: remove terminal accession version suffixes such as `.1`.
-- `--right-expand 0.30`: starting point for normal left-to-right trees; increase only when labels are clipped or too close to the edge.
-- `--left-expand 0.30 --right-expand 0`: starting point for reversed panels; increase only when labels are clipped or too close to the edge.
+- `--right-expand NUMBER`: override automatic label-side fitting for normal trees; too-small values fail before figure export.
+- `--left-expand NUMBER`: equivalent label-side override for reversed trees. The root-side default remains 0.15.
+- `--label-preview PATH`: override the default `output_stem.labels.csv`. Numeric support placement is also saved as `output_stem.supports.csv`.
 - `--treescale TRUE`: add a lower `geom_treescale()` bar.
 - `--treescale-width auto`: use a rounded value close to one tenth of the tree horizontal span.
 - `--treescale-y 0`: move the scale bar vertically when it overlaps the tree body or plot edge.
