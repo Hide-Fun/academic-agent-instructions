@@ -20,6 +20,7 @@ description: 共有GitHub repoのIssueを自律的に選択・実装・共有す
 | 確認済みIssueのclose、作業完了報告 | [最終確認済みIssueの整理](references/final-check.md)を先に読む。closeだけの回に実装手順を開始しない |
 | 通常候補の着手から検証・共有まで | [通常の作業サイクル](references/cycle-workflow.md)を読む。必要な前提文書は各工程から参照する |
 | 実行可能な候補がない | [課題探索](references/discovery.md)を読む。既存・却下済み課題と重複させず、budget内で探索する |
+| 複数成果を含むIssue、分割の再開、管理親の完了判定 | [複数タスクの分割とmeta Issue](references/issue-decomposition.md)を読む。管理親は通常実装の候補から除外する |
 | Issue本文の作成・書直し | [簡潔なIssue生成原則](references/issue-writing.md)を読む。起草だけの依頼ではMarkdownを返し、pull・投稿・実装を始めない |
 
 各文書は該当工程に入る前に読む。参照を一括で読み込む必要はないが、表の要約だけで副作用のある操作を実行しない。
@@ -34,7 +35,7 @@ description: 共有GitHub repoのIssueを自律的に選択・実装・共有す
 
 ## ラベルと着手可否
 
-巡回ではopenの`pass_check`を先に確認する。通常候補はopenで、次のラベルがいずれもないIssueとする。
+巡回ではopenの`pass_check`を先に確認し、続けてmeta Issueの分割再開・完了連動を処理する。通常候補はopenで、次のラベルがいずれもないIssueとする。
 
 | ラベル | 扱い |
 | --- | --- |
@@ -52,4 +53,6 @@ description: 共有GitHub repoのIssueを自律的に選択・実装・共有す
 
 PR merge前は同一repo・非draft・open・base・検証済みHEAD・merge可否・review・全check・有効な方式を再取得する。`merge-plan`の返す`gh pr merge --match-head-commit HEAD ...`をそのまま実行し、`--admin`・`--auto`・`--disable-auto`・`--delete-branch`・`-d`を追加しない。queue投入・応答不明は照合して次回へ引き継ぐ。
 
-完了条件・検証・必要な共有と統合が揃ったら報告して`need_final_check`を付け、自分の`in-progress`を外す。Issueはユーザーの有効な`pass_check`までopenに保ち、PR本文等に自動closeキーワードを使わない。close後は`need_final_check`を外して`pass_check`を残す。失敗時のラベル維持と再試行は[最終確認](references/final-check.md)・[作業サイクル](references/cycle-workflow.md)の手順に従う。
+完了条件・検証・必要な共有と統合が揃ったら報告して`need_final_check`を付け、自分の`in-progress`を外す。通常のIssueと子Issueはユーザーの有効な`pass_check`までopenに保ち、PR本文等に自動closeキーワードを使わない。close後は`need_final_check`を外して`pass_check`を残す。失敗時のラベル維持と再試行は[最終確認](references/final-check.md)・[作業サイクル](references/cycle-workflow.md)の手順に従う。
+
+独立して完了確認できる複数成果は子Issueへ分割し、管理親は全子完了後に自動closeする。分割条件、件数上限、親だけの最終確認例外は[分割手順](references/issue-decomposition.md)に従う。

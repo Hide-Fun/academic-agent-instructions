@@ -12,13 +12,15 @@ helperはGitHubやGitを直接実行しない。実際の `gh`・`git` command�
 
 ### 1. 現在の状態を読む
 
-初回セットアップ済みのsource checkoutで、rules file、project trust、専用一時pathのignore、対象repoとremote、認証主体、manifestの解決済み`worktree_root`が`workspace-write`の書込み対象であることを確認する。差異があれば通常サイクルへ入らずセットアップ手順へ戻し、処理ごとのsandbox escalationを繰り返さない。認証済みのGitHub CLIまたは利用可能なGitHubツールを使い、対象repoを明示してIssueとコメントを取得する。最初に[最終確認手順](final-check.md)の `pass_check` によるclose処理を行う。ローカル作業に進む場合はremote、branch、未commit差分も確認する。認証情報の値は表示しない。
+初回セットアップ済みのsource checkoutで、rules file、project trust、専用一時pathのignore、対象repoとremote、認証主体、manifestの解決済み`worktree_root`が`workspace-write`の書込み対象であることを確認する。差異があれば通常サイクルへ入らずセットアップ手順へ戻し、処理ごとのsandbox escalationを繰り返さない。認証済みのGitHub CLIまたは利用可能なGitHubツールを使い、対象repoを明示してIssueとコメントを取得する。最初に[最終確認手順](final-check.md)の `pass_check` によるclose処理を行い、続けて[meta Issueの分割再開・完了連動](issue-decomposition.md)を処理する。ローカル作業に進む場合はremote、branch、未commit差分も確認する。認証情報の値は表示しない。
 
 新しいcycleを作る前に、現在のcheckoutとmanifestの専用rootにある既存worktreeからactive cycleを検索する。変更・解析出力を伴うIssueでは、予定pathがsource checkoutの書込み境界内でも、承認済み`worktree_root`があればsource checkoutから`worktree-plan`を実行し、既存branch・destination・base commitを照合してIssue専用worktreeを選ぶ。cycleの`owner.json`、`state.json`、claim本文は、そのworktreeへ移った後に初めて作成する。専用rootが現在のrunで書込み可能でなければ、書込みを試行せずセットアップ不足として停止する。読取りだけで完結すると確認できたIssueは、cleanなsource checkoutで続行できる。
 
 openかつ `in-progress`・`memo`・`manual-check`・`need_final_check`・`pass_check` のいずれもないIssueを通常の作業候補とする。ユーザー指定のIssueや優先度があれば、この適格条件の範囲で従い、なければ、依存する作業が済んでいて現在の環境・権限・予算で進められるものを選ぶ。候補一覧がページ分割・件数制限されている場合、取得できた範囲だけで「仕事がない」と断定しない。
 
 `memo` は結果メモ・参考情報を示す作業対象外ラベルである。openでも作業として取得せず、`in-progress` の付与、実装・解析の起動、自動reopenを行わない。他ラベルや本文中の未完了チェック項目より `memo` を優先して作業から除外する。根拠としての閲覧・参照と、有効な `pass_check` に従うcloseはできる。作業候補を増やすために `memo` を自分で外さない。
+
+管理親は通常の実装候補から除外する。複数の独立した成果を含む候補は[分割手順](issue-decomposition.md)で子Issueへ分け、依存関係を満たす子を選ぶ。
 
 選んだIssueは本文だけでなく、最新コメントと関連commit・PRを読む。解決済みの部分、待ち状態、他環境で既に行われた作業を確認し、過去の作業を繰り返さない。新しい情報がない待ち状態のIssueには、同じ質問や進捗コメントを繰り返さない。
 

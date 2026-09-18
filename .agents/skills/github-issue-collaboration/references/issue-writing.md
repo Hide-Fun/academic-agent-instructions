@@ -39,3 +39,7 @@ For `memo`, keep the actual result or reference information. Do not invent a pro
 ## Output
 
 When asked for an issue draft, return only the GitHub issue in Markdown, without an introduction, an explanation, a code fence around the issue, or a closing offer. When creating an issue through a GitHub tool, submit only that Markdown as the body. Keep any required authorization request or operation result separate from the issue body; never claim that a draft has been posted.
+
+## Multiple deliverables
+
+For independently verifiable deliverables, follow [複数タスクの分割とmeta Issue](issue-decomposition.md). Preserve one overall objective in the parent and give each child its own acceptance criteria and dependencies. Draft-only requests return parent and child drafts without posting. Do not split the steps of a single deliverable into artificial issues.
