@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `github-issue-collaboration`の自律性を、承認済みの目的に必要な実装判断・内部変更・検証失敗の修復まで明文化しました。事前確認を具体的な未承認判断に絞り、候補固有の確認待ちと巡回全体の停止を区別しました。
+
 - `github-issue-collaboration`の通常サイクルの範囲と、ユーザーが明示依頼したローカル反映を分離しました。`git merge`の一律禁止を実行承認へ変更し、検証済みcommitのcleanな反映先へのfast-forwardに限定した手順を追加しました。履歴改変・force等の禁止は維持します。
 
 - `github-issue-collaboration`に、独立した複数成果を子Issueと管理用meta Issueへ分割する手順を追加しました。分割途中の再開と件数上限を維持し、子の最終確認後、全子が完了した親を巡回で自動closeします。
