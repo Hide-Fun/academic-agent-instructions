@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- 解析コードの完了条件に、研究者が主処理・中間表・科学的条件を追えることを追加。通常解析の検証と書換え時の独立検算を分け、RではCSV・SVG差分とモデルRDSの内容確認を明記しました。科学的条件・乱数列・出力契約と既存の承認境界は維持します。
+
 - Astra向け100万／40万token設定の意図を維持し、モデル既定値との比較、実効設定と類似ファイルの確認、Skill・pluginの配置件数と実測消費量の違いをマニュアルへ追記しました。容量図は版依存の計算例として維持します。
 
 - 同名のCodex system Skillがある場合はsystem版を優先し、standalone版の再導入を抑止します。inspect・dry-runで競合を表示し、明示したlock管理Skillだけを退避するretireと、内容照合付きのretire-rollbackを追加しました。system・plugin cacheは変更しません。
