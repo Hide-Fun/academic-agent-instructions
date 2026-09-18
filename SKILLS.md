@@ -137,4 +137,4 @@ python3 scripts/manage-locked-skills.py hash-tree --tree /absolute/path/to/skill
 
 ## Geminiによる日本語改稿
 
-[`gemini-japanese-markdown`](.agents/skills/gemini-japanese-markdown/SKILL.md) は、内蔵ブラウザのGeminiで1回改稿した後、Codexが原文との完全性を修正し、同梱の `japanese-tech-writing` で自然化します。各段階を別ファイルに保存します。Geminiへのログインと、内蔵ブラウザを操作・読み取りできるツールが必要です。[3例と追加推敲のテスト結果](tests/japanese-tech-writing/gemini-three-example-test-results.md)を収録しています。
+[`gemini-japanese-markdown`](.agents/skills/gemini-japanese-markdown/SKILL.md) は、内蔵ブラウザのGeminiで1回改稿した後、Codexが原文との完全性を修正し、同梱の `japanese-tech-writing` で自然化します。中間ファイルは作らず、最終版だけを保存します。Geminiへのログインと、内蔵ブラウザを操作・読み取りできるツールが必要です。[3例と追加推敲のテスト結果](tests/japanese-tech-writing/gemini-three-example-test-results.md)を収録しています。
