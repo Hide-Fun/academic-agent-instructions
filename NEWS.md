@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `research-project-reorganization` の文書工程に、Geminiを利用できない場合の `japanese-tech-writing` による代替を追加しました。完全性照合と最終版のみの保存を維持し、代替理由を報告します。
+
 - `research-project-reorganization` に、Google Sheetsを記載URLから取得し、原本をローカル保存して解析用抽出表と分ける方針を追加しました。取得履歴とハッシュを記録し、通常解析は保存版を参照します。
 
 - `research-project-reorganization` の図表再生成は `git diff` を基本とし、同時生成したPDF/SVGの内容差分はSVGで判定することを明記しました。未追跡ファイルの確認とPDF固有の描画検証は維持します。
