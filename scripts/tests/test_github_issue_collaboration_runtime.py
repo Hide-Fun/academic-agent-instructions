@@ -515,6 +515,83 @@ class GitHubIssueCollaborationRuntimeTests(unittest.TestCase):
         )
         self.assertIn("invalid cycle directory", error["error"])
 
+    def test_cycle_list_scopes_stale_cycles_to_requested_agent(self) -> None:
+        terminal = self.run_runtime(
+            "cycle-init",
+            "--repo-root",
+            str(self.repo),
+            "--issue",
+            "explore",
+            "--agent",
+            "codex-old",
+            "--head",
+            "a" * 40,
+        )
+        self.transition(terminal, "created", "exploring")
+        self.transition(terminal, "exploring", "complete")
+        stale_active = self.run_runtime(
+            "cycle-init",
+            "--repo-root",
+            str(self.repo),
+            "--issue",
+            "21",
+            "--agent",
+            "codex-other",
+            "--head",
+            "b" * 40,
+        )
+
+        manifest_path = self.repo / ".github" / "github-issue-collaboration.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["autonomy"]["max_minutes_per_cycle"] = 90
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+        current = self.run_runtime(
+            "cycle-init",
+            "--repo-root",
+            str(self.repo),
+            "--issue",
+            "22",
+            "--agent",
+            "codex-current",
+            "--head",
+            "c" * 40,
+        )
+        current_only = self.run_runtime(
+            "cycle-list",
+            "--repo-root",
+            str(self.repo),
+            "--active-only",
+            "--agent",
+            "codex-current",
+        )
+        self.assertEqual(
+            [item["cycle_id"] for item in current_only["cycles"]],
+            [current["cycle_id"]],
+        )
+
+        completed_old = self.run_runtime(
+            "cycle-list",
+            "--repo-root",
+            str(self.repo),
+            "--active-only",
+            "--agent",
+            "codex-old",
+        )
+        self.assertEqual(completed_old["cycles"], [])
+
+        stale_error = self.run_runtime(
+            "cycle-list",
+            "--repo-root",
+            str(self.repo),
+            "--active-only",
+            "--agent",
+            "codex-other",
+            expected=2,
+        )
+        self.assertIn(stale_active["cycle_id"], stale_error["error"])
+        self.assertIn("different manifest", stale_error["error"])
+
 
 if __name__ == "__main__":
     unittest.main()

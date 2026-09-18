@@ -38,7 +38,7 @@ python3 <skill-root>/scripts/autonomy_runtime.py manifest-validate --repo-root <
 python3 <skill-root>/scripts/autonomy_runtime.py cycle-list --repo-root <checkout> --active-only --agent <public-agent-id>
 ```
 
-manifestとrulesのhashが一致しない場合は通常サイクルへ入らない。現在のcheckoutと検証済みworktreeごとに`cycle-list`を実行し、active cycleが1件なら、そのworktreeで`cycle-show`を実行して再開する。複数あり、対象Issue・agent・remote effectから一意に選べなければ、いずれも変更せず競合を報告する。
+manifestとrulesのhashが一致しない場合は通常サイクルへ入らない。現在のcheckoutと検証済みworktreeごとに、今回使う公開agent IDを指定して`cycle-list --active-only --agent ID`を実行する。helperはownerを先に検証し、別agentのcycleと同じagentの完了済みcycleを再開候補から外してから、残ったcycleに現在のmanifestを要求する。帰属を確認できない壊れたownerは無視しない。同じagentのactive cycleが1件なら、そのworktreeの`cycle-show`から再開する。複数ある場合や、同じagentのactive cycleが旧manifestに属する場合は外部状態を変更せず、対象Issue・remote effectを照合する。
 
 ## 2. cycle stateと遷移
 

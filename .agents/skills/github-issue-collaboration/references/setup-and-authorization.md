@@ -167,7 +167,7 @@ clean checkoutでも、通常サイクルの変更先や出力先が現在のrun
 - manifestの解決済み`worktree_root`が、`workspace-write`の追加書込みrootとして登録され、現在の実行環境で書込み可能である。
 - 変更または解析出力を伴うcycleを、source checkoutではなく登録済みroot内のIssue専用worktreeで初期化できる。
 - 専用一時pathがGit管理対象外で、他cycleと衝突しない所有directoryを作れる。
-- `cycle-list --active-only` で再開対象を一意に決められるか、未完了cycleがない。
+- 今回の公開agent IDを指定した`cycle-list --active-only --agent ID`で、同じagentの再開対象を一意に決められるか、未完了cycleがない。別agentの完了記録やmanifest更新前の履歴だけを理由に新規作業を止めない。
 - checkoutがcleanで、確認した同期元へのfast-forward pullを実行できる。
 
 通常サイクルでは `manual-check`、`need_final_check`、ユーザーの `pass_check` を維持する。main等への直接push、local `git merge`、generic write API、認証・rules・trust・ignore変更、force・履歴改変、admin bypass、auto-merge設定変更、破壊操作は含まれない。PR mergeはruntimeが検証した同一repo・HEAD固定commandだけを含む。必要なcommandが通常範囲外なら、その依存工程だけを保留する。既に明示依頼・承認があるローカル反映には[明示依頼と実行rules](#明示依頼と実行rules)を適用し、通常サイクル中にrulesを無断で広げない。

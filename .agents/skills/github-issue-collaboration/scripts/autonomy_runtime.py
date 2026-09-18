@@ -410,12 +410,11 @@ def validate_cycle_id(value: str) -> str:
     return value
 
 
-def validate_cycle_documents(
+def validate_cycle_owner(
     repo: Path,
     manifest: dict[str, Any],
     cycle_name: str,
     owner: dict[str, Any],
-    state: dict[str, Any],
 ) -> None:
     owner_keys = {
         "schema_version",
@@ -426,6 +425,39 @@ def validate_cycle_documents(
         "agent",
         "created_at",
     }
+    if set(owner) != owner_keys:
+        raise ContractError("cycle owner differs from schema")
+    if owner["schema_version"] != SCHEMA_VERSION:
+        raise ContractError("cycle owner uses an unsupported schema_version")
+    if owner["cycle_id"] != cycle_name:
+        raise ContractError("cycle owner identity does not match directory")
+    if owner["repository"] != manifest["repository"]:
+        raise ContractError("cycle repository does not match manifest")
+    if (
+        not isinstance(owner["worktree_root"], str)
+        or Path(owner["worktree_root"]).resolve(strict=False) != repo
+    ):
+        raise ContractError("cycle worktree does not match current repository root")
+    if owner["issue"] is not None and (
+        not isinstance(owner["issue"], int)
+        or isinstance(owner["issue"], bool)
+        or owner["issue"] < 1
+    ):
+        raise ContractError("owner issue is invalid")
+    if not isinstance(owner["agent"], str) or not SAFE_AGENT.fullmatch(owner["agent"]):
+        raise ContractError("owner agent is invalid")
+    parse_time(owner["created_at"])
+
+
+def validate_cycle_documents(
+    repo: Path,
+    manifest: dict[str, Any],
+    cycle_name: str,
+    owner: dict[str, Any],
+    state: dict[str, Any],
+    *,
+    require_current_budget: bool = True,
+) -> None:
     state_keys = {
         "schema_version",
         "cycle_id",
@@ -443,31 +475,13 @@ def validate_cycle_documents(
         "operations",
         "history",
     }
-    if set(owner) != owner_keys or set(state) != state_keys:
+    validate_cycle_owner(repo, manifest, cycle_name, owner)
+    if set(state) != state_keys:
         raise ContractError("cycle documents differ from schema")
-    if (
-        owner["schema_version"] != SCHEMA_VERSION
-        or state["schema_version"] != SCHEMA_VERSION
-    ):
+    if state["schema_version"] != SCHEMA_VERSION:
         raise ContractError("cycle documents use an unsupported schema_version")
-    if owner["cycle_id"] != cycle_name or state["cycle_id"] != cycle_name:
+    if state["cycle_id"] != cycle_name:
         raise ContractError("cycle identity does not match directory")
-    if owner["repository"] != manifest["repository"]:
-        raise ContractError("cycle repository does not match manifest")
-    if (
-        not isinstance(owner["worktree_root"], str)
-        or Path(owner["worktree_root"]).resolve(strict=False) != repo
-    ):
-        raise ContractError("cycle worktree does not match current repository root")
-    if owner["issue"] is not None and (
-        not isinstance(owner["issue"], int)
-        or isinstance(owner["issue"], bool)
-        or owner["issue"] < 1
-    ):
-        raise ContractError("owner issue is invalid")
-    if not isinstance(owner["agent"], str) or not SAFE_AGENT.fullmatch(owner["agent"]):
-        raise ContractError("owner agent is invalid")
-    parse_time(owner["created_at"])
 
     if state["origin"] not in {"issue", "explore"}:
         raise ContractError("cycle origin is invalid")
@@ -502,7 +516,7 @@ def validate_cycle_documents(
     parse_time(state["updated_at"])
     if state["created_at"] != owner["created_at"]:
         raise ContractError("cycle creation timestamps do not match")
-    if state["budget"] != manifest["autonomy"]:
+    if require_current_budget and state["budget"] != manifest["autonomy"]:
         raise ContractError("cycle budget does not match manifest")
 
     if not isinstance(state["completed_items"], list):
@@ -655,7 +669,12 @@ def command_cycle_init(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def load_cycle(
-    repo: Path, manifest_file: Path, manifest: dict[str, Any], cycle_value: str
+    repo: Path,
+    manifest_file: Path,
+    manifest: dict[str, Any],
+    cycle_value: str,
+    *,
+    allow_stale_manifest: bool = False,
 ) -> tuple[Path, dict[str, Any], dict[str, Any]]:
     runtime_root = cycle_runtime_root(repo, manifest)
     candidate_input = Path(cycle_value)
@@ -668,8 +687,18 @@ def load_cycle(
     validate_cycle_id(candidate.name)
     owner = load_json(candidate / "owner.json")
     state = load_json(candidate / "state.json")
-    validate_cycle_documents(repo, manifest, candidate.name, owner, state)
-    if state.get("manifest_sha256") != manifest_digest(manifest_file):
+    validate_cycle_documents(
+        repo,
+        manifest,
+        candidate.name,
+        owner,
+        state,
+        require_current_budget=not allow_stale_manifest,
+    )
+    if (
+        not allow_stale_manifest
+        and state.get("manifest_sha256") != manifest_digest(manifest_file)
+    ):
         raise ContractError(
             "manifest changed after cycle creation; reconcile setup first"
         )
@@ -709,16 +738,40 @@ def command_cycle_list(args: argparse.Namespace) -> dict[str, Any]:
             continue
         if not candidate.is_dir():
             raise ContractError(f"cycle path is not a directory: {candidate.name}")
+        ensure_no_link_components(runtime_root, candidate, "cycle directory")
         try:
-            _, owner, state = load_cycle(repo, manifest_file, manifest, str(candidate))
+            owner = load_json(candidate / "owner.json")
+            validate_cycle_owner(repo, manifest, candidate.name, owner)
         except ContractError as exc:
             raise ContractError(
                 f"invalid cycle directory {candidate.name}: {exc}"
             ) from exc
-        if args.agent and owner.get("agent") != args.agent:
+        if args.agent and owner["agent"] != args.agent:
             continue
+        try:
+            _, owner, state = load_cycle(
+                repo,
+                manifest_file,
+                manifest,
+                str(candidate),
+                allow_stale_manifest=True,
+            )
+        except ContractError as exc:
+            raise ContractError(
+                f"invalid cycle directory {candidate.name}: {exc}"
+            ) from exc
         if args.active_only and state["stage"] in TERMINAL_STAGES:
             continue
+        if args.active_only:
+            if state["manifest_sha256"] != manifest_digest(manifest_file):
+                raise ContractError(
+                    f"active cycle {candidate.name} was created under a different "
+                    "manifest; reconcile that agent's cycle first"
+                )
+            if state["budget"] != manifest["autonomy"]:
+                raise ContractError(
+                    f"active cycle {candidate.name} budget differs from manifest"
+                )
         cycles.append(
             {
                 "cycle_id": candidate.name,
