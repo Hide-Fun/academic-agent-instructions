@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- 研究プロジェクトの構成整理、再現性検証、段階commit、依頼範囲のリリースを扱う `research-project-reorganization` を追加しました。実行時にGitHub作業は `github-issue-collaboration`、膨大な作業は `collective-orchestrator`、説明文の改稿は `gemini-japanese-markdown` へ接続します。
+
 - `gemini-japanese-markdown` は完全性照合・日本語推敲を維持し、中間ファイルを作らず最終版だけを保存する方式へ変更しました。
 
 - `github-issue-collaboration`の自律性を、承認済みの目的に必要な実装判断・内部変更・検証失敗の修復まで明文化しました。事前確認を具体的な未承認判断に絞り、候補固有の確認待ちと巡回全体の停止を区別しました。
