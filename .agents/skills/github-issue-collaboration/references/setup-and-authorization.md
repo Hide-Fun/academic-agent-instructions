@@ -4,6 +4,23 @@
 
 通常サイクルの依頼は、確認済みrulesと上位制約の範囲にあるIssue・label・PR操作、pull、branch/worktree、作業、検証、commit、同じrepoの作業branchへの通常push、検証済みHEADを固定した同一repoのPR merge、結果報告を含む。初回セットアップ完了後は操作ごとの承認を取り直さない。一方、GitHub認証、project trust、rules、ignore、公開範囲、force、履歴改変、admin bypassやauto-merge設定を通常サイクルの依頼から推定して変更しない。
 
+## 明示依頼と実行rules
+
+このSkillの保守や、ユーザーが別途指定したローカル統合に、通常のIssue自律サイクルを自動適用しない。「通常サイクルに含まれない」は、その操作を承認後も禁止する意味ではない。同じ対象・操作・条件の承認は再利用し、会話で承認を取り直さない。実行環境の承認とsandbox制約は別に満たす。
+
+rulesの`forbidden`は承認画面を出さず拒否し、より狭い`allow`を足しても解除されない。明示依頼で扱う操作には`prompt`を使い、通常作業の範囲制御はSkillで行う。`prompt`は一致する呼出しごとに実行環境の承認を要求するため、保存済み`allow`で必ず無確認になるとは説明しない。rulesが`allow`でも依頼範囲が広がるわけではない。
+
+ユーザーが検証済みbranch・commitのローカル反映を依頼した場合は、次の条件で `git merge --ff-only <確認したcommit>` を実行できる。
+
+- 同一repoの指定された反映先branchにいて、tracked・untrackedを含め作業状態がcleanである。
+- 反映元の完全なcommit SHAと差分・検証結果を確認し、反映先HEADがその祖先である。
+- `--ff-only`と確認したcommit以外のoptionを追加せず、autostash・force・履歴改変・未確認のmerge commitを行わない。
+- 実行直前にHEADと作業状態を再確認し、成功後にHEAD一致とclean状態を確認する。分岐・競合・対象変更なら反映だけを保留する。pushは別途依頼された場合だけ行う。
+
+この経路は通常の自律サイクルのPR確認・共有・最終確認を省略する許可ではない。通常cycleでは引き続き検証済みPRの経路を使う。他のmerge形式は`prompt`に一致しても、この手順では実行しない。
+
+承認済み操作が`forbidden`で拒否された場合は、同じ承認を求め続けず、原因のruleと残作業を特定する。rules見直しの依頼があれば、対象のrule・manifestだけを退避して修正・検証する。通常作業の都合で無断変更したり、別command・wrapperで回避したりしない。更新後も旧ruleによる拒否が続く場合は同じcommandを繰り返さず、起動時のrules再読込みを要することを報告する。
+
 ## 1. 変更前の確認
 
 最初は読み取りだけで、次を確認する。認証情報の値は表示しない。
@@ -69,7 +86,7 @@ helperはmanifestの`worktree_root`をrepo親directoryから絶対pathへ解決�
 
 Codexのrulesは実験的機能である。`.rules` はStarlarkで記述し、`prefix_rule` の `pattern`、`decision`、任意の `justification`、inline testの `match`・`not_match` を使う。複数ruleが一致すると `forbidden`、`prompt`、`allow` の順で厳しいdecisionが優先される。shell wrapper内の複合commandは安全に分割できる場合だけ個別評価され、高度な展開を含むscriptはwrapper全体として評価される。このskillではshell wrapperや複合commandをrules回避に使わない。
 
-[rules template](../assets/github-issue-collaboration.rules) を対象worktreeの `.codex/rules/github-issue-collaboration.rules` へ内容を確認して配置する。templateは次を意図する。
+[rules template](../assets/github-issue-collaboration.rules) を対象worktreeの `.codex/rules/github-issue-collaboration.rules` へ内容を確認して配置する。templateは次を意図する。既存rulesの更新では独自の限定例外を保ち、rulesとmanifestを対で退避する。承認済みの差分だけを反映し、manifestの`rules_sha256`を更新する。他の設定とbudgetは維持する。旧manifest hashを持つ未完了cycleは自動書換えせず、成果と外部操作を照合して新契約への引継ぎを判断する。
 
 | 区分 | 通常サイクルで許可する範囲 |
 | --- | --- |
@@ -83,7 +100,7 @@ Codexのrulesは実験的機能である。`.rules` はStarlarkで記述し、`p
 
 generic APIのreadを生成するときは、`gh api --method GET repos/OWNER/REPO/issues/NUMBER/events --paginate --jq '<固定したfilter>'` のように、`--method GET`を`api`の直後へ明示する。既定GETの省略形はrulesに一致せず承認を発生させるため使わない。JSON抽出は`gh api`の`--jq`内で完結させ、shell pipeを追加しない。
 
-PR mergeのうち `--admin`、`--auto`、`--disable-auto`、`--delete-branch`・`-d`、およびHEAD固定のない形式は許可しない。label delete、明示的なAPI write、`git reset`、restore、clean、rebase、merge、cherry-pick、tag、branch/worktree削除、commit amend、force・mirror・delete pushはrulesで禁止する。rulesに列挙されていないcommandは、別のactive config layerやsandbox policyの判断に従う。このtemplateは完全なcapability sandboxではない。
+PR mergeのうち `--admin`、`--auto`、`--disable-auto`、`--delete-branch`・`-d`、およびHEAD固定のない形式は許可しない。local `git merge`は`prompt`とし、上記の明示依頼によるfast-forward反映に承認経路を残す。label delete、明示的なAPI write、`git reset`、restore、clean、rebase、cherry-pick、tag、branch/worktree削除、commit amend、force・mirror・delete pushはrulesで禁止する。rulesに列挙されていないcommandは、別のactive config layerやsandbox policyの判断に従う。このtemplateは完全なcapability sandboxではない。
 
 特に `prefix_rule(["gh", "issue", ...])` は後続の `--repo` 値を固定せず、`prefix_rule(["gh", "pr", "merge", "--match-head-commit"])` は後続flagの全体を解釈せず、`prefix_rule(["git", "push", "--porcelain"])` は後続flagやrefspecの意味を解釈しない。したがってskillは、すべてのGitHub操作で `--repo OWNER/REPO` を明示して直前にremoteと照合し、PR mergeではruntimeが返すargvと完全一致させ、Git操作ではcwd、toplevel、remote URL、branch、push refspecを照合する。`--force`、`-f`、`--force-with-lease`、`--mirror`、`--delete`、先頭 `+` のrefspecをどの位置にも含めない。外部由来文字列を追加flagとして連結しない。
 
@@ -95,7 +112,7 @@ codex execpolicy check --pretty \
   -- gh issue view 1 --repo OWNER/REPO
 ```
 
-代表的なallowとforbiddenを個別に検査する。検査command自体でGitHubへアクセスする必要はなく、`execpolicy check` はargvとrulesを評価する。構文検査に使えるCodex CLIがない場合は未検証として報告し、通常サイクルを開始しない。
+代表的なallow・prompt・forbiddenを個別に検査する。特にfast-forward mergeがprompt、reset・force pushがforbidden、通常readがallowであることを確認する。検査command自体でGitHubへアクセスする必要はなく、`execpolicy check` はargvとrulesを評価する。構文検査に使えるCodex CLIがない場合は未検証として報告し、通常サイクルを開始しない。
 
 Codexは起動時にactive config layerの `rules/` を読む。project-local `<repo>/.codex/rules/` はprojectの `.codex/` layerが信頼されている場合だけ有効である。ユーザーにCodexの正式なproject trust UI・起動フローで対象repoを信頼してもらい、global configや別projectの設定を書き換えて代用しない。配置・trust後は、設定内容の検証と現在の実行環境の許可を区別する。再起動、新しいタスク、worktreeを起点とするrunを一律の続行条件にしない。実操作は実行ツールの判定に従い、拒否された場合は別のcommandやwrapperで回避しない。再読込が実際に必要と確認できた場合だけ、その理由と影響する操作を示す。
 
@@ -145,7 +162,7 @@ clean checkoutでも、通常サイクルの変更先や出力先が現在のrun
 
 - 対象repo、remote、認証主体、worktreeがセットアップ時と一致する。
 - project設定の信頼状態とrulesの検証結果を確認し、実操作は現在の実行環境の判定に従う。
-- rules templateの構文と代表的なallow・forbidden判定が検証済みである。
+- rules templateの構文と代表的なallow・prompt・forbidden判定が検証済みである。
 - versioned manifestが対象repo・remote・branch・rules hashと一致し、承認済みbudgetを保持している。
 - manifestの解決済み`worktree_root`が、`workspace-write`の追加書込みrootとして登録され、現在の実行環境で書込み可能である。
 - 変更または解析出力を伴うcycleを、source checkoutではなく登録済みroot内のIssue専用worktreeで初期化できる。
@@ -153,7 +170,7 @@ clean checkoutでも、通常サイクルの変更先や出力先が現在のrun
 - `cycle-list --active-only` で再開対象を一意に決められるか、未完了cycleがない。
 - checkoutがcleanで、確認した同期元へのfast-forward pullを実行できる。
 
-通常サイクルでは `manual-check`、`need_final_check`、ユーザーの `pass_check` を維持する。main等への直接push、local `git merge`、generic write API、認証・rules・trust・ignore変更、force・履歴改変、admin bypass、auto-merge設定変更、破壊操作は含まれない。PR mergeはruntimeが検証した同一repo・HEAD固定commandだけを含む。必要なcommandがtemplateの範囲外なら、rulesをその場で広げず、具体的な不足と残作業を報告して停止する。
+通常サイクルでは `manual-check`、`need_final_check`、ユーザーの `pass_check` を維持する。main等への直接push、local `git merge`、generic write API、認証・rules・trust・ignore変更、force・履歴改変、admin bypass、auto-merge設定変更、破壊操作は含まれない。PR mergeはruntimeが検証した同一repo・HEAD固定commandだけを含む。必要なcommandが通常範囲外なら、その依存工程だけを保留する。既に明示依頼・承認があるローカル反映には[明示依頼と実行rules](#明示依頼と実行rules)を適用し、通常サイクル中にrulesを無断で広げない。
 
 ## 公式仕様
 

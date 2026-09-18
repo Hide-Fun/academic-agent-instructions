@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `github-issue-collaboration`の通常サイクルの範囲と、ユーザーが明示依頼したローカル反映を分離しました。`git merge`の一律禁止を実行承認へ変更し、検証済みcommitのcleanな反映先へのfast-forwardに限定した手順を追加しました。履歴改変・force等の禁止は維持します。
+
 - `github-issue-collaboration`に、独立した複数成果を子Issueと管理用meta Issueへ分割する手順を追加しました。分割途中の再開と件数上限を維持し、子の最終確認後、全子が完了した親を巡回で自動closeします。
 
 ## v0.10.1 - 2026-09-17

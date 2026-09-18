@@ -168,10 +168,23 @@ prefix_rule(
     justification = "Allow the fixed normal-push form after the remote, branch, refspec, and absence of force flags were verified.",
 )
 
+# Local integration is outside the default cycle, but can be explicitly requested.
+# Do not add a broad allow: validate the complete argv, clean checkout and ancestry.
 prefix_rule(
-    pattern = ["git", ["reset", "restore", "clean", "rebase", "merge", "cherry-pick", "tag"]],
+    pattern = ["git", "merge"],
+    decision = "prompt",
+    justification = "Local integration requires an explicit user request and execution approval. For fast-forward integration, verify the clean destination, source commit and ancestry; do not rewrite history or discard changes.",
+    match = [
+        "git merge --ff-only codex/reviewed-change",
+        "git merge feature",
+    ],
+    not_match = ["git merge-base --is-ancestor main feature"],
+)
+
+prefix_rule(
+    pattern = ["git", ["reset", "restore", "clean", "rebase", "cherry-pick", "tag"]],
     decision = "forbidden",
-    justification = "History changes and destructive recovery are outside the autonomous cycle; preserve the current state and ask the user.",
+    justification = "History rewriting and destructive recovery are blocked by this policy; preserve the current state. A conversation approval does not override a forbidden rule.",
 )
 
 prefix_rule(

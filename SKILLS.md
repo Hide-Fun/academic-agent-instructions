@@ -24,7 +24,7 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 完了後はagentが `need_final_check` を付け、ユーザーが成果を確認して `pass_check` を付けるまでopenのまま待ちます。次回巡回で最終承認済みIssueを閉じ、`need_final_check` を外して `pass_check` を記録として残します。agentは `pass_check` を付けず、確認待ち・確認済みIssueを再取得しません。ユーザーの有効な `pass_check` があれば `memo`・`manual-check` 付きでもcloseできますが、新たな作業の許可にはなりません。
 
-対象repoでの初回自律実行前にGitHub CLI認証・必要権限、checkoutとremote、project-local rulesとtrust、Git管理外のproject内一時領域を確認します。rulesやignoreがなければ、許可範囲と残る制限を示してセットアップ全体に一度だけ承認を求め、配置・構文検証後の再起動まで通常サイクルを開始しません。[初回セットアップと認可](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) にはrules template、dirty checkoutを保護する順序、同時cycleが衝突しない一時領域とcleanupを定義しています。セットアップ後は、通常のpull・worktree作成・入力取得・作業・検証・commit・作業branchへのpush・Issue更新を一連の依頼として操作ごとの再承認なしで進めます。影響の大きい変更・最終確認、認証・trust・sandboxの制約は維持します。
+対象repoでの初回自律実行前にGitHub CLI認証・必要権限、checkoutとremote、project-local rulesとtrust、Git管理外のproject内一時領域を確認します。rulesやignoreがなければ、許可範囲と残る制限を示してセットアップ全体に一度だけ承認を求め、配置・構文検証後、現在の実行環境への反映を確認して通常サイクルを開始します。[初回セットアップと認可](.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) にはrules template、dirty checkoutを保護する順序、同時cycleが衝突しない一時領域とcleanupを定義しています。セットアップ後は、通常のpull・worktree作成・入力取得・作業・検証・commit・作業branchへのpush・Issue更新を一連の依頼として操作ごとの再承認なしで進めます。影響の大きい変更・最終確認、認証・trust・sandboxの制約は維持します。Skill自体の保守と明示依頼されたローカル反映は通常cycleから区別し、検証済みcommitのfast-forward反映には`prompt`による実行承認経路を残します。同じ対象・条件の会話承認は取り直さず、実行rulesの強制禁止とは区別します。
 
 `collective-manuscript-writing` は、`collective-orchestrator` を実行基盤とする論文執筆・推敲Skillです。文献調査3件、独立レビュー3件、文体評価1件を既定とし、初稿作成・編集にはhighの思考強度を使います。モデル、思考強度、評価件数、反復上限はJSON manifestで設定します。Python標準ライブラリのヘルパーが入力版、採択票、修正範囲、再検討履歴、停止状態を検査します。モデル呼出し自体はCodexが担当し、科学的な正しさや文章品質を多数決・構造検査だけで保証しません。
 
