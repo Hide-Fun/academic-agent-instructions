@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `research-project-reorganization` に、入力から解析結果、配布物、履歴までを示すフォルダ構造の見本と、案件に合わせて省略する判断基準を追加しました。
+
 - 研究プロジェクトの構成整理、再現性検証、段階commit、依頼範囲のリリースを扱う `research-project-reorganization` を追加しました。実行時にGitHub作業は `github-issue-collaboration`、膨大な作業は `collective-orchestrator`、説明文の改稿は `gemini-japanese-markdown` へ接続します。
 
 - `gemini-japanese-markdown` は完全性照合・日本語推敲を維持し、中間ファイルを作らず最終版だけを保存する方式へ変更しました。
