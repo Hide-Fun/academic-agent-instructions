@@ -19,7 +19,7 @@ project/
 │   │   └── isotope_inputs.rds
 │   └── references/
 │       ├── community/YYYY-MM-DD/     # 取得版ごとに保持
-│       │   ├── reference.xlsx
+│       │   ├── reference.xlsx         # 記載URLから取得した全sheet入り原本
 │       │   ├── reference.csv         # 実際に解析へ使う抽出表が必要な場合
 │       │   └── sources.csv           # URL、取得日、sheet、版、ハッシュ
 │       ├── sequences/
