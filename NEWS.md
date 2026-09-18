@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- Astra向け100万／40万token設定の意図を維持し、モデル既定値との比較、実効設定と類似ファイルの確認、Skill・pluginの配置件数と実測消費量の違いをマニュアルへ追記しました。容量図は版依存の計算例として維持します。
+
 - 同名のCodex system Skillがある場合はsystem版を優先し、standalone版の再導入を抑止します。inspect・dry-runで競合を表示し、明示したlock管理Skillだけを退避するretireと、内容照合付きのretire-rollbackを追加しました。system・plugin cacheは変更しません。
 
 - 導入済みSkillの由来・同名重複・発動説明文字量を読取り専用で報告する監査を追加。ディスク配置・plugin有効設定と、申告された実行時候補・実測トークン消費を区別します。環境監査の管理親 #67 と子 #68–#70 を完了連動台帳へ登録しました。

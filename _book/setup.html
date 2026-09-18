@@ -804,7 +804,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>この設定では、軽い推論を基本にしつつ、圧縮前に保持する履歴を既定より増やします。最大容量を使い切る前に圧縮するため、その基準を40万tokenにしています。推論強度と履歴容量は独立した設定です。複雑な判断ではeffortを個別に調整します。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定の仕様</a></p>
+<p>この設定は、Astraで長い研究作業を進めるために意図して採用した方針です。下記の確認版では、軽い推論を基本にしつつ、圧縮前に保持する履歴を既定より増やします。最大容量を使い切る前に圧縮するため、その基準を40万tokenにしています。推論強度と履歴容量は独立した設定です。複雑な判断ではeffortを個別に調整します。<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定の仕様</a></p>
+<section id="context-cost-tradeoff" class="level4">
+<h4 class="anchored" data-anchor-id="context-cost-tradeoff">情報保持と消費量の釣り合い</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>選択</th>
+<th>狙い</th>
+<th>比較で確かめる点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>本プロジェクトの100万／40万指定</td>
+<td>長い作業の入力・判断経緯を参照できる余地を広げる</td>
+<td>保持した履歴の入力負荷と、再調査・読み直しを減らせたか</td>
+</tr>
+<tr class="even">
+<td>容量・圧縮基準を未指定</td>
+<td>利用モデルの既定値で履歴を管理する</td>
+<td>圧縮の頻度、引継ぎの正確さ、同じ資料の再読込</td>
+</tr>
+</tbody>
+</table>
+<p>保持する文脈が増えると入力負荷が増える可能性があります。一方、早い圧縮が再調査や指示の再説明につながれば、作業全体の消費量は減らないこともあります。容量の指定値だけで優劣を決めず、同じ課題・モデル・effortで完了品質、再試行、利用量を比較します。本書の容量図は設定値の計算例であり、費用やトークン削減率の実測ではありません。</p>
+<p>モデル既定値との比較は、選択した設定層で容量・圧縮基準の上書きを外した検証用構成で行います。他の層に指定が残っていれば既定値には戻りません。普段の設定を一律に削除せず、比較前の値と参照先を記録します。</p>
+</section>
 <section id="指定容量と実効値の計算例" class="level4">
 <h4 class="anchored" data-anchor-id="指定容量と実効値の計算例">指定容量と実効値の計算例</h4>
 <figure class="manual-chart figure" aria-labelledby="context-capacity-title">
@@ -868,6 +899,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="編集後に確かめる" class="level3">
 <h3 class="anchored" data-anchor-id="編集後に確かめる">編集後に確かめる</h3>
+<p>最初に、実行先がローカルかSSH先か、どのCODEX_HOMEを使っているかを確認します。続けて起動時の指定、プロジェクト設定、選択したprofile、個人設定を確認し、新しい実行のモデル・effort・容量表示や警告と照合します。ファイルに書いた値と実効値は分けて記録します。<a href="https://learn.chatgpt.com/docs/config-file/config-basic">公式の設定優先順位</a>には、workspaceから配信される既定値と管理上の制約も説明されています。</p>
+<p><code>codex.toml</code>などの似た名前のファイルは、名前だけで未使用と判断しません。起動script、リンク、profile等からの参照を調べ、実際に読まれる<code>config.toml</code>との関係を確認してから整理します。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -905,6 +938,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>設定を保存したら、新しいCodexの実行で、設定読込みのエラーや警告と選択モデルを確認します。反映されない場合は、編集したファイルの場所、プロジェクトの信頼状態、より優先される指定を調べます。サーバーでCodexを動かす場合は、実行先の設定を確認してください。</p>
+</section>
+<section id="skill-plugin-load" class="level3">
+<h3 class="anchored" data-anchor-id="skill-plugin-load">Skill・pluginの件数と実際の負荷</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>確認対象</th>
+<th>分かること</th>
+<th>それだけでは分からないこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ディスク上のSkill・plugin cache</td>
+<td>配置、同名候補、保存されている版</td>
+<td>現在の実行で採用された候補</td>
+</tr>
+<tr class="even">
+<td>configのplugin有効設定</td>
+<td>その設定層で有効にした項目</td>
+<td>他の設定層・接続状態を含む実効状態</td>
+</tr>
+<tr class="odd">
+<td>新しい実行のSkill一覧・ツール定義</td>
+<td>その実行へ提示された候補と説明</td>
+<td>後続の本文読込量、推論量、キャッシュを含む消費量</td>
+</tr>
+<tr class="even">
+<td>取得できる利用量・実行記録</td>
+<td>その課題を完了するために使った量</td>
+<td>異なるモデル・課題でも同じ効果が出るか</td>
+</tr>
+</tbody>
+</table>
+<p>同名Skillや発動範囲の重なりは、候補の選択や追加読込を増やす可能性があります。ただし説明の文字数をトークン数に置き換えたり、有効plugin数に比例して費用が増えると推定したりしません。必要な連携を維持し、重複候補や普段使わないpluginから、用途と実際の発見状況を確認して整理します。</p>
+<p>配布repoの<code>scripts/inspect-installed-skills.py</code>は、由来・同名重複・説明文字量を読取り専用で集計します。使い方は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/installed-skill-audit.md">導入済みSkillの監査</a>を参照してください。出力に含まれる個人pathを公開せず、変更後は新しい実行で候補が意図どおりになったか確認します。</p>
 </section>
 </section>
 <section id="remote-ssh-setup" class="level2">

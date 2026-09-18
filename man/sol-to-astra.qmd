@@ -26,6 +26,8 @@ model_auto_compact_token_limit = 400000
 
 4行は`[features]`などの見出しより前に置きます。容量100万・圧縮基準40万tokenは本プロジェクトの方針です。**実際の容量はモデル側の上限に制限されます。**
 
+長い研究作業の情報保持を意図した設定です。モデル既定値との比較では、入力負荷だけでなく圧縮後の再調査や完了品質も確認します。[情報保持と消費量の釣り合い](setup.qmd#context-cost-tradeoff)と[Skill・pluginの実効負荷](setup.qmd#skill-plugin-load)を参照してください。
+
 保存後は新しい実行でモデル・effortを確認します。反映されなければ、プロジェクト設定や実行時の指定を確認。SSH利用時は接続先を編集します。
 
 詳しくは[設定の置き場所と優先順位](setup.qmd#codex-config)、[容量の計算例](setup.qmd#astra-context-policy)へ。実験的な[context management](setup.qmd#astra-context-management)は、必要に応じて試す追加設定です。
