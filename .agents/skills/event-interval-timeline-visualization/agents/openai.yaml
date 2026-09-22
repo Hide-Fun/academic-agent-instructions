@@ -2,3 +2,6 @@ interface:
   display_name: "Draw prepared event intervals and time bands"
   short_description: "Draw prepared event intervals and time bands"
   default_prompt: "Use $event-interval-timeline-visualization to draw prepared event spans, start points and time bands in series facets."
+
+policy:
+  allow_implicit_invocation: false

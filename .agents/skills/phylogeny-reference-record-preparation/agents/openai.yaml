@@ -2,3 +2,6 @@ interface:
   display_name: "Normalize supplied phylogeny references"
   short_description: "Normalize supplied phylogeny references"
   default_prompt: "Use $phylogeny-reference-record-preparation to normalize supplied reference headers and metadata into labeled sequence records using one explicit header-format branch."
+
+policy:
+  allow_implicit_invocation: false

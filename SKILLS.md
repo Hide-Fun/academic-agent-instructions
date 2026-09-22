@@ -142,3 +142,7 @@ python3 scripts/manage-locked-skills.py hash-tree --tree /absolute/path/to/skill
 [`gemini-japanese-markdown`](.agents/skills/gemini-japanese-markdown/SKILL.md) は、内蔵ブラウザのGeminiで1回改稿した後、Codexが原文との完全性を修正し、同梱の `japanese-tech-writing` で自然化します。中間ファイルは作らず、最終版だけを保存します。Geminiへのログインと、内蔵ブラウザを操作・読み取りできるツールが必要です。[3例と追加推敲のテスト結果](tests/japanese-tech-writing/gemini-three-example-test-results.md)を収録しています。
 
 固定Skillを個別に導入する場合は、`python3 scripts/manage-locked-skills.py install --skill i-have-adhd --codex-home /absolute/path/to/.codex` のように指定します。`inspect`、`dry-run`、`validate` でも同じ選択を使い、複数指定は `--skill` を繰り返します。rollbackは選択せず記録されたtransaction全体を復元します。
+
+## 自動選択の運用
+
+個人Skillの自動選択は `collective-orchestrator`、`create-docx-redline-diff`、`gemini-japanese-markdown`、`github-issue-collaboration`、`japanese-tech-writing` の5件を有効とし、その他は明示呼出しで使います。外部Skillのグローバル設定は別管理で、固定版を再インストールすると上流の設定に戻ります。

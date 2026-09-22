@@ -2,3 +2,6 @@ interface:
   display_name: "Filter and collapse direct-comparison groups"
   short_description: "Filter and collapse direct-comparison groups"
   default_prompt: "Use $direct-category-comparison-preparation to select categories with declared inclusion and exclusion patterns, then collapse one category class into a comparison group."
+
+policy:
+  allow_implicit_invocation: false

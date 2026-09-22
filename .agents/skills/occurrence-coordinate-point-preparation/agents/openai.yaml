@@ -2,3 +2,6 @@ interface:
   display_name: "Prepare occurrence points from supplied tables"
   short_description: "Prepare occurrence points from supplied tables"
   default_prompt: "Use $occurrence-coordinate-point-preparation to bind occurrence tables, retain nonmissing latitude, derive italic label text and create longitude-latitude points in EPSG 4326."
+
+policy:
+  allow_implicit_invocation: false

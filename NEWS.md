@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- 個人Skillの自動選択を指定された運用・文章支援Skillに限定し、その他は明示呼出し用に変更しました。Skill本体の機能は保持します。
+
 - 外部Skill `i-have-adhd` をcommit・ライセンス込みの内容hashで固定しました。固定Skill管理に `--skill` による個別選択を追加し、他の導入済みSkillを変更せず配置できます。
 
 - `gemini-japanese-markdown` は完全性照合・日本語推敲を維持し、中間ファイルを作らず最終版だけを保存する方式へ変更しました。

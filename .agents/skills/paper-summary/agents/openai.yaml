@@ -2,3 +2,6 @@ interface:
   display_name: "Paper Summary"
   short_description: "Summarize and critique research papers"
   default_prompt: "Use $paper-summary to summarize this paper in Japanese with methods, findings, and limitations."
+
+policy:
+  allow_implicit_invocation: false

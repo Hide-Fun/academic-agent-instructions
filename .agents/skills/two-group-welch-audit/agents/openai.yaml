@@ -2,3 +2,6 @@ interface:
   display_name: "Audit a declared two-group Welch mean difference"
   short_description: "Audit a declared two-group Welch mean difference"
   default_prompt: "Use $two-group-welch-audit when two preselected independent groups need an unequal-variance mean-difference audit with retained uncertainty."
+
+policy:
+  allow_implicit_invocation: false

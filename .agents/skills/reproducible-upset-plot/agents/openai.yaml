@@ -2,3 +2,6 @@ interface:
   display_name: "Reproducible UpSet plot"
   short_description: "Build explicit reproducible set-intersection plots"
   default_prompt: "Use $reproducible-upset-plot to create a reproducible UpSet plot with explicit membership, ordering, and filtering decisions."
+
+policy:
+  allow_implicit_invocation: false

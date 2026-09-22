@@ -2,3 +2,6 @@ interface:
   display_name: "Reproducible jitter plot"
   short_description: "Add deterministic axis-aware jitter to ggplot points"
   default_prompt: "Use $reproducible-jitter-plot to add reproducible jittered points without distorting the continuous measurements in my ggplot."
+
+policy:
+  allow_implicit_invocation: false

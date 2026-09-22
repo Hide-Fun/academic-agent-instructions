@@ -2,3 +2,6 @@ interface:
   display_name: "Summarize abundance by unit and kingdom"
   short_description: "Summarize abundance by unit and kingdom"
   default_prompt: "Use $kingdom-abundance-summary to sum sequence abundance by sampling unit and kingdom."
+
+policy:
+  allow_implicit_invocation: false

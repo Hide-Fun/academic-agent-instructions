@@ -2,3 +2,6 @@ interface:
   display_name: "Calculate Bray dissimilarity from composition"
   short_description: "Calculate Bray dissimilarity from composition"
   default_prompt: "Use $compositional-bray-distance-calculation to calculate Bray dissimilarity from a supplied composition matrix."
+
+policy:
+  allow_implicit_invocation: false

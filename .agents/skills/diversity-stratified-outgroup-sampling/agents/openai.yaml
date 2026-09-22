@@ -2,3 +2,6 @@ interface:
   display_name: "Select diversity-stratified reference records"
   short_description: "Select diversity-stratified reference records"
   default_prompt: "Use $diversity-stratified-outgroup-sampling to filter reference candidates and select them deterministically across classes and genera using species-first ordering."
+
+policy:
+  allow_implicit_invocation: false

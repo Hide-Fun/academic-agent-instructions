@@ -2,3 +2,6 @@ interface:
   display_name: "Optimize Map Labels"
   short_description: "Revise map label coordinates from PDF/CSV"
   default_prompt: "Use $optimize-map-labels to revise point-label positions from a map PDF/image and coordinate CSV."
+
+policy:
+  allow_implicit_invocation: false

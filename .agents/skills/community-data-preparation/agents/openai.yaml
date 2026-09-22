@@ -2,3 +2,6 @@ interface:
   display_name: "Community Data Preparation"
   short_description: "Prepare counts, presence and labels"
   default_prompt: "Use $community-data-preparation for the supplied inputs and requested mode."
+
+policy:
+  allow_implicit_invocation: false
