@@ -7,7 +7,7 @@
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
 | 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 70 |
-| 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
+| 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 33 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
 Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。plot・保存系Skillを一括Plugin化する案は[設計評価](docs/design/plot-save-plugin.md)に整理し、正本、namespace、移行・rollbackの条件が未確定な現段階では保留しています。
@@ -64,6 +64,8 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 | 外部 | [microshuhao/Nature-Paper-Skills](https://github.com/microshuhao/Nature-Paper-Skills) | `44cff42ac22a5ac4dcfb7ba01b2e81c21d689ea6` | `scientific-writing` |
 
 `grilling` と `scientific-writing` の既存ローカル版には上流との差分があります。lockは第三者配布物として検証できる上流内容を正本にしています。`install` で置換する場合、既存版は削除せず `$CODEX_HOME/backups/locked-skills/` へ退避されます。
+
+`i-have-adhd` は [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) のcommit `839872f9d1cd634fed642b4589ce7226199cc15f` に固定しています。上流の明示呼出し設定を保持し、`$i-have-adhd` で応答スタイルを適用します。
 
 ## セットアップ
 
@@ -138,3 +140,5 @@ python3 scripts/manage-locked-skills.py hash-tree --tree /absolute/path/to/skill
 ## Geminiによる日本語改稿
 
 [`gemini-japanese-markdown`](.agents/skills/gemini-japanese-markdown/SKILL.md) は、内蔵ブラウザのGeminiで1回改稿した後、Codexが原文との完全性を修正し、同梱の `japanese-tech-writing` で自然化します。中間ファイルは作らず、最終版だけを保存します。Geminiへのログインと、内蔵ブラウザを操作・読み取りできるツールが必要です。[3例と追加推敲のテスト結果](tests/japanese-tech-writing/gemini-three-example-test-results.md)を収録しています。
+
+固定Skillを個別に導入する場合は、`python3 scripts/manage-locked-skills.py install --skill i-have-adhd --codex-home /absolute/path/to/.codex` のように指定します。`inspect`、`dry-run`、`validate` でも同じ選択を使い、複数指定は `--skill` を繰り返します。rollbackは選択せず記録されたtransaction全体を復元します。

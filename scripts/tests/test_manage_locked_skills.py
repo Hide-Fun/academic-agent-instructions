@@ -19,6 +19,20 @@ SPEC.loader.exec_module(MODULE)
 
 
 class LockedSkillManagementTests(unittest.TestCase):
+    def test_cli_selection_limits_install_and_rejects_unknown(self) -> None:
+        import sys
+        with mock.patch.object(sys, "argv", [str(SCRIPT), "install", "--skill", "i-have-adhd", "--skill", "i-have-adhd"]), mock.patch.object(MODULE, "install_locked_skills") as install:
+            MODULE.main()
+        selected = install.call_args.args[0]
+        self.assertEqual([skill["name"] for _, skill in MODULE.iter_skills(selected)], ["i-have-adhd"])
+        with mock.patch.object(sys, "argv", [str(SCRIPT), "install", "--skill", "missing-skill"]), mock.patch.object(MODULE, "install_locked_skills") as install:
+            with self.assertRaises(MODULE.SkillManagementError):
+                MODULE.main()
+            install.assert_not_called()
+        with mock.patch.object(sys, "argv", [str(SCRIPT), "rollback", "--skill", "i-have-adhd"]):
+            with self.assertRaises(MODULE.SkillManagementError):
+                MODULE.main()
+
     def make_skill(self, root: Path, name: str, body: str) -> Path:
         skill = root / name
         skill.mkdir(parents=True)

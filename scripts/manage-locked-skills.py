@@ -771,11 +771,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--backup")
     parser.add_argument("--tree")
+    parser.add_argument("--skill", action="append", help="Select a locked Skill by name; repeat for multiple names")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    if args.skill and args.mode in {"hash-tree", "rollback"}:
+        fail("--skill is not valid for hash-tree or rollback")
     if args.mode == "hash-tree":
         if not args.tree:
             fail("--tree is required for hash-tree")
@@ -792,6 +795,19 @@ def main() -> int:
     except OSError as exc:
         fail(f"lock file does not exist: {exc}")
     lock = load_lock(lock_path)
+    if args.skill:
+        selected = set(args.skill)
+        known = {skill["name"] for _, skill in iter_skills(lock)}
+        if selected - known:
+            fail("unknown locked Skills: " + ", ".join(sorted(selected - known)))
+        lock["sources"] = [
+            {**source, "skills": [skill for skill in source["skills"] if skill["name"] in selected]}
+            for source in lock["sources"]
+            if any(skill["name"] in selected for skill in source["skills"])
+        ]
+        lock["runtime_dependencies"] = [
+            dep for dep in lock["runtime_dependencies"] if dep["skill"] in selected
+        ]
     if args.mode == "verify-lock":
         print(f"sources={len(lock['sources'])}")
         print(f"locked_skills={sum(1 for _ in iter_skills(lock))}")

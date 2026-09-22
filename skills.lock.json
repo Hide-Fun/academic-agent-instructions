@@ -115,6 +115,21 @@
       "skills": [
         {"name": "scientific-writing", "path": "skills/core/scientific-writing", "sha256": "c33627bdcb6ee313c9cea8db853cfaebddbe3166f90ff53dc174cc9b0431e989"}
       ]
+    },
+    {
+      "id": "i-have-adhd",
+      "classification": "external",
+      "repository": "https://github.com/ayghri/i-have-adhd",
+      "commit": "839872f9d1cd634fed642b4589ce7226199cc15f",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "skills": [
+        {
+          "name": "i-have-adhd",
+          "path": "skills/i-have-adhd",
+          "sha256": "73bd3944ce1cc7445446400d121198302ffe158f19378559f6ea7e8f82971bad"
+        }
+      ]
     }
   ]
 }
