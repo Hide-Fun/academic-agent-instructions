@@ -1,6 +1,6 @@
 ---
 name: gemini-japanese-markdown
-description: 内蔵ブラウザのGeminiで日本語のMarkdown原稿を短い指示で改稿し、回答を保存し、原文との完全性照合と日本語推敲を行う。Geminiを使った文書修正の依頼に適用する。
+description: Geminiを使った日本語Markdown原稿の改稿依頼に使う。内蔵ブラウザで回答を取得し、完全性照合と推敲を経て保存する。
 ---
 
 # GeminiでMarkdown原稿を改稿する

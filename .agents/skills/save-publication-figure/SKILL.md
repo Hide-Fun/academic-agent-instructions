@@ -1,6 +1,6 @@
 ---
 name: save-publication-figure
-description: "Save an already completed R plot or patchwork object as publication or editing files under the target project's output contract, then verify the rendered outputs. Use for figure export, not plot construction, statistical analysis, table output, or conversion of existing image files."
+description: Export a completed R plot or patchwork object under the project output contract and verify the rendered files.
 ---
 
 # Save Publication Figure

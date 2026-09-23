@@ -1,6 +1,6 @@
 ---
 name: glm-glmm-modeling
-description: Build and revise user-confirmed GLM or GLMM models in three interactive steps, show model summaries and DHARMa diagnostics, then export an approved model and emmeans comparisons. Use for binomial, count, or positive continuous responses with optional random effects, dispersion, zero inflation, and priors.
+description: Fit, diagnose and revise user-confirmed GLM or GLMM models, then compare and export an explicitly approved model.
 ---
 
 # GLM / GLMM modeling
@@ -11,15 +11,7 @@ Read [the three-step workflow](references/workflow.md) first. Use [decision guid
 
 ## Interview and execution gates
 
-Use the grilling interview format: ask the currently answerable questions together, number them, and attach a recommendation with its reason. Questions depending on an unanswered choice belong to the next round. Inspect discoverable facts yourself; the user decides scientific choices. This pattern is self-contained and does not require installing another Skill.
-
-```text
-❓ Q1 — モデル式: 実験単位と反復構造に対して、このformulaでよいですか？
-➡️ 推奨: <formulaと理由。不明な研究デザインは推測しない>
-
-❓ Q2 — 応答分布とlink: この応答の生成過程に合う候補を採用しますか？
-➡️ 推奨: <family / linkと理由>
-```
+Inspect discoverable facts and reuse recorded decisions for unchanged data and model revisions. Ask only about unresolved scientific choices; group independent questions with a recommendation and reason, leaving dependent questions until their inputs are known. No particular interview format or additional Skill is required.
 
 Wait for answers. Do not treat recommendations, silence, a constructor default, or a synthetic-example confirmation as consent. Record the actual answer and the exact choices it approves.
 

@@ -1,6 +1,6 @@
 ---
 name: community-phylogenetic-distance
-description: 準備した群集表と系統樹からUniFrac距離を計算するときに使う。alpha 0/1の特徴量整列と、alpha 0.5のmetadata整列を別の契約として選ぶ。
+description: 準備した群集表と系統樹からUniFrac距離を計算するときに使う。入力の整列とalphaに合う契約を選ぶ。
 ---
 
 # community-phylogenetic-distance

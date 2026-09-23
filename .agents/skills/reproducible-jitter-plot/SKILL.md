@@ -1,6 +1,6 @@
 ---
 name: reproducible-jitter-plot
-description: Create or review reproducible, axis-aware jittered point layers in ggplot2. Use when overlapping observations need deterministic display displacement; do not use it to alter source measurements, choose inferential models, or specify beeswarm and quasirandom layouts.
+description: Create or review seeded ggplot2 jitter layers for overlapping observations. Excludes beeswarm and quasirandom layouts.
 ---
 
 # Reproducible jitter plot

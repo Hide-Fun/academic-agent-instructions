@@ -1,6 +1,6 @@
 ---
 name: manage-academic-agent-instructions
-description: この配布物のグローバル指示・個人Skillリンク・commit固定Skillを導入、点検、更新、復元するときに使う。
+description: この配布物の導入状態を点検し、グローバル指示・個人Skillリンク・commit固定Skillを導入、更新、復元するときに使う。
 ---
 
 # Manage Academic Agent Instructions
@@ -8,37 +8,9 @@ description: この配布物のグローバル指示・個人Skillリンク・co
 Manage the global academic instruction bundle and personal Skill links without weakening their safety invariants.
 This skill chooses the suitable deterministic helper for the active environment; it does not authorize a mutation by itself.
 
-## Locate the distribution
+## Locate the target
 
-Find the repository containing all of these paths:
-
-- `global/AGENTS.md.in`
-- `global/docs/`
-- `scripts/manage-global.sh`
-- `scripts/manage-global.ps1`
-- `.agents/skills/`
-- `scripts/manage-personal-skills.sh`
-- `scripts/manage-personal-skills.ps1`
-- `skills.lock.json`
-- `scripts/setup-skills.sh`
-- `scripts/setup-skills.ps1`
-- `scripts/manage-locked-skills.py`
-
-Prefer the current repository.
-If this skill was installed globally and the source repository cannot be located unambiguously, ask for its path instead of searching broadly or reconstructing the bundle.
-
-## Choose the execution environment
-
-1. Identify whether the Codex process that will consume the instructions is native Windows, WSL, macOS, or Linux.
-2. Resolve the target in this order: an explicit target from the user, `CODEX_HOME`, then the platform user's `.codex` directory.
-3. On native Windows, use `scripts/manage-global.ps1` with PowerShell.
-4. On macOS or Linux, including a Codex process running inside WSL, use `scripts/manage-global.sh` with Bash.
-5. Do not assume that a native Windows Codex and a WSL Codex share the same home. If the intended consumer is unclear and the resolved targets differ, ask which one to manage.
-6. If the matching helper cannot run, report the unsupported environment. Do not improvise file moves or bypass execution policy, permission, or safety checks.
-
-For personal Skill operations, select the matching `manage-personal-skills` helper instead. Do not copy or synchronize a second mutable Skill tree into `CODEX_HOME`; the supported global representation is a link from `CODEX_HOME/skills/<name>` to the corresponding repository directory.
-
-For the complete standalone Skill set, use `setup-skills.sh` or `setup-skills.ps1`. These wrappers combine personal Skill links with commit-locked official and third-party Skill copies. Python 3 is required for archive validation and cross-platform tree hashing. Plugin installation and authentication remain app-managed operations.
+For a new or changed installation target, read [distribution and environment selection](references/locate-and-environment.md) before invoking a helper. Reuse an established source, consumer and target for the same operation. Personal Skill source editing alone does not require inspecting or changing a global installation.
 
 ## 操作を選ぶ
 

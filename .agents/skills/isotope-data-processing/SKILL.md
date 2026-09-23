@@ -1,6 +1,6 @@
 ---
 name: isotope-data-processing
-description: Normalize isotope data, assign an explicit autotrophic or peloton reference profile, calculate e13c and e15n within project-by-plot groups, and create descriptive group summaries. Use when preparing isotope data before plotting or modelling; do not use it for file I/O, inferential statistics, or visualization.
+description: Prepare isotope data, calculate epsilon against a declared autotrophic or peloton baseline, and produce descriptive summaries before plotting or modeling.
 ---
 
 # isotope_data_processing

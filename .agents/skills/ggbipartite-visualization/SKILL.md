@@ -1,6 +1,6 @@
 ---
 name: ggbipartite-visualization
-description: "Create or refine editable bipartite-network figures in R with ggbipartite and optional ggtree panels, including abundance or binary links, node metadata, original branch-length scales, annotations, and publication exports. Use for visualization, not network analysis, tree inference, or statistical testing."
+description: Create or refine editable bipartite-network figures in R with ggbipartite, optionally with phylogenetic tree panels. Excludes inference and network statistics.
 ---
 
 # ggbipartite Visualization

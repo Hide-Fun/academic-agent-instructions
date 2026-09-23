@@ -5,72 +5,21 @@ description: 研究プロジェクトの成果物・中間ファイル・重複�
 
 # Organize Project Artifacts
 
-## Core Rule
+Make canonical outputs, provenance and producers traceable within the requested cleanup area. Preserve raw data, analysis inputs, code, configuration, metadata and any file whose role is uncertain.
 
-Preserve reproducibility first. Do not delete raw data, input files, analysis code, configuration, metadata, or any file whose role is uncertain. Treat uncertain files as candidates to report, not files to remove.
+## Establish what can change
 
-Never use destructive history or worktree reset commands such as `git reset --hard` or `git checkout --`. Do not revert, overwrite, stage, or commit unrelated user changes.
+Inspect repository status and relevant differences, then inventory the requested area using filenames, manifests and producer/consumer references. Separate canonical deliverables, intermediates, previews, redundant outputs and reproducibility records. Protect unrelated changes and active work. An ambiguous existing change or uncertain file is a candidate to report, not to remove. Never use destructive history/worktree resets.
 
-## Workflow
+## Consolidate or remove
 
-Work within the requested cleanup area. Finish when canonical outputs and their producers are traceable, selected redundant artifacts are handled, and unresolved candidates are reported. Do not expand into repeated whole-repository discovery.
+- Merge only outputs with compatible observation grain, units, denominators, schema meaning and interpretation. Preserve original values and explicit source/condition metadata. Use structured parsers; `consolidate-csv-outputs` supplies the CSV workflow when needed.
+- A request to combine existing outputs does not itself authorize producer edits or analysis reruns. Change producers only when future organized output is part of the requested scope; preserve analytical logic and downstream contracts.
+- Remove a redundant output, stale preview, intermediate or obsolete temporary script only when deletion is authorized and references establish that it is unnecessary for current use or reproduction. Keep uncertain candidates and information-losing consolidations intact.
+- Follow project output conventions. Keep comparison snapshots outside version control and do not overwrite unrelated artifacts.
 
-1. Inspect the current repository state.
-   - Run `git status --short` and `git diff --stat` before changing files.
-   - Use `git diff` as needed to understand existing modifications.
-   - If uncommitted changes already exist, identify whether they are relevant. Work around unrelated changes and never roll them back.
-   - If a deletion or overwrite would touch an ambiguous existing change, stop and report it as a candidate instead.
+## Verify and finish
 
-2. Inventory the project files.
-   - Prefer `rg --files`, `find`, and project manifests over ad hoc browsing.
-   - Classify files into:
-     - final deliverables or canonical outputs;
-     - intermediate files;
-     - same-analysis outputs differing only by parameters, thresholds, samples, conditions, models, or other metadata;
-     - preview, render-check, or generation-verification files;
-     - obsolete temporary scripts;
-     - scripts, configuration, input data, metadata, and documentation needed for reproducibility.
-   - Search filenames, output directories, and producer scripts to understand how artifacts were generated before deleting or consolidating them.
+Check affected references and compare consolidated values, schemas, row multiplicities and provenance to their sources. Investigate unexpected binary changes, deletions or large rewrites. Use only checks needed for the selected cleanup and repair problems caused by it.
 
-3. Consolidate results when it is analytically safe.
-   - Merge only outputs with the same observation grain, units, denominators, schema meaning, and analytical interpretation.
-   - For parameter or condition variants, create one organized output with explicit metadata columns such as source file, parameter, threshold, condition, sample set, model, taxon, or run label.
-   - Preserve enough provenance to trace every row or section back to the original file and condition.
-   - Use structured parsers for CSV, TSV, JSON, Excel, Parquet, or other tabular formats instead of fragile text manipulation when practical.
-   - If consolidation may lose information or change the meaning of the result, do not delete the originals. Report the files as ambiguous candidates.
-
-4. Remove only clearly unnecessary files.
-   - Good deletion candidates include obvious temporary files, stale preview renders, intermediate render artifacts, obsolete duplicated outputs, and one-off scripts that are no longer used and are not needed to reproduce the analysis.
-   - Do not delete raw data, primary inputs, code or configs needed to regenerate outputs, provenance manifests, notebooks or scripts that document the analysis, or files referenced by current documentation or scripts.
-   - Before removing generated files, check whether build scripts, reports, notebooks, or downstream steps still reference them.
-
-5. Verify the affected data and reference boundaries.
-   - Run `git status --short` and `git diff --stat`.
-   - Use `git diff`, file previews, checksums, row counts, schema checks, or project-specific tests when needed.
-   - Inspect unexpected binary diffs, deletions, or large output rewrites before proceeding.
-   - Confirm that consolidated files preserve the original values except for intentional metadata columns, sorting, or documented format changes.
-
-6. Commit one coherent cleanup at a time.
-   - Stage only intended changes.
-   - Keep each commit focused on one cleanup theme, such as consolidating one output family or removing one class of render artifacts.
-   - Use specific commit messages, for example `Organize redundant analysis outputs`, `Remove intermediate render artifacts`, or `Consolidate parameter sweep results`.
-   - Once the requested groups are complete and verified, report the result without starting another discovery cycle.
-
-## Judgment Guidelines
-
-- Prefer leaving a questionable file in place with a clear note over deleting it.
-- Prefer modifying producer scripts to emit canonical organized outputs when the script is small and the change is local. Avoid broad refactors or changes to analysis logic.
-- Do not transform scientific or analytical meaning during cleanup. Reformatting, adding provenance columns, and combining equivalent outputs are acceptable; recalculating results with changed methods is not.
-- Keep temporary comparison snapshots outside version control when possible.
-- If the repository has a documented outputs directory, naming convention, or reproducibility workflow, follow it instead of inventing a new structure.
-
-## Final Report
-
-Report concisely:
-
-- cleanup summary;
-- created or updated consolidated files;
-- deleted files and the reason for each deletion or group of deletions;
-- files left in place that may still be cleanup candidates, with reasons for deferral;
-- commits created, including hashes when available;
-- final `git status --short` state.
+Follow the project's commit policy, staging only intended changes in coherent units. Finish once the requested groups are handled and verified; do not begin another whole-repository discovery cycle. Report canonical outputs, removals and reasons, deferred candidates, validation limits, commits and remaining repository changes.

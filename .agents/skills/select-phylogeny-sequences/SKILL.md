@@ -1,6 +1,6 @@
 ---
 name: select-phylogeny-sequences
-description: Select, verify, tier, and document nucleotide sequence records for phylogenetic inference from user-provided taxa or query sequences. Use when Codex needs to collect candidate GenBank/UNITE/CBS/voucher/host-associated records, run or interpret BLAST-neighbor searches, choose reliable ingroup/outgroup sequences, and produce a defensible sequence-selection table for taxonomy, fungal ITS/LSU/SSU/TEF/RPB phylogenies, or similar molecular systematics work.
+description: Select and verify reference nucleotide sequences for phylogenetic inference from supplied taxa or query sequences, with traceable ingroup and outgroup evidence.
 ---
 
 # Select Phylogeny Sequences

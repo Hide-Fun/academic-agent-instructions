@@ -7,11 +7,12 @@ description: 局所UNITE SHと照合し、菌類ITS queryの候補分類群を�
 
 ## Operating rules
 
-- Confirm or ask for these four inputs before starting:
+- Resolve these inputs from the request and project; ask only for missing or ambiguous values before the dependent step:
   - query FASTA path
   - target taxon name
   - `sh_general_release_dynamic*.fasta` path
   - trusted source directory or file paths, including PDFs and supplementary files
+- Reuse unchanged input decisions. Continue independent inspection while a downstream input is missing; do not start dependent inference with guessed inputs.
 - Treat the BLAST screen as a recall-oriented filter, not as final taxonomic identification.
 - Keep query sequences, user-provided references, UNITE SH references, and GenBank references distinguishable in metadata from the start.
 - Use exactly 2 named outgroup sequences. Do not use unnamed public records as outgroups.

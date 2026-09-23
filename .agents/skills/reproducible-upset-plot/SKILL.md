@@ -1,6 +1,6 @@
 ---
 name: reproducible-upset-plot
-description: Create or review reproducible UpSet plots with explicit set membership, intersection selection, ordering, and missing-value policy. Use when set overlaps should be shown with ComplexUpset; do not use it to define the scientific meaning of sets or to replace simpler overlap summaries without checking that an UpSet plot is warranted.
+description: Create or review UpSet figures from defined set memberships, with explicit intersection selection and ordering.
 ---
 
 # Reproducible UpSet plot

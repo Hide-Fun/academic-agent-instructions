@@ -1,6 +1,6 @@
 ---
 name: reproducible-bar-plot
-description: Create or review reproducible bar, stacked-bar, and 100% stacked-bar plots in ggplot2. Use when bar totals, proportions, category order, or hierarchical legends must remain auditable; do not use it to choose an inferential model or conceal distributions behind mean-only bars.
+description: Create or review ggplot2 bar and stacked-bar figures with auditable totals, proportions, ordering and legends.
 ---
 
 # Reproducible bar plot

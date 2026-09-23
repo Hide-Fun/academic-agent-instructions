@@ -18,7 +18,7 @@ For example, a measured association can be stated directly as an association in 
 
 ## Literature and source discipline
 
-Run the frozen manifest's configured number of independent literature surveys on the same question (default: three). Preserve each original report before synthesis. Deduplicate by the underlying source, resolving identifiers and versions where possible: three reports naming one paper provide one source, not three independent pieces of evidence. Distinguish genuinely independent studies from multiple publications or analyses of the same underlying data.
+During preparation of a new draft, run the frozen manifest's configured number of independent literature surveys on the same question (default: three). On review or resume, reuse existing source work unless relevant claims or evidence changed; a missing matching comparison alone does not require new surveys. Preserve each original report before synthesis. Deduplicate by the underlying source, resolving identifiers and versions where possible: three reports naming one paper provide one source, not three independent pieces of evidence. Distinguish genuinely independent studies from multiple publications or analyses of the same underlying data.
 
 Build claims from actual source content. A title, abstract, search snippet, or another agent's summary does not establish details absent from that material. Record the supporting location and access limitations; never manufacture citations, quotations, findings, or source access. Use a targeted source check when a proposed correction depends on disputed or insufficiently established facts. Agreement among agents cannot make a factual proposition true.
 

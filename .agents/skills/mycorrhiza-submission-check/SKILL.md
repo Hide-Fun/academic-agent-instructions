@@ -36,16 +36,15 @@ Generate `declarations-completeness.tsv` and use `supplementary-map.tsv` as the 
 4. When official pages conflict, set the affected rule's `conflict` field to `true`. Do not resolve the conflict by guessing and do not assign it to the author; report `EDITORIAL OFFICE CONFIRMATION`.
 5. Populate `manifest.json` from observed files and explicit author information. Never invent authorship, declarations, accession identifiers, sample sizes, statistics, funding, ethics statements, conflicts of interest, or AI-use disclosures.
 6. Run the deterministic audit. Treat layout checks as verifiable only when a rendered document or inspectable rich-text object is available. Visually render or screenshot PDF pages for layout checks; text extraction alone is insufficient. A plain-text source cannot prove margins, pagination, or line numbering.
-7. Build a supplementary workbook only from saved CSV files and an explicit schema. The workbook step must not analyze, join, filter, reorder, select, or alter data. Missing or unsuitable tables must be regenerated upstream.
-8. Reopen the exported workbook, compare it with the source CSV matrices, and retain the verification JSON. Do not mark the audit complete when a required workbook verification report is missing or failed.
+7. When a supplementary workbook is required, build it only from saved CSV files and an explicit schema. The workbook step must not analyze, join, filter, reorder, select, or alter data. Missing or unsuitable tables must be regenerated upstream.
+8. For every exported workbook, reopen it, compare it with the source CSV matrices, and retain the verification JSON. Do not mark the audit complete when a required workbook verification report is missing or failed.
 9. Keep formal compliance separate from editorial risk and scientific validity. Do not modify the manuscript unless the user explicitly asks for a separate, meaning-preserving formatted copy.
 
 ## Shared implementation
 
-Use the sibling `journal-submission-shared` directory. Read these files before running the workflow:
+Use the sibling `journal-submission-shared` directory. For the audit, read the common contract, manifest schema and selected journal rules:
 
 - `../journal-submission-shared/references/common-contract.md`
-- `../journal-submission-shared/references/supplementary-table-guidelines.md`
 - `../journal-submission-shared/references/manifest-schema.md`
 - `references/rules.json`
 
@@ -74,7 +73,7 @@ python3 "$SHARED/scripts/journal_submission_check.py" audit \
 
 An exit code of `1` means the reports were generated but formal completion is blocked. Use `--no-fail` only when an interactive workflow needs the reports despite known blockers; never rewrite `INCOMPLETE` as complete.
 
-For a CSV-derived workbook:
+For a CSV-derived workbook, first read `../journal-submission-shared/references/supplementary-table-guidelines.md`. Skip workbook construction and its verification when no workbook is required.
 
 ```bash
 python3 "$SHARED/scripts/journal_submission_check.py" build-supplement \

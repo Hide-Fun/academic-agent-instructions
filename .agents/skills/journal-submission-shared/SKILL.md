@@ -22,13 +22,13 @@ This support skill is not a generic scientific-writing or peer-review workflow. 
 
 ## Required references
 
-Read before use:
+Read only the resources for the selected operation:
 
-1. `references/common-contract.md`
-2. `references/supplementary-table-guidelines.md` when a workbook is involved
-3. `references/report-schema.md`
-4. `references/manifest-schema.md`
-5. the selected journal skill's `references/rules.json`
+- Audit execution: `references/common-contract.md`, `references/manifest-schema.md` and the selected journal skill's `references/rules.json`.
+- Workbook construction or round-trip verification: `references/supplementary-table-guidelines.md`.
+- Report interpretation or consumer maintenance: `references/report-schema.md`.
+
+A CLI help or environment diagnosis request does not require loading journal rules or creating an audit package.
 
 ## CLI
 

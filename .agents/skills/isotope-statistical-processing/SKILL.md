@@ -1,6 +1,6 @@
 ---
 name: isotope-statistical-processing
-description: Fit user-confirmed LM or LMM isotope models and produce diagnostics, marginal means, Tukey comparisons, and compact letter displays as one process. Use for single-project inference on one or more prepared isotope responses; propose LM first but require the user's model decision before fitting. No isotope calculation or plotting.
+description: Fit user-confirmed LM or LMM models to prepared single-project isotope responses, with diagnostics and marginal-mean comparisons. Excludes preprocessing and plotting.
 ---
 
 # isotope_statistical_processing

@@ -6,25 +6,25 @@
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 69 |
-| 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 32 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 70 |
+| 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 33 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
 Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。plot・保存系Skillを一括Plugin化する案は[設計評価](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/design/plot-save-plugin.md)に整理し、正本、namespace、移行・rollbackの条件が未確定な現段階では保留しています。
 
-個人作成Skillは計69件（通常利用対象64件、非推奨5件）です。現行の独立した原子的解析仕様28件、その他のSkill41件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
+個人作成Skillは計70件（通常利用対象65件、非推奨5件）です。現行の独立した原子的解析仕様28件、その他のSkill42件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
 
 同位体統計SkillはLMを初期候補として確認を求めるLM/LMMの統合プロセスです。GLM・GLMM Skillは `formula`・`family`・`link` の推奨案をユーザーと確定して基礎モデルを適合し、`summary(mod)` とDHARMa診断を示します。その後、過分散、`dispformula`、`ziformula`、priorを再確認して改訂し、モデルの明示的な承認後だけemmeans比較（Tukeyを既定候補）とモデルRDS・tidy CSV・emmeans CSV保存へ進みます。旧仕様の構造検査は、新しい統合実装の数値的な互換性を保証しません。
 
 原子的解析Skillは、準備済みの入力に対する手順MDとパラメータJSONを案内します。全自動で元の解析を再実行するランナーではありません。未確定の列対応・入力条件・研究デザインは `null` と `author_input_needed` に保持し、統計処理は必須条件が解決するまで `blocked` とします。設定値の妥当性や数値結果を、構造検査の成功だけで保証しません。
 
-`github-issue-collaboration` は、固定担当や厳密なロックを設けず、共有Issueから1回につき原則1件を自律的に進めます。Issueのタイトル・本文・見出し、コメントや報告は日本語を既定とし、明示的な言語指定を優先します。ラベル名や技術識別子は変更しません。作業前のpullと、変更作業後の検証・commit・pushを必須とします。候補がない回はrepo全体を読み取りで調査し、既存Issueとの重複を確認して根拠のある課題を提案・作成します。探索の回は提案・作成までとし、既定の新規Issue上限は1件です。
+`github-issue-collaboration` は、固定担当や厳密なロックを設けず、共有Issueから1回につき原則1件を自律的に進めます。Issueのタイトル・本文・見出し、コメントや報告は日本語を既定とし、明示的な言語指定を優先します。ラベル名や技術識別子は変更しません。作業前のpullと、変更作業後の検証・commit・pushを必須とします。候補がない回はrepo全体を読み取りで調査し、既存Issueとの重複を確認して根拠のある課題を提案・作成します。既定の新規Issue上限は1件です。manifestが許可しbudget内なら、作成した適格Issueの実装・共有まで同じcycleで進めます。独立して完了確認できる複数成果は子Issueへ分割し、元Issueを管理親として再利用します。親・子は各1件と数え、分割途中は次回へ引き継ぎます。管理親は通常実装から除外し、全子の完了後に巡回で自動closeします。子の最終確認は維持し、親には追加の`pass_check`を要求しません。
 
-`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。研究の対象・方法・結論、共有仕様、原本の保全、権限・公開・共有環境、資源上限に影響する変更は人間へ確認します。`memo`・`manual-check` 付きIssueを作業として取得せず、agentは `manual-check` を解除しません。人間の承認コメントとラベル解除を確認してから、承認範囲内の作業を進めます。
+`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。研究の対象・方法・結論、範囲外の利用側に非互換な契約変更、原本の保全、権限・公開・共有環境、資源上限について未承認の判断が必要なら人間へ確認します。承認済みの目的に必要な実装判断・内部変更・失敗の修復はagentが進め、未調査という理由だけでは確認待ちにしません。`memo`・`manual-check` 付きIssueを作業として取得せず、agentは `manual-check` を解除しません。人間の承認コメントとラベル解除を確認してから、承認範囲内の作業を進めます。
 
 完了後はagentが `need_final_check` を付け、ユーザーが成果を確認して `pass_check` を付けるまでopenのまま待ちます。次回巡回で最終承認済みIssueを閉じ、`need_final_check` を外して `pass_check` を記録として残します。agentは `pass_check` を付けず、確認待ち・確認済みIssueを再取得しません。ユーザーの有効な `pass_check` があれば `memo`・`manual-check` 付きでもcloseできますが、新たな作業の許可にはなりません。
 
-対象repoでの初回自律実行前にGitHub CLI認証・必要権限、checkoutとremote、project-local rulesとtrust、Git管理外のproject内一時領域を確認します。rulesやignoreがなければ、許可範囲と残る制限を示してセットアップ全体に一度だけ承認を求め、配置・構文検証後の再起動まで通常サイクルを開始しません。[初回セットアップと認可](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) にはrules template、dirty checkoutを保護する順序、同時cycleが衝突しない一時領域とcleanupを定義しています。セットアップ後は、通常のpull・worktree作成・入力取得・作業・検証・commit・作業branchへのpush・Issue更新を一連の依頼として操作ごとの再承認なしで進めます。影響の大きい変更・最終確認、認証・trust・sandboxの制約は維持します。
+対象repoでの初回自律実行前にGitHub CLI認証・必要権限、checkoutとremote、project-local rulesとtrust、Git管理外のproject内一時領域を確認します。rulesやignoreがなければ、許可範囲と残る制限を示してセットアップ全体に一度だけ承認を求め、配置・構文検証後、現在の実行環境への反映を確認して通常サイクルを開始します。[初回セットアップと認可](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/setup-and-authorization.md) にはrules template、dirty checkoutを保護する順序、同時cycleが衝突しない一時領域とcleanupを定義しています。セットアップ後は、通常のpull・worktree作成・入力取得・作業・検証・commit・作業branchへのpush・Issue更新を一連の依頼として操作ごとの再承認なしで進めます。影響の大きい変更・最終確認、認証・trust・sandboxの制約は維持します。Skill自体の保守と明示依頼されたローカル反映は通常cycleから区別し、検証済みcommitのfast-forward反映には`prompt`による実行承認経路を残します。同じ対象・条件の会話承認は取り直さず、実行rulesの強制禁止とは区別します。
 
 `collective-manuscript-writing` は、`collective-orchestrator` を実行基盤とする論文執筆・推敲Skillです。文献調査3件、独立レビュー3件、文体評価1件を既定とし、初稿作成・編集にはhighの思考強度を使います。モデル、思考強度、評価件数、反復上限はJSON manifestで設定します。Python標準ライブラリのヘルパーが入力版、採択票、修正範囲、再検討履歴、停止状態を検査します。モデル呼出し自体はCodexが担当し、科学的な正しさや文章品質を多数決・構造検査だけで保証しません。
 
@@ -32,9 +32,15 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 `integrated-artifact-design`は、成果物の目的・構造・内容・根拠・表現・実装を合わせて設計・批評するSkillです。
 
+## Skillの保守方針
+
+[OpenAIの記事](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)を踏まえ、descriptionは能力と適用条件に絞り、入口には共通の判断・制約・完了条件を置きます。モード固有の手順やCLI例は、必要になる条件を添えて参照へ分けます。短い単機能Skillには参照層を増やしません。
+
+安全に完了できる作業は結果確認と修復まで進め、同じ入力・条件で得た判断は再利用します。科学的判断、原本保護、外部操作の権限、予算、明示的なモデル承認は維持します。既存モデルや他の利用者にも必要な具体的契約を、Astra向けの短文化だけを理由に削除しません。自動選択の設定やSkillの統廃合は別の変更として扱います。
+
 ## 非推奨の個人Skill
 
-2026年9月6日から、次の5件を非推奨（deprecated）とします。統廃合後の個人作成69件のうち64件が通常利用対象、5件が互換性維持用です。
+2026年9月6日から、次の5件を非推奨（deprecated）とします。統廃合後の個人作成70件のうち65件が通常利用対象、5件が互換性維持用です。
 
 | Skill | 状態 |
 | --- | --- |
@@ -64,6 +70,8 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 | 外部 | [microshuhao/Nature-Paper-Skills](https://github.com/microshuhao/Nature-Paper-Skills) | `44cff42ac22a5ac4dcfb7ba01b2e81c21d689ea6` | `scientific-writing` |
 
 `grilling` と `scientific-writing` の既存ローカル版には上流との差分があります。lockは第三者配布物として検証できる上流内容を正本にしています。`install` で置換する場合、既存版は削除せず `$CODEX_HOME/backups/locked-skills/` へ退避されます。
+
+`i-have-adhd` は [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) のcommit `839872f9d1cd634fed642b4589ce7226199cc15f` に固定しています。上流の明示呼出し設定を保持し、`$i-have-adhd` で応答スタイルを適用します。
 
 ## セットアップ
 
@@ -134,3 +142,13 @@ python3 scripts/manage-locked-skills.py hash-tree --tree /absolute/path/to/skill
 | 研究用Rのローカル規約 | [research-r-workflow](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/research-r-workflow/SKILL.md) | 対象プロジェクトのdocs |
 
 旧入口からの移行は[統廃合台帳](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/scripts/skill-consolidation-2026-09.json)で確認する。旧グローバルリンクは自動削除せず、既存のretireモードで明示選択して退避・復元する。新入口も明示選択して導入する。個人Skill以外のlockやpluginの実体はこの最適化で変更しない。
+
+## Geminiによる日本語改稿
+
+[`gemini-japanese-markdown`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/gemini-japanese-markdown/SKILL.md) は、内蔵ブラウザのGeminiで1回改稿した後、Codexが原文との完全性を修正し、同梱の `japanese-tech-writing` で自然化します。中間ファイルは作らず、最終版だけを保存します。Geminiへのログインと、内蔵ブラウザを操作・読み取りできるツールが必要です。[3例と追加推敲のテスト結果](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/tests/japanese-tech-writing/gemini-three-example-test-results.md)を収録しています。
+
+固定Skillを個別に導入する場合は、`python3 scripts/manage-locked-skills.py install --skill i-have-adhd --codex-home /absolute/path/to/.codex` のように指定します。`inspect`、`dry-run`、`validate` でも同じ選択を使い、複数指定は `--skill` を繰り返します。rollbackは選択せず記録されたtransaction全体を復元します。
+
+## 自動選択の運用
+
+個人Skillの自動選択は `collective-orchestrator`、`create-docx-redline-diff`、`gemini-japanese-markdown`、`github-issue-collaboration`、`japanese-tech-writing` の5件を有効とし、その他は明示呼出しで使います。外部Skillのグローバル設定は別管理で、固定版を再インストールすると上流の設定に戻ります。

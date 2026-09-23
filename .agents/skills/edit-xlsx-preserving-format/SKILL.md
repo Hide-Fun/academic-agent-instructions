@@ -1,6 +1,6 @@
 ---
 name: edit-xlsx-preserving-format
-description: Edit an existing standalone `.xlsx` workbook when preserving its current formatting, formulas, layout, charts, validation, and package structure is more important than rebuilding it. Use for targeted file-based Excel corrections or additions. Do not use for new workbooks, CSV analysis, live Microsoft Excel sessions, or legacy and macro-enabled formats.
+description: Make targeted edits to an existing standalone .xlsx while preserving its formatting and package structure. Excludes live Excel sessions and workbook redesigns.
 ---
 
 # Edit XLSX While Preserving Format
