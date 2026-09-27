@@ -3,22 +3,32 @@ name: paper-summary
 description: 学術論文・プレプリントを要約または比較するときに使う。全文・抄録・抜粋など、読めた資料の範囲に合わせて説明する。
 ---
 
-# Paper Summary
+# 論文要約と並列調査
 
-Explain the research question, approach, main findings and supported conclusion at the depth the user requested. Default to Japanese; preserve technical detail when it affects interpretation.
+落合フォーマットの6項目を軸に、対象論文と関連資料の根拠を確認して日本語で要約する。対象論文の記述、外部資料、こちらの解釈を混同しない。ユーザーが指定した形式、長さ、検索範囲を優先する。
 
-## Evidence and scope
+## 手順
 
-Identify whether full text, an abstract or an excerpt is available. Distinguish reported results, your inference and unavailable evidence. Preserve relevant population/species, setting, sample size, methods, effect sizes and uncertainty. Do not invent missing details or use an abstract alone for a strong methods critique.
+1. **対象を確定する。** 題名、著者、年、DOIまたはURL、版を確認し、全文・要旨・抜粋・補足資料の取得範囲を記録する。対象が特定できなければ識別情報だけを尋ねる。アクセスできない本文の方法や結果を補完しない。
+2. **親が原文を読む。** 研究課題、主要な主張、その根拠となる節・図表、結論を左右する疑問を整理する。最終出力のために [output-format.md](references/output-format.md) を読む。
+3. **必要な調査を分担する。** 通常の全文要約では、利用可能なら子エージェントを使い、先行研究、方法と検証、限界と代替説明を並列に確認する。分担と返却契約は [agent-tasks.md](references/agent-tasks.md) に従う。短い要約、要旨のみ、外部検索禁止などの場合は範囲に合わせて縮小する。並列実行できなければ同じ確認を逐次行い、実施していない分担を報告しない。
+4. **親が根拠から統合する。** 数値、新規性、結論に影響する批判を原資料と照合する。不一致は多数決で決めず、解消できない論点だけ留保する。同じ出典を複数エージェントが参照しても独立した裏付けとは数えない。
+5. **推敲して再確認する。** 出力形式の編集規則に従い、作業予告、重複、不要な保留、先回りした弁明を削る。編集前後で数値、引用、対象範囲、確実性、著者と要約者の見解の区別を照合し、6項目で出力する。
 
-For a critique or a design issue that changes interpretation, use [critical appraisal](references/critical-appraisal.md). Inspect only the relevant criteria and source sections; do not turn every summary into a full peer review.
+## 調査範囲と終了
 
-## Shape the answer
+- 標準の外部調査は、主要な比較対象、方法の理解、結論を左右する疑問、次に読む文献の選定に限る。体系的レビューや網羅性を約束しない。
+- 発表当時の新規性と、その後の研究による評価を分ける。追試・反証・最新動向の網羅的探索は依頼された場合に広げる。
+- 必要な根拠が揃ったら終了する。取得不能な資料は、どの判断ができないかを記して、回答できる項目を完成させる。失敗した同じ取得方法を繰り返さない。
+- 方法の評価は、研究設計、比較条件、測定、解析、一般化のうち結論に影響する点に絞る。通常の要約を全面的な査読へ拡張しない。
+- ファイル保存は依頼または既存の出力先指定に従う。要約の依頼だけで共有、投稿、原資料の変更を行わない。
 
-Lead with the main finding. A short overview can be a paragraph; a technical summary can separate question, approach and results. Choose headings and length for the request instead of imposing a fixed template. Comparisons should use common dimensions and explain agreement, disagreement, differences in methods and evidential strength.
+## 比較と論文種別
 
-Calibrate causal and general claims to the design and evidence. Express a limitation where it affects a conclusion, without attaching boilerplate caution to every result. Paraphrase and cite the actual source; quote only when wording matters.
+複数論文では共通の6観点で比較し、対象、方法、効果量、証拠の強さの違いを残す。理論論文では検証を証明・仮定・反例、レビューでは検索・選定・統合方法として読む。各分野に適さない実験基準は課さない。
 
-## Completion
+## 完了条件
 
-Deliver the requested summary or comparison from the accessible material. Identify missing evidence and its effect on specific conclusions while completing the supported parts. When useful, name the table, methods section or supplement that would resolve a remaining uncertainty. Further literature searching or a full manuscript audit is not an automatic follow-up.
+依頼された要約が取得範囲内の根拠に対応し、主要な数値・比較・引用を確認できること。未確認事項は影響する主張の近くに限定して示す。推敲によって主張の強さを変えない。
+
+本スキルは2015年の [先端技術とメディア表現 #FTMA15](https://www.slideshare.net/slideshow/1-ftma15/47697911) の6観点を基にした独自実装であり、並列調査部分を落合氏本人の公式改訂として扱わない。
