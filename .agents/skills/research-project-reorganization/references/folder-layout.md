@@ -26,32 +26,53 @@
 - 削除承認済みの旧版を別名コピーやarchiveとして残し直さない。役割不明の資料は保護し、必要な採否判断だけを確認する。
 - 形式が違って用途がある出力は保持してよい。同じ情報のコピーを管理するだけの台帳や生成物は増やさない。
 
+## 結果と提出資料の配置
+
+`results/<解析目的>/<用途>/` の2階層を基本にし、用途の下には原則として階層を増やさない。複数条件は内容名と条件名で区別する（例：`community_composition_by_site.svg`）。原稿の図表番号をresultsの基本名にしない。
+
+| 用途 | 保存するもの |
+| --- | --- |
+| `figure/` | 描画したPDF/SVG。同じベース名で対にする |
+| `table/` | 集計、係数、検定結果などを取り出した表 |
+| `model/` | 再利用する推定済みモデルのRDSと、人が読むための未加工の表示・要約出力TXT。同じベース名で対応させる |
+| `alignment/` | 対象工程で生成した整列 |
+| `tree/` | 対象工程で生成したtreefile・nwkなどの推定樹。ggtreeなどで描画した図は `figure/` に置く |
+
+必要な用途だけ設け、ほかの成果は役割に合う名称を使う。描画用データや加工済み入力を、RDSという理由で `model/` に入れない。受領した固定入力としての整列・樹は入力側で扱う。
+
+`outputs/` は `manuscript/`・`supporting_info/`・`sra/` に分け、原稿・補足資料・SRA登録資料を置く。存在する資料のフォルダだけ作る。原稿と図表の対応はREADMEなどに短く示し、配置のためだけに図を複製しない。投稿用の番号付きファイルが必要な場合はoutputs側で用意する。SRA登録用の生成資料と登録後に取得した公式資料は区別する。
+
 ## 最小構成の例
 
-以下は初期入力から解析結果を再現し、原稿・提出資料をまとめる場合の例であり、作成リストではない。
+以下はモデル推定と描画を含む解析の例であり、全案件の作成リストではない。明示された既存規約があれば優先する。
 
 ```text
 project/
 ├── README.md
-├── air.toml                  # 既存のR書式設定
+├── air.toml
 ├── data/
 │   └── analysis_input.csv
 ├── scripts/
-│   └── analysis.R
+│   └── 01_community_analysis.R
 ├── results/
-│   ├── estimates.csv
-│   └── figure/
-│       ├── summary_plot.pdf
-│       └── summary_plot.svg
+│   └── community/
+│       ├── figure/
+│       │   ├── community_composition.pdf
+│       │   └── community_composition.svg
+│       ├── table/
+│       │   └── community_estimates.csv
+│       └── model/
+│           ├── community_model.rds
+│           └── community_model.txt
 └── outputs/
-    ├── manuscript.docx
-    ├── supporting_info.docx
+    ├── manuscript/
+    │   └── manuscript.docx
+    ├── supporting_info/
+    │   └── supporting_info.docx
     └── sra/
         └── registration_metadata.tsv
 ```
 
-`results/` には解析結果を置き、図は `results/figure/` にまとめる。`outputs/` には原稿、supporting info、SRA登録ファイルなどの提出・配布資料を置く。原稿と必要な図表の対応はREADMEなどに短く示し、同じ図を配置のためだけに複製しない。SRA登録用の生成資料と登録後に取得した公式資料は区別する。
-
-既存の採用原稿や登録資料を移す場合は原本と参照を保護する。results一式の引渡しだけで提出・配布資料がなければ `outputs/` は不要。処理量や独立した目的に応じて分け、空の階層や汎用的な `config/`・`docs/`・`archive/` を先に作らない。
+既存の採用原稿や登録資料を移す場合は原本と参照を保護する。提出・配布資料がなければ `outputs/` は不要。空の階層や汎用的な `config/`・`docs/`・`archive/` を先に作らない。
 
 共通R環境の記録先は既存の一か所を使い、図・runごとに同じ記録を複製しない。移設表や検証ハッシュを例に追加せず、保存が必要な場合だけ再現要件に合わせる。配置はGit登録や公開の許可を意味しない。
