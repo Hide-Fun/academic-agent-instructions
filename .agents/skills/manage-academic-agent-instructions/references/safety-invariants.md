@@ -51,6 +51,9 @@ Retirement is a separate explicit operation. `retire-*` modes accept only select
 
 ## Commit-locked standalone Skills
 
+- Prefer an available same-name system Skill and do not reinstall its standalone duplicate. Report existing duplicates in inspect/dry-run and refuse ordinary install until explicitly retired. A missing system version keeps the commit-locked fallback available.
+- Use the common Python manager's retire-inspect/retire-dry-run/retire with one explicit --skill. Require an unchanged locked tree, available same-name system Skill, clean source, real path components and operation lock. Move only that standalone tree into backups/retired-locked-skills. Never mutate system/plugin cache. retire-rollback restores only an unchanged backup to an absent target.
+
 - Treat `skills.lock.json` as the complete allowlist for copied official and third-party standalone Skills. A branch name, mutable tag alone, or URL without a full commit SHA is insufficient.
 - Fetch only the GitHub repository and commit declared in the lock. Stage every source on the target filesystem and do not execute any downloaded file during setup.
 - Extract only subtrees explicitly named by the lock. Reject archive path traversal globally and reject symbolic links, hard links, device files, other special files, invalid Skill paths, unexpected frontmatter names, and tree-hash mismatches within selected subtrees.

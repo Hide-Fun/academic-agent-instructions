@@ -44,8 +44,11 @@ Common options:
 - `--sh-cutoff 80 --boot-cutoff 95`: support display thresholds.
 - `--missing-mark -`: replacement mark when one support component fails its threshold.
 - `--drop-accession-version TRUE`: remove terminal accession version suffixes such as `.1`.
-- `--right-expand 0.30`: starting point for normal left-to-right trees; increase only when labels are clipped or too close to the edge.
-- `--left-expand 0.30 --right-expand 0`: starting point for reversed panels; increase only when labels are clipped or too close to the edge.
+- `--right-expand NUMBER`: override automatic physical-width fitting for normal trees; values smaller than the estimated requirement fail before export.
+- `--left-expand NUMBER`: equivalent label-side override for reversed panels. The root-side default is 0.15.
+- `--label-preview PATH`: override the default `output_stem.labels.csv`; numeric support placement is saved as `output_stem.supports.csv`.
 - `--treescale TRUE`: add a lower `geom_treescale()` bar.
 - `--treescale-width auto`: use a rounded value close to one tenth of the tree horizontal span.
 - `--treescale-y 0`: move the scale bar vertically when it overlaps the tree body or plot edge.
+
+The renderer measures labels for the selected font, size and figure width without rescaling branches. Numeric supports occupy free rectangles with leaders to their nodes. Very wide labels or unplaceable supports require larger dimensions. Font metrics are estimates; visually verify both formats after rendering.

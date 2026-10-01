@@ -17,9 +17,9 @@ Create a readable, editable figure from an inferred Newick, IQ-TREE `.treefile` 
 
 - Reroot only with an explicit biological outgroup or node rationale; record the node and position when applicable. Recheck support interpretation after rerooting. Do not alter branch lengths to fix whitespace unless an alternative layout or transformation is explicitly accepted.
 - Verify whether a single support value means UFBoot or SH-aLRT before choosing thresholds. Keep display thresholds comparable; the bundled defaults are SH-aLRT 80 and bootstrap 95.
-- Keep a raw-to-styled label preview. Restore `_ORM_` to `_(ORM)_` when relevant; remove terminal accession versions only as a display choice.
-- Use `style_tree_label()` for mixed labels or `style_sciname()` for pure names, with `geom_tipmarquee()` and `geom_nodemarquee()` for final italic rendering. Preserve bold OTU/focal markup and explicit text-size units. Ordinary tip/node-number labels are diagnostic views and must be named separately.
-- Keep tip labels unaligned unless alignment and guide lines are requested. Use modest label-side expansion with clipping disabled, then adjust from the actual render. Distinguish plot expansion from genuine branch-length geometry.
+- Keep a raw-to-styled label preview. Normalize case-insensitive ORM tokens surrounded by underscores, including `__OrM__`, to `(ORM)`; remove terminal accession versions only as a display choice.
+- Use `style_tree_label()` for mixed labels or `style_sciname()` for pure names including explicit subspecies ranks; do not infer unstated ranks. Render labels with `geom_tipmarquee()` and `geom_nodemarquee()` for final italic rendering. Preserve bold OTU/focal markup and explicit text-size units. Ordinary tip/node-number labels are diagnostic views and must be named separately.
+- Keep tip labels unaligned unless alignment and guide lines are requested. The bundled renderer automatically fits label-side expansion to physical text width and places numeric supports away from branches and labels with thin leaders. Keep `.labels.csv` and `.supports.csv` for input-label and node-position correspondence. Increase dimensions when fitting fails, then inspect the actual render. Distinguish plot expansion from genuine branch-length geometry.
 - Add a readable lower tree scale bar. The bundled automatic width rounds to about one tenth of the horizontal tree span; tune its position if it overlaps branches, labels or the edge.
 
 ## Completion

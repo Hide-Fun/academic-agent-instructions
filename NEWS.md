@@ -21,6 +21,18 @@
 
 - `github-issue-collaboration`のcycle検索を公開agent IDで先に限定し、別agentの完了記録や旧manifestの履歴が新規cycleを不必要に停止しないようにしました。同じagentのactive cycleと帰属不明の壊れた記録は引き続き停止・照合対象にします。
 
+- Pull Requestでグローバル配布物とSkill配布物の既存検査を自動実行し、status checkとして報告するGitHub Actions workflowを追加しました。Quarto、R、Windows、network依存の検証はローカル確認として分離しています。
+
+- 系統樹描画で通常学名とmycobiontラベルの整形を分離し、種・亜種小名の斜体とORM表記揺れを修正しました。文字幅による既定の余白調整、枝・文字を避ける支持値配置とノード補助線、ラベル・支持値対応表を追加しました。
+
+- 解析コードの完了条件に、研究者が主処理・中間表・科学的条件を追えることを追加。通常解析の検証と書換え時の独立検算を分け、RではCSV・SVG差分とモデルRDSの内容確認を明記しました。科学的条件・乱数列・出力契約と既存の承認境界は維持します。
+
+- Astra向け100万／40万token設定の意図を維持し、モデル既定値との比較、実効設定と類似ファイルの確認、Skill・pluginの配置件数と実測消費量の違いをマニュアルへ追記しました。容量図は版依存の計算例として維持します。
+
+- 同名のCodex system Skillがある場合はsystem版を優先し、standalone版の再導入を抑止します。inspect・dry-runで競合を表示し、明示したlock管理Skillだけを退避するretireと、内容照合付きのretire-rollbackを追加しました。system・plugin cacheは変更しません。
+
+- 導入済みSkillの由来・同名重複・発動説明文字量を読取り専用で報告する監査を追加。ディスク配置・plugin有効設定と、申告された実行時候補・実測トークン消費を区別します。環境監査の管理親 #67 と子 #68–#70 を完了連動台帳へ登録しました。
+
 - `github-issue-collaboration`の通常サイクルの範囲と、ユーザーが明示依頼したローカル反映を分離しました。`git merge`の一律禁止を実行承認へ変更し、検証済みcommitのcleanな反映先へのfast-forwardに限定した手順を追加しました。履歴改変・force等の禁止は維持します。
 
 - `github-issue-collaboration`に、独立した複数成果を子Issueと管理用meta Issueへ分割する手順を追加しました。分割途中の再開と件数上限を維持し、子の最終確認後、全子が完了した親を巡回で自動closeします。
