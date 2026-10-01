@@ -8,7 +8,9 @@ Quarto Bookの [`_book/index.html`](_book/index.html) は、初心者向けの�
 
 リリースごとの主な変更と、次回リリースに向けた更新は [`NEWS.md`](NEWS.md) に記録します。
 
-解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行28 Skill一覧を参照してください。初回66件のうち同位体統計3件は [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) へ、GLM・GLMM関連15件は [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) へ統合し、季節別同位体作図2件は配布対象から削除しました。2026年9月17日のAstra最適化で9入口を4 Skillへ統合し、R文書配線Skillを追加しました。個人作成Skillは計70件です（通常利用対象65件、submission-check系の非推奨5件）。[統合先と移行条件](docs/skill-consolidation-2026-09.md)を参照してください。非推奨の範囲と互換性維持方針は [`SKILLS.md`](SKILLS.md#非推奨の個人skill) を参照してください。
+原稿やresults一式の指定成果を再現し、理解・修正・再実行できる構成へ整理する場合は、[`research-project-reorganization`](.agents/skills/research-project-reorganization/SKILL.md) を使います。仕様確定と段階commit、差分検証、README・Quarto Book・単独HTMLと環境記録の作成を経て、依頼範囲の共有まで進めます。
+
+解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行28 Skill一覧を参照してください。初回66件のうち同位体統計3件は [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) へ、GLM・GLMM関連15件は [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) へ統合し、季節別同位体作図2件は配布対象から削除しました。2026年9月17日のAstra最適化で9入口を4 Skillへ統合し、R文書配線Skillを追加しました。個人作成Skillは計71件です（通常利用対象66件、submission-check系の非推奨5件）。[統合先と移行条件](docs/skill-consolidation-2026-09.md)を参照してください。非推奨の範囲と互換性維持方針は [`SKILLS.md`](SKILLS.md#非推奨の個人skill) を参照してください。
 
 [`collective-manuscript-writing`](.agents/skills/collective-manuscript-writing/SKILL.md) は、独立した文献サーベイ、原稿評価、文体評価と、多数決による修正採択を組み合わせます。文献サーベイは3件、初稿作成と編集は `gpt-5.6-sol / high` を既定とし、JSON manifestで設定を変更できます。
 
