@@ -27,7 +27,7 @@
 
 ## 最小構成の例
 
-以下は初期入力からresults一式を再現する場合の例であり、作成リストではない。
+以下は初期入力から解析結果を再現し、原稿・提出資料をまとめる場合の例であり、作成リストではない。
 
 ```text
 project/
@@ -37,11 +37,19 @@ project/
 │   └── analysis_input.csv
 ├── scripts/
 │   └── analysis.R
-└── results/
-    ├── estimates.csv
-    └── summary_plot.pdf
+├── results/
+│   ├── estimates.csv
+│   └── figure/
+│       └── summary_plot.pdf
+└── outputs/
+    ├── manuscript.docx
+    ├── supporting_info.docx
+    └── sra/
+        └── registration_metadata.tsv
 ```
 
-原稿が対象なら指定された原稿を既存の場所で保持し、必要な図表との対応をREADMEなどに短く示す。results一式の引渡しだけなら原稿用フォルダは不要。処理量や独立した目的に応じて分け、空の階層や汎用的な `config/`・`docs/`・`archive/` を先に作らない。
+`results/` には解析結果を置き、図は `results/figure/` にまとめる。`outputs/` には原稿、supporting info、SRA登録ファイルなどの提出・配布資料を置く。原稿と必要な図表の対応はREADMEなどに短く示し、同じ図を配置のためだけに複製しない。SRA登録用の生成資料と登録後に取得した公式資料は区別する。
+
+既存の採用原稿や登録資料を移す場合は原本と参照を保護する。results一式の引渡しだけで提出・配布資料がなければ `outputs/` は不要。処理量や独立した目的に応じて分け、空の階層や汎用的な `config/`・`docs/`・`archive/` を先に作らない。
 
 共通R環境の記録先は既存の一か所を使い、図・runごとに同じ記録を複製しない。移設表や検証ハッシュを例に追加せず、保存が必要な場合だけ再現要件に合わせる。配置はGit登録や公開の許可を意味しない。
