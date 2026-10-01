@@ -26,6 +26,7 @@ description: 研究プロジェクトの原稿・採用結果やresults一式を
 - Rはtidyverse styleに従い、複雑な処理と意思決定の理由を英語コメントで説明する。最後に既存の `air.toml` を使って整形・書式確認する。設定やAirがない場合はその不足を示し、代替設定を黙って追加しない。
 - 原本を保持し、読み込み直後に `janitor::clean_names()` を通す。解析データ・生成表の列名は半角英数とアンダースコアによるsnake_caseに統一し、日本語列名は意味の分かる英語名へ対応付ける。表示用見出しは分ける。
 - R作図の全テキスト要素をmarqueeベースにする。テーマと保存の背景は透過を既定とし、ggplotは `ggsave()` からPNG（`ragg::agg_png`、600 dpi）・PDF（`grDevices::cairo_pdf`）・SVG（`svglite::svglite`）を同じ図・物理寸法で保存する。すべて `limitsize = FALSE` とする。詳細は[実行手順](references/workflow.md)に従う。
+- tidyverse関連のコードは、実行時に各パッケージの公式ドキュメントで最新の安定API・推奨記法・ライフサイクルを確認して書く。experimental・deprecated・superseded・defunctなAPIや記法は使用しない。確認対象と環境の扱いは[実行手順](references/workflow.md)に従う。
 - 文書の言語は明示指定・既存規約に統一する。READMEは現在の研究、成果物、実行方法を中心にし、整理履歴や退役物の説明は最小限にする。
 - READMEと、`docs/` のQuarto Book・同じ章原稿から生成する自己完結型の単独HTMLを毎回の必須成果物とする。既存文書は更新・再利用し、何を行い何が得られたかを記す。総合考察は設けない。
 - 作業終了時にルートの `session_info.txt` へR環境を記録する。使用したR以外のプログラムのバージョンは別ファイル `tool_versions.txt` に記録する。
