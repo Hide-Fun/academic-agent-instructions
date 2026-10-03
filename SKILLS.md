@@ -6,19 +6,21 @@ system版とstandalone版が同名の場合は[共存・退役方針](docs/syste
 
 [`research-project-reorganization`](.agents/skills/research-project-reorganization/SKILL.md) は、原稿やresults一式の指定成果を再現し、研究者が理解・修正・再実行できる構成へ整理します。未確定仕様は `grilling` で固め、解析目的別の配置、段階commit、差分検証、README・Quarto Book・単独HTMLと環境記録を整え、依頼範囲で共有します。局所的な不要物整理には `organize-project-artifacts` を使います。
 
+[`persona`](.agents/skills/persona/SKILL.md) は、本人の五つの理想と条件別の対比から、研究コードの構成・表・commit・検証範囲を判断します。`research-coding-persona`から改名して管理対象へ移し、既存の自動選択を維持します。研究方針や科学条件の採否は代行しません。
+
 このリポジトリは、個人作成 Skill の正本に加え、OpenAI 公式カタログと第三者リポジトリから導入する standalone Skill の再現可能な構成を管理します。
 
 「セットアップ済み」とは、次の3種類をそれぞれの正しい方法で利用可能にした状態を指します。
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 71 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 72 |
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 33 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
 Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。plot・保存系Skillを一括Plugin化する案は[設計評価](docs/design/plot-save-plugin.md)に整理し、正本、namespace、移行・rollbackの条件が未確定な現段階では保留しています。
 
-個人作成Skillは計71件（通常利用対象66件、非推奨5件）です。現行の独立した原子的解析仕様28件、その他のSkill43件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
+個人作成Skillは計72件（通常利用対象67件、非推奨5件）です。現行の独立した原子的解析仕様28件、その他のSkill44件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
 
 同位体統計SkillはLMを初期候補として確認を求めるLM/LMMの統合プロセスです。GLM・GLMM Skillは `formula`・`family`・`link` の推奨案をユーザーと確定して基礎モデルを適合し、`summary(mod)` とDHARMa診断を示します。その後、過分散、`dispformula`、`ziformula`、priorを再確認して改訂し、モデルの明示的な承認後だけemmeans比較（Tukeyを既定候補）とモデルRDS・tidy CSV・emmeans CSV保存へ進みます。旧仕様の構造検査は、新しい統合実装の数値的な互換性を保証しません。
 
@@ -46,7 +48,7 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 ## 非推奨の個人Skill
 
-2026年9月6日から、次の5件を非推奨（deprecated）とします。統廃合後の個人作成71件のうち66件が通常利用対象、5件が互換性維持用です。
+2026年9月6日から、次の5件を非推奨（deprecated）とします。現行の個人作成72件のうち67件が通常利用対象、5件が互換性維持用です。
 
 | Skill | 状態 |
 | --- | --- |
@@ -157,4 +159,4 @@ python3 scripts/manage-locked-skills.py hash-tree --tree /absolute/path/to/skill
 
 ## 自動選択の運用
 
-個人Skillの自動選択は `collective-orchestrator`、`create-docx-redline-diff`、`gemini-japanese-markdown`、`github-issue-collaboration`、`japanese-tech-writing` の5件を有効とし、その他は明示呼出しで使います。外部Skillのグローバル設定は別管理で、固定版を再インストールすると上流の設定に戻ります。
+個人Skillの自動選択は `collective-orchestrator`、`create-docx-redline-diff`、`gemini-japanese-markdown`、`github-issue-collaboration`、`japanese-tech-writing`、`persona` の6件を有効とし、その他は明示呼出しで使います。外部Skillのグローバル設定は別管理で、固定版を再インストールすると上流の設定に戻ります。

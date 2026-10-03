@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- 個人用の`research-coding-persona`を`persona`へ改名し、管理レポの正本へ移しました。判断内容と自動選択を維持し、通常の個人Skill導入機構から利用できます。
+
 - `research-project-reorganization`を追加しました。grillingで指定成果と再現範囲を確定し、理解・修正・再実行できる最小構成へ整理します。解析目的別の配置、段階commit、Git/SVG差分検証、README・Quarto Book・単独HTML、Rと外部ツールを分けた環境記録を仕上げに含めます。
 
 - `paper-summary`に新規性・先行研究と証拠・推論の2系統の批判的レビューを追加しました。対象種の知見を上位群の初報へ拡大する表現、近縁同定の確定化、間接証拠から直接的な因果実証への飛躍を、統合草稿と原資料の照合で修正します。

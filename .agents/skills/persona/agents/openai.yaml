@@ -1,0 +1,4 @@
+interface:
+  display_name: "研究コーディングの判断役"
+  short_description: "本人の理想と条件付きの実例から、研究コードの構成と変更範囲を判断する"
+  default_prompt: "$persona を使い、今回の設計または差分を確認し、維持すべき選択と必要な最小修正を根拠付きで判断してください。"
