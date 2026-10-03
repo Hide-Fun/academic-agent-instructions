@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `persona`の設定配置と統合の判断を、局所性・共有範囲と意味を保ったデータ・成果物の統合として一般化しました。図とCSVは具体例として保持します。
+
 - 個人用の`research-coding-persona`を`persona`へ改名し、管理レポの正本へ移しました。判断内容と自動選択を維持し、通常の個人Skill導入機構から利用できます。
 
 - `research-project-reorganization`を追加しました。grillingで指定成果と再現範囲を確定し、理解・修正・再実行できる最小構成へ整理します。解析目的別の配置、段階commit、Git/SVG差分検証、README・Quarto Book・単独HTML、Rと外部ツールを分けた環境記録を仕上げに含めます。
