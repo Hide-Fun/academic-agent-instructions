@@ -1,5 +1,7 @@
 # Skill 配布設計
 
+[`publish-github-release`](.agents/skills/publish-github-release/SKILL.md) は、前回リリースから指定版までの主要変更を日本語の箇条書きにまとめ、`japanese-tech-writing` で推敲してGitHub Releaseを公開します。比較範囲と公開先を確定し、公開後のtag、本文、状態まで照合します。
+
 system版とstandalone版が同名の場合は[共存・退役方針](docs/system-skill-coexistence.md)に従い、system版を維持します。lockの33件はfallbackを含む配布候補数であり、各環境へ必ず33件をコピーする意味ではありません。
 
 導入後の同名重複や発動説明量は[導入済みSkillの読取り専用監査](docs/installed-skill-audit.md)で確認します。ディスク配置と実行時候補を区別します。
@@ -14,13 +16,13 @@ system版とstandalone版が同名の場合は[共存・退役方針](docs/syste
 
 | 分類 | 管理方法 | 対象数 |
 | --- | --- | ---: |
-| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 72 |
+| 個人作成 | `.agents/skills/` を正本とし、`$CODEX_HOME/skills/` からリンク | 73 |
 | 公式・外部 standalone | `skills.lock.json` のcommitとtree hashを検証して実体を配置 | 33 |
 | Codex system | Codex同梱物を変更せず、存在だけを検証 | 6 |
 
 Pluginが提供する Skill はこの数に含めません。PluginはCodexのPlugin管理機構で導入・有効化し、cache内のSkillを直接コピーしません。認証が必要なAppの接続状態も、このリポジトリのファイル配置だけでは再現できません。plot・保存系Skillを一括Plugin化する案は[設計評価](docs/design/plot-save-plugin.md)に整理し、正本、namespace、移行・rollbackの条件が未確定な現段階では保留しています。
 
-個人作成Skillは計72件（通常利用対象67件、非推奨5件）です。現行の独立した原子的解析仕様28件、その他のSkill44件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
+個人作成Skillは計73件（通常利用対象68件、非推奨5件）です。現行の独立した原子的解析仕様28件、その他のSkill45件で構成します。2026年9月6日に、同位体作図、日本語執筆、PERMANOVA、群集前処理、分野別論文執筆を統合し、後期実装のある`word-tracked-editor`を削除しました。[旧名と統合先](docs/skill-consolidation-2026-09.md)を参照してください。原子的解析9件の仕様・出典は統合先のモード別参照へ移し、過去の受入台帳は維持しています。元の研究データは同梱していません。
 
 同位体統計SkillはLMを初期候補として確認を求めるLM/LMMの統合プロセスです。GLM・GLMM Skillは `formula`・`family`・`link` の推奨案をユーザーと確定して基礎モデルを適合し、`summary(mod)` とDHARMa診断を示します。その後、過分散、`dispformula`、`ziformula`、priorを再確認して改訂し、モデルの明示的な承認後だけemmeans比較（Tukeyを既定候補）とモデルRDS・tidy CSV・emmeans CSV保存へ進みます。旧仕様の構造検査は、新しい統合実装の数値的な互換性を保証しません。
 
@@ -48,7 +50,7 @@ Pluginが提供する Skill はこの数に含めません。PluginはCodexのPl
 
 ## 非推奨の個人Skill
 
-2026年9月6日から、次の5件を非推奨（deprecated）とします。現行の個人作成72件のうち67件が通常利用対象、5件が互換性維持用です。
+2026年9月6日から、次の5件を非推奨（deprecated）とします。現行の個人作成73件のうち68件が通常利用対象、5件が互換性維持用です。
 
 | Skill | 状態 |
 | --- | --- |
