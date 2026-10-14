@@ -126,9 +126,15 @@ fi
 [[ -z "$source_relative_match" ]] || fail "source-relative global/docs reference: $source_relative_match"
 
 r_specific_in_file() {
-  REFERENCE_DOCS_ROOT=$reference_docs_root perl -0777 -ne '
+  REFERENCE_DOCS_ROOT=$reference_docs_root GLOBAL_AGENTS_FILE=$agents_file perl -0777 -ne '
     BEGIN { $root = quotemeta($ENV{"REFERENCE_DOCS_ROOT"}); $found = 0 }
     s/$root//gi;
+    # Permit only the operational tokens in the approved AGENTS table rows.
+    if ($ARGV eq $ENV{"GLOBAL_AGENTS_FILE"}) {
+      s{^(\| xlsx/xls形式の表データ更新 \|[^\r\n]*)}{$x=$1; $x =~ s/\bopenxlsx\b//g; $x}gme;
+      s{^(\| report/bookの生成・修正 \|[^\r\n]*)}{$x=$1; $x =~ s/\bquarto\b//g; $x}gme;
+      s{^(\| 保存済みRDSのsummary出力 \|[^\r\n]*)}{$x=$1; $x =~ s/RDS//g; $x}gme;
+    }
     if (/(?<![A-Za-z0-9_])(?:tidyverse|ggplot2|openxlsx|quarto|air\.toml|air\s+format|rscript|rmarkdown|knitr|renv|\.rproj|\.qmd|readr|dplyr|tidyr|purrr|RDS)(?![A-Za-z0-9_])/i || /Rコード/) {
       print "$ARGV\n";
       $found = 1;

@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- 配布用グローバルAGENTSを更新済みの判断原則・実行ルールへ同期しました。必要時の文書参照を保持し、明示されたR関連の共通実行規則をBash／PowerShellの配布検査で許容します。
+
 - 更新されたグローバル指示に合わせ、`persona`、`research-r-workflow`、`research-project-reorganization`、`edit-xlsx-preserving-format`の判断と手順を更新しました。判断材料の早期提示、通常確認と追加検証の区別、保存結果からのレポート生成、既存R環境でのExcel更新と未指定の納品形式の確認を反映しています。
 
 - `publish-github-release`を追加しました。前回リリースとの差分から主要変更を抽出し、日本語の箇条書きを `japanese-tech-writing` で推敲して、GitHub Releaseの公開と結果確認まで行います。

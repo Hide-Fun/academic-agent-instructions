@@ -134,7 +134,13 @@ foreach ($markdownFile in $markdownFiles) {
     if ([regex]::IsMatch($contentWithoutGeneratedRoot, $sourceRelativePattern)) {
         Stop-Validation "source-relative global/docs reference in: $markdownFile"
     }
-    if ([regex]::IsMatch($contentWithoutGeneratedRoot, $RSpecificPattern)) {
+    $rCheckContent = $contentWithoutGeneratedRoot
+    if ($markdownFile -eq $agentsFile) {
+        $rCheckContent = [regex]::Replace($rCheckContent, '(?m)^\| xlsx/xls\u5f62\u5f0f\u306e\u8868\u30c7\u30fc\u30bf\u66f4\u65b0 \|[^\r\n]*', { param($m) $m.Value -creplace '\bopenxlsx\b', '' })
+        $rCheckContent = [regex]::Replace($rCheckContent, '(?m)^\| report/book\u306e\u751f\u6210\u30fb\u4fee\u6b63 \|[^\r\n]*', { param($m) $m.Value -creplace '\bquarto\b', '' })
+        $rCheckContent = [regex]::Replace($rCheckContent, '(?m)^\| \u4fdd\u5b58\u6e08\u307fRDS\u306esummary\u51fa\u529b \|[^\r\n]*', { param($m) $m.Value -creplace 'RDS', '' })
+    }
+    if ([regex]::IsMatch($rCheckContent, $RSpecificPattern)) {
         Stop-Validation "R-project-specific rule remains in the global bundle: $markdownFile"
     }
     foreach ($match in [regex]::Matches($content, $referencePattern)) {
