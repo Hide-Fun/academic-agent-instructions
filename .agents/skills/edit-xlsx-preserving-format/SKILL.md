@@ -5,72 +5,40 @@ description: Make targeted edits to an existing standalone .xlsx while preservin
 
 # Edit XLSX While Preserving Format
 
-Make the smallest requested change to an existing `.xlsx` file without rebuilding unaffected workbook content. Keep the source untouched and deliver a separate edited workbook.
+既存xlsxの指定範囲を既存R環境で更新し、対象外の値・数式・書式・構造を保つ。原本は保持し、上書き指定がなければ別の出力先へ保存する。
 
-Resolve every referenced path relative to this skill folder. Before invoking the audit helper, set `XLSX_EDIT_SKILL_DIR` to the absolute path of the folder containing this `SKILL.md`.
+## 対象と停止条件
 
-## Route narrowly
+- 対象は既存のstandalone `.xlsx`。新規ブック、全面再設計、ライブExcel操作は扱わない。Spreadsheets Skillは明示指定がある場合だけ使う。
+- `.xls` は `readxl::read_excel()` で読めるが、本Skillでは元形式を保った更新を扱わない。変換は黙って行わず、必要な出力形式を確認する。`.xlsb`、`.xlsm`、暗号化・電子署名付きブックも対象外とする。
+- Excel GUIや、この処理用の `.mjs` は使わない。必要なRパッケージがなく既存の代替もなければ、未承認の導入について判断を求める。別言語や不足機能の独自実装へ切り替えない。
+- 対象外のブック機能を保持できない場合は原本へ反映せず、影響と必要な判断を示す。
 
-- Use this skill only for an existing standalone `.xlsx` file.
-- Use the `Spreadsheets` skill for a new workbook or a major redesign where the original package does not need to survive.
-- Use `excel-live-control` when the user targets an open or connected Microsoft Excel session.
-- Treat `.xls`, `.xlsb`, `.xlsm`, encrypted workbooks, and digitally signed workbooks as unsupported for file-based editing. Ask the user to use live Excel or provide an `.xlsx` copy. Do not convert them silently.
-- If `officecli` is unavailable, stop. Do not fall back to artifact-tool, `openpyxl`, LibreOffice, or another full-workbook rewrite path without the user's explicit approval and a stated fidelity risk.
+## 入力と加工
 
-## Establish the preservation baseline
+1. 原本、対象シート・セル、更新内容、出力先を特定する。日時だけで複数候補から選ばない。
+2. `readxl::read_excel()` 等で読み、既存R環境で加工する。識別子、数値、欠損、数式と値の区別を保つ。
+3. 更新対象と隣接範囲の値・数式・書式、シート順、結合セルなど、変更の影響を受ける構造を確認する。
+4. 中間表は装飾しないCSVとする。空欄表示のための全列文字列化や表示桁数への丸めはせず、表示側で処理する。
+5. データ処理後、納品形式と装飾が未指定なら判断を求める。既存xlsxの指定セル更新なら、その形式と既存書式の維持は指定済みとして再確認しない。
 
-1. Resolve one source workbook and the requested edit. Do not infer among multiple candidates by modification time.
-2. Confirm that the workbook is not open in Excel. If it is open, use the live route or ask the user to close it.
-3. Inspect the workbook before writing:
+## 保存と通常の成功確認
 
-```bash
-officecli view INPUT.xlsx outline
-officecli view INPUT.xlsx issues
-python3 "$XLSX_EDIT_SKILL_DIR/scripts/audit_xlsx_structure.py" \
-  snapshot INPUT.xlsx --output BEFORE.json
+`openxlsx::loadWorkbook()` で原本を読み、`writeData()` で対象シートの指定範囲へ書き込み、`saveWorkbook()` で出力する。シートやブックを再構築しない。データのみの更新では列名・行名の書込みによる範囲のずれを避け、既存の数式セルを計算済み値で置換しない。
+
+指定されていないセル結合、色、罫線、列幅、全体の自動調整は追加しない。依頼された装飾だけを最終工程で行う。
+
+保存後は対象値を再読込みし、指定範囲への反映、型・欠損、対象外の値・数式と関係する書式・構造を確認する。数式を変更した場合は式と依存先を確認し、Rでの保存だけでExcelによる再計算済みとは扱わない。表示に影響する変更があれば実出力も確認する。
+
+変更内容と無関係な全ブック監査を追加しない。通常確認で説明できない差が出た場合は修復し、完了条件を超える追加検証は目的を示して判断を求める。納品時は出力先、変更範囲、確認結果、未確認事項を短く示す。
+
+## 必要時の構造比較
+
+同梱の `scripts/audit_xlsx_structure.py` は読取り専用の補助であり、Excel加工には使わない。構造保持の確認に必要な場合だけ、Skillフォルダ基準で次を実行する。
+
+```sh
+python3 scripts/audit_xlsx_structure.py snapshot INPUT.xlsx --output BEFORE.json
+python3 scripts/audit_xlsx_structure.py compare BEFORE.json OUTPUT.xlsx
 ```
 
-4. Inspect the target cells, formulas, styles, merged ranges, tables, charts, validation, conditional formatting, row heights, and column widths that could be affected. Use `officecli get`, `query`, and `help xlsx` instead of guessing paths or properties.
-5. Render the affected sheet before editing with `officecli view INPUT.xlsx html`. Use the render as a visual baseline, while recognizing that the target Excel viewer remains authoritative for theme and chart color fidelity.
-
-## Edit a copy locally
-
-Create an output path distinct from the source and copy the package before editing. Never overwrite the source unless the user explicitly requests in-place editing after the preservation checks.
-
-Use targeted `officecli set`, `add`, `remove`, `move`, or `batch` operations on the copied workbook. Apply these constraints:
-
-- Change only the requested cells or objects and their necessary dependents.
-- Preserve existing number formats, fonts, fills, borders, alignment, dimensions, merges, freeze panes, print settings, names, tables, charts, validation, conditional formatting, comments, relationships, and sheet order unless the request requires a specific change.
-- Do not rebuild a sheet, round-trip the workbook through another library, apply sheet-wide autofit, normalize styles, replace formulas with values, or restyle unaffected ranges.
-- Extend an existing pattern by copying its local formula and style conventions. Do not introduce a new workbook-wide visual convention for a local edit.
-- Run one mutation at a time until the target and property names are proven. Use bounded batch operations only for repeated edits with the same verified pattern.
-- When an operation would touch unsupported or ambiguous workbook features, stop before saving a degraded replacement.
-
-## Verify preservation and correctness
-
-After editing, save through `officecli` and perform all applicable checks:
-
-```bash
-officecli validate OUTPUT.xlsx
-officecli view OUTPUT.xlsx issues
-python3 "$XLSX_EDIT_SKILL_DIR/scripts/audit_xlsx_structure.py" \
-  compare BEFORE.json OUTPUT.xlsx
-```
-
-The comparison exits with status 1 when structural differences exist. This is a review signal, not automatically a failed edit. Every reported difference must correspond to the requested cells or objects. An unexplained difference is a blocker: revert the output copy or redo the edit more narrowly.
-
-Also:
-
-- Read back every edited value, formula, and relevant property with `officecli get`.
-- Check formula errors and spot-check dependent totals when formulas changed.
-- Render every affected sheet after editing and compare it with the baseline for clipping, shifted layout, style drift, changed dimensions, broken charts, or altered print layout.
-- Verify the ZIP package with `unzip -t OUTPUT.xlsx`.
-- When chart or theme fidelity matters, tell the user that the final visual check must occur in their target Excel version.
-
-Deliver only after the requested change is correct and all structural differences are explained. Report the output path, edited ranges or objects, preservation checks, expected structural differences, and any feature that could not be verified.
-
-## Structural audit helper
-
-`scripts/audit_xlsx_structure.py` uses only the Python standard library. It records workbook-level and sheet-level structure while excluding ordinary cell values, so a value-only edit inside the used range should normally compare cleanly. It does include formulas, style assignments, dimensions, merges, row and column properties, validation, conditional formatting, hyperlinks, print and view settings, relationships, package parts, and hashes of style, theme, chart, drawing, table, pivot, comment, image, embedding, connection, and external-link parts.
-
-The audit detects structural drift but cannot prove visual equivalence or formula correctness. Do not treat a clean comparison as a substitute for read-back and visual inspection.
+作業用snapshotはプロジェクトの一時領域に置く。終了コード1は構造差を表し、自動的に破損と判定しない。R再保存によるXML表現の差と、数式・書式・関係性の実質的な差を区別する。未説明の実質的な差があれば出力を完成扱いしない。この補助は値の正しさ、視覚的一致、数式の再計算を保証しない。

@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- 更新されたグローバル指示に合わせ、`persona`、`research-r-workflow`、`research-project-reorganization`、`edit-xlsx-preserving-format`の判断と手順を更新しました。判断材料の早期提示、通常確認と追加検証の区別、保存結果からのレポート生成、既存R環境でのExcel更新と未指定の納品形式の確認を反映しています。
+
 - `publish-github-release`を追加しました。前回リリースとの差分から主要変更を抽出し、日本語の箇条書きを `japanese-tech-writing` で推敲して、GitHub Releaseの公開と結果確認まで行います。
 
 - `research-project-reorganization`に、意味を保った表の統合、固定科学条件の局所配置と共有、役割に基づく処理分割、主処理を読み返す完了確認を反映しました。列名変換の対応確認と条件付きの`persona`参照を加え、必須成果物・描画規約は維持します。
