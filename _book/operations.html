@@ -554,14 +554,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>全件の導入を採用するラボでは、<code>scripts/setup-skills.sh</code> または <code>scripts/setup-skills.ps1</code> の同名モードを使います。 全件指定を、単独Skillの導入の代わりには使いません。 カスタム導入先、外部Skillのcache、オフライン導入、OS別条件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md">INSTALL.md</a>にあります。</p>
+<p>名前指定はそのSkillだけを選び、依存先を自動で追加しません。 構成整理の関連工程も使う場合は、<a href="./repository.html#skill-dependencies">依存先7件</a>を必要に応じて同じ <code>--skill</code> または <code>-Skill</code> 指定へ加えます。 外部の <code>grilling</code> はlock側で別に配置します。</p>
+<p>個人Skill11件だけをすべて導入する場合は、<code>manage-personal-skills</code>の名前指定を省略します。 公式と第三者の固定Skillも含めた全件の導入を採用するラボでは、<code>scripts/setup-skills.sh</code> または <code>scripts/setup-skills.ps1</code> の同名モードを使います。 全件指定を、単独Skillの導入の代わりには使いません。 カスタム導入先、外部Skillのcache、オフライン導入、OS別条件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md">INSTALL.md</a>にあります。</p>
 </section>
 <section id="codexへ配置を依頼する" class="level3">
 <h3 class="anchored" data-anchor-id="codexへ配置を依頼する">Codexへ配置を依頼する</h3>
-<p>このリポジトリをCodexで開き、用意されたプロンプトを指定できます。 導入先と依頼範囲を確認しながら、管理Skillが対応するOSの処理を選びます。</p>
+<p>このリポジトリをCodexで開き、用意されたプロンプトを指定できます。 導入先と依頼範囲を確認しながら、Codexが <code>INSTALL.md</code> に従って対応するOSの管理スクリプトを選びます。 旧 <code>manage-academic-agent-instructions</code> Skillは廃止しているため、別途導入しません。</p>
 <pre class="text"><code>prompts/install-or-update-global-instructions.md を読み、
 書かれている依頼を実行してください。</code></pre>
-<p>導入や復元は利用環境を変更するため、対象と操作の許可を確認します。 同じ操作が既に明示的に依頼されていれば、Skillによる会話上の確認は繰り返しません。 実行環境が要求するsandboxの承認は、別途適用されます。</p>
+<p>導入や復元は利用環境を変更するため、対象と操作の許可を確認します。 上のプロンプトには、導入直前に対象を示して承認を求める手順が含まれています。 適用中のユーザー指示と既存の承認範囲を確認し、同じ対象と操作の承認を再利用できる場合は、会話上の確認を繰り返しません。 実行環境が要求するsandboxの承認は、別途適用されます。</p>
 </section>
 </section>
 <section id="project-setup" class="level2">
@@ -687,9 +688,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>個人Skillと固定版の外部Skillは別の退避記録を使います。 導入全体を一つのコマンドで一括rollbackする仕様ではないため、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md">INSTALL.mdの復元手順</a>で対象を確認してください。 復元後も、新しいrunで指示の反映を確認します。</p>
-<section id="統廃合したskillの旧名リンクを整理する" class="level3">
-<h3 class="anchored" data-anchor-id="統廃合したskillの旧名リンクを整理する">統廃合したSkillの旧名リンクを整理する</h3>
-<p>旧名リンクは、<code>manage-personal-skills</code>の<code>retire-inspect</code> → <code>retire-dry-run</code> → <code>retire</code> → <code>retire-validate</code>で確認・退避します。対象は移行台帳に登録された、このリポジトリの削除済み正本へのリンクです。復元には<code>retire-rollback</code>と退避先を指定します。後継Skillは通常の選択導入で配置します。引数とOS別の例は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md#統廃合済みの旧名リンクを退避する">INSTALL.mdの旧名リンク整理</a>を参照してください。</p>
+<section id="削除したskillのリンクを整理する" class="level3">
+<h3 class="anchored" data-anchor-id="削除したskillのリンクを整理する">削除したSkillのリンクを整理する</h3>
+<p>配布元を更新しても、削除済みSkillの既存リンクは自動では削除されません。 2026年12月1日の整理後は<a href="./repository.html#skills">現行11件</a>とリンク先を照合し、残す正本が読めることを確認します。 削除する場合は、対象がこのリポジトリの削除済み正本へのリンクであることと、削除の許可を確認します。 同名の実体や独自リンクを一括削除しません。</p>
+<p>過去の統廃合台帳に登録された旧名には、<code>retire-inspect</code>から始める退避と復元の手順もあります。 これは台帳に登録された旧名だけの機能で、今回削除した62件を自動的に処理する機能ではありません。 引数とOS別の例は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md#統廃合済みの旧名リンクを退避する">INSTALL.mdの旧名リンク整理</a>を参照してください。</p>
 </section>
 </section>
 <section id="troubleshooting" class="level2">

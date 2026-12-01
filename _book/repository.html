@@ -443,7 +443,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>詳細文書</td>
-<td>必要な作業でだけ参照する、言語に依存しない規範</td>
+<td>必要な作業でだけ参照する規範とastrの運用条件</td>
 <td><code>global/docs/</code></td>
 </tr>
 <tr class="odd">
@@ -492,11 +492,17 @@ ul.task-list li input[type="checkbox"] {
 <p><code>CODEX_HOME</code> はCodexの設定やSkillを置くディレクトリで、未設定時の既定は <code>~/.codex</code> です。 PC、SSH接続先、WSL、native Windowsは、それぞれ実際にCodexを動かす環境で導入先を確認します。 配布物を配置しても、Codex上のプロジェクト登録やGitHubの認証は自動では作成されません。</p>
 <section id="global-spec" class="level3">
 <h3 class="anchored" data-anchor-id="global-spec">共通規則は小さく保つ</h3>
-<p>生成後のグローバルAGENTSは8 KiB以下に収め、R固有の規則を含めません。 詳細文書は必要な作業でだけ読みます。 実際に参照した文書を確認します。</p>
+<p>生成後のグローバルAGENTSは8 KiB以下に収めます。 条件規則を <code>IF 条件 THEN 行動</code> で表し、通常の実装と成功確認、意味を変える判断、追加検証を区別します。 表示だけの修正は表示設定へ、データの訂正は上流の正本へ反映し、必要な派生成果物まで更新します。</p>
+<p>Excel更新、Rパッケージ不足、保存済みRDSの要約、report/book生成の共通実行規則は、グローバルAGENTSに明示しています。 Rコードの記法、作図、Airなどの研究プロジェクト固有の規則は、Rテンプレートへ分けます。 詳細文書は必要な作業でだけ読み、実際に参照した文書を確認します。</p>
 <p>実行時の指示はCodexが構築したinstruction chainに従います。 AGENTS.mdや配線を変えた場合は、新しいrunで反映を確認します。</p>
 </section>
-<section id="skillの更新方法を混ぜない" class="level3">
-<h3 class="anchored" data-anchor-id="skillの更新方法を混ぜない">Skillの更新方法を混ぜない</h3>
+<section id="astr" class="level3">
+<h3 class="anchored" data-anchor-id="astr">Rの入出力と変更影響を調べる場合</h3>
+<p>Rの入出力や変更の影響を調べる場合は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md">astrの試験運用</a>を読みます。 保存済みの監査JSONで対象ソース、範囲、実行条件を確認し、不足やコード変更があれば対象コードを実行しないscanで補います。 依存関係に関わらない修正へ一律に適用する規則ではありません。</p>
+<p>実行観測が必要なら、対象、順序、引数、時間上限、出力先をplanで具体化します。 承認済みの範囲内で、macOSの保護された作業コピーを使ってrunし、保護や観測機構に異常があれば停止します。 監査JSONを根拠とし、未観測の処理や未解決のパスを未確認として残します。 表示だけの更新では、保存済みの実行観測JSONからHTMLを生成します。</p>
+</section>
+<section id="skill-origins" class="level3">
+<h3 class="anchored" data-anchor-id="skill-origins">Skillの更新方法を混ぜない</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -533,12 +539,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<p>このリポジトリの11件はstandaloneの個人Skillで、個人Pluginの導入を前提にしません。 公式と第三者のstandalone Skillはlockに33候補、system Skillは存在確認の対象として6件を記録しています。 候補数は実際に各環境へ配置する件数とは異なります。 Pluginの有効状態や接続は利用環境で管理し、このリポジトリの更新だけでは変更されません。</p>
 <p>正本へのリンクは、正本を編集すると参照内容も変わります。 そのため、ラボで使うcheckoutの更新方針を決め、変更を検証してから共有します。 第三者Skillは更新され続けるbranchへ自動追従せず、完全なcommit SHAと内容hashの組で版を識別します。</p>
 </section>
 </section>
 <section id="skills" class="level2">
 <h2 class="anchored" data-anchor-id="skills">目的からSkillを選ぶ</h2>
-<p>Skillの一覧を暗記する必要はありません。 研究者は今回の入力と期待する成果を伝え、Skillの用途が一致するかを確認します。 以下は入口となる例です。 現行の配布構成と移行情報は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>を参照してください。</p>
+<p>Skillの一覧を暗記する必要はありません。 研究者は今回の入力と期待する成果を伝え、Skillの用途が一致するかを確認します。 主要4件は次のとおりです。 現行の配布構成と依存関係は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>を参照してください。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -568,20 +575,59 @@ ul.task-list li input[type="checkbox"] {
 <td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md">rdna-phylogeny</a></td>
 <td>SSU・ITS・LSUなどの対象領域</td>
 </tr>
+</tbody>
+</table>
+<section id="skill-dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="skill-dependencies">構成整理を支える依存先7件</h3>
+<p><code>research-project-reorganization</code>の関連工程を保つため、次の7件も配布しています。 関連する工程でだけ読み、小さな依頼にすべての手順を適用しません。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>個人Skill</th>
+<th>使う工程</th>
+</tr>
+</thead>
+<tbody>
 <tr class="odd">
-<td>Issueから仕事を共有する</td>
-<td><a href="./collaboration.html#issue-architecture">GitHub Issue Collaboration</a></td>
-<td>対象repoと初回セットアップ</td>
+<td><code>persona</code></td>
+<td>構成や変更単位の判断</td>
+</tr>
+<tr class="even">
+<td><code>github-issue-collaboration</code></td>
+<td>依頼されたGitHub課題管理と共有</td>
+</tr>
+<tr class="odd">
+<td><code>collective-orchestrator</code></td>
+<td>大規模な作業や独立工程の調整</td>
+</tr>
+<tr class="even">
+<td><code>japanese-tech-writing</code></td>
+<td>日本語文書の執筆と推敲</td>
+</tr>
+<tr class="odd">
+<td><code>gemini-japanese-markdown</code></td>
+<td>依頼されたGeminiによる改稿</td>
+</tr>
+<tr class="even">
+<td><code>organize-project-artifacts</code></td>
+<td>局所的な成果物の整理</td>
+</tr>
+<tr class="odd">
+<td><code>consolidate-csv-outputs</code></td>
+<td>成果物整理から利用するCSV統合</td>
 </tr>
 </tbody>
 </table>
+<p><code>organize-project-artifacts</code>から<code>consolidate-csv-outputs</code>へ、<code>gemini-japanese-markdown</code>から<code>japanese-tech-writing</code>へ進む間接依存も含みます。 仕様確定で使う外部Skillの<code>grilling</code>は、個人Skill11件とは別にlockで管理します。 共同作業の2件は<a href="./collaboration.html">次章</a>で扱います。</p>
+<p>2026年12月1日に、それ以外の個人Skill62件を退避せず削除しました。 原子的解析Skillの現行配布は0件です。 過去の受入台帳や統廃合記録を、現行の導入リストとして使いません。</p>
 <p>入力条件の整合性を調べる検査と、科学的な妥当性の検討は別です。 列名や型は入力検査で確かめ、正規化や統計モデルは研究デザインに基づいて選びます。 Skillは必要な条件を揃える手順を共有し、正式な研究判断はその根拠とともに人間が確認します。</p>
+</section>
 </section>
 <section id="research-r" class="level2">
 <h2 class="anchored" data-anchor-id="research-r">Rの研究プロジェクトへ適合させる</h2>
 <p><span id="overview-research-r"></span></p>
 <p>Rテンプレートは、既存の研究リポジトリへ組み込むための入口です。 Rコードの整形、再現可能な入出力、Quarto、表、作図に関する規則と、任意のGit hookを含みます。 既存のAGENTS.md、README、CI、formatter設定を確認し、研究側の規約と競合しないように導入します。</p>
-<p>図を保存する場合は、研究プロジェクトにある保存helperを共通の呼出先にします。 図を作るSkillが増えても、寸法や形式などのプロジェクト要件を一か所で実装できます。 Rテンプレートの <code>figure-output.R</code> は、そのためのhelperを提供します。</p>
+<p>図を保存する場合は、研究プロジェクトにある保存helperを共通の呼出先にします。 寸法や形式などのプロジェクト要件を一か所で実装できます。 Rテンプレートの <code>scripts/figure-output.R</code> は、そのためのhelperを提供します。 規則は <code>docs/instruction/README.md</code> から必要な文書へ直接進みます。 旧 <code>research-r-workflow</code> や作図と保存の専用Skillは現行配布に含まれないため、既存テンプレートに旧名の案内があっても、その導入は行いません。</p>
 <p><span id="hooks"></span></p>
 <p>同じ基底名でPDFとSVGを保存するプロジェクトでは、SVGにstage済みの差分がないPDFをcommit対象から外すhookを選べます。 このhookはファイルを削除せず、見た目の一致も判定しません。 保存処理、Git上の選別、実際の図の確認を分けて行います。 動作の詳細は<a href="./examples.html#hook-example">実装例</a>、配置条件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">RテンプレートのREADME</a>にあります。</p>
 </section>

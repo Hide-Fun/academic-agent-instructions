@@ -13,59 +13,45 @@
 AGENTS.mdは、見出しと箇条書きで構成されたMarkdown文書です。
 Codexがこの文書を読むことで、依頼の種類や変更対象に応じた判断基準を参照できます。
 
-次の例は、[`global/AGENTS.md.in`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in) にある変更権限の節を短く抜粋したものです。
+次は、[配布するグローバル指示](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in)にある二つの規則です。
 
 ```markdown
-## 依頼範囲と変更権限
-
-- 回答、説明、レビュー、診断、状況報告だけの依頼では、
-  ファイル、成果物、外部状態を変更しない。報告書の作成・保存や修正が
-  依頼に含まれる場合は、その範囲を実行する。
-- 変更または構築を依頼された場合は、依頼範囲の変更を実装し、
-  リスクに見合う検証まで行う。
-- ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、
-  無関係な変更を修正、削除、commitに混入しない。
+- 実装と通常の成功確認は自律実行する。`IF (意味を変える判断 AND NOT (判断が確定済み)) OR 追加検証 THEN 人間へ判断を返す`。
+- `IF 説明・レビューだけの依頼 THEN 原本や外部状態を変更しない`。`IF (push OR tag OR 外部サービス変更 OR 破壊操作 OR 履歴改変) AND NOT (承認された範囲内) THEN 実行しない`。
 ```
 
-一つ目は「説明だけなら読取り、報告書の保存まで頼まれたら保存する」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。
-**条件と行動**が一文の中で対応しています。
+一つ目は、実装と通常の成功確認を進めつつ、意味を変える未確定の判断と追加検証を人間へ返す規則です。
+二つ目は、説明やレビューだけの依頼で原本や外部状態を変更しない境界を定めます。
+`IF`の条件と`THEN`の行動を対応づけ、`AND`、`OR`、`NOT`と括弧で条件の範囲を示します。
 
-もし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。
-この抜粋では、依頼の種類に応じて何をしてよいかを具体的に定めています。
+変更後の検査は、[配布物の保守契約](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/maintenance-contract.md)に従って選びます。
+リポジトリの`AGENTS.md`は、その保守契約を参照する入口です。
+次は保守契約の要約です。
 
-変更してよい範囲を定めたら、変更後の検査も決める必要があります。
-この配布リポジトリ自身の [`AGENTS.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md) では、変更対象と検査を次のように対応づけています。
+| 変更する対象 | 検査の入口 |
+|---|---|
+| グローバル配線 | `scripts/check-global-distribution.sh` |
+| Rテンプレート | `templates/research-r/README.md` |
+| Skillの配置や依存関係 | 全体構造、影響先の契約、一時導入先での配置と復元 |
+
+研究プロジェクトに固有の手順は、テンプレートの詳細文書へ分けます。
+たとえば[研究用Rコードの規則](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/research-code.md)には、変更したファイルの整形を指定しています。
 
 ```markdown
-## 変更時の確認
-
-1. 配布構成と導入方法は `README.md` と `INSTALL.md` で確認する。
-2. グローバル配線を変更した場合は
-   `scripts/check-global-distribution.sh` を実行する。
-3. Rテンプレートを変更した場合は
-   `templates/research-r/README.md` の確認手順に従う。
+- Rコードを変更した各ファイルへ `air format <file>` と `air format <file> --check` を実行する。
 ```
 
-この対応は、変更したファイルに必要な検査とコマンドをCodexが選ぶための判断材料になります。
-抜粋内の番号は説明用に振り直しています。
-
-研究データの解析には、対象データと解析環境に応じた規則を使います。
-研究用Rテンプレートの [`AGENTS.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/AGENTS.md) には、解析データとRコードに対する規則が入っています。
+[図表の再現性](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/reproducibility.md)には、生成条件と実出力の確認を記載しています。
 
 ```markdown
-## 最小規則
-
-- 生データを上書きせず、加工手順、除外条件、因子順、乱数seed、
-  主要パラメータをコードから追跡可能にする。
-- Rコードを変更したら、変更した各Rファイルへ
-  `air format <file>` と `air format <file> --check` を実行する。
-- 最終図は下流制約がなければ同じ内容をPDFとSVGで保存し、
-  実際の出力を開いて確認する。
+- 下流制約がなければ最終的なベクター図をPDFとSVGで併記する。
+- PDFとSVGは同じplot objectと同じ寸法設定から生成する。
+- 保存後のファイルを開き、文字、線、透明度、凡例、見切れを確認する。
 ```
 
-「再現可能にする」という目的だけでは、何を残せばよいかが曖昧です。
-この規則は、上書き禁止、記録するパラメータ、実行するコマンド、確認する成果物まで指定します。
-これにより、編集後に行う整形と出力確認も、Codexの作業範囲として明確になります。
+Rの入出力や変更の影響を調べる場合には、[astrの詳細文書](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md)も参照します。
+保存済みの監査JSONを先に確認し、実行を伴わないscanと、保護された作業コピーでの実行観測を区別します。
+表示更新だけを理由に解析を再実行しません。
 
 ## Skillの作業契約 {#skill-example}
 

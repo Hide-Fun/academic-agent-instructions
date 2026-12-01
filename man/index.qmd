@@ -42,6 +42,19 @@ GitやSSHについても、どのような場面で使うのかを説明しま�
 :::
 ::::
 
+## 現在の配布構成 {.unnumbered}
+
+2026年12月1日現在、個人Skillは主要4件と、その直接または間接の依存先7件の計11件です。
+共通の判断規則は `global/AGENTS.md.in`、astrの試験運用を含む条件付きの詳細は `global/docs/` に置きます。
+R用の規則は研究用テンプレートから必要なプロジェクトへ導入します。
+
+| 必要な作業 | 最初に読む場所 |
+|---|---|
+| DOCX比較、研究構成整理、xlsx更新、rDNA系統解析 | [主要4件と依存先](repository.qmd#skills) |
+| 共通指示と個人Skillを配置する | [OS別スクリプトによる導入](operations.qmd#installation) |
+| Rの入出力や変更の影響を調べる | [astr詳細文書の使い方](repository.qmd#astr) |
+| SkillとPluginの管理範囲を区別する | [由来ごとの管理](repository.qmd#skill-origins) |
+
 ## 読む順序を選ぶ {.unnumbered}
 
 ::: {.chapter-map}

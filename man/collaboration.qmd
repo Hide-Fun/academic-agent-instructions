@@ -12,6 +12,9 @@ Codexで複数の仕事を進める場合も、同じ仕事への着手が重な
 どちらもCodexが読むSkillと補助スクリプトで構成され、実際のツール実行やagentの起動はCodexが行います。
 :::
 
+この2件は、現在の個人Skill11件のうち、研究構成整理の関連工程として維持しているSkillです。
+構成整理のすべての依頼で、Issue運用や複数agentを起動する手順ではありません。
+
 ## 二つのSkillが扱う範囲
 
 | 観点 | GitHub Issue Collaboration | Collective Orchestrator |

@@ -456,37 +456,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="agents-example" class="level2">
 <h2 class="anchored" data-anchor-id="agents-example">AGENTS.mdの判断規則</h2>
 <p>AGENTS.mdは、見出しと箇条書きで構成されたMarkdown文書です。 Codexがこの文書を読むことで、依頼の種類や変更対象に応じた判断基準を参照できます。</p>
-<p>次の例は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in"><code>global/AGENTS.md.in</code></a> にある変更権限の節を短く抜粋したものです。</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 依頼範囲と変更権限</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>回答、説明、レビュー、診断、状況報告だけの依頼では、</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  ファイル、成果物、外部状態を変更しない。報告書の作成・保存や修正が</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  依頼に含まれる場合は、その範囲を実行する。</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>変更または構築を依頼された場合は、依頼範囲の変更を実装し、</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  リスクに見合う検証まで行う。</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ユーザーが作成した差分、未追跡ファイル、進行中の処理を保護し、</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  無関係な変更を修正、削除、commitに混入しない。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>一つ目は「説明だけなら読取り、報告書の保存まで頼まれたら保存する」、二つ目は「変更依頼なら実装と検証まで行う」という分岐です。 <strong>条件と行動</strong>が一文の中で対応しています。</p>
-<p>もし「慎重に作業する」とだけ書かれていたら、診断時に編集してよいかは決まりません。 この抜粋では、依頼の種類に応じて何をしてよいかを具体的に定めています。</p>
-<p>変更してよい範囲を定めたら、変更後の検査も決める必要があります。 この配布リポジトリ自身の <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md"><code>AGENTS.md</code></a> では、変更対象と検査を次のように対応づけています。</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 変更時の確認</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>配布構成と導入方法は <span class="in">`README.md`</span> と <span class="in">`INSTALL.md`</span> で確認する。</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>グローバル配線を変更した場合は</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>   <span class="in">`scripts/check-global-distribution.sh`</span> を実行する。</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Rテンプレートを変更した場合は</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>   <span class="in">`templates/research-r/README.md`</span> の確認手順に従う。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>この対応は、変更したファイルに必要な検査とコマンドをCodexが選ぶための判断材料になります。 抜粋内の番号は説明用に振り直しています。</p>
-<p>研究データの解析には、対象データと解析環境に応じた規則を使います。 研究用Rテンプレートの <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/AGENTS.md"><code>AGENTS.md</code></a> には、解析データとRコードに対する規則が入っています。</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 最小規則</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>生データを上書きせず、加工手順、除外条件、因子順、乱数seed、</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  主要パラメータをコードから追跡可能にする。</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Rコードを変更したら、変更した各Rファイルへ</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="in">`air format &lt;file&gt;`</span> と <span class="in">`air format &lt;file&gt; --check`</span> を実行する。</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>最終図は下流制約がなければ同じ内容をPDFとSVGで保存し、</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  実際の出力を開いて確認する。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>「再現可能にする」という目的だけでは、何を残せばよいかが曖昧です。 この規則は、上書き禁止、記録するパラメータ、実行するコマンド、確認する成果物まで指定します。 これにより、編集後に行う整形と出力確認も、Codexの作業範囲として明確になります。</p>
+<p>次は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in">配布するグローバル指示</a>にある二つの規則です。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>実装と通常の成功確認は自律実行する。<span class="in">`IF (意味を変える判断 AND NOT (判断が確定済み)) OR 追加検証 THEN 人間へ判断を返す`</span>。</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`IF 説明・レビューだけの依頼 THEN 原本や外部状態を変更しない`</span>。<span class="in">`IF (push OR tag OR 外部サービス変更 OR 破壊操作 OR 履歴改変) AND NOT (承認された範囲内) THEN 実行しない`</span>。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>一つ目は、実装と通常の成功確認を進めつつ、意味を変える未確定の判断と追加検証を人間へ返す規則です。 二つ目は、説明やレビューだけの依頼で原本や外部状態を変更しない境界を定めます。 <code>IF</code>の条件と<code>THEN</code>の行動を対応づけ、<code>AND</code>、<code>OR</code>、<code>NOT</code>と括弧で条件の範囲を示します。</p>
+<p>変更後の検査は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/maintenance-contract.md">配布物の保守契約</a>に従って選びます。 リポジトリの<code>AGENTS.md</code>は、その保守契約を参照する入口です。 次は保守契約の要約です。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>変更する対象</th>
+<th>検査の入口</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>グローバル配線</td>
+<td><code>scripts/check-global-distribution.sh</code></td>
+</tr>
+<tr class="even">
+<td>Rテンプレート</td>
+<td><code>templates/research-r/README.md</code></td>
+</tr>
+<tr class="odd">
+<td>Skillの配置や依存関係</td>
+<td>全体構造、影響先の契約、一時導入先での配置と復元</td>
+</tr>
+</tbody>
+</table>
+<p>研究プロジェクトに固有の手順は、テンプレートの詳細文書へ分けます。 たとえば<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/research-code.md">研究用Rコードの規則</a>には、変更したファイルの整形を指定しています。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Rコードを変更した各ファイルへ <span class="in">`air format &lt;file&gt;`</span> と <span class="in">`air format &lt;file&gt; --check`</span> を実行する。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/reproducibility.md">図表の再現性</a>には、生成条件と実出力の確認を記載しています。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>下流制約がなければ最終的なベクター図をPDFとSVGで併記する。</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>PDFとSVGは同じplot objectと同じ寸法設定から生成する。</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>保存後のファイルを開き、文字、線、透明度、凡例、見切れを確認する。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Rの入出力や変更の影響を調べる場合には、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md">astrの詳細文書</a>も参照します。 保存済みの監査JSONを先に確認し、実行を伴わないscanと、保護された作業コピーでの実行観測を区別します。 表示更新だけを理由に解析を再実行しません。</p>
 </section>
 <section id="skill-example" class="level2">
 <h2 class="anchored" data-anchor-id="skill-example">Skillの作業契約</h2>
