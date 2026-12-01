@@ -1,7 +1,0 @@
-interface:
-  display_name: "Test dispersion of a supplied distance"
-  short_description: "Test dispersion of a supplied distance"
-  default_prompt: "Use $multivariate-dispersion-analysis when a compatible distance and aligned groups need a betadisper dispersion analysis."
-
-policy:
-  allow_implicit_invocation: false

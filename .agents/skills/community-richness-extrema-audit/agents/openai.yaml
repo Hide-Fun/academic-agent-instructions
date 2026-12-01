@@ -1,7 +1,0 @@
-interface:
-  display_name: "Summarize observed richness extrema"
-  short_description: "Summarize observed richness extrema"
-  default_prompt: "Use $community-richness-extrema-audit to sum binary feature presence by unit and report the minimum and maximum richness."
-
-policy:
-  allow_implicit_invocation: false

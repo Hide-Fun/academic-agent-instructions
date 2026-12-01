@@ -1,7 +1,0 @@
-interface:
-  display_name: "Prepare category-coded response-wise tables"
-  short_description: "Prepare category-coded response-wise tables"
-  default_prompt: "Use $multiresponse-category-analysis-preparation to classify observations into ordered comparison roles, audit the expected category set and prepare nonmissing response-wise tables with group counts."
-
-policy:
-  allow_implicit_invocation: false

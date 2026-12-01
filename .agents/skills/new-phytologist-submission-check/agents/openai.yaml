@@ -1,9 +1,0 @@
-interface:
-  display_name: "[Deprecated] New Phytologist Submission Check"
-  short_description: "Deprecated; explicit legacy use only"
-  default_prompt: "Use $new-phytologist-submission-check for an explicitly requested legacy audit, verifying current official requirements before applying journal rules."
-policy:
-  products:
-    - CHAT
-    - CODEX
-  allow_implicit_invocation: false

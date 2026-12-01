@@ -1,7 +1,0 @@
-interface:
-  display_name: "論文要約と並列調査"
-  short_description: "落合フォーマットを軸に並列調査で根拠を確認し、簡潔な論文要約を作成"
-  default_prompt: "$paper-summary を使い、この論文を関連研究と検証の根拠を確認しながら6項目で要約してください。"
-
-policy:
-  allow_implicit_invocation: false

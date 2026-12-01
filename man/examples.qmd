@@ -1,7 +1,7 @@
 # 実物から理解する制御の仕組み {#implementation-examples}
 
 ::: {.chapter-lead}
-「元データを守る」という規則と、「参照群から値を計算する」という手順と、「commit対象を選別する」という処理。
+「元データを守る」という規則と、「領域別に配列を整列する」という手順と、「commit対象を選別する」という処理。
 研究では一連の作業として進めますが、それぞれを記述・実装する場所は異なります。
 
 実際の文章とコードを読むと、Codexが判断する条件と、プログラムが判定する条件を分けて確かめられます。
@@ -69,75 +69,20 @@ Codexがこの文書を読むことで、依頼の種類や変更対象に応じ
 
 ## Skillの作業契約 {#skill-example}
 
-AGENTS.mdは、生データを上書きしないことまでは決められます。
-しかし、同位体データへどの参照群を割り当て、どの数値を検査するかは、**個別の解析手順**です。
+Skillは、対象作業の選択条件、入力条件、手順、検証条件をまとめます。
+現行の例として、[rdna-phylogeny](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md)はSSU・ITS・LSUの整列と系統推定を扱います。
 
-Skillの中心もMarkdownですが、冒頭に名前と選択条件を示すfrontmatterがあります。
-その後に続くのは、入力条件、処理の順序、付属スクリプト、検証条件です。
-
-次の例は、[`isotope-data-processing/SKILL.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/isotope-data-processing/SKILL.md) の冒頭です。
-
-```markdown
----
-name: isotope-data-processing
-description: Normalize isotope data, assign an explicit autotrophic or
-  peloton reference profile, calculate e13c and e15n within
-  project-by-plot groups, and create descriptive group summaries.
-  Use when preparing isotope data before plotting or modelling;
-  do not use it for file I/O, inferential statistics, or visualization.
----
-
-# isotope_data_processing
-
-Prepare isotope observations deterministically without performing
-inference or plotting.
+```yaml
+name: rdna-phylogeny
+description: SSU・ITS・LSUのアライメント、トリミング、連結と系統推定を選択・実行するときに使う。既存樹の作図だけには使わない。
 ```
 
-`name` はSkillを指定するときの名前です。
-`description` には対象作業と、ファイル入出力、推測統計、作図を行わないという境界が並びます。
-Codexはこの記述を使い、依頼とSkillが一致するかを判断します。
+`name`は呼出し名、`description`は作業とSkillを対応づける選択条件です。
+本体では入力領域について同じ確認を繰り返さず、不明な部分だけを確認します。
+SSU・ITS・LSUは領域別に整列・トリミングし、必要な場合に連結してpartitionを指定した系統推定へ進みます。
+追加の感度解析は依頼範囲と資源の条件に従います。
 
-処理を再現するには、参照資料と実行手順を指定します。
-同じ `SKILL.md` のworkflowは、参照する資料と実行する処理を番号付きで指定しています。
-次は原文の該当手順を日本語で要約したものです。
-
-```markdown
-## Workflow
-
-1. `references/workflow.md` で科学的な処理順と除外条件を読み、
-   `references/parameters.json` を固定パラメータとして扱う。
-2. 適用する参照profileを確認する。
-3. 列を対応づける場合は `references/input-contract.md` を読む。
-4. `scripts/isotope_data_processing.R` を対象projectへコピーする。
-   内容の異なる既存ファイルは上書きしない。
-5. スクリプトをsourceし、`isotope_data_processing()` を呼び出す。
-```
-
-付属するR関数の呼び出し方もSkill内に実例として書かれています。
-
-```r
-source("scripts/isotope_data_processing.R")
-processed <- isotope_data_processing(
-  input_data,
-  reference_profile = "autotrophic_reference",
-  create_summary = TRUE
-)
-```
-
-手順の末尾には、**処理後に満たすべき条件**を置き、計算結果と入力の前提を確認します。
-次も原文の検査項目の一部を日本語で要約しています。
-
-```markdown
-## Required checks
-
-- 選択したすべての `project × plot` groupに有効な参照がある。
-- 参照groupの平均epsilonが、両同位体で `1e-10` 以内のゼロになる。
-- summaryのkeyが一意で、要素数1の標準偏差は `NA` になる。
-- 検証に失敗した行を削除したり、欠損値を黙って置換したりしない。
-```
-
-このようにSkillを参照すると、「同位体データを処理する」という依頼に、参照資料、固定パラメータ、実行コード、数値検査を対応づけられます。
-作業を止める条件も書かれているため、入力の意味が不明なときに推測で進めない基準になります。
+現行の個人Skillは指定維持の4件と依存先7件です。[一覧](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)から選択してください。
 
 ## pre-commit hookの条件分岐 {#hook-example}
 
@@ -246,7 +191,7 @@ AGENTS.mdの「既存の利用者ファイルを保護する」という文章�
 | `SKILL.md`と付属ファイル | 選択条件、入力契約、処理手順、固定パラメータ、実装、必須検査 |
 | `pre-commit` hook | stage済みファイルを取得し、条件を判定してGitのindexを変更するコード |
 
-研究者が同位体データの処理と作図を依頼したとき、CodexはAGENTS.mdの保全規則に従い、該当Skillの計算と検査を使います。
+研究者がrDNA系統解析を依頼したとき、CodexはAGENTS.mdの保全規則と、該当Skillの手順・確認条件を使います。
 PDFとSVGを両方保存し、付属hookを導入したプロジェクトでは、commit時にそのhookも動きます。
 どの仕組みが働いたかを、参照した指示、出力、Git差分で確認できます。
 

@@ -12,15 +12,7 @@ Quarto Bookの [`_book/index.html`](_book/index.html) は、初心者向けの�
 
 原稿やresults一式の指定成果を再現し、理解・修正・再実行できる構成へ整理する場合は、[`research-project-reorganization`](.agents/skills/research-project-reorganization/SKILL.md) を使います。仕様確定と段階commit、差分検証、README・Quarto Book・単独HTMLと環境記録の作成を経て、依頼範囲の共有まで進めます。
 
-解析スクリプトから抽出した再利用可能な手順仕様は、[`ATOMIC_ANALYSIS_SKILLS.md`](ATOMIC_ANALYSIS_SKILLS.md) の現行28 Skill一覧を参照してください。初回66件のうち同位体統計3件は [`isotope-statistical-processing`](.agents/skills/isotope-statistical-processing/SKILL.md) へ、GLM・GLMM関連15件は [`glm-glmm-modeling`](.agents/skills/glm-glmm-modeling/SKILL.md) へ統合し、季節別同位体作図2件は配布対象から削除しました。2026年9月17日のAstra最適化で9入口を4 Skillへ統合し、R文書配線Skillを追加しました。個人作成Skillは計73件です（通常利用対象68件、submission-check系の非推奨5件）。[統合先と移行条件](docs/skill-consolidation-2026-09.md)を参照してください。非推奨の範囲と互換性維持方針は [`SKILLS.md`](SKILLS.md#非推奨の個人skill) を参照してください。
-
-[`collective-manuscript-writing`](.agents/skills/collective-manuscript-writing/SKILL.md) は、独立した文献サーベイ、原稿評価、文体評価と、多数決による修正採択を組み合わせます。文献サーベイは3件、初稿作成と編集は `gpt-5.6-sol / high` を既定とし、JSON manifestで設定を変更できます。
-
-`glm-glmm-modeling` は、モデル構成の推奨とユーザー確認、適合結果・DHARMa診断を踏まえた改訂、承認済みモデルのemmeans比較・RDS／CSV保存を3段階で進めます。確認なしにモデルの選択や改訂を確定しません。
-
-[`github-issue-collaboration`](.agents/skills/github-issue-collaboration/SKILL.md) は、共有Issueから各agentが未着手の開発・研究タスクを選び、作業前のpullと作業後のcommit・pushで引き継ぐ手順です。候補がなければrepo全体を読み取りで調査して課題を提案・作成します。`in-progress` は作業中、`memo` は作業対象外、`manual-check` は影響の大きい変更の人間確認待ちを示します。完了後は `need_final_check` を付けて待ち、ユーザーが `pass_check` を付けたIssueを次回巡回で閉じます。対象repoでの初回自律実行前にGitHub認証・権限、project-local rules、Codex設定領域と分離したGit管理外のproject内一時領域を確認し、必要なセットアップだけ一度承認を求めます。認証・repo権限の読取り確認がsandbox制約で失敗し得る場合は、同じcommandをsandbox外で1回だけ自動再試行します。セットアップ後はversioned manifest、再開可能なcycle state、外部操作marker、決定的claim、件数・時間budgetを使い、通常サイクルを操作ごとの承認なしで進めます。変更または解析出力を伴うcycleは、source checkoutがcleanでも登録済みの書込み可能なIssue専用worktreeで開始し、保護pathへの個別の書込み承認を避けます。PR運用のrepoでは、同一repo・検証済みHEAD・CI・review・merge方式を再確認し、HEAD SHAを固定したcommandだけで自律mergeします。
-
-`integrated-artifact-design`は、成果物の目的・構造・内容・根拠・表現・実装を合わせて設計・批評するSkillです。
+個人Skillは、指定維持の4件（`create-docx-redline-diff`、`research-project-reorganization`、`edit-xlsx-preserving-format`、`rdna-phylogeny`）と依存先7件の計11件です。現行一覧と依存関係は[SKILLS.md](SKILLS.md)を参照してください。その他の62件は退避せず削除しました。
 
 ## 特徴
 
@@ -103,11 +95,11 @@ native Windowsでは `scripts/setup-skills.ps1` の同名モードを使いま�
 
 ## Codex から管理する
 
-このリポジトリを Codex で開くと、`manage-academic-agent-instructions` skill を利用できます。skill は native Windows、WSL、macOS、Linux を区別し、グローバル指示または個人作成 Skill リンクに対する `inspect`、`dry-run`、`install`、`validate`、`rollback` の適切な操作と対象パスを確認します。
+グローバル指示はOS別の `scripts/manage-global.*`、個人Skillは `scripts/manage-personal-skills.*` で管理します。導入管理用Skillは廃止したため、[INSTALL.md](INSTALL.md)のコマンドを直接使用してください。
 
 個人Skillのグローバル導入は、依頼された名前だけを `--skill`（PowerShellは `-Skill`）で指定するのが既定です。コピーは作らず、同じ正本への既存リンクはそのまま維持します。正本を更新した場合も再導入は不要です。対象指定を省略する全件操作は、全件導入を依頼された場合に使います。
 
-Codex に導入または更新を任せる場合は、[`prompts/install-or-update-global-instructions.md`](prompts/install-or-update-global-instructions.md) を開き、次の一文を送れば、skill の選択から検査までを開始できます。
+Codex に導入または更新を任せる場合は、[`prompts/install-or-update-global-instructions.md`](prompts/install-or-update-global-instructions.md) を開き、次の一文を送れば、OS別スクリプトの選択から検査までを開始できます。
 
 ```text
 prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。
@@ -150,15 +142,15 @@ bash scripts/check-global-distribution.sh
 
 Pull Requestでは [`.github/workflows/validation.yml`](.github/workflows/validation.yml) がUbuntu上でこの検査と `scripts/check-skills.sh` を実行し、`Global distribution` と `Skill distribution` のstatus checkを報告します。Quarto Bookの再生成、Rのmock解析、native Windows・WSLでの確認、networkを伴う導入・rollback、生成物の目視確認はCIに含めず、変更内容に応じてローカルで実施します。
 
-導入処理を変更した場合は、Bash 版と PowerShell 版のインターフェース、および `.agents/skills/manage-academic-agent-instructions/` の安全境界を一致させてください。Skill配布は `scripts/check-skills.sh` で個人Skill構造、lock、管理スクリプトを検査し、一時的な `CODEX_HOME` でリンクと固定Skillの退避、配置、検証、rollbackを回帰確認します。R テンプレートを変更した場合の確認項目は [`templates/research-r/README.md`](templates/research-r/README.md) にあります。
+導入処理を変更した場合は、Bash版とPowerShell版のインターフェース、および本書と `INSTALL.md` の安全境界を一致させてください。Skill配布は `scripts/check-skills.sh` で個人Skill構造、lock、管理スクリプトを検査し、一時的な `CODEX_HOME` でリンクと固定Skillの退避、配置、検証、rollbackを回帰確認します。R テンプレートを変更した場合の確認項目は [`templates/research-r/README.md`](templates/research-r/README.md) にあります。
 
-原子的解析Skillだけをオフライン検証する場合は、次を実行します。
+原子的解析Skillの現行配布は0件です。台帳と検出対象が一致することは、次のオフライン検査で確認できます。
 
 ```sh
 python3 -B scripts/check-atomic-analysis-skills.py --root .
 ```
 
-検査対象は現行配布台帳 `scripts/atomic-analysis-active-index.json` に列挙したSkillに限り、仕様ファイル・検証器・最小contract testの内容hashを確認してから、その構造検査だけを実行します。既存の研究用helperや元の解析スクリプトは実行しません。この検査は `scripts/check-skills.sh` にも含まれます。
+検査対象は現行配布台帳 `scripts/atomic-analysis-active-index.json` に列挙したSkillに限り、配布終了後の対象が空であることを確認します。既存の研究用helperや元の解析スクリプトは実行しません。この検査は `scripts/check-skills.sh` にも含まれます。
 
 ## Codex の instruction chain
 

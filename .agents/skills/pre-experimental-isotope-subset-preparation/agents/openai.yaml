@@ -1,7 +1,0 @@
-interface:
-  display_name: "Prepare a selected-time isotope subset"
-  short_description: "Prepare a selected-time isotope subset"
-  default_prompt: "Use $pre-experimental-isotope-subset-preparation to select a declared sampling time, reshape carbon and nitrogen isotope responses and assign comparison labels."
-
-policy:
-  allow_implicit_invocation: false

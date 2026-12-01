@@ -450,7 +450,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-lead">
-<p>「元データを守る」という規則と、「参照群から値を計算する」という手順と、「commit対象を選別する」という処理。 研究では一連の作業として進めますが、それぞれを記述・実装する場所は異なります。</p>
+<p>「元データを守る」という規則と、「領域別に配列を整列する」という手順と、「commit対象を選別する」という処理。 研究では一連の作業として進めますが、それぞれを記述・実装する場所は異なります。</p>
 <p>実際の文章とコードを読むと、Codexが判断する条件と、プログラムが判定する条件を分けて確かめられます。 以下の抜粋は、読みやすさのための改行、一部省略、明示した箇所の日本語要約を含みます。</p>
 </div>
 <section id="agents-example" class="level2">
@@ -490,48 +490,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="skill-example" class="level2">
 <h2 class="anchored" data-anchor-id="skill-example">Skillの作業契約</h2>
-<p>AGENTS.mdは、生データを上書きしないことまでは決められます。 しかし、同位体データへどの参照群を割り当て、どの数値を検査するかは、<strong>個別の解析手順</strong>です。</p>
-<p>Skillの中心もMarkdownですが、冒頭に名前と選択条件を示すfrontmatterがあります。 その後に続くのは、入力条件、処理の順序、付属スクリプト、検証条件です。</p>
-<p>次の例は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/isotope-data-processing/SKILL.md"><code>isotope-data-processing/SKILL.md</code></a> の冒頭です。</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> isotope-data-processing</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Normalize isotope data, assign an explicit autotrophic or</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">  peloton reference profile, calculate e13c and e15n within</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">  project-by-plot groups, and create descriptive group summaries.</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">  Use when preparing isotope data before plotting or modelling;</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">  do not use it for file I/O, inferential statistics, or visualization.</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu"># isotope_data_processing</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>Prepare isotope observations deterministically without performing</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>inference or plotting.</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><code>name</code> はSkillを指定するときの名前です。 <code>description</code> には対象作業と、ファイル入出力、推測統計、作図を行わないという境界が並びます。 Codexはこの記述を使い、依頼とSkillが一致するかを判断します。</p>
-<p>処理を再現するには、参照資料と実行手順を指定します。 同じ <code>SKILL.md</code> のworkflowは、参照する資料と実行する処理を番号付きで指定しています。 次は原文の該当手順を日本語で要約したものです。</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Workflow</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`references/workflow.md`</span> で科学的な処理順と除外条件を読み、</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>   <span class="in">`references/parameters.json`</span> を固定パラメータとして扱う。</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>適用する参照profileを確認する。</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>列を対応づける場合は <span class="in">`references/input-contract.md`</span> を読む。</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span><span class="in">`scripts/isotope_data_processing.R`</span> を対象projectへコピーする。</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>   内容の異なる既存ファイルは上書きしない。</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>スクリプトをsourceし、<span class="in">`isotope_data_processing()`</span> を呼び出す。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>付属するR関数の呼び出し方もSkill内に実例として書かれています。</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/isotope_data_processing.R"</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>processed <span class="ot">&lt;-</span> <span class="fu">isotope_data_processing</span>(</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  input_data,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">reference_profile =</span> <span class="st">"autotrophic_reference"</span>,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">create_summary =</span> <span class="cn">TRUE</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>手順の末尾には、<strong>処理後に満たすべき条件</strong>を置き、計算結果と入力の前提を確認します。 次も原文の検査項目の一部を日本語で要約しています。</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Required checks</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>選択したすべての <span class="in">`project × plot`</span> groupに有効な参照がある。</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>参照groupの平均epsilonが、両同位体で <span class="in">`1e-10`</span> 以内のゼロになる。</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>summaryのkeyが一意で、要素数1の標準偏差は <span class="in">`NA`</span> になる。</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>検証に失敗した行を削除したり、欠損値を黙って置換したりしない。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>このようにSkillを参照すると、「同位体データを処理する」という依頼に、参照資料、固定パラメータ、実行コード、数値検査を対応づけられます。 作業を止める条件も書かれているため、入力の意味が不明なときに推測で進めない基準になります。</p>
+<p>Skillは、対象作業の選択条件、入力条件、手順、検証条件をまとめます。 現行の例として、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md">rdna-phylogeny</a>はSSU・ITS・LSUの整列と系統推定を扱います。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> rdna-phylogeny</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> SSU・ITS・LSUのアライメント、トリミング、連結と系統推定を選択・実行するときに使う。既存樹の作図だけには使わない。</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>name</code>は呼出し名、<code>description</code>は作業とSkillを対応づける選択条件です。 本体では入力領域について同じ確認を繰り返さず、不明な部分だけを確認します。 SSU・ITS・LSUは領域別に整列・トリミングし、必要な場合に連結してpartitionを指定した系統推定へ進みます。 追加の感度解析は依頼範囲と資源の条件に従います。</p>
+<p>現行の個人Skillは指定維持の4件と依存先7件です。<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">一覧</a>から選択してください。</p>
 </section>
 <section id="hook-example" class="level2">
 <h2 class="anchored" data-anchor-id="hook-example">pre-commit hookの条件分岐</h2>
@@ -565,31 +528,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>
 PDFをunstageするBashの実装を見る
 </summary>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="va">unstaged_any</span><span class="op">=</span>false</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="va">IFS</span><span class="op">=</span> <span class="bu">read</span> <span class="at">-r</span> <span class="at">-d</span> <span class="st">''</span> <span class="va">pdf_path</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">svg_path</span><span class="op">=</span><span class="st">"</span><span class="va">${pdf_path</span><span class="op">%</span>.pdf<span class="va">}</span><span class="st">.svg"</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-e</span> <span class="st">"</span><span class="va">$svg_path</span><span class="st">"</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>     <span class="ot">! </span><span class="fu">git</span> ls-files <span class="at">--error-unmatch</span> <span class="at">--</span> <span class="st">"</span><span class="va">$svg_path</span><span class="st">"</span> <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">continue</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--quiet</span> <span class="at">--</span> <span class="st">"</span><span class="va">$svg_path</span><span class="st">"</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="fu">git</span> rev-parse <span class="at">--verify</span> HEAD <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>      <span class="fu">git</span> restore <span class="at">--staged</span> <span class="at">--</span> <span class="st">"</span><span class="va">$pdf_path</span><span class="st">"</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>      <span class="fu">git</span> rm <span class="at">--cached</span> <span class="at">--quiet</span> <span class="at">--</span> <span class="st">"</span><span class="va">$pdf_path</span><span class="st">"</span></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'pre-commit: unstaged %s because %s has no staged change.\n'</span> <span class="dt">\</span></span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="va">$pdf_path</span><span class="st">"</span> <span class="st">"</span><span class="va">$svg_path</span><span class="st">"</span></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="va">unstaged_any</span><span class="op">=</span>true</span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&lt;</span> <span class="op">&lt;(</span><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--name-only</span> <span class="at">--diff-filter</span><span class="op">=</span>ACMR <span class="at">-z</span> <span class="at">--</span> <span class="st">'*.pdf'</span><span class="op">)</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="va">unstaged_any</span><span class="op">=</span>false</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="va">IFS</span><span class="op">=</span> <span class="bu">read</span> <span class="at">-r</span> <span class="at">-d</span> <span class="st">''</span> <span class="va">pdf_path</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">svg_path</span><span class="op">=</span><span class="st">"</span><span class="va">${pdf_path</span><span class="op">%</span>.pdf<span class="va">}</span><span class="st">.svg"</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-e</span> <span class="st">"</span><span class="va">$svg_path</span><span class="st">"</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>     <span class="ot">! </span><span class="fu">git</span> ls-files <span class="at">--error-unmatch</span> <span class="at">--</span> <span class="st">"</span><span class="va">$svg_path</span><span class="st">"</span> <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">continue</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--quiet</span> <span class="at">--</span> <span class="st">"</span><span class="va">$svg_path</span><span class="st">"</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="fu">git</span> rev-parse <span class="at">--verify</span> HEAD <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>      <span class="fu">git</span> restore <span class="at">--staged</span> <span class="at">--</span> <span class="st">"</span><span class="va">$pdf_path</span><span class="st">"</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>      <span class="fu">git</span> rm <span class="at">--cached</span> <span class="at">--quiet</span> <span class="at">--</span> <span class="st">"</span><span class="va">$pdf_path</span><span class="st">"</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">'pre-commit: unstaged %s because %s has no staged change.\n'</span> <span class="dt">\</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="va">$pdf_path</span><span class="st">"</span> <span class="st">"</span><span class="va">$svg_path</span><span class="st">"</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="va">unstaged_any</span><span class="op">=</span>true</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&lt;</span> <span class="op">&lt;(</span><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--name-only</span> <span class="at">--diff-filter</span><span class="op">=</span>ACMR <span class="at">-z</span> <span class="at">--</span> <span class="st">'*.pdf'</span><span class="op">)</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <p>最初の <code>git diff --cached</code> は、commit対象になっているPDFだけを列挙します。 ループ内では、PDFと同じ基底名を持つSVGのパスを組み立てます。 対応するSVGが存在せず、Gitにも追跡されていなければ、そのPDFは処理対象から外れます。</p>
 <p>対応するSVGがある場合は、もう一度 <code>git diff --cached --quiet</code> を使ってSVGのstage済み差分を調べます。 SVGに差分がなければ、<code>git restore --staged</code> でPDFだけをstageから外します。 最初のcommitでは <code>HEAD</code> がないため、同じ結果になるよう <code>git rm --cached</code> を使っています。</p>
@@ -599,22 +562,22 @@ PDFをunstageするBashの実装を見る
 <summary>
 既存hookを保護するinstallerの分岐を見る
 </summary>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-n</span> <span class="st">"</span><span class="va">$configured_hooks_path</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">'core.hooksPath is already configured: %s\n'</span> <span class="dt">\</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">$configured_hooks_path</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 3</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-e</span> <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span> <span class="kw">||</span> <span class="ot">-L</span> <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="fu">cmp</span> <span class="at">-s</span> <span class="st">"</span><span class="va">$source_hook</span><span class="st">"</span> <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">chmod</span> +x <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> 0</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">'Existing pre-commit hook was not overwritten: %s\n'</span> <span class="dt">\</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 2</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-n</span> <span class="st">"</span><span class="va">$configured_hooks_path</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">'core.hooksPath is already configured: %s\n'</span> <span class="dt">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">$configured_hooks_path</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 3</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-e</span> <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span> <span class="kw">||</span> <span class="ot">-L</span> <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="fu">cmp</span> <span class="at">-s</span> <span class="st">"</span><span class="va">$source_hook</span><span class="st">"</span> <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">chmod</span> +x <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> 0</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">'Existing pre-commit hook was not overwritten: %s\n'</span> <span class="dt">\</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">$target_hook</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 2</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <p>同じhookが導入済みなら、実行権限を整えて正常終了します。 内容の異なるhookがある場合は、上書きせず終了します。 <code>core.hooksPath</code> による別のhook管理がある場合も、自動的に結合せず終了します。 AGENTS.mdの「既存の利用者ファイルを保護する」という文章が、導入スクリプトでは条件分岐として実装されています。</p>
 </section>
@@ -647,7 +610,7 @@ PDFをunstageするBashの実装を見る
 </tr>
 </tbody>
 </table>
-<p>研究者が同位体データの処理と作図を依頼したとき、CodexはAGENTS.mdの保全規則に従い、該当Skillの計算と検査を使います。 PDFとSVGを両方保存し、付属hookを導入したプロジェクトでは、commit時にそのhookも動きます。 どの仕組みが働いたかを、参照した指示、出力、Git差分で確認できます。</p>
+<p>研究者がrDNA系統解析を依頼したとき、CodexはAGENTS.mdの保全規則と、該当Skillの手順・確認条件を使います。 PDFとSVGを両方保存し、付属hookを導入したプロジェクトでは、commit時にそのhookも動きます。 どの仕組みが働いたかを、参照した指示、出力、Git差分で確認できます。</p>
 <div class="chapter-next">
 <p><a href="./index.html">目的から参照先を選ぶ →</a></p>
 </div>

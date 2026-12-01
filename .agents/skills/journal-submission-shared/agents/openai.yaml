@@ -1,8 +1,0 @@
-interface:
-  display_name: "[Deprecated] Journal Submission Shared Engine"
-  short_description: "Deprecated; explicit legacy use only"
-  default_prompt: "Use $journal-submission-shared for an explicitly requested legacy audit, verifying current official requirements before applying journal rules."
-policy:
-  products:
-    - CODEX
-  allow_implicit_invocation: false

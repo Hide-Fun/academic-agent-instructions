@@ -1,16 +1,13 @@
 # グローバル学術指示の導入
 
+グローバル既定には、表データ更新・Rパッケージ不足・report/book生成・保存済みRDSの要約に関する実行規則を含めます。以下のR固有規則の分離・混入防止は、この明示された共通実行規則を除く研究プロジェクトの規約に適用します。
+
 このリポジトリは、自己完結したグローバル `AGENTS.md` と、必要なときだけ読む詳細文書を配布します。
 
 導入先は `$CODEX_HOME` です。
 `CODEX_HOME` が未設定の場合は `~/.codex` を使います。
 
-このリポジトリには、導入判断を行う `manage-academic-agent-instructions` skillと、変更処理を行うOS別スクリプトがあります。
-skillは実行環境と導入先を確認し、`inspect`、`dry-run`、`install`、`validate`、`rollback` のどれを行うかを選びます。
-ファイルの配置、退避、検証、失敗時の復元は、macOSとLinuxではBash版、native WindowsではPowerShell版のスクリプトが担当します。
-
-skillは `.agents/skills/manage-academic-agent-instructions/` にあるため、このリポジトリをCodexで開いてから利用できます。
-初回導入など、skillをまだ利用できない場合は、この文書のOS別手順からスクリプトを直接実行してください。
+導入・更新は、この文書のOS別スクリプトを直接使います。導入管理用Skillは廃止しました。配置、退避、検証、失敗時の復元はBash版またはPowerShell版が担当します。
 
 WSLはnative Windowsと別の環境として扱います。
 Windows側のCodexへ導入する場合はWindows側の `CODEX_HOME` とPowerShell版を使い、WSL内のCodexへ導入する場合はWSL側の `CODEX_HOME` とBash版を使います。
@@ -70,7 +67,7 @@ native WindowsではPowerShell版を使います。
 
 公式・第三者Skillは、固定したGitHub commitから一時領域へ取得します。全対象について安全なarchive path、link不在、frontmatter名、内容ハッシュを確認した後だけ配置します。既存の同名パスは `$CODEX_HOME/backups/locked-skills/<timestamp>/existing/` へ退避し、配置途中の失敗時は同じ実行内で復元します。
 
-取得したSkill内のスクリプト、外部CLIインストーラー、package managerは自動実行しません。Plugin由来Skillもこのスクリプトではコピーせず、CodexのPlugin管理機構を使います。対象一覧と固定した配布元は [`SKILLS.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md) を確認してください。
+取得したSkill内のスクリプト、外部CLIインストーラー、package managerは自動実行しません。Plugin由来Skillもこのスクリプトではコピーせず、CodexのPlugin管理機構を使います。対象一覧と固定した配布元は [`SKILLS.md`](SKILLS.md) を確認してください。
 
 繰り返し導入用のarchive cacheと、networkを使わない導入も選択できます。
 
@@ -102,29 +99,29 @@ python3 scripts/manage-locked-skills.py rollback \
 $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 ```
 
-リンク管理スクリプトは正本の `SKILL.md` を列挙するため、[`ATOMIC_ANALYSIS_SKILLS.md`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/ATOMIC_ANALYSIS_SKILLS.md) の解析仕様37件と、対話型の [`glm-glmm-modeling`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/glm-glmm-modeling/SKILL.md) を含む個人Skill71件を検出します。名前を別の導入リストへ追加する必要はありません。通常は依頼されたSkillだけを指定し、全件導入を依頼された場合だけ名前指定を省略します。Skillの導入はファイルのリンク作成だけで、元データの読込・解析・作図・Rや解析packageの導入は行いません。
+リンク管理スクリプトは正本の `SKILL.md` を列挙し、[現行11件](SKILLS.md)を検出します。通常は依頼されたSkillだけを指定し、全件導入を依頼された場合だけ名前指定を省略します。Skillの導入はリンク作成だけで、データ読込み・解析・作図・Rやpackageの導入は行いません。
 
-OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。
+OpenAI公式Skill、第三者配布Skill、plugin cacheは個人作成Skillのリンク管理対象に含めません。公式・第三者standalone Skillは前節のlock管理対象です。同名system版がある場合の選択とstandalone版の退役・復元は[共存方針](docs/system-skill-coexistence.md)を参照してください。
 リンク先は現在のcheckoutなので、リポジトリ内の変更はグローバル利用にも反映されます。
 checkoutを移動または削除した場合、リンクは無効になるため、新しい場所から再導入してください。
 
 macOS、Linux、WSLでは `--skill` で対象を限定します。複数なら `--skill name1 --skill name2` と繰り返します。
 
 ```sh
-bash scripts/manage-personal-skills.sh inspect --codex-home /absolute/codex-home --skill collective-manuscript-writing
-bash scripts/manage-personal-skills.sh dry-run --codex-home /absolute/codex-home --skill collective-manuscript-writing
-bash scripts/manage-personal-skills.sh install --codex-home /absolute/codex-home --skill collective-manuscript-writing
-bash scripts/manage-personal-skills.sh validate --codex-home /absolute/codex-home --skill collective-manuscript-writing
+bash scripts/manage-personal-skills.sh inspect --codex-home /absolute/codex-home --skill research-project-reorganization
+bash scripts/manage-personal-skills.sh dry-run --codex-home /absolute/codex-home --skill research-project-reorganization
+bash scripts/manage-personal-skills.sh install --codex-home /absolute/codex-home --skill research-project-reorganization
+bash scripts/manage-personal-skills.sh validate --codex-home /absolute/codex-home --skill research-project-reorganization
 ```
 
 native Windowsでは同じモードをPowerShell版へ渡します。
 ディレクトリのシンボリックリンクを作成できる権限またはDeveloper Modeが必要です。
 
 ```powershell
-& .\scripts\manage-personal-skills.ps1 -Mode Inspect -CodexHome "C:\absolute\codex-home" -Skill collective-manuscript-writing
-& .\scripts\manage-personal-skills.ps1 -Mode DryRun -CodexHome "C:\absolute\codex-home" -Skill collective-manuscript-writing
-& .\scripts\manage-personal-skills.ps1 -Mode Install -CodexHome "C:\absolute\codex-home" -Skill collective-manuscript-writing
-& .\scripts\manage-personal-skills.ps1 -Mode Validate -CodexHome "C:\absolute\codex-home" -Skill collective-manuscript-writing
+& .\scripts\manage-personal-skills.ps1 -Mode Inspect -CodexHome "C:\absolute\codex-home" -Skill research-project-reorganization
+& .\scripts\manage-personal-skills.ps1 -Mode DryRun -CodexHome "C:\absolute\codex-home" -Skill research-project-reorganization
+& .\scripts\manage-personal-skills.ps1 -Mode Install -CodexHome "C:\absolute\codex-home" -Skill research-project-reorganization
+& .\scripts\manage-personal-skills.ps1 -Mode Validate -CodexHome "C:\absolute\codex-home" -Skill research-project-reorganization
 ```
 
 PowerShellで複数選ぶ場合は `-Skill name1,name2` とします。指定は実在する正本のディレクトリ名に限り、パスやワイルドカードは受け付けません。重複指定は1件として扱い、不明な名前は変更前に拒否します。名前指定を省略する従来の全件操作も維持しています。単独導入のために全件用の `setup-skills` を実行する必要はありません。
@@ -149,7 +146,7 @@ bash scripts/manage-personal-skills.sh rollback --backup /absolute/path/to/backu
 このリンク配線は、実体ファイルだけを配置するグローバルAGENTSの導入とは独立しています。
 グローバルAGENTSと詳細文書ライブラリには、引き続きシンボリックリンクを許可しません。
 
-追加・統合したSkillの検出は、新しいCodex runで確認してください。同位体統計の旧3件は `isotope-statistical-processing` へ、GLM・GLMM・二項前処理・診断・多重比較の旧15件は `glm-glmm-modeling` へ統合済みです。旧名と変更点は [GLM・GLMM移行記録](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/glm-glmm-modeling/references/migration.md) を参照してください。現在の正本だけをリンクし、過去の受入台帳から旧Skillを再配置しないでください。
+現行Skillの検出は新しいCodex runで確認してください。2026年12月1日以降は指定4件と依存先7件だけを配布します。過去の受入・統廃合台帳から削除したSkillを再配置しないでください。
 
 統合によってグローバル環境を自動変更することはありません。リンク管理スクリプトは正本に存在しない旧名を自動削除しないため、以前のグローバルリンクが残る場合は対象・リンク先・利用者変更を確認して別途整理します。異なるリンクや実体ファイルを無断で削除せず、置換が必要なら退避して復元可能にしてください。
 
@@ -333,8 +330,6 @@ worktreeから正本checkoutのリンクを管理する場合は、retirementモ
 
 BookのSkill一覧コピーは `python3 scripts/sync-book-skill-indexes.py` で同期し、`--check` で正本との内容対応と参照先を検査します。配布BookからはGitHub上の正本へリンクし、古い同梱Skillコピーへ誘導しません。
 
-## Astra最適化後のSkill移行
+## 現行Skillへの整理
 
-[現行Skill一覧](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md#astra向けの入口整理2026-09-17)と[移行表](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/skill-consolidation-2026-09.md)で必要な名前を選び、個人Skillの既存install/validateを使います。統合前のグローバルリンクは依頼された名前だけをretireし、退避を残します。リポジトリの更新だけで利用者のリンクを削除・付け替えしません。
-
-研究用Rテンプレートのdocsを選んで読む入口は `research-r-workflow` です。Skillを導入しない環境でも、テンプレートのAGENTSから直接docsを参照できます。グローバルAGENTSへのR固有規則の導入はありません。導入後は新しいCodex runでSkill発見とinstruction chainを確認します。
+[現行一覧](SKILLS.md)にある11件を必要に応じて選択します。原子的解析Skillと `research-r-workflow` は廃止しました。RテンプレートはテンプレートのAGENTSからdocsを直接参照できます。リポジトリの更新だけでは既存環境のリンクを削除しません。

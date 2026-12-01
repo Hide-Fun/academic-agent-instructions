@@ -1,7 +1,0 @@
-interface:
-  display_name: "Join normalized embedding IDs to metadata"
-  short_description: "Join normalized embedding IDs to metadata"
-  default_prompt: "Use $embedding-coordinate-metadata-join to normalize supplied embedding identifiers and left-join metadata."
-
-policy:
-  allow_implicit_invocation: false

@@ -131,7 +131,7 @@ class PersonalSkillLinkLifecycleTests(unittest.TestCase):
             self.assertEqual((kept.lstat().st_dev, kept.lstat().st_ino), kept_identity)
 
     def test_correct_single_link_needs_no_new_backup_or_other_skills(self) -> None:
-        name = "collective-manuscript-writing"
+        name = "research-project-reorganization"
         with tempfile.TemporaryDirectory(prefix="personal-skill-noop-") as raw_tmp:
             fixture_home = Path(raw_tmp).resolve() / "isolated-codex-home"
             target = fixture_home / "skills"
@@ -147,7 +147,7 @@ class PersonalSkillLinkLifecycleTests(unittest.TestCase):
             self.assertFalse((fixture_home / "backups").exists())
 
     def test_bad_selection_fails_before_creating_the_target(self) -> None:
-        valid = "collective-manuscript-writing"
+        valid = "research-project-reorganization"
         invalid = ("", "../" + valid, "*", "Collective-manuscript-writing", "unknown-test-skill", "bad\nname")
         with tempfile.TemporaryDirectory(prefix="personal-skill-invalid-") as raw_tmp:
             fixture_home = Path(raw_tmp).resolve() / "isolated-codex-home"

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Manage Academic Instructions"
-  short_description: "Manage global academic guidance and personal Skill links"
-  default_prompt: "Use $manage-academic-agent-instructions to inspect or safely install this repository’s global academic guidance or personal Skill links."
-policy:
-  allow_implicit_invocation: false

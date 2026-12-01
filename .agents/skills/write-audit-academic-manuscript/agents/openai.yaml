@@ -1,7 +1,0 @@
-interface:
-  display_name: "学術論文の執筆・監査"
-  short_description: "IMRaD論文を証拠に基づいて設計・執筆・批判的監査"
-  default_prompt: "Use $write-audit-academic-manuscript to design, draft, and critically audit my academic manuscript from the supplied evidence."
-
-policy:
-  allow_implicit_invocation: false

@@ -1,7 +1,0 @@
-interface:
-  display_name: "Summarize abundance by type and feature"
-  short_description: "Summarize abundance by type and feature"
-  default_prompt: "Use $amplicon-type-feature-abundance-summary to sum abundance within record-type and feature combinations, then exclude a declared record type."
-
-policy:
-  allow_implicit_invocation: false

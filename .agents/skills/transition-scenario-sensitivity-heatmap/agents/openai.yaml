@@ -1,7 +1,0 @@
-interface:
-  display_name: "Draw a prepared scenario probability heatmap"
-  short_description: "Draw a prepared scenario probability heatmap"
-  default_prompt: "Use $transition-scenario-sensitivity-heatmap to draw prepared focal-category probabilities across ordered scenarios with supplied estimability labels."
-
-policy:
-  allow_implicit_invocation: false

@@ -1,7 +1,0 @@
-interface:
-  display_name: "Save Publication Figure"
-  short_description: "Export and verify completed R figures safely"
-  default_prompt: "Use $save-publication-figure to export this completed R figure under the project's output contract and verify the rendered files."
-
-policy:
-  allow_implicit_invocation: false

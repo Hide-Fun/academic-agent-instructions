@@ -1,7 +1,0 @@
-interface:
-  display_name: "Filter fungal identifications by authority"
-  short_description: "Filter fungal identifications by authority"
-  default_prompt: "Use $fungal-eligibility-filtering to select fungal identifications using an eligible-family authority with explicit order-level inclusions."
-
-policy:
-  allow_implicit_invocation: false

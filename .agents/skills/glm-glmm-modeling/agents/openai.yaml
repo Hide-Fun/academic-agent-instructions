@@ -1,7 +1,0 @@
-interface:
-  display_name: "GLM / GLMM Modeling"
-  short_description: "Confirm, diagnose, revise, and export GLM/GLMM models"
-  default_prompt: "Use $glm-glmm-modeling to propose my model specification, confirm it with me, and proceed through diagnostics and approved-model comparisons."
-
-policy:
-  allow_implicit_invocation: false

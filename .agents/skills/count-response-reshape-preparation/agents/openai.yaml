@@ -1,7 +1,0 @@
-interface:
-  display_name: "Reshape and parse integer response counts"
-  short_description: "Reshape and parse integer response counts"
-  default_prompt: "Use $count-response-reshape-preparation to promote the first data row to column names, reshape declared count fields and parse integer responses."
-
-policy:
-  allow_implicit_invocation: false

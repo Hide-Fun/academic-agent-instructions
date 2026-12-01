@@ -1,7 +1,0 @@
-interface:
-  display_name: "Isotope Figure Workflow"
-  short_description: "Route and build comparable stable-isotope figures"
-  default_prompt: "Use $isotope-figure-workflow to choose the correct processing, plotting, panel-comparison, and export path for my stable-isotope figure."
-
-policy:
-  allow_implicit_invocation: false

@@ -1,7 +1,0 @@
-interface:
-  display_name: "Reduce evidence codes by explicit priority"
-  short_description: "Reduce evidence codes by explicit priority"
-  default_prompt: "Use $categorical-evidence-priority-aggregation to reduce a set of evidence codes to the first supported priority state or its declared fallback."
-
-policy:
-  allow_implicit_invocation: false
