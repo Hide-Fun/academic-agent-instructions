@@ -15,6 +15,7 @@
 - 配色、アクセシビリティ、カテゴリ色：`{{GLOBAL_DOCS_ROOT}}/color.md`
 - 論文向けの図表設計、パネル、キャプション：`{{GLOBAL_DOCS_ROOT}}/scientific-figures-tables.md`
 - グローバルまたはプロジェクトのAGENTS配線：`{{GLOBAL_DOCS_ROOT}}/codex-instruction-wiring.md`
+- Rの入出力や変更の影響をastrで調べる：`{{GLOBAL_DOCS_ROOT}}/astr.md`
 
 ## 組み合わせの既定
 
