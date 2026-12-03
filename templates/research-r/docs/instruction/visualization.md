@@ -17,7 +17,7 @@
 ## ggplot2の文字
 
 - 軸、凡例、タイトル、キャプション、タグ、ファセットなど、表示するテーマの文字要素は `marquee::element_marquee(family = "Arial")` で設定する。テーマ変更後も各要素で設定が有効か確認する。
-- データラベルと注記には `marquee::geom_marquee(family = "Arial")` を使う。ggtreeのtip・nodeラベル、枝の支持値、スケールの文字にも適用し、樹の描画座標を使って配置する。
+- データラベルと注記には `marquee::geom_marquee(family = "Arial")` を使う。ggtreeのtipラベルとnodeラベル（支持値を含む）には、利用可能ならそれぞれ `ggbipartite::geom_tipmarquee(family = "Arial")` と `ggbipartite::geom_nodemarquee(family = "Arial")` を使う。専用レイヤーが使えない場合は、樹の描画座標に `marquee::geom_marquee(family = "Arial")` で配置する。
 - 描画環境でArialが使えることを確認し、フォントや必要なパッケージが不足する場合は報告する。実寸の出力で斜体・太字、文字の欠け、ラベル位置を確認する。
 
 ## パネルと保存

@@ -5,7 +5,7 @@
 
 ## Unreleased
 
-- ggplot2の文字描画をArialのmarqueeに統一しました。テーマの文字には `element_marquee()`、ggtreeのラベルを含む描画レイヤーの文字には `geom_marquee()` を使います。
+- ggplot2の文字描画をArialのmarqueeに統一しました。テーマの文字には `element_marquee()`、描画レイヤーの文字には `geom_marquee()` を使います。ggtreeのtip・nodeラベルには、利用可能な場合に `ggbipartite` の専用レイヤーを優先します。
 
 - Rテンプレートの共有表ガイドで、解析表の正本は保存済みCSVとし、新規XLSXの作成ツールは必要な機能と既存環境に応じて選べることを明記しました。
 
