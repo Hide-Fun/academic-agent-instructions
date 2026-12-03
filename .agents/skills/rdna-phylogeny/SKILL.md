@@ -5,14 +5,16 @@ description: SSU・ITS・LSUのアライメント、トリミング、連結と�
 
 # rDNA Phylogeny
 
-## Core Rule
+## Input and method constraints
 
 Treat SSU, ITS, and LSU as biologically distinct regions: never align concatenated SSU+ITS+LSU in one pass. Align and trim each region separately, then concatenate if needed and infer trees with IQ-TREE3 using partitions (`-m MFP` for single-region, `-m MFP+MERGE` with a partition file for concatenated analyses).
 
-- Reuse an already-confirmed rDNA region for the same input; if unresolved, ask whether the sequences are SSU, ITS (ITS1/5.8S/ITS2), LSU (or D1/D2), concatenated SSU+ITS+LSU, or unknown before running region-specific steps (continue read-only inspection and tool discovery meanwhile).
+- Resolve regions from confirmed input, annotations, or existing project records. Ask only when unresolved region identity or boundaries affect the analysis. Continue read-only inspection and environment discovery while waiting.
 - Check both `PATH` and named `conda`/`mamba` environments before concluding MAFFT, PRANK, ClipKIT, trimAl, or IQ-TREE3 is unavailable. In reports, state only the tool/version/environment actually used (omit the full list of checked environments).
 
-## Decision Table
+## Method defaults
+
+Start with the closest row. Document departures based on the dataset or a confirmed project decision.
 
 | Input or condition | Recommended pipeline |
 | --- | --- |

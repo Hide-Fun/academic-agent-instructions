@@ -1,7 +1,7 @@
 interface:
-  display_name: "Excel形式保持編集"
-  short_description: "既存XLSXの書式と構造を保ちながら局所的に編集"
-  default_prompt: "Use $edit-xlsx-preserving-format to make a targeted edit to an existing XLSX workbook while preserving its formatting and structure."
+  display_name: "Excelファイルの作成と更新"
+  short_description: "XLSXの新規作成と、書式・数式・構造を保った局所更新"
+  default_prompt: "$edit-xlsx-preserving-format を使い、依頼内容に沿ってXLSXを作成または更新し、デスクトップ版Excelで表示を確認してください。"
 
 policy:
   allow_implicit_invocation: false
