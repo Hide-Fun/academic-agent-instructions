@@ -555,11 +555,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 生成元のコードを調べ、元データと解析方法を保ったまま再出力してください。
 図を開いて凡例が読めることを確かめ、変更点と保存先を報告してください。</code></pre>
 <p>「保存しました」という返答だけで終えず、図は開いて見る、表は必要な行や列を見る、HTMLはブラウザで開く、と成果物に合った確認をします。<a href="https://learn.chatgpt.com/docs/app">公式：アプリの基本操作</a></p>
-<section id="skillと外部サービスを使う" class="level3">
-<h3 class="anchored" data-anchor-id="skillと外部サービスを使う">Skillと外部サービスを使う</h3>
-<p>名前を明示する場合は入力欄で <code>$</code> に続けてSkill名を指定します。たとえば <code>gemini-japanese-markdown</code> なら次のように依頼できます（内蔵ブラウザのGeminiへのログインが必要です）。</p>
-<pre class="text"><code>$gemini-japanese-markdown を使って、draft.md をGeminiで改稿してください。
-この原稿をGeminiへ送って構いません。最終版は draft-final.md に保存してください。</code></pre>
+<section id="skillを指定する" class="level3">
+<h3 class="anchored" data-anchor-id="skillを指定する">Skillを指定する</h3>
+<p>名前を明示する場合は入力欄で <code>$</code> に続けてSkill名を指定します。</p>
+<pre class="text"><code>$japanese-tech-writing を使って、draft.md の用語と主張を保ちながら推敲してください。
+推敲した原稿は draft-final.md に保存してください。</code></pre>
 </section>
 </section>
 <section id="basic-settings" class="level2">

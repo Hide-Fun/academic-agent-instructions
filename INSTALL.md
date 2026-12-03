@@ -50,13 +50,13 @@ bash scripts/manage-global.sh rollback \
 
 ## 2. 個人作成Skillのリンク管理
 
-個人作成Skill（全7件、一覧は [`SKILLS.md`](SKILLS.md)）はコピーを作らず、正本へのディレクトリリンクを作成します。正本を更新した場合も再導入は不要です（checkout を移動した場合のみ再導入してください）。
+個人作成Skill（全6件、一覧は [`SKILLS.md`](SKILLS.md)）はコピーを作らず、正本へのディレクトリリンクを作成します。正本を更新した場合も再導入は不要です（checkout を移動した場合のみ再導入してください）。
 
 ```text
 $CODEX_HOME/skills/<skill-name> -> <repository>/.agents/skills/<skill-name>
 ```
 
-通常は必要な Skill 名を `--skill` で指定します（複数指定は `--skill name1 --skill name2`、全7件の一括操作のみ省略可）。既存の同名パスは `$CODEX_HOME/backups/personal-skills/<timestamp>/existing/` へ退避されます。
+通常は必要な Skill 名を `--skill` で指定します（複数指定は `--skill name1 --skill name2`、全6件の一括操作のみ省略可）。既存の同名パスは `$CODEX_HOME/backups/personal-skills/<timestamp>/existing/` へ退避されます。
 
 ```sh
 bash scripts/manage-personal-skills.sh inspect --codex-home "$GLOBAL_CODEX_HOME" --skill research-project-reorganization

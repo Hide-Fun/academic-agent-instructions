@@ -24,7 +24,7 @@ description: 研究プロジェクトの原稿・採用結果やresults一式を
 
 - [実行手順](references/workflow.md) に、採用版の特定、列名と描画の規約、検証と段階commitをまとめている。指定成果から入力と処理を逆にたどり、成果や再現の開始点が変わる未確定事項だけを確認する。
 - 置き場所を決めるときは [配置の判断](references/folder-layout.md)、共有する処理や統合する成果物の判断には [persona](../persona/SKILL.md) を使う。
-- 日本語の推敲には [japanese-tech-writing](../japanese-tech-writing/SKILL.md) を使う。Gemini改稿を明示された場合は [gemini-japanese-markdown](../gemini-japanese-markdown/SKILL.md) を使う。
+- 日本語の推敲には [japanese-tech-writing](../japanese-tech-writing/SKILL.md) を使う。
 
 ## 納品と完了条件
 

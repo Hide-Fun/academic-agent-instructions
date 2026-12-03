@@ -81,13 +81,13 @@ figures/figure1.pdf の凡例が切れているので修正してください。
 
 「保存しました」という返答だけで終えず、図は開いて見る、表は必要な行や列を見る、HTMLはブラウザで開く、と成果物に合った確認をします。[公式：アプリの基本操作](https://learn.chatgpt.com/docs/app)
 
-### Skillと外部サービスを使う
+### Skillを指定する
 
-名前を明示する場合は入力欄で `$` に続けてSkill名を指定します。たとえば `gemini-japanese-markdown` なら次のように依頼できます（内蔵ブラウザのGeminiへのログインが必要です）。
+名前を明示する場合は入力欄で `$` に続けてSkill名を指定します。
 
 ```text
-$gemini-japanese-markdown を使って、draft.md をGeminiで改稿してください。
-この原稿をGeminiへ送って構いません。最終版は draft-final.md に保存してください。
+$japanese-tech-writing を使って、draft.md の用語と主張を保ちながら推敲してください。
+推敲した原稿は draft-final.md に保存してください。
 ```
 
 ## 最初に確認する設定 {#basic-settings}

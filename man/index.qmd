@@ -42,7 +42,7 @@ GitやSSHについても、どのような場面で使うのかを説明しま�
 
 ## 現在の配布構成 {.unnumbered}
 
-このリポジトリは、「グローバル指示（`global/`）」「個人作成Skill 7件（`.agents/skills/`）」「研究用Rテンプレート（`templates/research-r/`）」の最小構成で管理しています。
+このリポジトリは、「グローバル指示（`global/`）」「個人作成Skill 6件（`.agents/skills/`）」「研究用Rテンプレート（`templates/research-r/`）」の最小構成で管理しています。
 
 | 必要な作業 | 最初に読む場所 |
 |---|---|
@@ -64,7 +64,7 @@ GitやSSHについても、どのような場面で使うのかを説明しま�
 <span class="manual-kicker">ラボの基盤として使う</span>
 
 3. [ラボで共有する基盤の設計](repository.qmd)\
-   共通規則、個人Skill 7件、研究用Rテンプレートの責務と正本の所在。
+   共通規則、個人Skill 6件、研究用Rテンプレートの責務と正本の所在。
 4. [共同作業と引き継ぎ](collaboration.qmd)\
    Git、Worktree、PR、Issueを使って作業範囲と検証結果を引き継ぐ。
 5. [導入して、日々の研究へつなぐ](operations.qmd)\

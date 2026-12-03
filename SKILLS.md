@@ -1,10 +1,10 @@
 # Skill 配布設計
 
-このリポジトリでは、モデル単独の汎用知識では代替できない「個人の設計判断」「分野固有の解析規約」「壊れやすいファイル形式の安全な編集」「多段階の日本語原稿改稿」に絞り、7件の個人作成Skillを正本管理しています。
+このリポジトリでは、個人の設計判断、分野固有の解析規約、文書形式の扱い、日本語の技術・学術文章の執筆と推敲を支える6件の個人作成Skillを正本管理しています。
 
 公式・第三者SkillやPluginはCodex標準の仕組みで個別に扱い、このリポジトリではlock管理や同梱を行いません。
 
-## 現行の個人Skill（7件）
+## 現行の個人Skill（6件）
 
 | Skill | 用途・役割 | 呼び出し既定 |
 | --- | --- | --- |
@@ -14,11 +14,9 @@
 | [edit-xlsx-preserving-format](.agents/skills/edit-xlsx-preserving-format/SKILL.md) | standalone `.xlsx` の新規作成と、書式・数式・構造を保った局所更新 | 明示呼出し（`$edit-xlsx-preserving-format`） |
 | [rdna-phylogeny](.agents/skills/rdna-phylogeny/SKILL.md) | SSU・ITS・LSUの領域別整列・トリミング・連結とIQ-TREE3系統推定 | 明示呼出し（`$rdna-phylogeny`） |
 | [japanese-tech-writing](.agents/skills/japanese-tech-writing/SKILL.md) | 日本語の技術・学術文章の構成改訂、緩急調整、自然化 | 自動選択可 |
-| [gemini-japanese-markdown](.agents/skills/gemini-japanese-markdown/SKILL.md) | 内蔵ブラウザのGemini改稿＋原文との完全性照合＋日本語推敲 | 自動選択可 |
 
 Skill間の連携：
-- `research-project-reorganization` は設計判断で `persona`、文書仕上げで `japanese-tech-writing`（明示依頼時は `gemini-japanese-markdown`）を参照します。
-- `gemini-japanese-markdown` は推敲工程で `japanese-tech-writing` を参照します。
+- `research-project-reorganization` は設計判断で `persona`、文書仕上げで `japanese-tech-writing` を参照します。
 
 ## 導入と検証
 

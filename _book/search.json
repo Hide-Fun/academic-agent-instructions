@@ -34,7 +34,7 @@
     "href": "index.html#現在の配布構成",
     "title": "Codexと研究する",
     "section": "現在の配布構成",
-    "text": "現在の配布構成\nこのリポジトリは、「グローバル指示（global/）」「個人作成Skill 7件（.agents/skills/）」「研究用Rテンプレート（templates/research-r/）」の最小構成で管理しています。\n\n\n\n必要な作業\n最初に読む場所\n\n\n\n\n研究コード判断、構成整理、DOCX比較、xlsx更新、rDNA系統解析、日本語執筆\n目的からSkillを選ぶ\n\n\n共通指示と個人Skillを導入する\nスクリプトによる導入\n\n\nRの入出力や変更の影響を調べる\nastr詳細文書の使い方\n\n\nWorktreeやPRで共同作業を進める\n共同作業と引き継ぎ",
+    "text": "現在の配布構成\nこのリポジトリは、「グローバル指示（global/）」「個人作成Skill 6件（.agents/skills/）」「研究用Rテンプレート（templates/research-r/）」の最小構成で管理しています。\n\n\n\n必要な作業\n最初に読む場所\n\n\n\n\n研究コード判断、構成整理、DOCX比較、xlsx更新、rDNA系統解析、日本語執筆\n目的からSkillを選ぶ\n\n\n共通指示と個人Skillを導入する\nスクリプトによる導入\n\n\nRの入出力や変更の影響を調べる\nastr詳細文書の使い方\n\n\nWorktreeやPRで共同作業を進める\n共同作業と引き継ぎ",
     "crumbs": [
       "研究を進める。手順を残す。"
     ]
@@ -44,7 +44,7 @@
     "href": "index.html#読む順序を選ぶ",
     "title": "Codexと研究する",
     "section": "読む順序を選ぶ",
-    "text": "読む順序を選ぶ\n\nはじめて使う\n\nCodexと研究を始める\n何を任せ、何を人間が確かめるか。プロジェクト、Git、指示の基本。\n最初のプロジェクトを動かす\nアプリの導入から最初の依頼へ。必要な場合は研究室のサーバーへ接続。\n\nラボの基盤として使う\n\nラボで共有する基盤の設計\n共通規則、個人Skill 7件、研究用Rテンプレートの責務と正本の所在。\n共同作業と引き継ぎ\nGit、Worktree、PR、Issueを使って作業範囲と検証結果を引き継ぐ。\n導入して、日々の研究へつなぐ\n導入先の選択、動作確認、更新、復元、困ったときの調べ方。\n実物から理解する制御の仕組み\nAGENTS.md、Skill、hookの実際の文章とコードを読む。",
+    "text": "読む順序を選ぶ\n\nはじめて使う\n\nCodexと研究を始める\n何を任せ、何を人間が確かめるか。プロジェクト、Git、指示の基本。\n最初のプロジェクトを動かす\nアプリの導入から最初の依頼へ。必要な場合は研究室のサーバーへ接続。\n\nラボの基盤として使う\n\nラボで共有する基盤の設計\n共通規則、個人Skill 6件、研究用Rテンプレートの責務と正本の所在。\n共同作業と引き継ぎ\nGit、Worktree、PR、Issueを使って作業範囲と検証結果を引き継ぐ。\n導入して、日々の研究へつなぐ\n導入先の選択、動作確認、更新、復元、困ったときの調べ方。\n実物から理解する制御の仕組み\nAGENTS.md、Skill、hookの実際の文章とコードを読む。",
     "crumbs": [
       "研究を進める。手順を残す。"
     ]
@@ -185,7 +185,7 @@
     "href": "setup.html#daily-task-flow",
     "title": "2  最初のプロジェクトを動かす",
     "section": "依頼から成果の確認まで",
-    "text": "依頼から成果の確認まで\n毎回の依頼では、対象・欲しい結果・守る条件・完了条件を伝えます。細かなコマンドを全部指定するより、使える環境と成果の条件を示す方が途中の調査や修正を任せやすくなります。\nfigures/figure1.pdf の凡例が切れているので修正してください。\n生成元のコードを調べ、元データと解析方法を保ったまま再出力してください。\n図を開いて凡例が読めることを確かめ、変更点と保存先を報告してください。\n「保存しました」という返答だけで終えず、図は開いて見る、表は必要な行や列を見る、HTMLはブラウザで開く、と成果物に合った確認をします。公式：アプリの基本操作\n\nSkillと外部サービスを使う\n名前を明示する場合は入力欄で $ に続けてSkill名を指定します。たとえば gemini-japanese-markdown なら次のように依頼できます（内蔵ブラウザのGeminiへのログインが必要です）。\n$gemini-japanese-markdown を使って、draft.md をGeminiで改稿してください。\nこの原稿をGeminiへ送って構いません。最終版は draft-final.md に保存してください。",
+    "text": "依頼から成果の確認まで\n毎回の依頼では、対象・欲しい結果・守る条件・完了条件を伝えます。細かなコマンドを全部指定するより、使える環境と成果の条件を示す方が途中の調査や修正を任せやすくなります。\nfigures/figure1.pdf の凡例が切れているので修正してください。\n生成元のコードを調べ、元データと解析方法を保ったまま再出力してください。\n図を開いて凡例が読めることを確かめ、変更点と保存先を報告してください。\n「保存しました」という返答だけで終えず、図は開いて見る、表は必要な行や列を見る、HTMLはブラウザで開く、と成果物に合った確認をします。公式：アプリの基本操作\n\nSkillを指定する\n名前を明示する場合は入力欄で $ に続けてSkill名を指定します。\n$japanese-tech-writing を使って、draft.md の用語と主張を保ちながら推敲してください。\n推敲した原稿は draft-final.md に保存してください。",
     "crumbs": [
       "はじめて使う",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>最初のプロジェクトを動かす</span>"
@@ -240,7 +240,7 @@
     "href": "repository.html#overview",
     "title": "3  ラボで共有する基盤の設計",
     "section": "",
-    "text": "配布単位\n共有する内容\n正本\n\n\n\n\nグローバルAGENTS\n学術的な検討、判断原則、実行ルール、安全境界\nglobal/AGENTS.md.in\n\n\n詳細文書\n必要な作業でだけ参照する4文書（索引・批判的検討と証拠・図表と配色・astr）\nglobal/docs/\n\n\n個人作成Skill（7件）\nモデル単独では推測できない個人判断・分野規約・文書形式処理\n.agents/skills/\n\n\n研究用Rテンプレート\nR、tidyverse、Quarto、作図保存、Air整形、Git hookのプロジェクト規則\ntemplates/research-r/",
+    "text": "配布単位\n共有する内容\n正本\n\n\n\n\nグローバルAGENTS\n学術的な検討、判断原則、実行ルール、安全境界\nglobal/AGENTS.md.in\n\n\n詳細文書\n必要な作業でだけ参照する4文書（索引・批判的検討と証拠・図表と配色・astr）\nglobal/docs/\n\n\n個人作成Skill（6件）\nモデル単独では推測できない個人判断・分野規約・文書形式処理\n.agents/skills/\n\n\n研究用Rテンプレート\nR、tidyverse、Quarto、作図保存、Air整形、Git hookのプロジェクト規則\ntemplates/research-r/",
     "crumbs": [
       "ラボの基盤として使う",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
@@ -251,7 +251,7 @@
     "href": "repository.html#architecture",
     "title": "3  ラボで共有する基盤の設計",
     "section": "正本から利用環境へ届ける",
-    "text": "正本から利用環境へ届ける\n\n\n\n\n\n\nflowchart TB\n  accTitle: 配布物の正本と配置先\n  accDescr: グローバル指示は管理スクリプトで利用環境へ生成し、個人Skillは正本へリンクする。Rテンプレートは研究プロジェクトへ個別導入する。\n  G[\"global/&lt;br/&gt;共通規則と詳細文書\"] --&gt;|\"生成して実体配置\"| Home[\"利用ホストのCODEX_HOME&lt;br/&gt;AGENTS.mdと詳細文書\"]\n  S[\".agents/skills/&lt;br/&gt;個人Skill 7件の正本\"] --&gt;|\"シンボリックリンク\"| Link[\"CODEX_HOME/skills/&lt;br/&gt;同じ正本を参照\"]\n  R[\"templates/research-r/&lt;br/&gt;R用の規則と補助資材\"] --&gt;|\"既存規約と照合して導入\"| Project[\"各研究リポジトリ&lt;br/&gt;AGENTS.md、設定、helper\"]\n\n\n\n\n図 3.1: 三つの配置方法。研究データやプロジェクトごとの条件は、研究側で管理する。\n\n\n\n\n\nCODEX_HOME（未設定時は ~/.codex）はPC、WSL、SSH接続先ごとに別環境になるため、実際にCodexを動かすホストへ配置します。\n\n共通規則は小さく平易に保つ\n生成後のグローバル AGENTS.md は 8 KiB 以下に保ち、一般的なCLI操作の説明は省いて判断原則と安全境界に絞っています。\n\n通常の実装と成功確認は自律実行し、科学的な意味・仕様を変える未確定判断や追加検証だけ人間へ確認する。\n表示だけの修正は表示設定を直して保存済み結果から再生成し、データ自体の訂正は上流の正本を直して派生成果物まで更新する。\nExcel局所更新（openxlsx）、Rパッケージ不足時の確認、保存済み結果からのreport/book生成、保存済みRDSの要約出力は共通実行規則として明示し、それ以外のR固有規約はRテンプレートへ分離する。\n\nAGENTS.mdを変更・再導入した後は、新しいCodex runで反映を確認します。\n\n\nRの入出力と変更影響を調べる場合\nRの入出力や変更の影響を調べる場合は、astrの試験運用を参照します。保存済みの監査JSONを確認し、不足や変更があればコードを実行しない scan で補います。実行観測が必要な場合は plan で範囲を具体化し、承認済み範囲内でmacOSの保護された作業コピー上で run します。表示更新だけなら保存済みJSONから visualize でHTMLを生成します。",
+    "text": "正本から利用環境へ届ける\n\n\n\n\n\n\nflowchart TB\n  accTitle: 配布物の正本と配置先\n  accDescr: グローバル指示は管理スクリプトで利用環境へ生成し、個人Skillは正本へリンクする。Rテンプレートは研究プロジェクトへ個別導入する。\n  G[\"global/&lt;br/&gt;共通規則と詳細文書\"] --&gt;|\"生成して実体配置\"| Home[\"利用ホストのCODEX_HOME&lt;br/&gt;AGENTS.mdと詳細文書\"]\n  S[\".agents/skills/&lt;br/&gt;個人Skill 6件の正本\"] --&gt;|\"シンボリックリンク\"| Link[\"CODEX_HOME/skills/&lt;br/&gt;同じ正本を参照\"]\n  R[\"templates/research-r/&lt;br/&gt;R用の規則と補助資材\"] --&gt;|\"既存規約と照合して導入\"| Project[\"各研究リポジトリ&lt;br/&gt;AGENTS.md、設定、helper\"]\n\n\n\n\n図 3.1: 三つの配置方法。研究データやプロジェクトごとの条件は、研究側で管理する。\n\n\n\n\n\nCODEX_HOME（未設定時は ~/.codex）はPC、WSL、SSH接続先ごとに別環境になるため、実際にCodexを動かすホストへ配置します。\n\n共通規則は小さく平易に保つ\n生成後のグローバル AGENTS.md は 8 KiB 以下に保ち、一般的なCLI操作の説明は省いて判断原則と安全境界に絞っています。\n\n通常の実装と成功確認は自律実行し、科学的な意味・仕様を変える未確定判断や追加検証だけ人間へ確認する。\n表示だけの修正は表示設定を直して保存済み結果から再生成し、データ自体の訂正は上流の正本を直して派生成果物まで更新する。\nExcel局所更新（openxlsx）、Rパッケージ不足時の確認、保存済み結果からのreport/book生成、保存済みRDSの要約出力は共通実行規則として明示し、それ以外のR固有規約はRテンプレートへ分離する。\n\nAGENTS.mdを変更・再導入した後は、新しいCodex runで反映を確認します。\n\n\nRの入出力と変更影響を調べる場合\nRの入出力や変更の影響を調べる場合は、astrの試験運用を参照します。保存済みの監査JSONを確認し、不足や変更があればコードを実行しない scan で補います。実行観測が必要な場合は plan で範囲を具体化し、承認済み範囲内でmacOSの保護された作業コピー上で run します。表示更新だけなら保存済みJSONから visualize でHTMLを生成します。",
     "crumbs": [
       "ラボの基盤として使う",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
@@ -262,7 +262,7 @@
     "href": "repository.html#skills",
     "title": "3  ラボで共有する基盤の設計",
     "section": "目的からSkillを選ぶ",
-    "text": "目的からSkillを選ぶ\nこのリポジトリでは、モデルが自力では推測できない知識を担う7件の個人Skillだけを正本管理しています（公式・第三者SkillやPluginはCodex標準の仕組みで扱います）。詳細はSKILLS.mdを参照してください。\n\n\n\n仕事\n個人Skill\n役割・確認点\n\n\n\n\n研究コードの設計・整理・レビュー判断\npersona\n局所性と共有範囲、意味を保った統合、主処理の見通し\n\n\n研究プロジェクトの構成整理\nresearch-project-reorganization\n指定成果の再現、段階commit、README・Quarto・環境記録\n\n\nWord原稿の2版比較（変更履歴）\ncreate-docx-redline-diff\n元原稿と改訂版からの細粒度redline作成\n\n\n既存Excelの書式保持編集\nedit-xlsx-preserving-format\n指定セル更新と既存書式・数式・構造の維持\n\n\nrDNA系統解析（SSU・ITS・LSU）\nrdna-phylogeny\n領域別の整列・トリミング・連結とIQ-TREE3推定\n\n\n日本語の技術・学術文章の執筆と推敲\njapanese-tech-writing\n構成改訂、文章の緩急、著者の声を保つ自然化\n\n\nGeminiを使った日本語Markdown改稿\ngemini-japanese-markdown\n内蔵ブラウザでの改稿取得・原文との完全性照合・日本語推敲",
+    "text": "目的からSkillを選ぶ\nこのリポジトリでは、モデルが自力では推測できない知識を担う6件の個人Skillだけを正本管理しています（公式・第三者SkillやPluginはCodex標準の仕組みで扱います）。詳細はSKILLS.mdを参照してください。\n\n\n\n仕事\n個人Skill\n役割・確認点\n\n\n\n\n研究コードの設計・整理・レビュー判断\npersona\n局所性と共有範囲、意味を保った統合、主処理の見通し\n\n\n研究プロジェクトの構成整理\nresearch-project-reorganization\n指定成果の再現、段階commit、README・Quarto・環境記録\n\n\nWord原稿の2版比較（変更履歴）\ncreate-docx-redline-diff\n元原稿と改訂版からの細粒度redline作成\n\n\n既存Excelの書式保持編集\nedit-xlsx-preserving-format\n指定セル更新と既存書式・数式・構造の維持\n\n\nrDNA系統解析（SSU・ITS・LSU）\nrdna-phylogeny\n領域別の整列・トリミング・連結とIQ-TREE3推定\n\n\n日本語の技術・学術文章の執筆と推敲\njapanese-tech-writing\n構成改訂、文章の緩急、著者の声を保つ自然化",
     "crumbs": [
       "ラボの基盤として使う",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
@@ -361,7 +361,7 @@
     "href": "operations.html#installation",
     "title": "5  導入して、日々の研究へつなぐ",
     "section": "共通指示と個人Skillを配置する",
-    "text": "共通指示と個人Skillを配置する\n\ninspect（現状と導入先を確認） → dry-run（変更せず検査） → install（退避して配置） → validate（配置とリンクを検証）\n\n\nグローバル指示\nbash scripts/manage-global.sh inspect\nbash scripts/manage-global.sh dry-run\nbash scripts/manage-global.sh install\nbash scripts/manage-global.sh validate\nCodex自身に導入・更新を任せる場合は、このリポジトリを開いて次を依頼できます。\nprompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。\n\n\n個人Skill（選択導入）\n必要なSkill名を --skill で指定します（複数指定可。全7件を一括導入する場合のみ --skill を省略します）。\nbash scripts/manage-personal-skills.sh inspect --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh dry-run --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh install --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh validate --skill edit-xlsx-preserving-format\nカスタム導入先を指定する場合は --codex-home /absolute/path を付けます（詳細はINSTALL.md）。",
+    "text": "共通指示と個人Skillを配置する\n\ninspect（現状と導入先を確認） → dry-run（変更せず検査） → install（退避して配置） → validate（配置とリンクを検証）\n\n\nグローバル指示\nbash scripts/manage-global.sh inspect\nbash scripts/manage-global.sh dry-run\nbash scripts/manage-global.sh install\nbash scripts/manage-global.sh validate\nCodex自身に導入・更新を任せる場合は、このリポジトリを開いて次を依頼できます。\nprompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。\n\n\n個人Skill（選択導入）\n必要なSkill名を --skill で指定します（複数指定可。全6件を一括導入する場合のみ --skill を省略します）。\nbash scripts/manage-personal-skills.sh inspect --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh dry-run --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh install --skill edit-xlsx-preserving-format\nbash scripts/manage-personal-skills.sh validate --skill edit-xlsx-preserving-format\nカスタム導入先を指定する場合は --codex-home /absolute/path を付けます（詳細はINSTALL.md）。",
     "crumbs": [
       "ラボの基盤として使う",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>導入して、日々の研究へつなぐ</span>"
@@ -438,7 +438,7 @@
     "href": "examples.html#skill-example",
     "title": "6  実物から理解する制御の仕組み",
     "section": "Skillの作業契約",
-    "text": "Skillの作業契約\nSkillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます。たとえばrdna-phylogenyはSSU・ITS・LSUの整列と系統推定を扱います。\nname: rdna-phylogeny\ndescription: SSU・ITS・LSUのアライメント、トリミング、連結と系統推定を選択・実行するときに使う。既存樹の作図だけには使わない。\n本体ではSSU・ITS・LSUを一括整列せず領域別に整列・トリミングしてからpartition付きで系統推定する原則と、確認済み領域を再質問しないルールを定めています。現行の個人Skill 7件はSKILLS.mdから確認できます。",
+    "text": "Skillの作業契約\nSkillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます。たとえばrdna-phylogenyはSSU・ITS・LSUの整列と系統推定を扱います。\nname: rdna-phylogeny\ndescription: SSU・ITS・LSUのアライメント、トリミング、連結と系統推定を選択・実行するときに使う。既存樹の作図だけには使わない。\n本体ではSSU・ITS・LSUを一括整列せず領域別に整列・トリミングしてからpartition付きで系統推定する原則と、確認済み領域を再質問しないルールを定めています。現行の個人Skill 6件はSKILLS.mdから確認できます。",
     "crumbs": [
       "ラボの基盤として使う",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>実物から理解する制御の仕組み</span>"
