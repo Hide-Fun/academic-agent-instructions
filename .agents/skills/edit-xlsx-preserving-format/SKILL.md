@@ -10,7 +10,7 @@ description: Make targeted edits to an existing standalone .xlsx while preservin
 ## 境界と停止条件
 
 - 新規ブック作成、全面再設計、ライブExcel操作、`.xls` の形式維持更新、`.xlsb`/`.xlsm`、暗号化・署名付きブックは対象外（`.xls` は読込みのみ可。変換が必要なら出力形式を確認する）。
-- Excel GUIや `.mjs` は使わず、明示指定がない限りSpreadsheets Skillも使わない。必要なRパッケージがなく代替もなければ導入前に判断を求める。保持できないブック機能がある場合は原本へ反映せず報告する。
+- データの更新・保存はRで行い、Excel GUIは保存後の目視確認に限る。更新用の `.mjs` は使わず、明示指定がない限りSpreadsheets Skillも使わない。必要なRパッケージがなく代替もなければ導入前に判断を求める。保持できないブック機能がある場合は原本へ反映せず報告する。
 
 ## 更新と確認の手順
 
@@ -23,3 +23,5 @@ description: Make targeted edits to an existing standalone .xlsx while preservin
 python3 scripts/audit_xlsx_structure.py snapshot INPUT.xlsx --output BEFORE.json
 python3 scripts/audit_xlsx_structure.py compare BEFORE.json OUTPUT.xlsx
 ```
+
+5. 最後にComputer Useで、出力した `.xlsx` をデスクトップ版Microsoft Excelで直接開く。ファイルが開き、破損や修復を知らせる警告が出ないことを確認する。対象シートの更新セルと関連する見出しを表示し、文字化け、文字の欠けや見切れ、書式の崩れがないか目視する。確認中に編集や修復を行わず、保存せずに閉じる。異常があればR側で原因を調べ、修正後に再確認する。ExcelやComputer Useを利用できない場合は、Excelでの目視確認を未実施と報告する。

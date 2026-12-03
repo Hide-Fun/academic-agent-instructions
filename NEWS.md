@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `edit-xlsx-preserving-format` の最終確認に、Computer Useで出力をデスクトップ版Excelで直接開き、破損・修復警告と更新範囲の文字表示・書式を目視する手順を追加しました。
+
 - リポジトリ全体を現行モデルの能力に合わせて大幅にスリム化しました：
   - **グローバル指示と詳細文書の圧縮**：`global/AGENTS.md.in` の擬似論理式（`IF ... THEN ...`）と基本操作の説明を廃止して平易な原則・境界に整理し、`global/docs/` を11文書から固有性の高い4文書（索引・批判的検討と証拠・図表と配色・`astr`）へ統合しました。
   - **個人Skill 7件への集約と簡潔化**：自作ランタイム系（`collective-orchestrator`・`github-issue-collaboration`）と薄い間接Skill（`organize-project-artifacts`・`consolidate-csv-outputs`）を廃止・吸収し、`persona`・`research-project-reorganization`・`create-docx-redline-diff`・`edit-xlsx-preserving-format`・`rdna-phylogeny`・`japanese-tech-writing`・`gemini-japanese-markdown` の7件に絞って記述を簡潔化しました。
