@@ -26,14 +26,6 @@
 
 完成図の保存は `scripts/figure-output.R` の `save_paper_figure()` を実行正本とし、plot、背景色、全体寸法、単位、出力先を明示します。下流制約がなければ同じ完成objectからPDFとSVGを作り、通常の作図コードから `ggsave()` やgraphic deviceを直接呼びません。
 
-直接保存の構文検査は次を使います。
-
-```sh
-Rscript scripts/check-figure-output.R --all
-```
-
-この検査は既知の関数呼出しを検出しますが、動的な呼出しや出力内容の妥当性までは保証しません。
-
 ## 出力確認
 
 - 掲載実寸で文字、線幅、点、余白、パネル比を確認する。

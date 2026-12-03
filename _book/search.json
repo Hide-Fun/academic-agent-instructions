@@ -273,7 +273,7 @@
     "href": "repository.html#research-r",
     "title": "3  ラボで共有する基盤の設計",
     "section": "Rの研究プロジェクトへ適合させる",
-    "text": "Rの研究プロジェクトへ適合させる\n \nRテンプレート（templates/research-r/）には、プロジェクト入口の AGENTS.md、air.toml、docs/instruction/ の条件付きガイド5本、図保存helper（scripts/figure-output.R）、直接保存の静的checker（scripts/check-figure-output.R）、および同名SVGに差分がないPDFをcommit対象から外す任意の pre-commit hook が含まれます（詳細は実装例とRテンプレートのREADME）。",
+    "text": "Rの研究プロジェクトへ適合させる\n \nRテンプレート（templates/research-r/）には、プロジェクト入口の AGENTS.md、air.toml、docs/instruction/ の条件付きガイド5本、図保存helper（scripts/figure-output.R）、同名SVGに差分がないPDFをcommit対象から外す任意の pre-commit hook が含まれます（詳細は実装例とRテンプレートのREADME）。",
     "crumbs": [
       "ラボの基盤として使う",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>ラボで共有する基盤の設計</span>"
