@@ -14,22 +14,11 @@
 - 投稿規程、既存theme、依存package、対象projectのREADMEをテンプレートの例より優先する。
 - Illustrator、PowerPoint、Wordによる手修正を、再現可能な作図処理の代用にしない。
 
-図表の役割、実装、配色を詳しく判断する必要がある場合だけ、次のうち該当する文書を一つ追加で読みます。
-
-- 図表の役割と証拠の見せ方: `visualization/scientific-paper-figure-table-design.md`
-- パネル、theme、文字、scaleのproject-local実装: `visualization/visualization-guidelines.md`
-- 配色とアクセシビリティ: `visualization/color-selection-guidelines.md`
-- 図種固有の契約とSkill: `../visualization/README.md`
-
 ## パネルと保存
 
-複数の`ggplot`は、既存の作図基盤と競合しなければ`patchwork`で結合します。
-パネル順、軸、scale、カテゴリ順、全体寸法、凡例の意味を揃え、完成した構成を名前付きobjectへ保存します。
-一般的な合成APIは[patchworkの公式layout guide](https://patchwork.data-imaginist.com/articles/guides/layout.html)を参照し、このテンプレートへ実装例を複製しません。
+複数の`ggplot`は、既存の作図基盤と競合しなければ`patchwork`で結合します（APIは[patchwork公式ガイド](https://patchwork.data-imaginist.com/articles/guides/layout.html)を参照）。パネル順、軸、scale、カテゴリ順、全体寸法、凡例の意味を揃え、完成した構成を名前付きobjectへ保存します。
 
-完成図の保存は`$save-publication-figure` Skillへ渡します。
-Skillを利用できない環境では、`scripts/figure-output.R`の`save_paper_figure()`を実行正本とし、plot、背景色、全体寸法、単位、出力先を明示します。
-下流制約がなければ同じ完成objectからPDFとSVGを作り、通常の作図コードから`ggsave()`やgraphic deviceを直接呼びません。
+完成図の保存は `scripts/figure-output.R` の `save_paper_figure()` を実行正本とし、plot、背景色、全体寸法、単位、出力先を明示します。下流制約がなければ同じ完成objectからPDFとSVGを作り、通常の作図コードから `ggsave()` やgraphic deviceを直接呼びません。
 
 直接保存の構文検査は次を使います。
 
@@ -47,4 +36,4 @@ Rscript scripts/check-figure-output.R --all
 - captionだけで対象、条件、統計量、不確実性、符号の意味が最低限分かるようにする。
 - 必要なら一時PNGへrenderし、下流用途がなければGitへ追加しない。
 
-表の設計とXLSX共有は`quarto-and-tables.md`および必要な`reporting/`文書へルーティングします。
+表の設計とXLSX共有は `quarto-and-tables.md` を参照します。

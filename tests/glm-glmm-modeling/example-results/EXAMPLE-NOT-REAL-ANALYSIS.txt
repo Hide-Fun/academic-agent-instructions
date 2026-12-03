@@ -1,5 +1,0 @@
-Fictional data only. Predetermined demonstration decisions are NOT user consent for real analyses.
-rows: 216
-step1_revision: 19ff7f6033ed17c995a96f01643453f9f163cf1b56fd6ab9a6ee81c8e1a42a9a
-step2_revision: 323e3932883497ea3665b7166dba66e21c4bb54478da9a2e886e38aaa5a9137a
-Real use pauses after step1 and each step2, and requires a model OK before step3.

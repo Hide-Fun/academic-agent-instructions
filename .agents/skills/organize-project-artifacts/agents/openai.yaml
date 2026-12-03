@@ -1,7 +1,0 @@
-interface:
-  display_name: "Organize Project Artifacts"
-  short_description: "Clean up redundant project outputs"
-  default_prompt: "Use $organize-project-artifacts to organize redundant outputs and commit safe cleanup changes."
-
-policy:
-  allow_implicit_invocation: false

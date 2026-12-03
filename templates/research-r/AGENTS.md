@@ -8,7 +8,7 @@
 
 ## 必要な規則
 
-`research-r-workflow` Skillで、対象プロジェクトの `docs/instruction/` から必要な文書を選ぶ。Skillが未導入でも以下を直接読める。リンク先は自動読込されない。
+対象プロジェクトの `docs/instruction/` から必要な文書だけを開く（リンク先は自動読込されない）。
 
 - Rコード・表変換・Air: `docs/instruction/research-code.md`
 - 入出力・seed・再計算: `docs/instruction/reproducibility.md`
@@ -16,7 +16,7 @@
 - 図表・保存: `docs/instruction/visualization.md`
 - PDF/SVG hook: 導入・診断時だけ `docs/instruction/git-pdf-svg-hook.md`
 
-追加の図種別規則は `docs/visualization/README.md`。参照先がない場合は不足と影響を報告し、読めたローカル規約で継続する。
+参照先がない場合は不足と影響を報告し、読めたローカル規約で継続する。
 
 ## 完了条件
 

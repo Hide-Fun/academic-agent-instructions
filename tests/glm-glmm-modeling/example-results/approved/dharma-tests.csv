@@ -1,5 +1,0 @@
-"test","statistic","p_value","method","status"
-"uniformity","D 0.0360373228755607",0.941775986451329,"Asymptotic one-sample Kolmogorov-Smirnov test","computed"
-"dispersion","dispersion 1.01333688986551",0.816,"DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated","computed"
-"outliers","outliers at both margin(s) 1",0.94,"DHARMa bootstrapped outlier test","computed"
-"zero_inflation","ratioObsSim 0",1,"DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 = fitted model","computed"

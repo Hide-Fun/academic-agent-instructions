@@ -19,9 +19,6 @@ usage() {
     '  install    Back up conflicts and create repository-backed links.' \
     '  validate   Require selected skills to have the expected links.' \
     '  rollback   Restore an explicitly selected install backup.' \
-    '  retire-inspect / retire-dry-run / retire / retire-validate / retire-rollback' \
-    '             Manage explicitly selected registered dangling links (Python 3).' \
-    '             Retirement-only --source-repo PATH selects a same-repository checkout.' \
     '' \
     'Options:' \
     '  --codex-home PATH  Override CODEX_HOME for this invocation.' \
@@ -40,13 +37,6 @@ fail() {
   usage >&2
   exit 2
 }
-
-case "$1" in
-  retire-inspect|retire-dry-run|retire|retire-validate|retire-rollback)
-    command -v python3 >/dev/null 2>&1 || fail 'Python 3 is required for retired-link management'
-    exec python3 "$SCRIPT_DIR/manage-retired-skill-links.py" "$@"
-    ;;
-esac
 
 case "$1" in
   inspect|dry-run|install|validate|rollback)

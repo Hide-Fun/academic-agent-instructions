@@ -1,4 +1,4 @@
 interface:
   display_name: "Gemini Japanese Markdown"
   short_description: "Gemini改稿後の完全性修正と日本語推敲"
-  default_prompt: "Use $gemini-japanese-markdown to revise the supplied draft and save each stage."
+  default_prompt: "$gemini-japanese-markdown を使い、指定原稿をGeminiで改稿して完全性照合・日本語推敲後の最終版を保存してください。"

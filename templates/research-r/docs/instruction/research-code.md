@@ -27,16 +27,11 @@
 - 意味のある中間表・プロットに名前を付け、長いパイプや入れ子へ全工程を押し込めない。対象・役割の異なるobjectに同じ名前を使い回さない。
 - 標本選定、基準群、モデル式、閾値、乱数設定は既存の正本を使い、条件と適用箇所を追えるようにする。設定値を工程ごとに重複記載しない。
 - コメントは処理の逐語訳ではなく、除外理由、閾値、科学的判断、外部仕様を説明する。
-- 型やモデルobjectを保持する中間成果物にはRDS、監査・共有用の表にはCSVを使う。
-- 出力形式、保存先、再実行、provenanceは `core/output-and-reproducibility.md` を優先する。
+- 型やモデルobjectを保持する中間成果物にはRDS、監査・共有用の表にはCSVを使う（入出力や再計算範囲は `reproducibility.md` を参照）。
 
 ## 公式正本
 
-一般的な構文、命名、空白、関数、パイプのスタイルは [Tidyverse style guide](https://style.tidyverse.org/) を参照します。
-tidy data、join、欠測、日付時刻、反復処理などのAPIと例は [R for Data Science (2e)](https://r4ds.hadley.nz/) と各packageの公式referenceを参照します。
-外部文書を読めない場合でも、上記のローカル安全条件は省略しません。
-
-プロジェクト固有のコード構造は `research-code/research-code-guidelines.md`、研究データへ適用するtidyverseの判断条件は `research-code/tidyverse-data-analysis-guidelines.md` を必要な場合だけ追加で読みます。
+一般的な構文、命名、パイプのスタイルは [Tidyverse style guide](https://style.tidyverse.org/)、データ操作のAPIは [R for Data Science (2e)](https://r4ds.hadley.nz/) と各パッケージの公式リファレンスを参照します。
 
 ## 変更後の確認
 

@@ -1,4 +1,7 @@
-
+interface:
+  display_name: "研究プロジェクト構成整理"
+  short_description: "指定成果を再現・理解・再実行しやすい最小構成へ整理"
+  default_prompt: "$research-project-reorganization を使い、指定成果の再現範囲と仕様を確認したうえで最小構成へ整理してください。"
 
 policy:
   allow_implicit_invocation: false
