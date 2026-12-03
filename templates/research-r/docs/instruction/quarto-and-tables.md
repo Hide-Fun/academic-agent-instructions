@@ -28,8 +28,9 @@ quarto render path/to/report.qmd --to html
 
 ## supplementary table
 
-共有用XLSXは、保存済みCSVを再読込して`openxlsx`で作成します。
-XLSXを唯一の解析正本にしません。
+解析表の正本は保存済みCSVとし、共有用XLSXはそのCSVから生成します。新規XLSXの作成には、必要な機能と既存環境に合うツールを選びます。
+
+以下はR環境で `openxlsx` を使う場合の例です。
 
 ```r
 table_data <- readr::read_csv("results/table_s1.csv", show_col_types = FALSE)
