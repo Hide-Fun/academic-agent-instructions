@@ -14,6 +14,12 @@
 - 投稿規程、既存theme、依存package、対象projectのREADMEをテンプレートの例より優先する。
 - Illustrator、PowerPoint、Wordによる手修正を、再現可能な作図処理の代用にしない。
 
+## ggplot2の文字
+
+- 軸、凡例、タイトル、キャプション、タグ、ファセットなど、表示するテーマの文字要素は `marquee::element_marquee(family = "Arial")` で設定する。テーマ変更後も各要素で設定が有効か確認する。
+- データラベルと注記には `marquee::geom_marquee(family = "Arial")` を使う。ggtreeのtip・nodeラベル、枝の支持値、スケールの文字にも適用し、樹の描画座標を使って配置する。
+- 描画環境でArialが使えることを確認し、フォントや必要なパッケージが不足する場合は報告する。実寸の出力で斜体・太字、文字の欠け、ラベル位置を確認する。
+
 ## パネルと保存
 
 複数の`ggplot`は、既存の作図基盤と競合しなければ`patchwork`で結合します（APIは[patchwork公式ガイド](https://patchwork.data-imaginist.com/articles/guides/layout.html)を参照）。パネル順、軸、scale、カテゴリ順、全体寸法、凡例の意味を揃え、完成した構成を名前付きobjectへ保存します。

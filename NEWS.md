@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- ggplot2の文字描画をArialのmarqueeに統一しました。テーマの文字には `element_marquee()`、ggtreeのラベルを含む描画レイヤーの文字には `geom_marquee()` を使います。
+
 - Rテンプレートの共有表ガイドで、解析表の正本は保存済みCSVとし、新規XLSXの作成ツールは必要な機能と既存環境に応じて選べることを明記しました。
 
 - Geminiへの原稿送信を伴う `gemini-japanese-markdown` を個人Skillの配布対象から削除しました。
