@@ -9,10 +9,72 @@
 説明を受け取る場合とファイルを変更する場合では、確認するものも変わります。
 :::
 
+## Web版のチャットとエージェントの違い {#agent-vs-chat}
+
+ブラウザで使うChatGPTのチャット（以下、Web版）に、図の凡例を直したいと相談する場面を考えます。
+Web版が読めるのは、会話に貼り付けたコードとアップロードしたファイルです。
+研究者は返ってきた修正案を手元のスクリプトへ写し、Rで実行して図を開きます。
+エラーが出れば、そのメッセージを会話へ貼り直して次の案を求めます。
+このとき、読む、直す、実行する、確かめるという往復を回しているのは研究者です。
+
+**エージェント**は、この往復を自分で回すプログラムです。
+Codexは研究フォルダのファイルを直接読み、スクリプトを編集し、手元のRやGitのコマンドを実行します。
+実行結果やエラーを読んで次の手を決め、必要なら修正と再実行を繰り返します。
+研究者が伝えるのは目的と変更してよい範囲で、受け取るのは変更されたファイルと、何をどこまで確かめたかの報告です。
+
+```{mermaid}
+%%| label: fig-chat-vs-agent
+%%| fig-cap: "Web版では、研究者が貼り付けと実行を繰り返して往復を回す。エージェントでは、目的を受け取った後の読む、編集する、実行する、確かめる往復をCodexが回す。"
+flowchart LR
+  accTitle: Web版のチャットとエージェントで、作業の往復を回す主体
+  accDescr: Web版では、研究者がコードやエラーを貼り、チャットが修正案を返し、研究者がスクリプトへ写して実行する往復を繰り返す。エージェントでは、研究者が目的と範囲を伝え、Codexがファイルを読み、編集し、RやGitを実行し、結果を確かめる往復を繰り返して、研究者が差分と報告を確認する。
+  subgraph Web["Web版のチャット"]
+    direction TB
+    W1["<b>研究者</b><br/>コードやエラーを貼る"] --> W2["<b>チャット</b><br/>修正案を返す"]
+    W2 --> W3["<b>研究者</b><br/>スクリプトへ写して実行"]
+    W3 -->|"エラーが出たら"| W1
+  end
+  subgraph Agent["Codex（エージェント）"]
+    direction TB
+    A0["<b>研究者</b><br/>目的と範囲を伝える"] --> A1["<b>Codex</b><br/>ファイルを読む"]
+    A1 --> A2["<b>Codex</b><br/>スクリプトを編集"]
+    A2 --> A3["<b>Codex</b><br/>RやGitを実行"]
+    A3 --> A4["<b>Codex</b><br/>結果を確かめる"]
+    A4 -->|"直す必要があれば"| A1
+    A4 --> A5["<b>研究者</b><br/>差分と報告を確認"]
+  end
+  Web ~~~ Agent
+  style Web fill:#f3f5f7,stroke:#8796a5,stroke-width:1.5px,color:#1e2a44
+  style Agent fill:#eef3f3,stroke:#3a6878,stroke-width:1.5px,color:#1e2a44
+  classDef human fill:#ffffff,stroke:#1e2a44,stroke-width:1.5px,color:#1e2a44
+  classDef ai fill:#3a6878,stroke:#3a6878,color:#ffffff
+  class W1,W3,A0,A5 human
+  class W2,A1,A2,A3,A4 ai
+  linkStyle 0,1,2,3,4,5,6,7,8 stroke:#526477,stroke-width:1.5px
+```
+
+| 観点 | Web版のチャット | Codex（エージェント） |
+|---|---|---|
+| 読める範囲 | 会話に貼った文章、アップロードしたファイル | 作業場所に指定した研究フォルダ |
+| コードを実行する環境 | 実行機能を使う場合も、Web側に用意された環境 | 手元のPCや接続したサーバーのRとコマンド |
+| 修正の反映 | 研究者が回答を写して保存する | Codexがファイルを編集する |
+| 実行と確認 | 研究者が実行し、エラーを会話へ戻す | Codexが実行し、結果を読んで直す |
+| 作業後に残るもの | 会話の記録 | ファイルの差分、Gitの履歴、作業報告 |
+| 向いている仕事 | 考え方の相談、短いコードの説明、文章の下書き | 複数のファイルにまたがる修正、再実行と確認を含む作業 |
+
+両者の違いは、回答の賢さよりも、作業がどこまで届くかにあります。
+同じ質問に同じ程度の答えが返るとしても、フォルダ内の複数のスクリプトを読み比べ、修正後に図を再生成して確かめる仕事は、研究フォルダとRの環境に手が届くエージェントのほうが進めやすくなります。
+
+Web版にも、アップロードしたファイルを読んでコードを実行する機能や、GitHubのリポジトリをクラウド上の環境で扱うCodex Cloudがあります。
+ただし、そこで扱うのはクラウド側に用意したファイルと環境です。
+手元のフォルダにある未共有のデータや、研究室で使っているRのパッケージ構成とは一致しないことがあります。
+
+手が届く範囲が広いぶん、依頼の種類ごとに、任せる範囲と確認する結果を決めておきます。
+
 ## 依頼に応じて調べ、編集し、確かめる {#codex-capabilities}
 
 研究用のフォルダには、スクリプトだけでなく、入力の説明、図、原稿、実行環境の設定もあります。
-Codexはこうしたファイルを読み、依頼された範囲で編集し、利用できるコマンドを実行して結果を確認するエージェントです。
+Codexはこうしたファイルを読み、依頼された範囲で編集し、利用できるコマンドを実行して結果を確認します。
 端末から使うCodex CLIも、プロジェクト内のファイルと実行環境を扱います。
 [公式のCLI概要](https://developers.openai.com/codex/cli/)
 
@@ -41,15 +103,47 @@ RStudio ProjectやVS Codeで既に研究フォルダを使っているなら、�
 
 ```{mermaid}
 %%| label: fig-shared-project
-%%| fig-cap: "人間とCodexが同じ研究フォルダを参照し、変更をGit履歴へ残す構成。"
-flowchart TB
-  accTitle: 研究フォルダと作業履歴
-  accDescr: 研究者のエディタとCodexが同じ研究フォルダを参照し、追跡対象の変更をGitへ記録する。依頼と対話はCodexのタスクにも残る。
-  Human["研究者のエディタ"] --> Files["研究フォルダ<br/>コード、文書、設定"]
-  Codex["Codexのタスク"] --> Files
-  Files --> Git["Git<br/>ファイルの変更履歴"]
-  Codex --> Chat["依頼と対話の記録"]
+%%| fig-cap: "人とCodexは、手元のPCで同じ研究フォルダ（Gitリポジトリ）を扱う。共有、保存容量、計算資源は、必要になったときに接続して加える（破線）。"
+flowchart LR
+  accTitle: 研究フォルダを中心にした作業環境
+  accDescr: 手元のPCでは、研究者がRStudioでstudy.Rprojを開き、Codexにはstudy/を作業場所として指定する。どちらも同じ研究フォルダstudy/を扱い、AirでRコードを整形し、Rでscripts/plot.Rを実行してfigures/scatter.pdfを作り、Gitで差分と履歴を管理する。必要に応じて、GitHubへ履歴をpushして共有し、外付けSSDからデータベースや大規模データを読み込み、Linux計算機をSSHで操作して結果を戻す。
+  subgraph PC["手元のPC"]
+    direction TB
+    RS["<b>RStudio</b><br/>study.Rproj を開く"]
+    CX["<b>Codex</b><br/>study/ を作業場所に指定"]
+    Study["<b>study/</b><br/>研究フォルダ<br/>（Gitリポジトリ）"]
+    RS --> Study
+    CX --> Study
+    Study --- Air["<b>Air</b><br/>Rコードを整形"]
+    Study --- R["<b>R</b><br/>scripts/plot.R を実行<br/>figures/scatter.pdf を作図"]
+    Study --- Git["<b>Git</b><br/>差分と履歴を管理"]
+  end
+  subgraph Ext["必要に応じて接続"]
+    direction TB
+    GH["<b>GitHub</b><br/>Gitの履歴をpushして共有"]
+    SSD["<b>外付けSSD</b><br/>データベースや<br/>大規模データを読み込む"]
+    Linux["<b>Linux計算機</b><br/>SSHで操作し、結果を戻す"]
+  end
+  PC -.-> GH
+  PC -.-> SSD
+  PC -.-> Linux
+  style PC fill:#eef3f3,stroke:#8fa9b0,stroke-width:1.5px,color:#1e2a44
+  style Ext fill:#ffffff,stroke:#c9d4d7,stroke-width:1px,stroke-dasharray:4 3,color:#1e2a44
+  classDef editor fill:#3a6878,stroke:#3a6878,color:#ffffff
+  classDef folder fill:#1e2a44,stroke:#1e2a44,color:#ffffff
+  classDef tool fill:#ffffff,stroke:#3a6878,stroke-width:1.5px,color:#1e2a44
+  classDef external fill:#eef3f3,stroke:#8fa9b0,stroke-width:1px,color:#1e2a44
+  class RS,CX editor
+  class Study folder
+  class Air,R,Git tool
+  class GH,SSD,Linux external
+  linkStyle default stroke:#526477,stroke-width:1.5px
 ```
+
+最初に必要なのは、手元のPCにある研究フォルダだけです。
+共同研究者と履歴を共有する段階でGitHubを、PCに収まらないデータを扱う段階で外付けのストレージを、PCでは足りない計算を回す段階でSSH接続先のサーバーを加えます。
+どの段階でも、人とCodexが扱うコードは研究フォルダの同じファイルです。
+共有の手順は[次の節](#git-basics)で、サーバーへの接続は[PCと研究室のサーバー](#remote-ssh)で説明します。
 
 同じフォルダを使うことと、アクセス権限を制限することは別の設定です。
 実際に読み書きできる範囲は、OSの権限やCodexのsandbox、承認設定で決まります。

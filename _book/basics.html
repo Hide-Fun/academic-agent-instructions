@@ -355,7 +355,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#codex-capabilities" id="toc-codex-capabilities" class="nav-link active" data-scroll-target="#codex-capabilities">依頼に応じて調べ、編集し、確かめる</a></li>
+  <li><a href="#agent-vs-chat" id="toc-agent-vs-chat" class="nav-link active" data-scroll-target="#agent-vs-chat">Web版のチャットとエージェントの違い</a></li>
+  <li><a href="#codex-capabilities" id="toc-codex-capabilities" class="nav-link" data-scroll-target="#codex-capabilities">依頼に応じて調べ、編集し、確かめる</a></li>
   <li><a href="#project-management" id="toc-project-management" class="nav-link" data-scroll-target="#project-management">一つの研究を一つの作業場所にする</a></li>
   <li><a href="#git-basics" id="toc-git-basics" class="nav-link" data-scroll-target="#git-basics">Gitで変更の前後を見られるようにする</a></li>
   <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components">毎回の依頼と、繰り返し使う手順を分ける</a></li>
@@ -390,9 +391,105 @@ ul.task-list li input[type="checkbox"] {
 <p>「この図を作った処理を説明して」と頼む。 「凡例を直して、図を保存し直して」と頼む。 同じ研究フォルダを扱う依頼でも、前者で求めるのは処理の説明、後者で求めるのは図の修正と確認です。</p>
 <p>まず、何を任せ、どの結果を見て完了とするかを決めます。 説明を受け取る場合とファイルを変更する場合では、確認するものも変わります。</p>
 </div>
+<section id="agent-vs-chat" class="level2">
+<h2 class="anchored" data-anchor-id="agent-vs-chat">Web版のチャットとエージェントの違い</h2>
+<p>ブラウザで使うChatGPTのチャット（以下、Web版）に、図の凡例を直したいと相談する場面を考えます。 Web版が読めるのは、会話に貼り付けたコードとアップロードしたファイルです。 研究者は返ってきた修正案を手元のスクリプトへ写し、Rで実行して図を開きます。 エラーが出れば、そのメッセージを会話へ貼り直して次の案を求めます。 このとき、読む、直す、実行する、確かめるという往復を回しているのは研究者です。</p>
+<p><strong>エージェント</strong>は、この往復を自分で回すプログラムです。 Codexは研究フォルダのファイルを直接読み、スクリプトを編集し、手元のRやGitのコマンドを実行します。 実行結果やエラーを読んで次の手を決め、必要なら修正と再実行を繰り返します。 研究者が伝えるのは目的と変更してよい範囲で、受け取るのは変更されたファイルと、何をどこまで確かめたかの報告です。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-chat-vs-agent" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chat-vs-agent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-chat-vs-agent">flowchart LR
+  accTitle: Web版のチャットとエージェントで、作業の往復を回す主体
+  accDescr: Web版では、研究者がコードやエラーを貼り、チャットが修正案を返し、研究者がスクリプトへ写して実行する往復を繰り返す。エージェントでは、研究者が目的と範囲を伝え、Codexがファイルを読み、編集し、RやGitを実行し、結果を確かめる往復を繰り返して、研究者が差分と報告を確認する。
+  subgraph Web["Web版のチャット"]
+    direction TB
+    W1["&lt;b&gt;研究者&lt;/b&gt;&lt;br/&gt;コードやエラーを貼る"] --&gt; W2["&lt;b&gt;チャット&lt;/b&gt;&lt;br/&gt;修正案を返す"]
+    W2 --&gt; W3["&lt;b&gt;研究者&lt;/b&gt;&lt;br/&gt;スクリプトへ写して実行"]
+    W3 --&gt;|"エラーが出たら"| W1
+  end
+  subgraph Agent["Codex（エージェント）"]
+    direction TB
+    A0["&lt;b&gt;研究者&lt;/b&gt;&lt;br/&gt;目的と範囲を伝える"] --&gt; A1["&lt;b&gt;Codex&lt;/b&gt;&lt;br/&gt;ファイルを読む"]
+    A1 --&gt; A2["&lt;b&gt;Codex&lt;/b&gt;&lt;br/&gt;スクリプトを編集"]
+    A2 --&gt; A3["&lt;b&gt;Codex&lt;/b&gt;&lt;br/&gt;RやGitを実行"]
+    A3 --&gt; A4["&lt;b&gt;Codex&lt;/b&gt;&lt;br/&gt;結果を確かめる"]
+    A4 --&gt;|"直す必要があれば"| A1
+    A4 --&gt; A5["&lt;b&gt;研究者&lt;/b&gt;&lt;br/&gt;差分と報告を確認"]
+  end
+  Web ~~~ Agent
+  style Web fill:#f3f5f7,stroke:#8796a5,stroke-width:1.5px,color:#1e2a44
+  style Agent fill:#eef3f3,stroke:#3a6878,stroke-width:1.5px,color:#1e2a44
+  classDef human fill:#ffffff,stroke:#1e2a44,stroke-width:1.5px,color:#1e2a44
+  classDef ai fill:#3a6878,stroke:#3a6878,color:#ffffff
+  class W1,W3,A0,A5 human
+  class W2,A1,A2,A3,A4 ai
+  linkStyle 0,1,2,3,4,5,6,7,8 stroke:#526477,stroke-width:1.5px
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chat-vs-agent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1.1: Web版では、研究者が貼り付けと実行を繰り返して往復を回す。エージェントでは、目的を受け取った後の読む、編集する、実行する、確かめる往復をCodexが回す。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>観点</th>
+<th>Web版のチャット</th>
+<th>Codex（エージェント）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>読める範囲</td>
+<td>会話に貼った文章、アップロードしたファイル</td>
+<td>作業場所に指定した研究フォルダ</td>
+</tr>
+<tr class="even">
+<td>コードを実行する環境</td>
+<td>実行機能を使う場合も、Web側に用意された環境</td>
+<td>手元のPCや接続したサーバーのRとコマンド</td>
+</tr>
+<tr class="odd">
+<td>修正の反映</td>
+<td>研究者が回答を写して保存する</td>
+<td>Codexがファイルを編集する</td>
+</tr>
+<tr class="even">
+<td>実行と確認</td>
+<td>研究者が実行し、エラーを会話へ戻す</td>
+<td>Codexが実行し、結果を読んで直す</td>
+</tr>
+<tr class="odd">
+<td>作業後に残るもの</td>
+<td>会話の記録</td>
+<td>ファイルの差分、Gitの履歴、作業報告</td>
+</tr>
+<tr class="even">
+<td>向いている仕事</td>
+<td>考え方の相談、短いコードの説明、文章の下書き</td>
+<td>複数のファイルにまたがる修正、再実行と確認を含む作業</td>
+</tr>
+</tbody>
+</table>
+<p>両者の違いは、回答の賢さよりも、作業がどこまで届くかにあります。 同じ質問に同じ程度の答えが返るとしても、フォルダ内の複数のスクリプトを読み比べ、修正後に図を再生成して確かめる仕事は、研究フォルダとRの環境に手が届くエージェントのほうが進めやすくなります。</p>
+<p>Web版にも、アップロードしたファイルを読んでコードを実行する機能や、GitHubのリポジトリをクラウド上の環境で扱うCodex Cloudがあります。 ただし、そこで扱うのはクラウド側に用意したファイルと環境です。 手元のフォルダにある未共有のデータや、研究室で使っているRのパッケージ構成とは一致しないことがあります。</p>
+<p>手が届く範囲が広いぶん、依頼の種類ごとに、任せる範囲と確認する結果を決めておきます。</p>
+</section>
 <section id="codex-capabilities" class="level2">
 <h2 class="anchored" data-anchor-id="codex-capabilities">依頼に応じて調べ、編集し、確かめる</h2>
-<p>研究用のフォルダには、スクリプトだけでなく、入力の説明、図、原稿、実行環境の設定もあります。 Codexはこうしたファイルを読み、依頼された範囲で編集し、利用できるコマンドを実行して結果を確認するエージェントです。 端末から使うCodex CLIも、プロジェクト内のファイルと実行環境を扱います。 <a href="https://developers.openai.com/codex/cli/">公式のCLI概要</a></p>
+<p>研究用のフォルダには、スクリプトだけでなく、入力の説明、図、原稿、実行環境の設定もあります。 Codexはこうしたファイルを読み、依頼された範囲で編集し、利用できるコマンドを実行して結果を確認します。 端末から使うCodex CLIも、プロジェクト内のファイルと実行環境を扱います。 <a href="https://developers.openai.com/codex/cli/">公式のCLI概要</a></p>
 <p>たとえば図の凡例を直す仕事なら、図を生成するコードを特定し、該当箇所を編集して再出力し、保存された図を開く、という一連の作業になります。 ただし、元データや必要なパッケージがなければ、最後まで検証できないこともあります。 完了報告を読むときは、何を変更し、どこまで検証できたかをそれぞれ確認します。</p>
 <table class="caption-top table">
 <colgroup>
@@ -438,23 +535,51 @@ ul.task-list li input[type="checkbox"] {
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-shared-project-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
-<pre class="mermaid mermaid-js" data-label="fig-shared-project">flowchart TB
-  accTitle: 研究フォルダと作業履歴
-  accDescr: 研究者のエディタとCodexが同じ研究フォルダを参照し、追跡対象の変更をGitへ記録する。依頼と対話はCodexのタスクにも残る。
-  Human["研究者のエディタ"] --&gt; Files["研究フォルダ&lt;br/&gt;コード、文書、設定"]
-  Codex["Codexのタスク"] --&gt; Files
-  Files --&gt; Git["Git&lt;br/&gt;ファイルの変更履歴"]
-  Codex --&gt; Chat["依頼と対話の記録"]
+<pre class="mermaid mermaid-js" data-label="fig-shared-project">flowchart LR
+  accTitle: 研究フォルダを中心にした作業環境
+  accDescr: 手元のPCでは、研究者がRStudioでstudy.Rprojを開き、Codexにはstudy/を作業場所として指定する。どちらも同じ研究フォルダstudy/を扱い、AirでRコードを整形し、Rでscripts/plot.Rを実行してfigures/scatter.pdfを作り、Gitで差分と履歴を管理する。必要に応じて、GitHubへ履歴をpushして共有し、外付けSSDからデータベースや大規模データを読み込み、Linux計算機をSSHで操作して結果を戻す。
+  subgraph PC["手元のPC"]
+    direction TB
+    RS["&lt;b&gt;RStudio&lt;/b&gt;&lt;br/&gt;study.Rproj を開く"]
+    CX["&lt;b&gt;Codex&lt;/b&gt;&lt;br/&gt;study/ を作業場所に指定"]
+    Study["&lt;b&gt;study/&lt;/b&gt;&lt;br/&gt;研究フォルダ&lt;br/&gt;（Gitリポジトリ）"]
+    RS --&gt; Study
+    CX --&gt; Study
+    Study --- Air["&lt;b&gt;Air&lt;/b&gt;&lt;br/&gt;Rコードを整形"]
+    Study --- R["&lt;b&gt;R&lt;/b&gt;&lt;br/&gt;scripts/plot.R を実行&lt;br/&gt;figures/scatter.pdf を作図"]
+    Study --- Git["&lt;b&gt;Git&lt;/b&gt;&lt;br/&gt;差分と履歴を管理"]
+  end
+  subgraph Ext["必要に応じて接続"]
+    direction TB
+    GH["&lt;b&gt;GitHub&lt;/b&gt;&lt;br/&gt;Gitの履歴をpushして共有"]
+    SSD["&lt;b&gt;外付けSSD&lt;/b&gt;&lt;br/&gt;データベースや&lt;br/&gt;大規模データを読み込む"]
+    Linux["&lt;b&gt;Linux計算機&lt;/b&gt;&lt;br/&gt;SSHで操作し、結果を戻す"]
+  end
+  PC -.-&gt; GH
+  PC -.-&gt; SSD
+  PC -.-&gt; Linux
+  style PC fill:#eef3f3,stroke:#8fa9b0,stroke-width:1.5px,color:#1e2a44
+  style Ext fill:#ffffff,stroke:#c9d4d7,stroke-width:1px,stroke-dasharray:4 3,color:#1e2a44
+  classDef editor fill:#3a6878,stroke:#3a6878,color:#ffffff
+  classDef folder fill:#1e2a44,stroke:#1e2a44,color:#ffffff
+  classDef tool fill:#ffffff,stroke:#3a6878,stroke-width:1.5px,color:#1e2a44
+  classDef external fill:#eef3f3,stroke:#8fa9b0,stroke-width:1px,color:#1e2a44
+  class RS,CX editor
+  class Study folder
+  class Air,R,Git tool
+  class GH,SSD,Linux external
+  linkStyle default stroke:#526477,stroke-width:1.5px
 </pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-shared-project-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-図&nbsp;1.1: 人間とCodexが同じ研究フォルダを参照し、変更をGit履歴へ残す構成。
+図&nbsp;1.2: 人とCodexは、手元のPCで同じ研究フォルダ（Gitリポジトリ）を扱う。共有、保存容量、計算資源は、必要になったときに接続して加える（破線）。
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>最初に必要なのは、手元のPCにある研究フォルダだけです。 共同研究者と履歴を共有する段階でGitHubを、PCに収まらないデータを扱う段階で外付けのストレージを、PCでは足りない計算を回す段階でSSH接続先のサーバーを加えます。 どの段階でも、人とCodexが扱うコードは研究フォルダの同じファイルです。 共有の手順は<a href="#git-basics">次の節</a>で、サーバーへの接続は<a href="#remote-ssh">PCと研究室のサーバー</a>で説明します。</p>
 <p>同じフォルダを使うことと、アクセス権限を制限することは別の設定です。 実際に読み書きできる範囲は、OSの権限やCodexのsandbox、承認設定で決まります。 作業対象には研究フォルダを指定し、権限はその仕事に必要な範囲で設定します。</p>
 </section>
 <section id="git-basics" class="level2">
@@ -534,7 +659,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-git-sharing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-図&nbsp;1.2: ローカルで編集・記録し、pushでクラウドのGitHubへ共有する。pushとPR統合は、許可された共有作業で行う。
+図&nbsp;1.3: ローカルで編集・記録し、pushでクラウドのGitHubへ共有する。pushとPR統合は、許可された共有作業で行う。
 </figcaption>
 </figure>
 </div>

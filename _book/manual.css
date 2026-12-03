@@ -173,6 +173,9 @@ svg[id$="-mermaid"] { min-width: min(480px, 100%); }
 #fig-git-sharing svg[id$="-mermaid"] { min-width: 580px; }
 #fig-public-comparison img { min-width: 640px; }
 #fig-git-sharing .cluster-label span, #fig-git-sharing .cluster-label text { color: #172b4d !important; fill: #172b4d !important; font-weight: 700; }
+#fig-shared-project svg[id$="-mermaid"], #fig-chat-vs-agent svg[id$="-mermaid"] { min-width: 600px; }
+#fig-shared-project .cluster-label span, #fig-shared-project .cluster-label text,
+#fig-chat-vs-agent .cluster-label span, #fig-chat-vs-agent .cluster-label text { color: #1e2a44 !important; fill: #1e2a44 !important; font-weight: 700; }
 .collaboration-manual svg[id$="-mermaid"], #fig-distribution svg { min-width: 520px; }
 figcaption { color: var(--manual-muted); font-size: 0.82rem !important; line-height: 1.5; text-align: left; }
 pre.mermaid { white-space: pre; }
@@ -183,6 +186,8 @@ svg[id$="-mermaid"] .labelBkg {
   background-color: var(--manual-paper) !important;
 }
 svg[id$="-mermaid"] .edgeLabel rect { fill: var(--manual-paper) !important; }
+#fig-chat-vs-agent svg .edgeLabel, #fig-chat-vs-agent svg .edgeLabel p, #fig-chat-vs-agent svg .labelBkg { color: #1e2a44 !important; background-color: #eef3f3 !important; }
+#fig-chat-vs-agent svg .edgeLabel rect { fill: #eef3f3 !important; }
 
 #quarto-sidebar { font-size: 0.88rem; }
 #quarto-sidebar .sidebar-title { font-weight: 700; font-size: 1.05rem; color: var(--manual-ink); }
@@ -207,7 +212,7 @@ svg[id$="-mermaid"] .edgeLabel rect { fill: var(--manual-paper) !important; }
   main table colgroup:has(> col:nth-child(2):last-child) > col:last-child { width: 60% !important; }
   main table th, main table td { padding: 0.5rem 0.4rem; }
   details { padding: 0.75rem; }
-  .collaboration-manual .quarto-figure:has(svg[id$="-mermaid"])::before, #fig-distribution::before {
+  .collaboration-manual .quarto-figure:has(svg[id$="-mermaid"])::before, #fig-distribution::before, #fig-shared-project::before, #fig-chat-vs-agent::before {
     content: "図は横にスクロールできます";
     color: var(--manual-muted);
     font-size: 0.74rem;
