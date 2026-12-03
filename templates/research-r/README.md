@@ -8,7 +8,6 @@
 - `air.toml`：プロジェクト単位のRフォーマット設定
 - `docs/instruction/`：Rコード、再現性、Quarto・共有表、可視化、Git hookの条件付きガイド
 - `hooks/pre-commit`：同名SVGに差分がないPDFをcommit対象から外す任意hook
-- `scripts/figure-output.R`：PDFとSVGの保存仕様を集約するhelper（`save_paper_figure()`）
 - `scripts/install-pdf-svg-hook.sh`：既存hookを上書きしない導入スクリプト
 
 ## 導入
@@ -25,7 +24,7 @@
 
 ## 図の保存仕様と導入後の確認
 
-最終図は `scripts/figure-output.R` の `save_paper_figure()`（要 `ggplot2`・`svglite`）で保存します。Airを導入済みのプロジェクトでは、Rコードの整形と変更状況を次のコマンドで確認できます。
+図の保存は [作図ガイド](docs/instruction/visualization.md#パネルと保存) に従います。Airを導入済みのプロジェクトでは、Rコードの整形と変更状況を次のコマンドで確認できます。
 
 ```sh
 air format . --check

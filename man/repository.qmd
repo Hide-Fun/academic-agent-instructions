@@ -64,7 +64,7 @@ Rの入出力や変更の影響を調べる場合は、[astrの試験運用](htt
 <span id="overview-research-r"></span>
 <span id="hooks"></span>
 
-Rテンプレート（`templates/research-r/`）には、プロジェクト入口の `AGENTS.md`、`air.toml`、`docs/instruction/` の条件付きガイド5本、図保存helper（`scripts/figure-output.R`）、同名SVGに差分がないPDFをcommit対象から外す任意の `pre-commit` hook が含まれます（詳細は[実装例](examples.qmd#hook-example)と[RテンプレートのREADME](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md)）。
+Rテンプレート（`templates/research-r/`）には、プロジェクト入口の `AGENTS.md`、`air.toml`、`docs/instruction/` の条件付きガイド5本、同名SVGに差分がないPDFをcommit対象から外す任意の `pre-commit` hook が含まれます（詳細は[実装例](examples.qmd#hook-example)と[RテンプレートのREADME](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md)）。
 
 ## ラボとして決めておくこと {#lab-agreement}
 

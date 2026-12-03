@@ -55,8 +55,8 @@
 ### 描画と保存（R作図）
 
 - ggplot2の全テキストをArialで描画する。テーマ要素には `marquee::element_marquee(family = "Arial")`、注記やラベルには `marquee::geom_marquee(family = "Arial")` を使う。ggtreeのtipラベルとnodeラベル（支持値を含む）には、利用可能ならそれぞれ `ggbipartite::geom_tipmarquee(family = "Arial")` と `ggbipartite::geom_nodemarquee(family = "Arial")` を使う。専用レイヤーが使えない場合は、樹の描画座標に `marquee::geom_marquee(family = "Arial")` で配置する。
-- 共通テーマと保存関数は既存の共通描画ファイル（なければ `scripts/plot_helpers.R`）へ集約する。テーマでplot・panel・legend等の背景を透過にし、図固有の調整は各解析スクリプトに残す。
-- 同じ完成済みggplotオブジェクトを共通保存関数から3形式で保存する：PNG（`ragg::agg_png`, `dpi = 600`）、PDF（`grDevices::cairo_pdf`）、SVG（`svglite::svglite`）。すべて同一ベース名・寸法・単位・`limitsize = FALSE`・`bg = "transparent"` とする。
+- 共通テーマでplot・panel・legend等の背景を透過にし、図固有の調整は各解析スクリプトに置く。
+- 同じ完成済みggplotオブジェクトを `ggplot2::ggsave()` で3形式に保存する。PNGは `ragg::agg_png`（`dpi = 600`）、PDFは `grDevices::cairo_pdf`、SVGは `svglite::svglite` を `device` に指定する。ベース名・寸法・単位を揃え、`limitsize = FALSE` と `bg = "transparent"` を指定する。
 
 ## 4. 影響範囲を検証する
 

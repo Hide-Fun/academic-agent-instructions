@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- 図保存用の専用ヘルパーを削除し、`ggsave()` にPDF・SVG・PNGのデバイスを指定する規則に簡素化しました。
+
 - Rテンプレートから、作図コードの直接保存を検出する静的チェッカーを削除しました。
 
 - ggplot2の文字描画をArialのmarqueeに統一しました。テーマの文字には `element_marquee()`、描画レイヤーの文字には `geom_marquee()` を使います。ggtreeのtip・nodeラベルには、利用可能な場合に `ggbipartite` の専用レイヤーを優先します。

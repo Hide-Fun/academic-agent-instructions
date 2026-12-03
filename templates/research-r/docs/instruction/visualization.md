@@ -24,7 +24,7 @@
 
 複数の`ggplot`は、既存の作図基盤と競合しなければ`patchwork`で結合します（APIは[patchwork公式ガイド](https://patchwork.data-imaginist.com/articles/guides/layout.html)を参照）。パネル順、軸、scale、カテゴリ順、全体寸法、凡例の意味を揃え、完成した構成を名前付きobjectへ保存します。
 
-完成図の保存は `scripts/figure-output.R` の `save_paper_figure()` を実行正本とし、plot、背景色、全体寸法、単位、出力先を明示します。下流制約がなければ同じ完成objectからPDFとSVGを作り、通常の作図コードから `ggsave()` やgraphic deviceを直接呼びません。
+完成図は `ggplot2::ggsave()` で保存し、PDFには `grDevices::cairo_pdf`、SVGには `svglite::svglite`、PNGには `ragg::agg_png` を `device` に指定します。plot、背景色、寸法、単位、出力先を明示し、複数形式には同じ完成図を使います。
 
 ## 出力確認
 
