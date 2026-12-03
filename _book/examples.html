@@ -420,25 +420,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-lead">
-<p>「元データを守る」という原則、「領域別に配列を整列する」という専門手順、「不要なPDF差分をcommit対象から外す」という機械判定。 実際の文章とコードを読むと、エージェントの判断に任せる部分とプログラムで確定的に処理する部分の役割分担が分かります。</p>
+<p>「元データを守る」という原則、「領域別に配列を整列する」という専門手順、「不要なPDF差分をcommit対象から外す」という機械判定。 実際の文章とコードを読むと、<strong>エージェントの判断に任せる部分とプログラムで確定的に処理する部分の役割分担</strong>が分かります。</p>
 </div>
 <section id="agents-example" class="level2">
 <h2 class="anchored" data-anchor-id="agents-example">AGENTS.mdの判断原則</h2>
-<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in">グローバル指示の正本</a>では、形式的な擬似コードではなく簡潔な自然文で自律範囲と安全境界を示しています。</p>
+<p><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in">グローバル指示の正本</a>では、形式的な擬似コードではなく<strong>簡潔な自然文で自律範囲と安全境界を示しています</strong>。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>通常の実装と成功確認は自律実行する。科学的な意味・仕様を変える未確定の判断や、完了条件を超える追加検証だけ人間に確認する。回答待ちの間も独立した作業は進める。</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>説明・レビューだけの依頼では原本や外部状態を変更しない。未承認のpush、tag、外部サービス変更、破壊操作、履歴改変、hook回避は行わない。</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>研究プロジェクトに固有の手順はRテンプレート側へ分けます。たとえば<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/research-code.md">研究用Rコード</a>では変更ファイルのAir整形を、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/reproducibility.md">R解析の再現性</a>では同一plotオブジェクトからのPDF/SVG出力と実物確認を定めています。また、Rの依存関係や変更影響を調べる場面では<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md">astr詳細文書</a>を参照します。</p>
+<p><strong>研究プロジェクトに固有の手順はRテンプレート側へ分けます</strong>。たとえば<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/research-code.md">研究用Rコード</a>では変更ファイルのAir整形を、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/reproducibility.md">R解析の再現性</a>では同一plotオブジェクトからのPDF/SVG出力と実物確認を定めています。また、Rの依存関係や変更影響を調べる場面では<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md">astr詳細文書</a>を参照します。</p>
 </section>
 <section id="skill-example" class="level2">
 <h2 class="anchored" data-anchor-id="skill-example">Skillの作業契約</h2>
-<p>Skillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます。たとえば<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md">rdna-phylogeny</a>はSSU・ITS・LSUの整列と系統推定を扱います。</p>
+<p><strong>Skillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます</strong>。たとえば<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md">rdna-phylogeny</a>はSSU・ITS・LSUの整列と系統推定を扱います。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> rdna-phylogeny</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> SSU・ITS・LSUのアライメント、トリミング、連結と系統推定を選択・実行するときに使う。既存樹の作図だけには使わない。</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>本体ではSSU・ITS・LSUを一括整列せず領域別に整列・トリミングしてからpartition付きで系統推定する原則と、確認済み領域を再質問しないルールを定めています。現行の個人Skill 6件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>から確認できます。</p>
+<p>本体ではSSU・ITS・LSUを一括整列せず<strong>領域別に整列・トリミングしてからpartition付きで系統推定する</strong>原則と、確認済み領域を再質問しないルールを定めています。現行の個人Skill 6件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>から確認できます。</p>
 </section>
 <section id="hook-example" class="level2">
 <h2 class="anchored" data-anchor-id="hook-example">pre-commit hookの条件分岐</h2>
-<p>commitのたびに同じ条件を機械的に判定するには実行コードを使います。<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit"><code>templates/research-r/hooks/pre-commit</code></a> はBashで実装されています。</p>
+<p><strong>commitのたびに同じ条件を機械的に判定するには実行コードを使います</strong>。<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit"><code>templates/research-r/hooks/pre-commit</code></a> はBashで実装されています。</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-hook-decision" class="quarto-float quarto-figure quarto-figure-center anchored">

@@ -425,7 +425,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-lead">
-<p>最初の目標は、一つの研究フォルダを開き、その内容をCodexに説明してもらうことです。 その後で小さな修正を一つ試せば、依頼、差分、成果物の関係を実際に確かめられます。</p>
+<p>最初の目標は、<strong>一つの研究フォルダを開き、その内容をCodexに説明してもらう</strong>ことです。 その後で小さな修正を一つ試せば、依頼、差分、成果物の関係を実際に確かめられます。</p>
 </div>
 <section id="desktop-setup" class="level2">
 <h2 class="anchored" data-anchor-id="desktop-setup">アプリを入れて研究フォルダを開く</h2>
@@ -434,7 +434,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span> <span class="at">--branch</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>未commitの変更がある場合は、その差分が誰の仕事かを確かめてから編集を依頼します。</p>
+<p><strong>未commitの変更がある場合は、その差分が誰の仕事かを確かめてから編集を依頼します</strong>。</p>
 </section>
 <section id="project-and-task" class="level2">
 <h2 class="anchored" data-anchor-id="project-and-task">プロジェクトとタスクを使い分ける</h2>
@@ -506,7 +506,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>WorktreeではGit管理外の大きなデータや解析環境がそのまま複製されるとは限らないため、必要な入力の所在を確認します。</p>
+<p>WorktreeではGit管理外の大きなデータや解析環境がそのまま複製されるとは限らないため、<strong>必要な入力の所在を確認します</strong>。</p>
 </section>
 <section id="first-task" class="level2">
 <h2 class="anchored" data-anchor-id="first-task">最初の依頼は読取りから</h2>
@@ -519,7 +519,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>README.md の［現在の文言］を［修正後の文言］へ変更してください。
 変更はこの箇所に限り、既存の別の差分を保持してください。
 変更後に差分を確認し、実行した検証を報告してください。今回はpushを行わないでください。</code></pre>
-<p>この指示セットを導入している環境では、変更後に関連検証を行い、安全に分離できる差分はローカルcommitします。</p>
+<p>この指示セットを導入している環境では、変更後に関連検証を行い、<strong>安全に分離できる差分はローカルcommitします</strong>。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -557,7 +557,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>「保存しました」という返答だけで終えず、図は開いて見る、表は必要な行や列を見る、HTMLはブラウザで開く、と成果物に合った確認をします。<a href="https://learn.chatgpt.com/docs/app">公式：アプリの基本操作</a></p>
 <section id="skillを指定する" class="level3">
 <h3 class="anchored" data-anchor-id="skillを指定する">Skillを指定する</h3>
-<p>名前を明示する場合は入力欄で <code>$</code> に続けてSkill名を指定します。</p>
+<p><strong>名前を明示する場合は入力欄で <code>$</code> に続けてSkill名を指定します</strong>。</p>
 <pre class="text"><code>$japanese-tech-writing を使って、draft.md の用語と主張を保ちながら推敲してください。
 推敲した原稿は draft-final.md に保存してください。</code></pre>
 </section>
@@ -600,7 +600,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="codex-config">config.tomlで動作を設定する</h2>
 <p><code>config.toml</code> は、使用するモデルや推論強度などをTOML形式で記述する設定ファイルです（個人全体は <code>~/.codex/config.toml</code>、研究固有は研究フォルダ内の <code>.codex/config.toml</code>）。<a href="https://learn.chatgpt.com/docs/config-file/config-basic">公式の設定ガイド</a>・<a href="https://learn.chatgpt.com/docs/config-file/config-reference">設定リファレンス</a></p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">model_reasoning_effort</span> <span class="op">=</span> <span class="st">"medium"</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>設定を変更したら、新しいCodex runでエラーや警告がないか、意図したモデルと作業場所が選ばれているかを確認します。また、普段使わないSkillや重複するpluginが増えると候補選択のノイズになりやすいため、必要なものに絞って整理します。</p>
+<p>設定を変更したら、<strong>新しいCodex runでエラーや警告がないか、意図したモデルと作業場所が選ばれているかを確認します</strong>。また、普段使わないSkillや重複するpluginが増えると候補選択のノイズになりやすいため、必要なものに絞って整理します。</p>
 </section>
 <section id="remote-ssh-setup" class="level2">
 <h2 class="anchored" data-anchor-id="remote-ssh-setup">必要な場合はサーバーへ接続する</h2>
@@ -627,7 +627,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>接続先で使うグローバル指示や個人Skillは、実際に処理するサーバー側のホストへ導入します。</p>
+<p>接続先で使うグローバル指示や個人Skillは、<strong>実際に処理するサーバー側のホストへ導入します</strong>。</p>
 <div class="chapter-next">
 <p><a href="./repository.html">ラボで共有する基盤の設計 →</a></p>
 </div>

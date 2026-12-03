@@ -423,7 +423,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-lead">
-<p>共通指示を導入したPCと解析サーバーが別なら、準備もそれぞれのホストで行います。 導入後に小さな動作確認を行い、採用したcommitを記録しておくと、共同研究者も同じ状態から始められます。</p>
+<p>共通指示を導入したPCと解析サーバーが別なら、<strong>準備もそれぞれのホストで行います</strong>。 <strong>導入後に小さな動作確認を行い、採用したcommitを記録しておく</strong>と、共同研究者も同じ状態から始められます。</p>
 </div>
 <section id="choose-installation" class="level2">
 <h2 class="anchored" data-anchor-id="choose-installation">導入するものを選ぶ</h2>
@@ -454,7 +454,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>既定の導入先は <code>CODEX_HOME</code>（未設定時は <code>~/.codex</code>）です。導入元commitを記録するため、グローバル指示の導入前には配布リポジトリの作業ツリーをcleanにします。</p>
+<p>既定の導入先は <code>CODEX_HOME</code>（未設定時は <code>~/.codex</code>）です。導入元commitを記録するため、グローバル指示の<strong>導入前には配布リポジトリの作業ツリーをcleanにします</strong>。</p>
 </section>
 <section id="installation" class="level2">
 <h2 class="anchored" data-anchor-id="installation">共通指示と個人Skillを配置する</h2>
@@ -472,7 +472,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="個人skill選択導入" class="level3">
 <h3 class="anchored" data-anchor-id="個人skill選択導入">個人Skill（選択導入）</h3>
-<p>必要なSkill名を <code>--skill</code> で指定します（複数指定可。全6件を一括導入する場合のみ <code>--skill</code> を省略します）。</p>
+<p><strong>必要なSkill名を <code>--skill</code> で指定します</strong>（複数指定可。全6件を一括導入する場合のみ <code>--skill</code> を省略します）。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh inspect <span class="at">--skill</span> edit-xlsx-preserving-format</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh dry-run <span class="at">--skill</span> edit-xlsx-preserving-format</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh install <span class="at">--skill</span> edit-xlsx-preserving-format</span>
@@ -512,8 +512,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <ul>
-<li><strong>個人Skill</strong>：正本へのリンクのため、<code>git pull</code> でcheckoutを更新すればそのまま反映されます（削除された旧Skillのリンクが <code>$CODEX_HOME/skills/</code> に残っている場合は、リンク先を確認して個別に <code>unlink</code> します）。</li>
-<li><strong>グローバル指示</strong>：実体コピーのため、<code>global/</code> 更新後は再度 <code>manage-global.sh install</code> を実行し、新しいCodex runから反映させます。戻す場合は <code>install-metadata.txt</code> に記録された退避先を指定します：</li>
+<li><strong>個人Skill</strong>：正本へのリンクのため、<strong><code>git pull</code> でcheckoutを更新すればそのまま反映されます</strong>（削除された旧Skillのリンクが <code>$CODEX_HOME/skills/</code> に残っている場合は、リンク先を確認して個別に <code>unlink</code> します）。</li>
+<li><strong>グローバル指示</strong>：実体コピーのため、<code>global/</code> 更新後は<strong>再度 <code>manage-global.sh install</code> を実行し、新しいCodex runから反映させます</strong>。戻す場合は <code>install-metadata.txt</code> に記録された退避先を指定します：</li>
 </ul>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh rollback <span class="at">--backup</span> /absolute/path/to/backup</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
@@ -535,7 +535,7 @@ dry-runやinstallが未commitの変更を理由に止まる
 <summary>
 PDFがcommit対象から外れる
 </summary>
-付属hookは、対応するSVGにstage済み差分がないPDFをunstageします（作業ツリー上のファイルは削除されません）。意図した図が出力されているかは実物を開いて確認します。
+付属hookは、<strong>対応するSVGにstage済み差分がないPDFをunstageします</strong>（作業ツリー上のファイルは削除されません）。意図した図が出力されているかは実物を開いて確認します。
 </details>
 </section>
 <section id="maintenance" class="level2">

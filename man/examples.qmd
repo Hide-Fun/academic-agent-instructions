@@ -2,34 +2,34 @@
 
 ::: {.chapter-lead}
 「元データを守る」という原則、「領域別に配列を整列する」という専門手順、「不要なPDF差分をcommit対象から外す」という機械判定。
-実際の文章とコードを読むと、エージェントの判断に任せる部分とプログラムで確定的に処理する部分の役割分担が分かります。
+実際の文章とコードを読むと、**エージェントの判断に任せる部分とプログラムで確定的に処理する部分の役割分担**が分かります。
 :::
 
 ## AGENTS.mdの判断原則 {#agents-example}
 
-[グローバル指示の正本](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in)では、形式的な擬似コードではなく簡潔な自然文で自律範囲と安全境界を示しています。
+[グローバル指示の正本](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in)では、形式的な擬似コードではなく**簡潔な自然文で自律範囲と安全境界を示しています**。
 
 ```markdown
 - 通常の実装と成功確認は自律実行する。科学的な意味・仕様を変える未確定の判断や、完了条件を超える追加検証だけ人間に確認する。回答待ちの間も独立した作業は進める。
 - 説明・レビューだけの依頼では原本や外部状態を変更しない。未承認のpush、tag、外部サービス変更、破壊操作、履歴改変、hook回避は行わない。
 ```
 
-研究プロジェクトに固有の手順はRテンプレート側へ分けます。たとえば[研究用Rコード](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/research-code.md)では変更ファイルのAir整形を、[R解析の再現性](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/reproducibility.md)では同一plotオブジェクトからのPDF/SVG出力と実物確認を定めています。また、Rの依存関係や変更影響を調べる場面では[astr詳細文書](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md)を参照します。
+**研究プロジェクトに固有の手順はRテンプレート側へ分けます**。たとえば[研究用Rコード](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/research-code.md)では変更ファイルのAir整形を、[R解析の再現性](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/reproducibility.md)では同一plotオブジェクトからのPDF/SVG出力と実物確認を定めています。また、Rの依存関係や変更影響を調べる場面では[astr詳細文書](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md)を参照します。
 
 ## Skillの作業契約 {#skill-example}
 
-Skillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます。たとえば[rdna-phylogeny](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md)はSSU・ITS・LSUの整列と系統推定を扱います。
+**Skillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます**。たとえば[rdna-phylogeny](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md)はSSU・ITS・LSUの整列と系統推定を扱います。
 
 ```yaml
 name: rdna-phylogeny
 description: SSU・ITS・LSUのアライメント、トリミング、連結と系統推定を選択・実行するときに使う。既存樹の作図だけには使わない。
 ```
 
-本体ではSSU・ITS・LSUを一括整列せず領域別に整列・トリミングしてからpartition付きで系統推定する原則と、確認済み領域を再質問しないルールを定めています。現行の個人Skill 6件は[SKILLS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)から確認できます。
+本体ではSSU・ITS・LSUを一括整列せず**領域別に整列・トリミングしてからpartition付きで系統推定する**原則と、確認済み領域を再質問しないルールを定めています。現行の個人Skill 6件は[SKILLS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)から確認できます。
 
 ## pre-commit hookの条件分岐 {#hook-example}
 
-commitのたびに同じ条件を機械的に判定するには実行コードを使います。[`templates/research-r/hooks/pre-commit`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit) はBashで実装されています。
+**commitのたびに同じ条件を機械的に判定するには実行コードを使います**。[`templates/research-r/hooks/pre-commit`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit) はBashで実装されています。
 
 ```{mermaid}
 %%| label: fig-hook-decision

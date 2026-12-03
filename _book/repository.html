@@ -388,7 +388,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="chapter-lead">
 <p>共同研究者が増えると、解析コードだけでなく、使ってよい入力、変更時に確認を求める条件、成果を渡す前の検証についても共通の基準が必要になります。</p>
-<p><code>academic-agent-instructions</code> は、研究ごとの条件を研究プロジェクト側に残しながら、複数プロジェクトで共有できる判断基準・個人Skill・Rテンプレートを一つの正本で管理する配布リポジトリです。</p>
+<p><code>academic-agent-instructions</code> は、<strong>研究ごとの条件を研究プロジェクト側に残しながら、複数プロジェクトで共有できる判断基準・個人Skill・Rテンプレートを一つの正本で管理する</strong>配布リポジトリです。</p>
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">共通化するものを分ける</h2>
@@ -454,16 +454,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p><code>CODEX_HOME</code>（未設定時は <code>~/.codex</code>）はPC、WSL、SSH接続先ごとに別環境になるため、実際にCodexを動かすホストへ配置します。</p>
+<p><code>CODEX_HOME</code>（未設定時は <code>~/.codex</code>）はPC、WSL、SSH接続先ごとに別環境になるため、<strong>実際にCodexを動かすホストへ配置します</strong>。</p>
 <section id="global-spec" class="level3">
 <h3 class="anchored" data-anchor-id="global-spec">共通規則は小さく平易に保つ</h3>
-<p>生成後のグローバル <code>AGENTS.md</code> は 8 KiB 以下に保ち、一般的なCLI操作の説明は省いて判断原則と安全境界に絞っています。</p>
+<p>生成後のグローバル <code>AGENTS.md</code> は 8 KiB 以下に保ち、一般的なCLI操作の説明は省いて<strong>判断原則と安全境界に絞っています</strong>。</p>
 <ul>
-<li>通常の実装と成功確認は自律実行し、科学的な意味・仕様を変える未確定判断や追加検証だけ人間へ確認する。</li>
-<li>表示だけの修正は表示設定を直して保存済み結果から再生成し、データ自体の訂正は上流の正本を直して派生成果物まで更新する。</li>
+<li>通常の実装と成功確認は自律実行し、<strong>科学的な意味・仕様を変える未確定判断や追加検証だけ人間へ確認する</strong>。</li>
+<li><strong>表示だけの修正は表示設定を直して保存済み結果から再生成し、データ自体の訂正は上流の正本を直して派生成果物まで更新する</strong>。</li>
 <li>Excel局所更新（<code>openxlsx</code>）、Rパッケージ不足時の確認、保存済み結果からのreport/book生成、保存済みRDSの要約出力は共通実行規則として明示し、それ以外のR固有規約はRテンプレートへ分離する。</li>
 </ul>
-<p>AGENTS.mdを変更・再導入した後は、新しいCodex runで反映を確認します。</p>
+<p>AGENTS.mdを変更・再導入した後は、<strong>新しいCodex runで反映を確認します</strong>。</p>
 </section>
 <section id="astr" class="level3">
 <h3 class="anchored" data-anchor-id="astr">Rの入出力と変更影響を調べる場合</h3>

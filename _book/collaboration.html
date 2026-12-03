@@ -386,11 +386,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="chapter-lead">
 <p>共同研究や複数のタスクを並行して進める場面では、特別な外部ランタイムを増やさなくても、Gitのbranch・Worktree・Pull Request・Issueの基本運用を揃えるだけで安全に分担と引き継ぎができます。</p>
-<p>大切なのは「作業場所を分けること」「一つの理由ごとに検証してcommitすること」「人間が確認すべき判断を明示して渡すこと」の三つです。</p>
+<p>大切なのは「<strong>作業場所を分けること</strong>」「<strong>一つの理由ごとに検証してcommitすること</strong>」「<strong>人間が確認すべき判断を明示して渡すこと</strong>」の三つです。</p>
 </div>
 <section id="worktree-isolation" class="level2">
 <h2 class="anchored" data-anchor-id="worktree-isolation">並行作業はWorktreeとbranchで分離する</h2>
-<p>同じcheckoutで複数の修正を同時に走らせると、未commitの差分や中間出力が混ざります。独立した作業や試行はWorktreeまたは別branchへ切り出します。</p>
+<p>同じcheckoutで複数の修正を同時に走らせると、未commitの差分や中間出力が混ざります。<strong>独立した作業や試行はWorktreeまたは別branchへ切り出します</strong>。</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-collab-flow" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -447,11 +447,11 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>「スクリプトがエラーなく終了した」ことと「研究上の結論や図の体裁が妥当である」ことは別です。PRや完了報告には、何を確認済みで何が未検証（例：長時間再計算や実機Excelでの数式再評価など）かを区別して残します。</p>
+<p>「スクリプトがエラーなく終了した」ことと「研究上の結論や図の体裁が妥当である」ことは別です。PRや完了報告には、<strong>何を確認済みで何が未検証（例：長時間再計算や実機Excelでの数式再評価など）かを区別して残します</strong>。</p>
 </section>
 <section id="handoff" class="level2">
 <h2 class="anchored" data-anchor-id="handoff">次の担当者や別ホストへ引き継ぐ情報</h2>
-<p>作業を途中で引き継ぐ場合や、PCと研究室サーバーの間で作業を移す場合は、会話履歴だけに頼らずリポジトリ内のREADME・Issue・PR本文に次を残します。</p>
+<p>作業を途中で引き継ぐ場合や、PCと研究室サーバーの間で作業を移す場合は、会話履歴だけに頼らず<strong>リポジトリ内のREADME・Issue・PR本文に次を残します</strong>。</p>
 <ol type="1">
 <li><strong>現在の基準点</strong>：branch名、HEAD commit、未commit差分の有無。</li>
 <li><strong>入力と環境</strong>：使用した初期入力の場所、<code>session_info.txt</code> や外部ツールの版。</li>
