@@ -1,81 +1,35 @@
 # 実物から理解する制御の仕組み {#implementation-examples}
 
 ::: {.chapter-lead}
-「元データを守る」という規則と、「領域別に配列を整列する」という手順と、「commit対象を選別する」という処理。
-研究では一連の作業として進めますが、それぞれを記述・実装する場所は異なります。
-
-実際の文章とコードを読むと、Codexが判断する条件と、プログラムが判定する条件を分けて確かめられます。
-以下の抜粋は、読みやすさのための改行、一部省略、明示した箇所の日本語要約を含みます。
+「元データを守る」という原則、「領域別に配列を整列する」という専門手順、「不要なPDF差分をcommit対象から外す」という機械判定。
+実際の文章とコードを読むと、エージェントの判断に任せる部分とプログラムで確定的に処理する部分の役割分担が分かります。
 :::
 
-## AGENTS.mdの判断規則 {#agents-example}
+## AGENTS.mdの判断原則 {#agents-example}
 
-AGENTS.mdは、見出しと箇条書きで構成されたMarkdown文書です。
-Codexがこの文書を読むことで、依頼の種類や変更対象に応じた判断基準を参照できます。
-
-次は、[配布するグローバル指示](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in)にある二つの規則です。
+[グローバル指示の正本](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/AGENTS.md.in)では、形式的な擬似コードではなく簡潔な自然文で自律範囲と安全境界を示しています。
 
 ```markdown
-- 実装と通常の成功確認は自律実行する。`IF (意味を変える判断 AND NOT (判断が確定済み)) OR 追加検証 THEN 人間へ判断を返す`。
-- `IF 説明・レビューだけの依頼 THEN 原本や外部状態を変更しない`。`IF (push OR tag OR 外部サービス変更 OR 破壊操作 OR 履歴改変) AND NOT (承認された範囲内) THEN 実行しない`。
+- 通常の実装と成功確認は自律実行する。科学的な意味・仕様を変える未確定の判断や、完了条件を超える追加検証だけ人間に確認する。回答待ちの間も独立した作業は進める。
+- 説明・レビューだけの依頼では原本や外部状態を変更しない。未承認のpush、tag、外部サービス変更、破壊操作、履歴改変、hook回避は行わない。
 ```
 
-一つ目は、実装と通常の成功確認を進めつつ、意味を変える未確定の判断と追加検証を人間へ返す規則です。
-二つ目は、説明やレビューだけの依頼で原本や外部状態を変更しない境界を定めます。
-`IF`の条件と`THEN`の行動を対応づけ、`AND`、`OR`、`NOT`と括弧で条件の範囲を示します。
-
-変更後の検査は、[配布物の保守契約](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/maintenance-contract.md)に従って選びます。
-リポジトリの`AGENTS.md`は、その保守契約を参照する入口です。
-次は保守契約の要約です。
-
-| 変更する対象 | 検査の入口 |
-|---|---|
-| グローバル配線 | `scripts/check-global-distribution.sh` |
-| Rテンプレート | `templates/research-r/README.md` |
-| Skillの配置や依存関係 | 全体構造、影響先の契約、一時導入先での配置と復元 |
-
-研究プロジェクトに固有の手順は、テンプレートの詳細文書へ分けます。
-たとえば[研究用Rコードの規則](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/research-code.md)には、変更したファイルの整形を指定しています。
-
-```markdown
-- Rコードを変更した各ファイルへ `air format <file>` と `air format <file> --check` を実行する。
-```
-
-[図表の再現性](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/reproducibility.md)には、生成条件と実出力の確認を記載しています。
-
-```markdown
-- 下流制約がなければ最終的なベクター図をPDFとSVGで併記する。
-- PDFとSVGは同じplot objectと同じ寸法設定から生成する。
-- 保存後のファイルを開き、文字、線、透明度、凡例、見切れを確認する。
-```
-
-Rの入出力や変更の影響を調べる場合には、[astrの詳細文書](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md)も参照します。
-保存済みの監査JSONを先に確認し、実行を伴わないscanと、保護された作業コピーでの実行観測を区別します。
-表示更新だけを理由に解析を再実行しません。
+研究プロジェクトに固有の手順はRテンプレート側へ分けます。たとえば[研究用Rコード](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/research-code.md)では変更ファイルのAir整形を、[R解析の再現性](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/docs/instruction/reproducibility.md)では同一plotオブジェクトからのPDF/SVG出力と実物確認を定めています。また、Rの依存関係や変更影響を調べる場面では[astr詳細文書](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md)を参照します。
 
 ## Skillの作業契約 {#skill-example}
 
-Skillは、対象作業の選択条件、入力条件、手順、検証条件をまとめます。
-現行の例として、[rdna-phylogeny](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md)はSSU・ITS・LSUの整列と系統推定を扱います。
+Skillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます。たとえば[rdna-phylogeny](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md)はSSU・ITS・LSUの整列と系統推定を扱います。
 
 ```yaml
 name: rdna-phylogeny
 description: SSU・ITS・LSUのアライメント、トリミング、連結と系統推定を選択・実行するときに使う。既存樹の作図だけには使わない。
 ```
 
-`name`は呼出し名、`description`は作業とSkillを対応づける選択条件です。
-本体では入力領域について同じ確認を繰り返さず、不明な部分だけを確認します。
-SSU・ITS・LSUは領域別に整列・トリミングし、必要な場合に連結してpartitionを指定した系統推定へ進みます。
-追加の感度解析は依頼範囲と資源の条件に従います。
-
-現行の個人Skillは指定維持の4件と依存先7件です。[一覧](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)から選択してください。
+本体ではSSU・ITS・LSUを一括整列せず領域別に整列・トリミングしてからpartition付きで系統推定する原則と、確認済み領域を再質問しないルールを定めています。現行の個人Skill 7件は[SKILLS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)から確認できます。
 
 ## pre-commit hookの条件分岐 {#hook-example}
 
-commitのたびに同じ条件を機械的に判定するには、実行コードが必要です。
-
-hookは、Gitイベントから実行されるプログラムです。
-このリポジトリの [`templates/research-r/hooks/pre-commit`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit) はBashで実装されています。
+commitのたびに同じ条件を機械的に判定するには実行コードを使います。[`templates/research-r/hooks/pre-commit`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/hooks/pre-commit) はBashで実装されています。
 
 ```{mermaid}
 %%| label: fig-hook-decision
@@ -123,64 +77,16 @@ done < <(git diff --cached --name-only --diff-filter=ACMR -z -- '*.pdf')
 
 </details>
 
-最初の `git diff --cached` は、commit対象になっているPDFだけを列挙します。
-ループ内では、PDFと同じ基底名を持つSVGのパスを組み立てます。
-対応するSVGが存在せず、Gitにも追跡されていなければ、そのPDFは処理対象から外れます。
-
-対応するSVGがある場合は、もう一度 `git diff --cached --quiet` を使ってSVGのstage済み差分を調べます。
-SVGに差分がなければ、`git restore --staged` でPDFだけをstageから外します。
-最初のcommitでは `HEAD` がないため、同じ結果になるよう `git rm --cached` を使っています。
-
-ここで変わるのは**Gitのindexだけ**です。
-作業ツリーにあるPDFとSVGは削除せず、処理したファイル名をターミナルへ表示します。
-PDFとSVGの見た目が同一かどうかを判定するコードは含まれていません。
-
-導入スクリプトの [`install-pdf-svg-hook.sh`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/install-pdf-svg-hook.sh) にも、安全性を担う具体的な分岐があります。
-
-<details>
-<summary>既存hookを保護するinstallerの分岐を見る</summary>
-
-```bash
-if [[ -n "$configured_hooks_path" ]]; then
-  printf 'core.hooksPath is already configured: %s\n' \
-    "$configured_hooks_path" >&2
-  exit 3
-fi
-
-if [[ -e "$target_hook" || -L "$target_hook" ]]; then
-  if cmp -s "$source_hook" "$target_hook"; then
-    chmod +x "$target_hook"
-    exit 0
-  fi
-
-  printf 'Existing pre-commit hook was not overwritten: %s\n' \
-    "$target_hook" >&2
-  exit 2
-fi
-```
-
-</details>
-
-同じhookが導入済みなら、実行権限を整えて正常終了します。
-内容の異なるhookがある場合は、上書きせず終了します。
-`core.hooksPath` による別のhook管理がある場合も、自動的に結合せず終了します。
-AGENTS.mdの「既存の利用者ファイルを保護する」という文章が、導入スクリプトでは条件分岐として実装されています。
+導入スクリプトの [`install-pdf-svg-hook.sh`](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/scripts/install-pdf-svg-hook.sh) も、既存の `pre-commit` hook や `core.hooksPath` がある場合は上書きせず終了することで「既存の利用者ファイルを保護する」原則をコードで保証しています。
 
 ## 自然言語から実行コードまで {#compare-concrete-files}
 
-**AGENTS.mdは判断規則を、Skillは作業契約を、hookは機械的な条件判定を実装します。**
-規則を変更するときも、どの層に属するかによって検証方法が変わります。
-
-| 実物 | 中に書かれているもの |
+| 実物 | 担う役割 |
 |---|---|
-| AGENTS.md | 条件、許可する行動、禁止事項、変更後の確認項目 |
-| `SKILL.md`と付属ファイル | 選択条件、入力契約、処理手順、固定パラメータ、実装、必須検査 |
-| `pre-commit` hook | stage済みファイルを取得し、条件を判定してGitのindexを変更するコード |
-
-研究者がrDNA系統解析を依頼したとき、CodexはAGENTS.mdの保全規則と、該当Skillの手順・確認条件を使います。
-PDFとSVGを両方保存し、付属hookを導入したプロジェクトでは、commit時にそのhookも動きます。
-どの仕組みが働いたかを、参照した指示、出力、Git差分で確認できます。
+| `AGENTS.md` | 継続して守る判断原則・自律範囲・安全境界 |
+| `SKILL.md` と付属スクリプト | 分野固有の選択基準・個人判断・壊れやすいファイル形式の処理 |
+| `pre-commit` hook | stage済みファイルを機械的に判定してGit indexを制御するコード |
 
 ::: {.chapter-next}
-[目的から参照先を選ぶ →](index.qmd)
+[トップページへ戻る →](index.qmd)
 :::

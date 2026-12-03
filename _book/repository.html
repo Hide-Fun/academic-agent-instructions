@@ -328,7 +328,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./collaboration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業と引き継ぎ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -345,35 +345,6 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./model-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">モデル選択のユーザー固有ベンチマーク</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./agentic-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">実repositoryでのエージェント性能：中間報告</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sol-to-astra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">SolからAstraへ：2分で確認する移行ポイント</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
     </ul>
     </div>
 </nav>
@@ -384,11 +355,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">目次</h2>
    
   <ul class="collapse">
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">共通化するものを四つに分ける</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">共通化するものを分ける</a></li>
   <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">正本から利用環境へ届ける</a></li>
   <li><a href="#skills" id="toc-skills" class="nav-link" data-scroll-target="#skills">目的からSkillを選ぶ</a></li>
   <li><a href="#research-r" id="toc-research-r" class="nav-link" data-scroll-target="#research-r">Rの研究プロジェクトへ適合させる</a></li>
-  <li><a href="#lab-agreement" id="toc-lab-agreement" class="nav-link" data-scroll-target="#lab-agreement">ラボとして何を揃えるか</a></li>
+  <li><a href="#lab-agreement" id="toc-lab-agreement" class="nav-link" data-scroll-target="#lab-agreement">ラボとして決めておくこと</a></li>
   </ul>
 </nav>
     </div>
@@ -416,12 +387,11 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="chapter-lead">
-<p>共同研究者が増えると、同じ解析手順を使うだけでは足りなくなります。 使ってよい入力、変更時に確認を求める条件、成果を渡す前の検証についても、共通の基準が必要です。</p>
-<p><code>academic-agent-instructions</code> は、その判断基準と作業手順を、研究をまたいで再利用するための配布リポジトリです。 研究ごとの条件を保ちながら、共有できる部分を一つの正本で管理します。</p>
+<p>共同研究者が増えると、解析コードだけでなく、使ってよい入力、変更時に確認を求める条件、成果を渡す前の検証についても共通の基準が必要になります。</p>
+<p><code>academic-agent-instructions</code> は、研究ごとの条件を研究プロジェクト側に残しながら、複数プロジェクトで共有できる判断基準・個人Skill・Rテンプレートを一つの正本で管理する配布リポジトリです。</p>
 </div>
 <section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">共通化するものを四つに分ける</h2>
-<p>生データの保護は、RでもPythonでも必要です。 Rコードの整形はRを使うプロジェクトにだけ必要で、特定のサンプルを除外するかどうかは研究ごとに判断します。 この違いを保つため、共通指示、詳細文書、Skill、研究用テンプレートを分けています。</p>
+<h2 class="anchored" data-anchor-id="overview">共通化するものを分ける</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -438,35 +408,30 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>グローバルAGENTS</td>
-<td>学術的な検討、変更範囲、検証、既存作業の保護</td>
+<td>学術的な検討、判断原則、実行ルール、安全境界</td>
 <td><code>global/AGENTS.md.in</code></td>
 </tr>
 <tr class="even">
 <td>詳細文書</td>
-<td>必要な作業でだけ参照する規範とastrの運用条件</td>
+<td>必要な作業でだけ参照する4文書（索引・批判的検討と証拠・図表と配色・<code>astr</code>）</td>
 <td><code>global/docs/</code></td>
 </tr>
 <tr class="odd">
-<td>個人作成Skill</td>
-<td>入力と出力が定まった作業の手順、参考資料、helper</td>
+<td>個人作成Skill（7件）</td>
+<td>モデル単独では推測できない個人判断・分野規約・文書形式処理</td>
 <td><code>.agents/skills/</code></td>
 </tr>
 <tr class="even">
 <td>研究用Rテンプレート</td>
-<td>R、Quarto、作図、整形などのプロジェクト規則</td>
+<td>R、tidyverse、Quarto、作図保存、Air整形、Git hookのプロジェクト規則</td>
 <td><code>templates/research-r/</code></td>
 </tr>
 </tbody>
 </table>
-<p>この配布物では、このリポジトリに正本があるSkillを「個人作成Skill」と呼びます。 ラボで共有して使う場合も、正本の所在は同じです。</p>
-<section id="研究側に残す条件" class="level3">
-<h3 class="anchored" data-anchor-id="研究側に残す条件">研究側に残す条件</h3>
-<p>対象サンプル、採用する統計モデル、データの列名やID、成果物の保存先は、研究プロジェクトで定めます。 一つの研究で正しかった条件をグローバル指示へ入れると、別の研究にも誤って適用されかねません。 共通手順へ渡す入力条件として明示する方が、再利用と検証を両立できます。</p>
-</section>
+<p>対象サンプル、統計モデル、データの列名やID、成果物の保存先など<strong>研究固有の条件</strong>は各研究リポジトリのREADMEや設定に残し、グローバル指示には混ぜません。</p>
 </section>
 <section id="architecture" class="level2">
 <h2 class="anchored" data-anchor-id="architecture">正本から利用環境へ届ける</h2>
-<p>配布リポジトリは、研究データを置く場所とは別に保ちます。 利用環境への配置方法は、配布物ごとに異なります。 管理スクリプトは、個人Skillには正本へのリンクを作り、グローバル指示には生成したファイルを配置します。Rテンプレートは、研究側の規約に合わせて組み込みます。</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -476,8 +441,8 @@ ul.task-list li input[type="checkbox"] {
 <pre class="mermaid mermaid-js" data-label="fig-distribution">flowchart TB
   accTitle: 配布物の正本と配置先
   accDescr: グローバル指示は管理スクリプトで利用環境へ生成し、個人Skillは正本へリンクする。Rテンプレートは研究プロジェクトへ個別導入する。
-  G["global/&lt;br/&gt;共通規則と詳細文書"] --&gt;|"生成して配置"| Home["利用ホストのCODEX_HOME&lt;br/&gt;AGENTS.mdと詳細文書"]
-  S[".agents/skills/&lt;br/&gt;個人Skillの正本"] --&gt;|"リンクで参照"| Link["CODEX_HOME/skills/&lt;br/&gt;同じ正本を利用"]
+  G["global/&lt;br/&gt;共通規則と詳細文書"] --&gt;|"生成して実体配置"| Home["利用ホストのCODEX_HOME&lt;br/&gt;AGENTS.mdと詳細文書"]
+  S[".agents/skills/&lt;br/&gt;個人Skill 7件の正本"] --&gt;|"シンボリックリンク"| Link["CODEX_HOME/skills/&lt;br/&gt;同じ正本を参照"]
   R["templates/research-r/&lt;br/&gt;R用の規則と補助資材"] --&gt;|"既存規約と照合して導入"| Project["各研究リポジトリ&lt;br/&gt;AGENTS.md、設定、helper"]
 </pre>
 </div>
@@ -489,151 +454,79 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p><code>CODEX_HOME</code> はCodexの設定やSkillを置くディレクトリで、未設定時の既定は <code>~/.codex</code> です。 PC、SSH接続先、WSL、native Windowsは、それぞれ実際にCodexを動かす環境で導入先を確認します。 配布物を配置しても、Codex上のプロジェクト登録やGitHubの認証は自動では作成されません。</p>
+<p><code>CODEX_HOME</code>（未設定時は <code>~/.codex</code>）はPC、WSL、SSH接続先ごとに別環境になるため、実際にCodexを動かすホストへ配置します。</p>
 <section id="global-spec" class="level3">
-<h3 class="anchored" data-anchor-id="global-spec">共通規則は小さく保つ</h3>
-<p>生成後のグローバルAGENTSは8 KiB以下に収めます。 条件規則を <code>IF 条件 THEN 行動</code> で表し、通常の実装と成功確認、意味を変える判断、追加検証を区別します。 表示だけの修正は表示設定へ、データの訂正は上流の正本へ反映し、必要な派生成果物まで更新します。</p>
-<p>Excel更新、Rパッケージ不足、保存済みRDSの要約、report/book生成の共通実行規則は、グローバルAGENTSに明示しています。 Rコードの記法、作図、Airなどの研究プロジェクト固有の規則は、Rテンプレートへ分けます。 詳細文書は必要な作業でだけ読み、実際に参照した文書を確認します。</p>
-<p>実行時の指示はCodexが構築したinstruction chainに従います。 AGENTS.mdや配線を変えた場合は、新しいrunで反映を確認します。</p>
+<h3 class="anchored" data-anchor-id="global-spec">共通規則は小さく平易に保つ</h3>
+<p>生成後のグローバル <code>AGENTS.md</code> は 8 KiB 以下に保ち、一般的なCLI操作の説明は省いて判断原則と安全境界に絞っています。</p>
+<ul>
+<li>通常の実装と成功確認は自律実行し、科学的な意味・仕様を変える未確定判断や追加検証だけ人間へ確認する。</li>
+<li>表示だけの修正は表示設定を直して保存済み結果から再生成し、データ自体の訂正は上流の正本を直して派生成果物まで更新する。</li>
+<li>Excel局所更新（<code>openxlsx</code>）、Rパッケージ不足時の確認、保存済み結果からのreport/book生成、保存済みRDSの要約出力は共通実行規則として明示し、それ以外のR固有規約はRテンプレートへ分離する。</li>
+</ul>
+<p>AGENTS.mdを変更・再導入した後は、新しいCodex runで反映を確認します。</p>
 </section>
 <section id="astr" class="level3">
 <h3 class="anchored" data-anchor-id="astr">Rの入出力と変更影響を調べる場合</h3>
-<p>Rの入出力や変更の影響を調べる場合は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md">astrの試験運用</a>を読みます。 保存済みの監査JSONで対象ソース、範囲、実行条件を確認し、不足やコード変更があれば対象コードを実行しないscanで補います。 依存関係に関わらない修正へ一律に適用する規則ではありません。</p>
-<p>実行観測が必要なら、対象、順序、引数、時間上限、出力先をplanで具体化します。 承認済みの範囲内で、macOSの保護された作業コピーを使ってrunし、保護や観測機構に異常があれば停止します。 監査JSONを根拠とし、未観測の処理や未解決のパスを未確認として残します。 表示だけの更新では、保存済みの実行観測JSONからHTMLを生成します。</p>
-</section>
-<section id="skill-origins" class="level3">
-<h3 class="anchored" data-anchor-id="skill-origins">Skillの更新方法を混ぜない</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Skillの由来</th>
-<th>管理方法</th>
-<th>更新時に確認すること</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>このリポジトリの個人作成Skill</td>
-<td>正本へのリンク</td>
-<td>正本の変更と対応する検証。リンク先が同じなら再コピー不要</td>
-</tr>
-<tr class="even">
-<td>公式または第三者のstandalone Skill</td>
-<td><code>skills.lock.json</code> でcommitと内容hashを固定し、実体を配置</td>
-<td>配布元、ライセンス、差分、hash、退避と復元</td>
-</tr>
-<tr class="odd">
-<td>Plugin由来のSkill</td>
-<td>CodexのPlugin管理機構</td>
-<td>Pluginの導入状態と必要な接続や認証</td>
-</tr>
-<tr class="even">
-<td>Codex system Skill</td>
-<td>Codexの同梱物</td>
-<td>存在を確認し、配布用コピーとして取り込まない</td>
-</tr>
-</tbody>
-</table>
-<p>このリポジトリの11件はstandaloneの個人Skillで、個人Pluginの導入を前提にしません。 公式と第三者のstandalone Skillはlockに33候補、system Skillは存在確認の対象として6件を記録しています。 候補数は実際に各環境へ配置する件数とは異なります。 Pluginの有効状態や接続は利用環境で管理し、このリポジトリの更新だけでは変更されません。</p>
-<p>正本へのリンクは、正本を編集すると参照内容も変わります。 そのため、ラボで使うcheckoutの更新方針を決め、変更を検証してから共有します。 第三者Skillは更新され続けるbranchへ自動追従せず、完全なcommit SHAと内容hashの組で版を識別します。</p>
+<p>Rの入出力や変更の影響を調べる場合は、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/global/docs/astr.md">astrの試験運用</a>を参照します。保存済みの監査JSONを確認し、不足や変更があればコードを実行しない <code>scan</code> で補います。実行観測が必要な場合は <code>plan</code> で範囲を具体化し、承認済み範囲内でmacOSの保護された作業コピー上で <code>run</code> します。表示更新だけなら保存済みJSONから <code>visualize</code> でHTMLを生成します。</p>
 </section>
 </section>
 <section id="skills" class="level2">
 <h2 class="anchored" data-anchor-id="skills">目的からSkillを選ぶ</h2>
-<p>Skillの一覧を暗記する必要はありません。 研究者は今回の入力と期待する成果を伝え、Skillの用途が一致するかを確認します。 主要4件は次のとおりです。 現行の配布構成と依存関係は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>を参照してください。</p>
+<p>このリポジトリでは、モデルが自力では推測できない知識を担う7件の個人Skillだけを正本管理しています（公式・第三者SkillやPluginはCodex標準の仕組みで扱います）。詳細は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>を参照してください。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>仕事</th>
-<th>入口となるSkillや一覧</th>
-<th>選ぶときの確認</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>既存Excelを局所編集する</td>
-<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/edit-xlsx-preserving-format/SKILL.md">edit-xlsx-preserving-format</a></td>
-<td>保持する書式と変更セル</td>
-</tr>
-<tr class="even">
-<td>Word原稿の変更を比較する</td>
-<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/create-docx-redline-diff/SKILL.md">create-docx-redline-diff</a></td>
-<td>比較する二つの版</td>
-</tr>
-<tr class="odd">
-<td>研究構成を整理する</td>
-<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/research-project-reorganization/SKILL.md">research-project-reorganization</a></td>
-<td>再現する成果と変更範囲</td>
-</tr>
-<tr class="even">
-<td>rDNA系統解析を進める</td>
-<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md">rdna-phylogeny</a></td>
-<td>SSU・ITS・LSUなどの対象領域</td>
-</tr>
-</tbody>
-</table>
-<section id="skill-dependencies" class="level3">
-<h3 class="anchored" data-anchor-id="skill-dependencies">構成整理を支える依存先7件</h3>
-<p><code>research-project-reorganization</code>の関連工程を保つため、次の7件も配布しています。 関連する工程でだけ読み、小さな依頼にすべての手順を適用しません。</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
 <th>個人Skill</th>
-<th>使う工程</th>
+<th>役割・確認点</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>persona</code></td>
-<td>構成や変更単位の判断</td>
+<td>研究コードの設計・整理・レビュー判断</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/persona/SKILL.md">persona</a></td>
+<td>局所性と共有範囲、意味を保った統合、主処理の見通し</td>
 </tr>
 <tr class="even">
-<td><code>github-issue-collaboration</code></td>
-<td>依頼されたGitHub課題管理と共有</td>
+<td>研究プロジェクトの構成整理</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/research-project-reorganization/SKILL.md">research-project-reorganization</a></td>
+<td>指定成果の再現、段階commit、README・Quarto・環境記録</td>
 </tr>
 <tr class="odd">
-<td><code>collective-orchestrator</code></td>
-<td>大規模な作業や独立工程の調整</td>
+<td>Word原稿の2版比較（変更履歴）</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/create-docx-redline-diff/SKILL.md">create-docx-redline-diff</a></td>
+<td>元原稿と改訂版からの細粒度redline作成</td>
 </tr>
 <tr class="even">
-<td><code>japanese-tech-writing</code></td>
-<td>日本語文書の執筆と推敲</td>
+<td>既存Excelの書式保持編集</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/edit-xlsx-preserving-format/SKILL.md">edit-xlsx-preserving-format</a></td>
+<td>指定セル更新と既存書式・数式・構造の維持</td>
 </tr>
 <tr class="odd">
-<td><code>gemini-japanese-markdown</code></td>
-<td>依頼されたGeminiによる改稿</td>
+<td>rDNA系統解析（SSU・ITS・LSU）</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md">rdna-phylogeny</a></td>
+<td>領域別の整列・トリミング・連結とIQ-TREE3推定</td>
 </tr>
 <tr class="even">
-<td><code>organize-project-artifacts</code></td>
-<td>局所的な成果物の整理</td>
+<td>日本語の技術・学術文章の執筆と推敲</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/japanese-tech-writing/SKILL.md">japanese-tech-writing</a></td>
+<td>構成改訂、文章の緩急、著者の声を保つ自然化</td>
 </tr>
 <tr class="odd">
-<td><code>consolidate-csv-outputs</code></td>
-<td>成果物整理から利用するCSV統合</td>
+<td>Geminiを使った日本語Markdown改稿</td>
+<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/gemini-japanese-markdown/SKILL.md">gemini-japanese-markdown</a></td>
+<td>内蔵ブラウザでの改稿取得・原文との完全性照合・日本語推敲</td>
 </tr>
 </tbody>
 </table>
-<p><code>organize-project-artifacts</code>から<code>consolidate-csv-outputs</code>へ、<code>gemini-japanese-markdown</code>から<code>japanese-tech-writing</code>へ進む間接依存も含みます。 仕様確定で使う外部Skillの<code>grilling</code>は、個人Skill11件とは別にlockで管理します。 共同作業の2件は<a href="./collaboration.html">次章</a>で扱います。</p>
-<p>2026年12月1日に、それ以外の個人Skill62件を退避せず削除しました。 原子的解析Skillの現行配布は0件です。 過去の受入台帳や統廃合記録を、現行の導入リストとして使いません。</p>
-<p>入力条件の整合性を調べる検査と、科学的な妥当性の検討は別です。 列名や型は入力検査で確かめ、正規化や統計モデルは研究デザインに基づいて選びます。 Skillは必要な条件を揃える手順を共有し、正式な研究判断はその根拠とともに人間が確認します。</p>
-</section>
 </section>
 <section id="research-r" class="level2">
 <h2 class="anchored" data-anchor-id="research-r">Rの研究プロジェクトへ適合させる</h2>
-<p><span id="overview-research-r"></span></p>
-<p>Rテンプレートは、既存の研究リポジトリへ組み込むための入口です。 Rコードの整形、再現可能な入出力、Quarto、表、作図に関する規則と、任意のGit hookを含みます。 既存のAGENTS.md、README、CI、formatter設定を確認し、研究側の規約と競合しないように導入します。</p>
-<p>図を保存する場合は、研究プロジェクトにある保存helperを共通の呼出先にします。 寸法や形式などのプロジェクト要件を一か所で実装できます。 Rテンプレートの <code>scripts/figure-output.R</code> は、そのためのhelperを提供します。 規則は <code>docs/instruction/README.md</code> から必要な文書へ直接進みます。 旧 <code>research-r-workflow</code> や作図と保存の専用Skillは現行配布に含まれないため、既存テンプレートに旧名の案内があっても、その導入は行いません。</p>
-<p><span id="hooks"></span></p>
-<p>同じ基底名でPDFとSVGを保存するプロジェクトでは、SVGにstage済みの差分がないPDFをcommit対象から外すhookを選べます。 このhookはファイルを削除せず、見た目の一致も判定しません。 保存処理、Git上の選別、実際の図の確認を分けて行います。 動作の詳細は<a href="./examples.html#hook-example">実装例</a>、配置条件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">RテンプレートのREADME</a>にあります。</p>
+<p><span id="overview-research-r"></span> <span id="hooks"></span></p>
+<p>Rテンプレート（<code>templates/research-r/</code>）には、プロジェクト入口の <code>AGENTS.md</code>、<code>air.toml</code>、<code>docs/instruction/</code> の条件付きガイド5本、図保存helper（<code>scripts/figure-output.R</code>）、直接保存の静的checker（<code>scripts/check-figure-output.R</code>）、および同名SVGに差分がないPDFをcommit対象から外す任意の <code>pre-commit</code> hook が含まれます（詳細は<a href="./examples.html#hook-example">実装例</a>と<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">RテンプレートのREADME</a>）。</p>
 </section>
 <section id="lab-agreement" class="level2">
-<h2 class="anchored" data-anchor-id="lab-agreement">ラボとして何を揃えるか</h2>
-<p>共通の指示セットを導入しても、研究責任者の判断やラボの資源配分までは決まりません。 運用を始める前に、共有先、採用する版、確認する人、実行できる範囲を決めておきます。 次の表は、ラボ内で決めておく事項の整理です。</p>
+<h2 class="anchored" data-anchor-id="lab-agreement">ラボとして決めておくこと</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -648,43 +541,27 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>研究の対象、データの由来、解析の完了条件</td>
-<td>研究リポジトリのREADMEや解析計画</td>
+<td>研究リポジトリのREADME</td>
 </tr>
 <tr class="even">
-<td>利用する指示セットの版と更新窓口</td>
-<td>ラボの導入記録</td>
+<td>利用する指示セットの版とcheckout配置</td>
+<td>ラボの導入メモ</td>
 </tr>
 <tr class="odd">
 <td>出力先、共通helper、検証コマンド</td>
-<td>研究プロジェクトの設定とAGENTS.md</td>
+<td>研究プロジェクトのAGENTS.md・README</td>
 </tr>
 <tr class="even">
-<td>GitHubの対象repo、branch運用、確認する人</td>
-<td>共同作業の運用記録とmanifest</td>
-</tr>
-<tr class="odd">
-<td>計算時間、容量、費用、公開可能なデータ範囲</td>
-<td>研究計画と実行環境の設定</td>
+<td>GitHubのbranch・PR運用と確認担当</td>
+<td>研究リポジトリの運用ルール</td>
 </tr>
 </tbody>
 </table>
-<p>Codexへ渡すのは、この範囲内で手順を進める裁量です。 サンプル除外や主要な解釈などの判断を変更するときは、結果だけでなく、変更の根拠と影響を確認します。 共同作業のSkillは、その確認待ちを次の実行にも伝える仕組みを持っています。</p>
-<section id="導入と保守の参照" class="level3">
-<h3 class="anchored" data-anchor-id="導入と保守の参照">導入と保守の参照</h3>
-<p><span id="quickstart"></span></p>
-<p>配置するものを選ぶ場合は<a href="./operations.html#choose-installation">導入手順</a>へ進んでください。</p>
-<p><span id="safety"></span></p>
-<p>更新前の確認と復元は<a href="./operations.html#updates">更新とロールバック</a>にまとめています。</p>
-<p><span id="maintenance"></span></p>
-<p>正本を変更する場合は<a href="./operations.html#maintenance">保守時の検証</a>を参照してください。</p>
-<p><span id="troubleshooting"></span></p>
-<p>導入が止まった場合は<a href="./operations.html#troubleshooting">症状から調べる</a>で確認できます。</p>
 <div class="chapter-next">
-<p><a href="./collaboration.html">共同作業のアーキテクチャ →</a></p>
+<p><a href="./collaboration.html">共同作業と引き継ぎ →</a></p>
 </div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -1107,8 +984,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./collaboration.html" class="pagination-link" aria-label="共同作業のアーキテクチャ">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./collaboration.html" class="pagination-link" aria-label="共同作業と引き継ぎ">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業と引き継ぎ</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

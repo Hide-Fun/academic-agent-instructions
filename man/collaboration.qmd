@@ -1,321 +1,47 @@
----
-body-classes: collaboration-manual
----
-
-# 共同作業のアーキテクチャ {#collaboration}
+# 共同作業と引き継ぎ {#collaboration}
 
 ::: {.chapter-lead}
-共同研究では、誰が作業を始め、結果をどこまで確認したかを共有します。
-Codexで複数の仕事を進める場合も、同じ仕事への着手が重ならないよう調整し、根拠と成果を次の実行へ引き継ぐ仕組みが必要です。
+共同研究や複数のタスクを並行して進める場面では、特別な外部ランタイムを増やさなくても、Gitのbranch・Worktree・Pull Request・Issueの基本運用を揃えるだけで安全に分担と引き継ぎができます。
 
-**GitHub Issue Collaborationは仕事の取得と共有を、Collective Orchestratorは一つの仕事の分解と検証を担います。**
-どちらもCodexが読むSkillと補助スクリプトで構成され、実際のツール実行やagentの起動はCodexが行います。
+大切なのは「作業場所を分けること」「一つの理由ごとに検証してcommitすること」「人間が確認すべき判断を明示して渡すこと」の三つです。
 :::
 
-この2件は、現在の個人Skill11件のうち、研究構成整理の関連工程として維持しているSkillです。
-構成整理のすべての依頼で、Issue運用や複数agentを起動する手順ではありません。
+## 並行作業はWorktreeとbranchで分離する {#worktree-isolation}
 
-## 二つのSkillが扱う範囲
-
-| 観点 | GitHub Issue Collaboration | Collective Orchestrator |
-|---|---|---|
-| 管理する単位 | Issueと1回の作業サイクル（cycle） | 作業仕様（operation）と実行の試行（instance） |
-| 主な問い | 次に何を進め、誰が着手し、何を共有したか | どの作業が実行可能で、何が証拠に支えられているか |
-| 調整の仕組み | Issueラベル、marker付きコメント、Git、PR | 依存関係、期限付きlease、証拠、主張、検証の記録 |
-| 継続に使う状態 | GitHub上の成果とローカルcycle state | Gitで共有するworkflow、checkpointとローカルSQLite |
-| 完了の判定 | 検証、共有、必要な統合の後に人間が最終確認 | 目標と検証契約を満たし、未解決事項を区別して統合 |
-
-両Skillは単独でも使えます。
-下図は、**複雑なIssueの実作業にCollectiveを明示的に併用する場合の構成例**です。
+同じcheckoutで複数の修正を同時に走らせると、未commitの差分や中間出力が混ざります。独立した作業や試行はWorktreeまたは別branchへ切り出します。
 
 ```{mermaid}
-%%| label: fig-combined-workflow
-%%| fig-cap: "併用時の構成例。Issueの取得と共有の間で、必要な作業をCollectiveへ分解する。"
-flowchart TB
-  accTitle: 二つのSkillを併用する構成
-  accDescr: ユーザーの依頼をIssueで共有し、取得した仕事を必要に応じてCollectiveで分解する。検証した成果をGitHubへ戻して人間が確認する。
-  User["ユーザー<br/>目的と範囲、最終確認"]
-  Queue["GitHub<br/>Issueと成果の共有"]
-  Cycle["Codex<br/>仕事を取得して同期"]
-  Root["Root Codex<br/>作業を計画して統合"]
-  Ops["必要時にoperatorを起動<br/>実行と独立検証"]
-  State["証拠と主張を記録"]
-  Share["Codex<br/>変更と検証結果を共有"]
-  User --> Queue --> Cycle --> Root
-  Root --> Ops --> State --> Root
-  Root --> Share --> Queue
-  Queue -->|"need_final_check"| User
+%%| label: fig-collab-flow
+%%| fig-cap: "Worktreeで作業を分離し、検証済みcommitをPRとIssueで共有して人間が最終確認する流れ。"
+flowchart LR
+  accTitle: WorktreeとPRによる共同作業
+  accDescr: 課題を定義し、独立したWorktreeで編集・検証・原子的commitを行う。許可された範囲でpushしてPRを作成し、人間が差分と成果物を確認して統合する。
+  Issue["Issue / 依頼<br/>目的と完了条件"] --> WT["Worktree / 作業branch<br/>編集・検証・原子的commit"]
+  WT -->|"許可されたpush"| PR["Pull Request<br/>変更理由・検証結果・残件"]
+  PR --> Human["人間の確認と統合"]
 ```
 
-## GitHub Issue Collaboration {#issue-architecture}
+- **科学条件の変更と整理を混ぜない**：モデル式や除外条件を変える修正と、コードや構成の整理は別commitに分けることで、結果差分の原因を追跡しやすくなります。
+- **サブエージェントの活用**：広い調査や独立した複数ファイルの確認はエージェント標準のサブエージェント機能に任せ、同じファイルへの書き込み競合を避けます。
 
-### 実際のIssue一覧を読む {#issue-example}
+## 人間が確認する二つの段階 {#human-checks}
 
-このリポジトリ自身も、改善したいことをIssueへ書き出して管理しています。
-下の画面は、[実際のIssue一覧](https://github.com/Hide-Fun/academic-agent-instructions/issues?q=is%3Aissue)を2026年9月5日に撮影したものです。
-検索欄を `is:issue` にして、OpenとClosedの両方を表示しています。
+エージェントに実装と通常の成功確認を任せつつ、次の二段階は人間が判断します。
 
-![本リポジトリのIssue一覧の一部。2026年9月5日撮影。画像を開くと拡大できる。](images/github-issues-2026-09-05.png){#fig-github-issues .screen-capture fig-alt="実際のIssue一覧。先頭の26番はOpenでmanual-check付き。続く18番、15番、14番はClosedでpass_check付き。"}
-
-画面では、次の三つを分けて読みます。
-
-1. **タイトルは仕事の範囲。** [#26「完了済み共同作業worktreeを安全に整理する」](https://github.com/Hide-Fun/academic-agent-instructions/issues/26)なら、整理対象と安全条件を本文で確認します。
-2. **Open / ClosedはIssueの状態。** #26はOpenですが、`manual-check` があるため、そのまま自動着手する候補には入りません。先に人間が範囲を確認する仕事です。
-3. **ラベルは次に進める条件。** [#18「github-issue-collaboration skill更新」](https://github.com/Hide-Fun/academic-agent-instructions/issues/18)には、撮影時点で `pass_check` が残り、IssueはClosedです。最終確認と終了の記録を、個別の履歴でたどれます。
-
-一覧で候補を見つけたら、本文、コメント、最新ラベルを読み、途中で条件が変わっていないか確認します。
-画面の件数と状態は撮影時点のもので、現在の状況はリンク先で確認できます。
-
-### 構成と保存先
-
-外部スケジューラーまたはユーザーがCodexを起動し、Codexが1回の作業サイクルを進めます。
-Skillの呼び出しだけでは、定期実行やGitHub認証は設定されません。
-初回は認証、repo権限、rules、trust、書込み対象、一時領域を確認し、必要なセットアップを済ませます。
-
-`autonomy_runtime.py` は、manifestとcycle stateを検査、更新し、実行可否やcommand案を返すhelperです。
-**helper自身はGitHub APIやGit commandを実行しません。**
-Codexが対象を照合し、通常のrules、sandbox、承認経路を通して `gh` と `git` を実行します。
-
-<details>
-<summary>構成要素とファイルの保存先を見る</summary>
-
-| 構成要素 | 保存する情報と役割 |
-|---|---|
-| `.github/github-issue-collaboration.json` | Git管理する運用manifest。repo、remote、基準branch、rules hash、worktree配置、件数、時間budgetを固定 |
-| GitHub Issue、コメント、ラベル | 作業候補、着手claim、結果、人間の確認状態を共有 |
-| 作業branch、worktree、PR | 編集を分離し、検証したcommitを共有、統合 |
-| `tmp/github-issue-collaboration/<cycle-id>/owner.json` | 実際に作業するworktree内で、cycleの所有者、対象repo、Issueなどを識別 |
-| 同ディレクトリの `state.json` | stage、budget、operation ID、完了項目、再開履歴を保持。Git管理外 |
-
-</details>
-
-一時領域はworktree内に置き、cycleごとに分離します。
-作業が中断した場合や投稿の成否が不明な場合は、復旧に必要な状態を残し、再開時に所有者、repo、worktreeを照合します。
-別の場所にリポジトリをcloneするだけでは、このローカルcycle stateは復元されません。
-
-変更や解析出力を伴い、承認済みの専用worktree rootがある場合は、元のcheckoutがcleanでもIssue専用worktreeを選びます。
-予定する出力先と書込み境界を照合し、そのworktreeへ移ってからcycleを作成します。
-再開時は、現在のcheckoutに加えて、検証済みの専用worktreeにある未完了cycleも確認します。
-
-### 1回のサイクル
-
-```{mermaid}
-%%| label: fig-issue-cycle
-%%| fig-cap: "初回セットアップ確認後の作業フロー。各段階は実際の操作結果を確認してから進む。"
-flowchart TB
-  accTitle: Issueから作業を進めるサイクル
-  accDescr: 状態確認後、予算内の適格Issueに着手を共有する。競合判定に勝った場合だけpullして作業と検証、共有へ進み、人間の確認を待つ。候補がなければ読み取りで課題を探索する。
-  Start["起動して状態を確認<br/>有効なpass_checkを先に処理"]
-  Pick{"予算内に<br/>適格Issueがある？"}
-  Claim["作業場所を選び<br/>着手を共有して競合判定"]
-  Pull["winnerだけがpull<br/>作業と検証を実行"]
-  Share["変更をcommitしてpush<br/>PR運用なら条件付きmerge"]
-  Report["結果を共有<br/>need_final_checkで人間を待つ"]
-  Explore["pull後に読取り調査<br/>重複のない課題を提案"]
-  End["予算内で次の候補へ<br/>または状態を残して終了"]
-  Start --> Pick
-  Pick -->|"あり"| Claim
-  Claim -->|"winner"| Pull --> Share --> Report
-  Claim -->|"競合に負けた"| End
-  Pick -->|"なし"| Explore --> End
-```
-
-着手できるのは、openで、かつ `in-progress`、`memo`、`manual-check`、`need_final_check`、`pass_check` のいずれも付いていないIssueです。
-変更前に影響を判定し、重要な変更には人間の事前確認を求めます。
-作業中もラベルや依頼範囲の変更を再確認します。
-
-図のcommit、pushは変更がある場合の経路です。
-調査だけなら空commitを作りません。
-PR運用では同一repo、base、head branch、検証済みHEAD、非draft、merge可否、review、check、merge方式を確認します。
-queue待ちは `waiting_ci` として持ち越し、未統合を完了扱いしません。
-PRの自動closeキーワードも使いません。
-
-候補がない回は、既定で新規Issueを最大1件作成します。
-軽微な課題で、manifestが同一cycle実行を許可しbudgetが残る場合だけ、claim手順を経て続行できます。
-実行件数、時間の上限や待機状態は、新たな仕事を始める前に確認します。
-
-### 同時着手と通信失敗をどう扱うか
-
-**claimはコメントによる競合判定です。**
-投稿後にmarker付きclaimを再取得し、GitHubの `createdAt` が最古のもの、同時ならcycle IDの辞書順でwinnerを決めます。
-winnerだけが作業を始めます。
-サーバー側の排他ロックではなく、各agentがこの手順を守ることが前提です。
-古いclaimを期限だけで自動横取りする仕組みもありません。
-
-外部状態を変更する前にはoperation IDを記録し、Issue、コメント、PR本文には非表示markerを付けます。
-成功は応答だけで決めず、marker、ラベル状態、remote refなどを再取得して確認します。
-応答だけでは成否が分からない場合は、まず外部の状態を照合します。未実行と確認できたときに限り、同じIDで回数を限定して再試行し、二重投稿や二重実行を抑えます。
-
-### 人間が判断する二つの段階 {#human-checks}
-
-| ラベル | 意味と次の処理 |
-|---|---|
-| `manual-check` | 重要な変更の実行前に確認待ち。人間が範囲をコメントで承認し、ラベルを解除した後に候補へ戻る |
-| `need_final_check` | 完了条件、検証、必要な共有と統合を満たした後の確認待ち。Issueはopenのまま |
-| `pass_check` | 現在の成果へのユーザーの最終確認。次回巡回で出所、時点、状態を確認してcloseし、成功後に `need_final_check` を外す |
-
-完了時は`need_final_check`を付け、自分の`in-progress`を外します。close後は`need_final_check`を外し、`pass_check`を確認済みの記録として残します。
-agentは `pass_check` を付与しません。
-作業結果ができたこと、PRがmergeされたこと、人間が最終確認したことを別々に記録します。
-
-### 一つのIssueで成果までたどる
-
-先ほどのIssue #18は、作業が一往復で終わらなかった例でもあります。
-[着手コメント](https://github.com/Hide-Fun/academic-agent-instructions/issues/18#issuecomment-5549950245)で担当、時刻、対象範囲を共有し、修正をPR #19へまとめた後、追加の報告を受けて同じcycleを再開しました。
-[最後の結果コメント](https://github.com/Hide-Fun/academic-agent-instructions/issues/18#issuecomment-5551170265)には、追加修正の理由、実施した検証、commitとPR #24への参照、新しいrunで確認してほしい点が残っています。
-
-![Issue #18の成果記録と終了の履歴。2026年9月5日撮影。GitHubは近接したラベル変更を一行にまとめて表示している。](images/github-issue-18-completion-2026-09-05.png){#fig-github-completion .screen-capture fig-alt="Issue 18番の結果コメント末尾と履歴。commitとPR 24番への参照、最終確認の依頼、need_final_checkとpass_checkのラベル変更、completedとしてのCloseが見える。"}
-
-上段のcommitとPRは、**どの変更を確認すればよいか**を特定するための情報です。
-その下の最終確認の依頼は、**人間が何を試す必要があるか**を示します。
-末尾のラベル変更とCloseは、仕事がその後どこまで進んだかを記録しています。
-「完了しました」だけの報告よりも、共同研究者が追試し、問題があれば同じIssueへ戻りやすくなります。
-
-画面では人間の操作もagent経由の操作も同じGitHubアカウント名で表示されることがあります。
-名前やラベルの見た目だけで人間の承認を判定せず、Skillの規則に沿って出所と時点を照合します。
-
-## Collective Orchestrator {#collective-architecture}
-
-### 作業仕様と実行者を分ける
-
-仕事全体を受け持つCodexを **Root**、必要な作業のために起動する実行者を **operator** と呼びます。
-Rootは実行者を増やす前に、作業の範囲と、完了を判断する根拠を定めます。
-
-初期化やagentへの依頼の前に、`workspace_plan.py`で対象プロジェクトと書込み先を確認します。承認済みの専用worktreeがある変更作業では、元のcheckoutがcleanでもそのworktreeを使い、`.collective/`、成果物、各operatorの作業場所を揃えます。
-
-Root Codexが目標をoperationへ分解し、依存関係と必要な能力に基づいて実行対象を選びます。
-operationは「該当するコード経路を調べる」「結果を一次資料から再現する」など、目的、証拠、完了条件を持つ作業仕様です。
-instanceは、その仕様を実行する一時的な試行です。
-
-operationには、目的、必要なcapability、証拠要件、検証方法、依存先、並列実行の可否、実行区分、停止条件、出力契約を記述します。
-固定の分析担当、批判担当などを常設せず、実行可能なoperationにだけoperatorを割り当てます。
-小さく完結した作業はRootが単独で進められます。
-
-```{mermaid}
-%%| label: fig-operation-cycle
-%%| fig-cap: "operationを中心とする実行フロー。検証結果や停止診断を踏まえて計画を更新する。"
-flowchart TB
-  accTitle: 作業を分解して検証するフロー
-  accDescr: Rootがoperationを定義して計画を検証する。実行可能な作業を期限付きで取得し、必要なoperatorを起動する。証拠を記録して契約に沿って検証し、達成時はcheckpointを出力する。停滞時は診断する。
-  Plan["目標からoperationを定義<br/>依存関係と計画を検証"]
-  Valid["実行可能な作業を選ぶ"]
-  Lease["期限付きでclaim<br/>実行契約を渡す"]
-  Run["必要なoperatorが実行"]
-  Check["証拠と主張を記録<br/>契約に沿って検証"]
-  Decision{"目標と検証要件を<br/>満たした？"}
-  Export["checkpointへ保存<br/>状態を検証して成果を統合"]
-  Diagnose["停滞を診断<br/>continue / fork / stop / ask"]
-  Plan --> Valid --> Lease --> Run --> Check --> Decision
-  Decision -->|"はい"| Export
-  Decision -->|"残作業あり"| Valid
-  Run -->|"同じ失敗が続く"| Diagnose
-  Diagnose -->|"継続・別の方法"| Plan
-```
-
-`collective_readonly` と `collective_workspace` は、読取りとworkspace変更に対応する能力プロファイルです。
-新しく起動するoperatorの既定は `gpt-5.6-sol / medium` で、明示されたモデル指定を優先します。
-既に動いているRootのモデルは変更しません。
-
-並列実行するのは、依存関係上実行可能で `parallel_safe` の作業です。
-同じファイルへ重なる書込みは、worktreeなどで分離できなければ並列化しません。
-実行中はleaseをheartbeatで更新し、完了時にfinishします。
-
-### 状態をどこへ残すか
-
-目標と作業仕様、引継ぎ用のcheckpointはGitで共有し、実行中のleaseや生ログはローカルに残します。
-この分離によって、別のcheckoutへ引き継いだときに、前の実行者がまだ動いていると誤認するのを防ぎます。
-
-<details>
-<summary>共有するファイルとローカル状態の対応を見る</summary>
-
-| 保存先 | 区分 | 役割 |
+| 段階 | 確認するタイミング | エージェントが示す材料 |
 |---|---|---|
-| `.collective/workflow.json` | Gitで共有 | 目標、制約、予算、operation仕様と依存関係の正本 |
-| `.collective/checkpoint.json` | Gitで共有 | operation状態、証拠、主張、試行、診断などの検証可能なsnapshot |
-| `.collective/evidence-index.jsonl` | Gitで共有 | 証拠ID、hash、参照先を絞った索引。生ログは入れない |
-| `.collective/artifacts/accepted/` | 依頼成果に必要ならGitで共有 | 選別した可搬な成果物 |
-| `.collective/runtime/state.sqlite3` | ローカル、Git管理外 | 実行状態、instance、lease、heartbeat、処理中の証拠と主張を保持するcache |
-| `.collective/artifacts/temporary/` | ローカル、Git管理外 | 生ログ、中間ファイル、環境固有の作業物 |
+| **事前の仕様確認** | 対象範囲、モデル・除外条件、破壊的削除、公開範囲など結果や意味を大きく変える未確定事項があるとき | 選択肢、結果への影響、推奨案（回答に依存しない読取り調査は継続） |
+| **完了後の最終確認** | 実装・関連検証・commit（および依頼されたPR作成）が終わったとき | 変更理由と対象commit、生成された図表・レポートの実物、実施した検証と未検証事項 |
 
-</details>
+「スクリプトがエラーなく終了した」ことと「研究上の結論や図の体裁が妥当である」ことは別です。PRや完了報告には、何を確認済みで何が未検証（例：長時間再計算や実機Excelでの数式再評価など）かを区別して残します。
 
-SQLiteはローカルの実行cacheです。
-証拠や主張は `record_runtime.py` 経由で記録し、引継ぎや最終出力の前に `export_checkpoint.py` で可搬状態へ書き出します。
-SQLiteファイル自体をコピー、mergeして引き継ぐ運用にはしません。
+## 次の担当者や別ホストへ引き継ぐ情報 {#handoff}
 
-### 証拠から主張を検証する
+作業を途中で引き継ぐ場合や、PCと研究室サーバーの間で作業を移す場合は、会話履歴だけに頼らずリポジトリ内のREADME・Issue・PR本文に次を残します。
 
-| 主張の状態 | 意味 |
-|---|---|
-| `UNVERIFIED` | 提案されたが十分な確認がない |
-| `SUPPORTED` | 証拠が支えるが、独立検証は未完了または不要 |
-| `VERIFIED` | 証拠を参照し、定めた検証契約を満たした |
-| `REJECTED` | 反証された、再現できない、または証拠が不適切 |
-
-複数agentが同じ意見を繰り返しても独立した証拠は増えません。
-独立検証が必要な場合は、生成者の思考経路を引き継がない新しいoperatorへ、対象の主張と証拠要件を渡します。
-決定的な検証で十分と契約に明記した場合は、テストや再計算などの証拠を参照できます。
-
-同じ障害による失敗が続き、新しい証拠も得られない場合は、試行を記録して原因を診断します。そのうえで、別の方法を試す、作業を分岐する、停止する、ユーザーに尋ねる、のいずれかを選びます。
-成功は、定めた検証条件と得られた証拠に基づいて判定します。
-
-### 研究での例：解析結果を別の環境で再現する
-
-研究での使い方を、説明用の例で見てみます。
-共同研究者から「この図と統計値を、保存された入力とスクリプトから再現できるか確かめてほしい」と依頼されたとします。
-Rootは、たとえば次の作業仕様を定めます。
-
-| operation | 先に必要なもの | 残す証拠と完了条件 |
-|---|---|---|
-| 入力と環境を確認する | 対象のcommit、入力ファイル | 入力のhash、パッケージのversion、欠けている依存関係を記録する |
-| 保存された手順で再計算する | 入力と環境の確認 | 実行command、終了状態、生成した表と図を残す |
-| 数値と図を独立に照合する | 再計算した成果と元の成果 | 指定した許容差で数値を比較し、図の軸、群、凡例が一致するか確認する |
-| 結果を統合する | 照合結果と未解決事項 | 再現できた範囲、差が残った箇所、次に必要な確認をまとめる |
-
-この例の再計算と照合には順序があり、最初から並列にはできません。
-一方、互いに独立した入力ファイルの確認は、書込みが重ならず契約上も許されるなら並行して進められます。
-
-「スクリプトが終了した」と「結果が再現した」も別の主張です。
-たとえば入力hashと数値の一致が確かめられても、図の文字が欠けているなら、図の受入条件は未達のままです。
-どの証拠がどの主張を支えるかを残すことで、次の担当者は未解決の箇所から再開できます。
-
-### 作業中の発見を次の作業へつなぐ
-
-operatorは、作業中に見つけた観測・疑問・矛盾を、証拠への参照を付けたsignalとして記録できます。追加作業は目的・完了条件・見積りを持つproposalとして提案し、Rootが依頼範囲、依存関係、残り予算を照合して採用・統合・保留・却下を決めます。採用したoperationを計画へ組み込んでから実行します。
-
-### Rootの交代と再開
-
-同じworkspaceでRootが交代した場合は、workspaceを検証し、期限切れleaseを解放して、実行可能なoperationを選び直します。
-期限切れの `RUNNING` は `INTERRUPTED` となり、再び実行候補になります。
-
-新しいcheckoutでは、initializerが共有されたworkflowとcheckpointからSQLiteを再構築します。
-checkpointにはleaseやheartbeatを含めず、export時の `RUNNING` を `INTERRUPTED` として記録するため、以前のoperatorが今も稼働中だとは判断しません。
-再開には、必要な成果物と証拠参照先も利用できることが必要です。
-
-## 併用時の境界と読み方
-
-たとえば「ある解析結果が再現できるか」というIssueでは、Issue側が対象範囲と着手を共有し、Collective側が入力確認、再計算、独立検証をoperationとして管理できます。
-検証した成果をRootが統合した後、Issue側のcommit、push、必要なPR merge、結果報告へ戻ります。
-
-このとき、**GitHub上のclaimとCollectiveのleaseは別の仕組み**です。
-前者はIssueへの同時着手を調整し、後者はローカルで実行中のoperationの試行を管理します。
-Collectiveのlease期限が切れても、他agentのIssueを取得する根拠にはなりません。
-両者のoperation IDも、それぞれ外部操作と内部作業を表す別の識別子です。
-
-共通する原則は、調整の仕組みと操作権限を分けることです。
-Skillやhelper、他agentの判断は権限を付与しません。
-Codexのsandbox、承認規則、ユーザーの許可が実行範囲を決めます。
-説明を求めてSkillを参照しただけで、Issue投稿や自律サイクルが始まることもありません。
-
-### 仕様の参照先
-
-本章はこのリポジトリのSkillと参照文書に基づく概説です。
-実行時の条件とcommandは、次の正本を確認してください。
-
-- [GitHub Issue Collaborationの正本](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/SKILL.md)
-- [自律runtimeの運用契約](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/autonomous-runtime.md)
-- [Collective Orchestratorの正本](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/SKILL.md)
-- [Operation Model](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/references/operation-model.md)、[Shared State Schema](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/references/state-schema.md)、[Evidence Model](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/references/evidence-model.md)、[Safety Contract](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/collective-orchestrator/references/safety-contract.md)
+1. **現在の基準点**：branch名、HEAD commit、未commit差分の有無。
+2. **入力と環境**：使用した初期入力の場所、`session_info.txt` や外部ツールの版。
+3. **確認済みの範囲と残作業**：通った検証コマンド、古くなったままの下流成果物（`stale`）、次に人間が決めるべき論点。
 
 ::: {.chapter-next}
 [導入して、日々の研究へつなぐ →](operations.qmd)

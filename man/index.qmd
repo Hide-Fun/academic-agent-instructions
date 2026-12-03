@@ -10,12 +10,10 @@ body-classes: manual-home
 
 Codexと研究するための、ラボの共通基盤。
 
-解析スクリプトを直す。
-図を整える。
-原稿を推敲する。
-その仕事を別の人や次のCodexへ渡すとき、必要になるのは、使った入力と手順、変更の理由、そして確かめた結果です。
+解析スクリプトを直す。図を整える。原稿を推敲する。
+その仕事を別の人や次の実行へ渡すとき、必要になるのは、使った入力と手順、変更の理由、そして確かめた結果です。
 
-このBookは、Codexを初めて使う研究者に向けた入門と、共同研究を支える指示セットの運用ガイドをまとめたものです。
+このBookは、Codexを初めて使う研究者に向けた入門と、共同研究を支える最小限の指示セットの運用ガイドをまとめたものです。
 :::
 
 :::: {.reading-paths}
@@ -44,16 +42,14 @@ GitやSSHについても、どのような場面で使うのかを説明しま�
 
 ## 現在の配布構成 {.unnumbered}
 
-2026年12月1日現在、個人Skillは主要4件と、その直接または間接の依存先7件の計11件です。
-共通の判断規則は `global/AGENTS.md.in`、astrの試験運用を含む条件付きの詳細は `global/docs/` に置きます。
-R用の規則は研究用テンプレートから必要なプロジェクトへ導入します。
+このリポジトリは、「グローバル指示（`global/`）」「個人作成Skill 7件（`.agents/skills/`）」「研究用Rテンプレート（`templates/research-r/`）」の最小構成で管理しています。
 
 | 必要な作業 | 最初に読む場所 |
 |---|---|
-| DOCX比較、研究構成整理、xlsx更新、rDNA系統解析 | [主要4件と依存先](repository.qmd#skills) |
-| 共通指示と個人Skillを配置する | [OS別スクリプトによる導入](operations.qmd#installation) |
+| 研究コード判断、構成整理、DOCX比較、xlsx更新、rDNA系統解析、日本語執筆 | [目的からSkillを選ぶ](repository.qmd#skills) |
+| 共通指示と個人Skillを導入する | [スクリプトによる導入](operations.qmd#installation) |
 | Rの入出力や変更の影響を調べる | [astr詳細文書の使い方](repository.qmd#astr) |
-| SkillとPluginの管理範囲を区別する | [由来ごとの管理](repository.qmd#skill-origins) |
+| WorktreeやPRで共同作業を進める | [共同作業と引き継ぎ](collaboration.qmd) |
 
 ## 読む順序を選ぶ {.unnumbered}
 
@@ -61,18 +57,16 @@ R用の規則は研究用テンプレートから必要なプロジェクトへ�
 <span class="manual-kicker">はじめて使う</span>
 
 1. [Codexと研究を始める](basics.qmd)\
-   何を任せ、何を人間が確かめるか。
-プロジェクト、Git、指示の基本。
+   何を任せ、何を人間が確かめるか。プロジェクト、Git、指示の基本。
 2. [最初のプロジェクトを動かす](setup.qmd)\
-   アプリの導入から最初の依頼へ。
-必要な場合は研究室のサーバーへ接続。
+   アプリの導入から最初の依頼へ。必要な場合は研究室のサーバーへ接続。
 
 <span class="manual-kicker">ラボの基盤として使う</span>
 
 3. [ラボで共有する基盤の設計](repository.qmd)\
-   共通規則、Skill、研究用テンプレートの責務と正本の所在。
-4. [共同作業のアーキテクチャ](collaboration.qmd)\
-   Issueで仕事を共有し、作業を分解して検証し、次の実行へ引き継ぐ。
+   共通規則、個人Skill 7件、研究用Rテンプレートの責務と正本の所在。
+4. [共同作業と引き継ぎ](collaboration.qmd)\
+   Git、Worktree、PR、Issueを使って作業範囲と検証結果を引き継ぐ。
 5. [導入して、日々の研究へつなぐ](operations.qmd)\
    導入先の選択、動作確認、更新、復元、困ったときの調べ方。
 6. [実物から理解する制御の仕組み](examples.qmd)\
@@ -81,25 +75,17 @@ R用の規則は研究用テンプレートから必要なプロジェクトへ�
 
 ## 必要な場所へ直接進む {.unnumbered}
 
-[忙しい日は：SolからAstraへの移行ポイントを2分で確認する](sol-to-astra.qmd)
-
-| モデル比較の付録 | 測ったこと | 読むときの区別 |
-|---|---|---|
-| [A：ユーザー固有ベンチマーク](model-benchmark.qmd) | 静的なcoding、日常・Web調査、研究相談 | 主観採点と出力文字数。実コストは未測定 |
-| [B：実repositoryの中間報告](agentic-benchmark.qmd) | 探索・修正・復旧・検証 | 自動採点と内容審査。所要時間・実コストは未確定 |
-
 | やりたいこと | 参照先 |
 |---|---|
 | プロジェクトとタスクを使い分ける | [仕事の置き場所と会話](setup.qmd#project-and-task) |
 | LocalとWorktreeを選ぶ | [作業場所の使い分け](setup.qmd#local-or-worktree) |
 | 日々の依頼の仕方を知る | [依頼から成果の確認まで](setup.qmd#daily-task-flow) |
-| 設定画面で何を見るか知る | [最初に確認する設定](setup.qmd#basic-settings) |
 | 最初の依頼を試す | [読取りから始める](setup.qmd#first-task) |
 | モデルや追加機能を設定する | [config.tomlの書き方](setup.qmd#codex-config) |
 | PCとサーバーの違いを確認する | [実行場所を選ぶ](setup.qmd#remote-ssh-setup) |
 | この指示セットを導入する | [導入するものを選ぶ](operations.qmd#choose-installation) |
 | 使えるSkillを探す | [目的からSkillを選ぶ](repository.qmd#skills) |
-| Issueの確認待ちを理解する | [人間の確認とclose](collaboration.qmd#human-checks) |
+| 共同作業で人間が確認する境界を知る | [人間が確認する段階](collaboration.qmd#human-checks) |
 | 導入や更新が止まった | [症状から調べる](operations.qmd#troubleshooting) |
 
 ::: {.manual-footer}

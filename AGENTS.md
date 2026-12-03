@@ -14,8 +14,9 @@
 | --- | --- |
 | 配布構成・導入 | `README.md`、`INSTALL.md` の該当節 |
 | Skillの追加・統廃合・発動条件・共有契約 | `docs/maintenance-contract.md` の検証区分、`SKILLS.md` |
-| グローバル配線・導入スクリプト | `docs/maintenance-contract.md` の安全境界とOS別検証 |
+| グローバル配線・導入スクリプト | `docs/maintenance-contract.md` の安全境界と一時導入検証 |
 | Rテンプレート | `templates/research-r/README.md` と対象docs |
+| マニュアル（Quarto Book） | `man/` の章原稿と `quarto render man` |
 | リリース | `NEWS.md` と配布検証結果 |
 
 ## 完了条件

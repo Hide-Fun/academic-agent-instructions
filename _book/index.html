@@ -324,7 +324,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./collaboration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業と引き継ぎ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -337,35 +337,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./examples.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">実物から理解する制御の仕組み</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./model-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">モデル選択のユーザー固有ベンチマーク</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./agentic-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">実repositoryでのエージェント性能：中間報告</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sol-to-astra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">SolからAstraへ：2分で確認する移行ポイント</span></span></a>
   </div>
 </li>
       </ul>
@@ -405,8 +376,8 @@ ul.task-list li input[type="checkbox"] {
 <div class="manual-hero">
 <p><span class="manual-kicker">ACADEMIC AGENT INSTRUCTIONS</span></p>
 <p>Codexと研究するための、ラボの共通基盤。</p>
-<p>解析スクリプトを直す。 図を整える。 原稿を推敲する。 その仕事を別の人や次のCodexへ渡すとき、必要になるのは、使った入力と手順、変更の理由、そして確かめた結果です。</p>
-<p>このBookは、Codexを初めて使う研究者に向けた入門と、共同研究を支える指示セットの運用ガイドをまとめたものです。</p>
+<p>解析スクリプトを直す。図を整える。原稿を推敲する。 その仕事を別の人や次の実行へ渡すとき、必要になるのは、使った入力と手順、変更の理由、そして確かめた結果です。</p>
+<p>このBookは、Codexを初めて使う研究者に向けた入門と、共同研究を支える最小限の指示セットの運用ガイドをまとめたものです。</p>
 </div>
 <div class="reading-paths">
 <div class="reading-path">
@@ -428,7 +399,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="現在の配布構成" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="現在の配布構成">現在の配布構成</h2>
-<p>2026年12月1日現在、個人Skillは主要4件と、その直接または間接の依存先7件の計11件です。 共通の判断規則は <code>global/AGENTS.md.in</code>、astrの試験運用を含む条件付きの詳細は <code>global/docs/</code> に置きます。 R用の規則は研究用テンプレートから必要なプロジェクトへ導入します。</p>
+<p>このリポジトリは、「グローバル指示（<code>global/</code>）」「個人作成Skill 7件（<code>.agents/skills/</code>）」「研究用Rテンプレート（<code>templates/research-r/</code>）」の最小構成で管理しています。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -438,20 +409,20 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>DOCX比較、研究構成整理、xlsx更新、rDNA系統解析</td>
-<td><a href="./repository.html#skills">主要4件と依存先</a></td>
+<td>研究コード判断、構成整理、DOCX比較、xlsx更新、rDNA系統解析、日本語執筆</td>
+<td><a href="./repository.html#skills">目的からSkillを選ぶ</a></td>
 </tr>
 <tr class="even">
-<td>共通指示と個人Skillを配置する</td>
-<td><a href="./operations.html#installation">OS別スクリプトによる導入</a></td>
+<td>共通指示と個人Skillを導入する</td>
+<td><a href="./operations.html#installation">スクリプトによる導入</a></td>
 </tr>
 <tr class="odd">
 <td>Rの入出力や変更の影響を調べる</td>
 <td><a href="./repository.html#astr">astr詳細文書の使い方</a></td>
 </tr>
 <tr class="even">
-<td>SkillとPluginの管理範囲を区別する</td>
-<td><a href="./repository.html#skill-origins">由来ごとの管理</a></td>
+<td>WorktreeやPRで共同作業を進める</td>
+<td><a href="./collaboration.html">共同作業と引き継ぎ</a></td>
 </tr>
 </tbody>
 </table>
@@ -462,16 +433,16 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="manual-kicker">はじめて使う</span></p>
 <ol type="1">
 <li><a href="./basics.html">Codexと研究を始める</a><br>
-何を任せ、何を人間が確かめるか。 プロジェクト、Git、指示の基本。</li>
+何を任せ、何を人間が確かめるか。プロジェクト、Git、指示の基本。</li>
 <li><a href="./setup.html">最初のプロジェクトを動かす</a><br>
-アプリの導入から最初の依頼へ。 必要な場合は研究室のサーバーへ接続。</li>
+アプリの導入から最初の依頼へ。必要な場合は研究室のサーバーへ接続。</li>
 </ol>
 <p><span class="manual-kicker">ラボの基盤として使う</span></p>
 <ol start="3" type="1">
 <li><a href="./repository.html">ラボで共有する基盤の設計</a><br>
-共通規則、Skill、研究用テンプレートの責務と正本の所在。</li>
-<li><a href="./collaboration.html">共同作業のアーキテクチャ</a><br>
-Issueで仕事を共有し、作業を分解して検証し、次の実行へ引き継ぐ。</li>
+共通規則、個人Skill 7件、研究用Rテンプレートの責務と正本の所在。</li>
+<li><a href="./collaboration.html">共同作業と引き継ぎ</a><br>
+Git、Worktree、PR、Issueを使って作業範囲と検証結果を引き継ぐ。</li>
 <li><a href="./operations.html">導入して、日々の研究へつなぐ</a><br>
 導入先の選択、動作確認、更新、復元、困ったときの調べ方。</li>
 <li><a href="./examples.html">実物から理解する制御の仕組み</a><br>
@@ -481,28 +452,6 @@ AGENTS.md、Skill、hookの実際の文章とコードを読む。</li>
 </section>
 <section id="必要な場所へ直接進む" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="必要な場所へ直接進む">必要な場所へ直接進む</h2>
-<p><a href="./sol-to-astra.html">忙しい日は：SolからAstraへの移行ポイントを2分で確認する</a></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>モデル比較の付録</th>
-<th>測ったこと</th>
-<th>読むときの区別</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="./model-benchmark.html">A：ユーザー固有ベンチマーク</a></td>
-<td>静的なcoding、日常・Web調査、研究相談</td>
-<td>主観採点と出力文字数。実コストは未測定</td>
-</tr>
-<tr class="even">
-<td><a href="./agentic-benchmark.html">B：実repositoryの中間報告</a></td>
-<td>探索・修正・復旧・検証</td>
-<td>自動採点と内容審査。所要時間・実コストは未確定</td>
-</tr>
-</tbody>
-</table>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -524,34 +473,30 @@ AGENTS.md、Skill、hookの実際の文章とコードを読む。</li>
 <td><a href="./setup.html#daily-task-flow">依頼から成果の確認まで</a></td>
 </tr>
 <tr class="even">
-<td>設定画面で何を見るか知る</td>
-<td><a href="./setup.html#basic-settings">最初に確認する設定</a></td>
-</tr>
-<tr class="odd">
 <td>最初の依頼を試す</td>
 <td><a href="./setup.html#first-task">読取りから始める</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>モデルや追加機能を設定する</td>
 <td><a href="./setup.html#codex-config">config.tomlの書き方</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>PCとサーバーの違いを確認する</td>
 <td><a href="./setup.html#remote-ssh-setup">実行場所を選ぶ</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>この指示セットを導入する</td>
 <td><a href="./operations.html#choose-installation">導入するものを選ぶ</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>使えるSkillを探す</td>
 <td><a href="./repository.html#skills">目的からSkillを選ぶ</a></td>
 </tr>
-<tr class="even">
-<td>Issueの確認待ちを理解する</td>
-<td><a href="./collaboration.html#human-checks">人間の確認とclose</a></td>
-</tr>
 <tr class="odd">
+<td>共同作業で人間が確認する境界を知る</td>
+<td><a href="./collaboration.html#human-checks">人間が確認する段階</a></td>
+</tr>
+<tr class="even">
 <td>導入や更新が止まった</td>
 <td><a href="./operations.html#troubleshooting">症状から調べる</a></td>
 </tr>

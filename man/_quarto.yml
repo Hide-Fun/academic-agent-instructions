@@ -18,10 +18,6 @@ book:
         - collaboration.qmd
         - operations.qmd
         - examples.qmd
-  appendices:
-    - model-benchmark.qmd
-    - agentic-benchmark.qmd
-    - sol-to-astra.qmd
   page-navigation: true
   search: true
 

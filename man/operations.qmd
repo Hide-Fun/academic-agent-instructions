@@ -1,61 +1,29 @@
 # 導入して、日々の研究へつなぐ {#operations}
 
 ::: {.chapter-lead}
-ラボで同じ手順を使うには、ファイルを配った後に、どのホストの、どの利用環境へ配置されたかを確かめる必要があります。
-共通指示を導入したPCと、解析するサーバーが別なら、準備もそれぞれで行います。
-
-導入後に小さな動作確認を行い、更新した版と検証結果を記録しておくと、次の共同研究者が同じ状態から始められます。
+共通指示を導入したPCと解析サーバーが別なら、準備もそれぞれのホストで行います。
+導入後に小さな動作確認を行い、採用したcommitを記録しておくと、共同研究者も同じ状態から始められます。
 :::
 
 ## 導入するものを選ぶ {#choose-installation}
 
-配布リポジトリは、継続して利用できる場所へ取得します。
-個人Skillのリンク先になるため、一時フォルダへ置いて後から削除する運用は避けます。
-以下のコマンドは、特に断りがなければ **`academic-agent-instructions` のルート**で実行します。
-clone済みの場所と採用する版は、ラボの方針に合わせてください。
+個人Skillはリポジトリ内の正本へリンクするため、`academic-agent-instructions` は継続して利用できる場所へcloneし、ルートディレクトリで以下のコマンドを実行します。
 
 | 目的 | 使う導入処理 |
 |---|---|
-| 全研究で共通の判断基準を使う | `manage-global` |
-| 必要な個人Skillだけを使う | `manage-personal-skills --skill 名前` |
-| 個人Skillと固定版の外部Skillを全件揃える | `setup-skills` |
-| R用の規則やhelperを研究へ組み込む | `templates/research-r/` を研究側へ個別導入 |
-| GitHub Issueから自律的に仕事を進める | 対象repoで共同作業Skillの初回セットアップ |
+| 全研究で共通の判断基準を使う | `bash scripts/manage-global.sh` |
+| 必要な個人Skillを選んで使う | `bash scripts/manage-personal-skills.sh ... --skill 名前` |
+| R用の規則やhelperを研究へ組み込む | `templates/research-r/` を研究リポジトリへ個別導入 |
 
-この配置処理には、研究データの取得や解析本体の実行は含まれません。
-使うCLIやRパッケージ、外部サービスの認証は、必要になった作業の実行条件として確認します。
+既定の導入先は `CODEX_HOME`（未設定時は `~/.codex`）です。導入元commitを記録するため、グローバル指示の導入前には配布リポジトリの作業ツリーをcleanにします。
 
-### 導入先を確認する
-
-既定の導入先は、`CODEX_HOME` が設定されていればその場所、未設定なら `~/.codex` です。
-`inspect` が表示する解決済みのパスを確認します。
-同じPCでもWSLとnative Windowsでは別の環境になるため、実際にCodexを使う側へ配置してください。
-
-導入元commitを正確に記録するため、導入やdry runの前には配布リポジトリの作業ツリーをcleanにします。
-既存の差分を自動stashやresetで隠さず、内容を確認して保持します。
-
-## 共通指示とSkillを配置する {#installation}
-
-各導入処理は、状態確認、変更予定の検査、導入、導入後の検証に分かれています。
-初回は各段階の出力を確認しながら進めます。
+## 共通指示と個人Skillを配置する {#installation}
 
 ::: {.install-sequence}
-**inspect**　現状と導入先を確認する\
-↓\
-**dry-run**　配置前の検査を通し、変更予定を見る\
-↓\
-**install**　既存パスを退避して配置する\
-↓\
-**validate**　配置された実体やリンクを確かめる
+**inspect**（現状と導入先を確認） → **dry-run**（変更せず検査） → **install**（退避して配置） → **validate**（配置とリンクを検証）
 :::
 
 ### グローバル指示
-
-グローバルAGENTSと詳細文書を導入します。
-個人SkillやRテンプレートの導入は、後述の別の操作で行います。
-
-::: {.panel-tabset}
-#### macOS / Linux / WSL {.unnumbered}
 
 ```sh
 bash scripts/manage-global.sh inspect
@@ -64,24 +32,15 @@ bash scripts/manage-global.sh install
 bash scripts/manage-global.sh validate
 ```
 
-#### Native Windows {.unnumbered}
+Codex自身に導入・更新を任せる場合は、このリポジトリを開いて次を依頼できます。
 
-```powershell
-& .\scripts\manage-global.ps1 -Mode Inspect
-& .\scripts\manage-global.ps1 -Mode DryRun
-& .\scripts\manage-global.ps1 -Mode Install
-& .\scripts\manage-global.ps1 -Mode Validate
+```text
+prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。
 ```
-:::
 
-### 必要な個人Skillだけを導入する
+### 個人Skill（選択導入）
 
-次は、既存Excelの局所編集に使うSkillを選んだ例です。
-名前を目的のSkillへ置き換えます。
-グローバル側へコピーを作らず、このcheckoutの正本へのリンクを作ります。
-
-::: {.panel-tabset}
-#### macOS / Linux / WSL {.unnumbered}
+必要なSkill名を `--skill` で指定します（複数指定可。全7件を一括導入する場合のみ `--skill` を省略します）。
 
 ```sh
 bash scripts/manage-personal-skills.sh inspect --skill edit-xlsx-preserving-format
@@ -90,230 +49,69 @@ bash scripts/manage-personal-skills.sh install --skill edit-xlsx-preserving-form
 bash scripts/manage-personal-skills.sh validate --skill edit-xlsx-preserving-format
 ```
 
-#### Native Windows {.unnumbered}
-
-```powershell
-& .\scripts\manage-personal-skills.ps1 -Mode Inspect -Skill edit-xlsx-preserving-format
-& .\scripts\manage-personal-skills.ps1 -Mode DryRun -Skill edit-xlsx-preserving-format
-& .\scripts\manage-personal-skills.ps1 -Mode Install -Skill edit-xlsx-preserving-format
-& .\scripts\manage-personal-skills.ps1 -Mode Validate -Skill edit-xlsx-preserving-format
-```
-:::
-
-名前指定はそのSkillだけを選び、依存先を自動で追加しません。
-構成整理の関連工程も使う場合は、[依存先7件](repository.qmd#skill-dependencies)を必要に応じて同じ `--skill` または `-Skill` 指定へ加えます。
-外部の `grilling` はlock側で別に配置します。
-
-個人Skill11件だけをすべて導入する場合は、`manage-personal-skills`の名前指定を省略します。
-公式と第三者の固定Skillも含めた全件の導入を採用するラボでは、`scripts/setup-skills.sh` または `scripts/setup-skills.ps1` の同名モードを使います。
-全件指定を、単独Skillの導入の代わりには使いません。
-カスタム導入先、外部Skillのcache、オフライン導入、OS別条件は[INSTALL.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md)にあります。
-
-### Codexへ配置を依頼する
-
-このリポジトリをCodexで開き、用意されたプロンプトを指定できます。
-導入先と依頼範囲を確認しながら、Codexが `INSTALL.md` に従って対応するOSの管理スクリプトを選びます。
-旧 `manage-academic-agent-instructions` Skillは廃止しているため、別途導入しません。
-
-```text
-prompts/install-or-update-global-instructions.md を読み、
-書かれている依頼を実行してください。
-```
-
-導入や復元は利用環境を変更するため、対象と操作の許可を確認します。
-上のプロンプトには、導入直前に対象を示して承認を求める手順が含まれています。
-適用中のユーザー指示と既存の承認範囲を確認し、同じ対象と操作の承認を再利用できる場合は、会話上の確認を繰り返しません。
-実行環境が要求するsandboxの承認は、別途適用されます。
+カスタム導入先を指定する場合は `--codex-home /absolute/path` を付けます（詳細は[INSTALL.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md)）。
 
 ## 研究プロジェクト側を整える {#project-setup}
 
-Rテンプレートを使う場合は、研究側の既存ファイルと[テンプレートREADME](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md)を照合してから配置します。
-既存のAGENTS.md、CI、formatter設定へ機械的に上書きせず、研究に必要な規則を組み込みます。
-図の保存先や独自の出力要件も、研究プロジェクトで定めます。
-
-PDFとSVGを同じ基底名で保存する場合は、テンプレートに付属するhookの導入条件を確認します。
-**次のコマンドは、必要なテンプレート資材を配置した研究プロジェクトのルート**で実行します。
+Rテンプレートを使う場合は、研究側の既存ファイルと[テンプレートREADME](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md)を照合してから必要なファイルを取り込みます。PDFとSVGを同じ基底名で併記するプロジェクトでは、研究プロジェクトのルートで次を実行してhookを導入できます。
 
 ```sh
-bash scripts/install-pdf-svg-hook.sh
+./scripts/install-pdf-svg-hook.sh
 ```
 
-既存hookや `core.hooksPath` があれば、installerは停止することがあります。
-既存の処理を確認して統合方針を決めます。
-図の保存コードを検査する `check-figure-output.R` は、このhookへ自動では組み込まれません。
+## 導入後の確認と更新・ロールバック {#acceptance}
 
-### GitHub共同作業は対象repoでセットアップする
-
-共同作業を始めるには、対象repoとremote、GitHubの認証と権限、rules、trust、一時領域、必要なworktree配置を確認します。
-manifestは運用の対象と予算を固定するため、ラボで決めた条件を使います。
-設定が必要な範囲をまとめて承認し、現在の実行環境が示す書込み範囲と操作許可を確認して通常サイクルへ進みます。再読込みが必要な設定は、その対象と理由を確認します。
-
-詳細は[共同作業Skillの初回セットアップ](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/setup-and-authorization.md)が正本です。
-Skillを置いただけでIssueへの投稿や定期実行が始まることはありません。
-
-## 導入後に何を確かめるか {#acceptance}
-
-導入後は、ファイルの配置を検査してから、期待どおりに使えるかを確かめます。
-配置の検査を通した後、**新しいCodex run**を開始して対象の指示とSkillを確認します。
-その上で、選んだSkillに直接対応する小さな仕事を試します。
-
-| 段階 | 確認する内容 |
-|---|---|
-| 配置 | `validate` が成功し、実体やリンクが意図した場所を指す |
-| 読込み | 新しいrunでグローバル指示、研究側の指示、必要なSkillが利用できる |
-| 実行 | 実在する小さな入力で、必要なコマンドと依存関係が動く |
-| 成果 | 出力を開き、内容と検証結果が依頼を満たす |
-
-書式保持Skillなら、許可したセル以外に差分がないかを監査します。
-作図なら、保存が成功したかに加え、文字や凡例が欠けていないかを確認します。
-統計解析なら、入力の型が正しいことと、モデルの仮定や研究デザインが妥当であることを分けて評価します。
-
-ラボの導入記録には、使うホスト、指示セットの版、導入したSkill、確認した仕事と結果を残します。
-秘密情報を含めず、次の利用者が自分の環境で同じ確認を行えるように記録します。
-
-## 一日の仕事を引き継げる形にする {#daily-work}
-
-作業前には、対象のbranchと未commit差分、入力、依頼範囲を確認します。
-完了時には、成果物だけでなく、変更したcommitと実施した検証を対応づけます。
-途中で止まった場合も、何を残したかと、再開に必要な条件を書きます。
-
-| 状況 | 引継ぎに必要な情報 |
-|---|---|
-| 修正が完了した | 目的、対象commit、成果物、検証結果 |
-| 解析を続行できない | 入力の版、実行条件、停止理由、未共有の成果 |
-| 人間の判断を待っている | 判断する事項、その影響、確認待ちの対象 |
-| 別のホストで続ける | リポジトリの版、必要な入力、依存環境、可搬な作業状態 |
-
-GitHub Issue Collaborationでは、この情報をIssueとcycle stateへ記録します。
-Collectiveでは、証拠と主張を記録し、引継ぎ前にcheckpointへ書き出します。
-詳しい保存先と再開方法は[共同作業のアーキテクチャ](collaboration.qmd)で確認できます。
-
-## 更新とロールバック {#updates}
+<span id="updates"></span>
 
 ```{mermaid}
 %%| label: fig-install-recovery
-%%| fig-cap: "更新と復元の分岐。backupは対象の導入記録から選ぶ。"
+%%| fig-cap: "更新と復元の流れ。backupは導入記録から選ぶ。"
 flowchart TB
   accTitle: 更新と復元の手順
-  accDescr: 差分と導入先を確認し、既存パスを退避して配置する。配置を検証し、新しいrunで確認する。戻す必要がある場合は対応するbackupから復元し、再検証する。
-  A["NEWS・差分・導入先を確認"] --> B["既存パスを退避して配置"]
-  B --> C["validateで配置を検証"] --> D{"採用を続ける？"}
-  D -->|"はい"| E["新しいrunで読込み・小さな実行を確認"]
-  D -->|"戻す"| F["対応するbackupを選んで復元"]
-  F --> G["復元後にvalidate"] --> E
+  accDescr: NEWSと差分を確認し、既存パスを退避して配置・validateする。新しいrunで確認し、戻す場合はbackupからrollbackする。
+  A["NEWS・差分・導入先を確認"] --> B["installで退避・配置"]
+  B --> C["validateで検証"] --> D{"採用を続ける？"}
+  D -->|"はい"| E["新しいCodex runで読込みを確認"]
+  D -->|"戻す"| F["対応するbackupを指定してrollback"] --> E
 ```
 
-更新する前に、NEWSと今回採用する差分を確認します。
-個人Skillのリンクは正本の編集に追従するため、ラボで利用するcheckoutを更新すると、参照される手順も変わります。
-一方、生成済みのグローバル指示は、正本を更新しただけでは置き換わりません。
-
-導入処理は既存パスを退避し、導入元commitやbackupの情報を記録します。
-戻す必要がある場合は、現在の導入に対応するbackupを選びます。
-以下はグローバル指示の復元例です。
-パスを実際の導入記録にある絶対パスへ置き換えます。
-
-::: {.panel-tabset}
-#### macOS / Linux / WSL {.unnumbered}
+- **個人Skill**：正本へのリンクのため、`git pull` でcheckoutを更新すればそのまま反映されます（削除された旧Skillのリンクが `$CODEX_HOME/skills/` に残っている場合は、リンク先を確認して個別に `unlink` します）。
+- **グローバル指示**：実体コピーのため、`global/` 更新後は再度 `manage-global.sh install` を実行し、新しいCodex runから反映させます。戻す場合は `install-metadata.txt` に記録された退避先を指定します：
 
 ```sh
 bash scripts/manage-global.sh rollback --backup /absolute/path/to/backup
 ```
-
-#### Native Windows {.unnumbered}
-
-```powershell
-& .\scripts\manage-global.ps1 -Mode Rollback -Backup "C:\absolute\path\to\backup"
-```
-:::
-
-個人Skillと固定版の外部Skillは別の退避記録を使います。
-導入全体を一つのコマンドで一括rollbackする仕様ではないため、[INSTALL.mdの復元手順](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md)で対象を確認してください。
-復元後も、新しいrunで指示の反映を確認します。
-
-### 削除したSkillのリンクを整理する
-
-配布元を更新しても、削除済みSkillの既存リンクは自動では削除されません。
-2026年12月1日の整理後は[現行11件](repository.qmd#skills)とリンク先を照合し、残す正本が読めることを確認します。
-削除する場合は、対象がこのリポジトリの削除済み正本へのリンクであることと、削除の許可を確認します。
-同名の実体や独自リンクを一括削除しません。
-
-過去の統廃合台帳に登録された旧名には、`retire-inspect`から始める退避と復元の手順もあります。
-これは台帳に登録された旧名だけの機能で、今回削除した62件を自動的に処理する機能ではありません。
-引数とOS別の例は[INSTALL.mdの旧名リンク整理](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md#統廃合済みの旧名リンクを退避する)を参照してください。
 
 ## 症状から調べる {#troubleshooting}
 
 <details>
 <summary>dry-runやinstallが未commitの変更を理由に止まる</summary>
 
-配布元commitを記録するための停止です。
-`git status --short` で変更を確認し、必要な差分を保持したうえで、配布元をcleanにしてから再実行します。
-無関係な差分をまとめてcommitしたり、削除して検査を通したりしません。
+配布元commitを正確に記録するための停止です。`git status --short` で変更を確認し、作業ツリーをcleanにしてから再実行します。
 </details>
 
 <details>
 <summary>別のプロジェクトでSkillが見つからない</summary>
 
-対象Skillを指定して `manage-personal-skills` の `inspect` と `validate` を行います。
-実行ホスト、CODEX_HOME、リンク先のcheckoutを確認してください。
-checkoutを移動した場合は、新しい場所から導入し、新しいrunで検出を確認します。
-</details>
-
-<details>
-<summary>ファイルを変更したのに、指示の反映を確認できない</summary>
-
-導入済みの実体と正本が同じかを確認します。
-グローバル指示の更新には再導入が必要で、AGENTS.mdのinstruction chainは新しいrunで確認します。
+対象Skillを指定して `manage-personal-skills.sh inspect` と `validate` を行い、実行ホスト・`CODEX_HOME`・checkoutの場所を確認してください。checkoutを移動した場合は再導入し、新しいrunで確認します。
 </details>
 
 <details>
 <summary>PDFがcommit対象から外れる</summary>
 
-対応するSVGにstage済みの差分があるかを確認します。
-付属hookは、SVGにstage済みの差分がないPDFをunstageします。
-作業ファイルは保持されます。
-意図した図が保存されているかは、実物を開いて別に確認します。
-</details>
-
-<details>
-<summary>作図コードの直接保存が検出される</summary>
-
-`check-figure-output.R` が、統一された保存経路を回避するコードを検出した可能性があります。
-プロジェクトの保存helperと対象の呼出箇所を確認します。
-構文はこの検査で確認し、図の内容と見た目は出力を開いて確認します。
-</details>
-
-<details>
-<summary>Issueが確認待ちのまま進まない</summary>
-
-`manual-check` は変更前の確認待ち、`need_final_check` は成果の最終確認待ちです。
-後者ではユーザーが現在の成果へ `pass_check` を付けると、次回巡回でcloseの対象になります。
-agent自身の判断で確認済みに変えない設計です。
+付属hookは、対応するSVGにstage済み差分がないPDFをunstageします（作業ツリー上のファイルは削除されません）。意図した図が出力されているかは実物を開いて確認します。
 </details>
 
 ## 正本を保守するときの検証 {#maintenance}
 
-文書が読めることと、導入処理が正しく動くことは別の検証です。
-変更した箇所とその影響範囲に応じて検査を選び、検証した範囲の差分だけをcommitします。
-
-| 変更対象 | 必要な検証の入口 |
+| 変更対象 | 必要な検証 |
 |---|---|
-| グローバル指示と配線 | `scripts/check-global-distribution.sh` |
-| Rテンプレート | `templates/research-r/README.md` の確認手順 |
-| 個人Skillの局所的な文面修正 | 対象Skillの構造・参照先・指示の整合と差分を確認 |
-| 個人Skill内の判断・処理の変更 | 対象の契約と、正常例・異常例や既存テストで振る舞いを確認 |
-| Skillの追加・統廃合・発動条件・共有helper・導入処理の変更 | 全Skillの構造検査、影響先の契約、一時的な導入先でリンク作成・退避・検証・復元を確認 |
-| 公式や第三者Skillのlockと導入処理 | `scripts/check-skills.sh` と一時的な導入先でのarchive検証、配置、復元 |
-| 導入スクリプト | BashとPowerShellの対応、安全境界、一時的な導入先での配置と復元 |
-| このBook | `quarto render man`、章間リンク、図の描画、狭い画面での表示 |
+| グローバル指示と詳細文書 | `bash scripts/check-global-distribution.sh` |
+| 個人Skill・導入スクリプト・hook | `bash scripts/check-skills.sh`（共有境界変更時は一時 `CODEX_HOME` での導入・復元も確認） |
+| Rテンプレート | `templates/research-r/README.md` の確認項目 |
+| このBook（`man/`） | `quarto render man` とリンク・表示の確認 |
 
-Skillの検証範囲は、変更行数ではなく利用時の判断・実行と共有境界への影響で選びます。`description`の変更で発動条件が変わる場合は、全体構造と導入・復元まで確認します。
-
-Bookの比較図は、本文の表を使う`generate-manual-charts.py`と、公開評価のJSONを使う`generate-public-comparison.py`で生成します。どちらも`scripts/`にあり、`--check`で図との一致を検査できます。Book同梱のSkill一覧は`python3 scripts/sync-book-skill-indexes.py`で同期します。
-
-導入検証に使う一時的なCODEX_HOMEは、管理スクリプトの引数で明示します。
-利用中の環境を試験用に置き換えません。
-保守時の最終条件は、リポジトリの[AGENTS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md)を確認してください。
+保守時の詳細な境界は [docs/maintenance-contract.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/maintenance-contract.md) とルートの [AGENTS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md) を参照してください。
 
 ::: {.chapter-next}
 [実物から理解する制御の仕組み →](examples.qmd)

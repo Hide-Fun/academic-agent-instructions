@@ -363,7 +363,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./collaboration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業と引き継ぎ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -380,35 +380,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./model-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">モデル選択のユーザー固有ベンチマーク</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./agentic-benchmark.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">実repositoryでのエージェント性能：中間報告</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sol-to-astra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">SolからAstraへ：2分で確認する移行ポイント</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
     </ul>
     </div>
 </nav>
@@ -420,11 +391,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#choose-installation" id="toc-choose-installation" class="nav-link active" data-scroll-target="#choose-installation">導入するものを選ぶ</a></li>
-  <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation">共通指示とSkillを配置する</a></li>
+  <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation">共通指示と個人Skillを配置する</a></li>
   <li><a href="#project-setup" id="toc-project-setup" class="nav-link" data-scroll-target="#project-setup">研究プロジェクト側を整える</a></li>
-  <li><a href="#acceptance" id="toc-acceptance" class="nav-link" data-scroll-target="#acceptance">導入後に何を確かめるか</a></li>
-  <li><a href="#daily-work" id="toc-daily-work" class="nav-link" data-scroll-target="#daily-work">一日の仕事を引き継げる形にする</a></li>
-  <li><a href="#updates" id="toc-updates" class="nav-link" data-scroll-target="#updates">更新とロールバック</a></li>
+  <li><a href="#acceptance" id="toc-acceptance" class="nav-link" data-scroll-target="#acceptance">導入後の確認と更新・ロールバック</a></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">症状から調べる</a></li>
   <li><a href="#maintenance" id="toc-maintenance" class="nav-link" data-scroll-target="#maintenance">正本を保守するときの検証</a></li>
   </ul>
@@ -454,12 +423,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-lead">
-<p>ラボで同じ手順を使うには、ファイルを配った後に、どのホストの、どの利用環境へ配置されたかを確かめる必要があります。 共通指示を導入したPCと、解析するサーバーが別なら、準備もそれぞれで行います。</p>
-<p>導入後に小さな動作確認を行い、更新した版と検証結果を記録しておくと、次の共同研究者が同じ状態から始められます。</p>
+<p>共通指示を導入したPCと解析サーバーが別なら、準備もそれぞれのホストで行います。 導入後に小さな動作確認を行い、採用したcommitを記録しておくと、共同研究者も同じ状態から始められます。</p>
 </div>
 <section id="choose-installation" class="level2">
 <h2 class="anchored" data-anchor-id="choose-installation">導入するものを選ぶ</h2>
-<p>配布リポジトリは、継続して利用できる場所へ取得します。 個人Skillのリンク先になるため、一時フォルダへ置いて後から削除する運用は避けます。 以下のコマンドは、特に断りがなければ <strong><code>academic-agent-instructions</code> のルート</strong>で実行します。 clone済みの場所と採用する版は、ラボの方針に合わせてください。</p>
+<p>個人Skillはリポジトリ内の正本へリンクするため、<code>academic-agent-instructions</code> は継続して利用できる場所へcloneし、ルートディレクトリで以下のコマンドを実行します。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -474,182 +442,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>全研究で共通の判断基準を使う</td>
-<td><code>manage-global</code></td>
+<td><code>bash scripts/manage-global.sh</code></td>
 </tr>
 <tr class="even">
-<td>必要な個人Skillだけを使う</td>
-<td><code>manage-personal-skills --skill 名前</code></td>
+<td>必要な個人Skillを選んで使う</td>
+<td><code>bash scripts/manage-personal-skills.sh ... --skill 名前</code></td>
 </tr>
 <tr class="odd">
-<td>個人Skillと固定版の外部Skillを全件揃える</td>
-<td><code>setup-skills</code></td>
-</tr>
-<tr class="even">
 <td>R用の規則やhelperを研究へ組み込む</td>
-<td><code>templates/research-r/</code> を研究側へ個別導入</td>
-</tr>
-<tr class="odd">
-<td>GitHub Issueから自律的に仕事を進める</td>
-<td>対象repoで共同作業Skillの初回セットアップ</td>
+<td><code>templates/research-r/</code> を研究リポジトリへ個別導入</td>
 </tr>
 </tbody>
 </table>
-<p>この配置処理には、研究データの取得や解析本体の実行は含まれません。 使うCLIやRパッケージ、外部サービスの認証は、必要になった作業の実行条件として確認します。</p>
-<section id="導入先を確認する" class="level3">
-<h3 class="anchored" data-anchor-id="導入先を確認する">導入先を確認する</h3>
-<p>既定の導入先は、<code>CODEX_HOME</code> が設定されていればその場所、未設定なら <code>~/.codex</code> です。 <code>inspect</code> が表示する解決済みのパスを確認します。 同じPCでもWSLとnative Windowsでは別の環境になるため、実際にCodexを使う側へ配置してください。</p>
-<p>導入元commitを正確に記録するため、導入やdry runの前には配布リポジトリの作業ツリーをcleanにします。 既存の差分を自動stashやresetで隠さず、内容を確認して保持します。</p>
-</section>
+<p>既定の導入先は <code>CODEX_HOME</code>（未設定時は <code>~/.codex</code>）です。導入元commitを記録するため、グローバル指示の導入前には配布リポジトリの作業ツリーをcleanにします。</p>
 </section>
 <section id="installation" class="level2">
-<h2 class="anchored" data-anchor-id="installation">共通指示とSkillを配置する</h2>
-<p>各導入処理は、状態確認、変更予定の検査、導入、導入後の検証に分かれています。 初回は各段階の出力を確認しながら進めます。</p>
+<h2 class="anchored" data-anchor-id="installation">共通指示と個人Skillを配置する</h2>
 <div class="install-sequence">
-<p><strong>inspect</strong>　現状と導入先を確認する<br>
-↓<br>
-<strong>dry-run</strong>　配置前の検査を通し、変更予定を見る<br>
-↓<br>
-<strong>install</strong>　既存パスを退避して配置する<br>
-↓<br>
-<strong>validate</strong>　配置された実体やリンクを確かめる</p>
+<p><strong>inspect</strong>（現状と導入先を確認） → <strong>dry-run</strong>（変更せず検査） → <strong>install</strong>（退避して配置） → <strong>validate</strong>（配置とリンクを検証）</p>
 </div>
 <section id="グローバル指示" class="level3">
 <h3 class="anchored" data-anchor-id="グローバル指示">グローバル指示</h3>
-<p>グローバルAGENTSと詳細文書を導入します。 個人SkillやRテンプレートの導入は、後述の別の操作で行います。</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" aria-current="page">macOS / Linux / WSL</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false">Native Windows</a></li></ul>
-<div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh inspect</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh dry-run</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh install</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh validate</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div class="sourceCode" id="cb2"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Inspect</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode DryRun</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Install</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Validate</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-</div>
+<p>Codex自身に導入・更新を任せる場合は、このリポジトリを開いて次を依頼できます。</p>
+<pre class="text"><code>prompts/install-or-update-global-instructions.md を読み、書かれている依頼を実行してください。</code></pre>
 </section>
-<section id="必要な個人skillだけを導入する" class="level3">
-<h3 class="anchored" data-anchor-id="必要な個人skillだけを導入する">必要な個人Skillだけを導入する</h3>
-<p>次は、既存Excelの局所編集に使うSkillを選んだ例です。 名前を目的のSkillへ置き換えます。 グローバル側へコピーを作らず、このcheckoutの正本へのリンクを作ります。</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true">macOS / Linux / WSL</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false">Native Windows</a></li></ul>
-<div class="tab-content">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<section id="個人skill選択導入" class="level3">
+<h3 class="anchored" data-anchor-id="個人skill選択導入">個人Skill（選択導入）</h3>
+<p>必要なSkill名を <code>--skill</code> で指定します（複数指定可。全7件を一括導入する場合のみ <code>--skill</code> を省略します）。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh inspect <span class="at">--skill</span> edit-xlsx-preserving-format</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh dry-run <span class="at">--skill</span> edit-xlsx-preserving-format</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh install <span class="at">--skill</span> edit-xlsx-preserving-format</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-personal-skills.sh validate <span class="at">--skill</span> edit-xlsx-preserving-format</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<div class="sourceCode" id="cb4"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-personal-skills<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Inspect <span class="op">-</span>Skill edit-xlsx-preserving-format</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-personal-skills<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode DryRun <span class="op">-</span>Skill edit-xlsx-preserving-format</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-personal-skills<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Install <span class="op">-</span>Skill edit-xlsx-preserving-format</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-personal-skills<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Validate <span class="op">-</span>Skill edit-xlsx-preserving-format</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-</div>
-<p>名前指定はそのSkillだけを選び、依存先を自動で追加しません。 構成整理の関連工程も使う場合は、<a href="./repository.html#skill-dependencies">依存先7件</a>を必要に応じて同じ <code>--skill</code> または <code>-Skill</code> 指定へ加えます。 外部の <code>grilling</code> はlock側で別に配置します。</p>
-<p>個人Skill11件だけをすべて導入する場合は、<code>manage-personal-skills</code>の名前指定を省略します。 公式と第三者の固定Skillも含めた全件の導入を採用するラボでは、<code>scripts/setup-skills.sh</code> または <code>scripts/setup-skills.ps1</code> の同名モードを使います。 全件指定を、単独Skillの導入の代わりには使いません。 カスタム導入先、外部Skillのcache、オフライン導入、OS別条件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md">INSTALL.md</a>にあります。</p>
-</section>
-<section id="codexへ配置を依頼する" class="level3">
-<h3 class="anchored" data-anchor-id="codexへ配置を依頼する">Codexへ配置を依頼する</h3>
-<p>このリポジトリをCodexで開き、用意されたプロンプトを指定できます。 導入先と依頼範囲を確認しながら、Codexが <code>INSTALL.md</code> に従って対応するOSの管理スクリプトを選びます。 旧 <code>manage-academic-agent-instructions</code> Skillは廃止しているため、別途導入しません。</p>
-<pre class="text"><code>prompts/install-or-update-global-instructions.md を読み、
-書かれている依頼を実行してください。</code></pre>
-<p>導入や復元は利用環境を変更するため、対象と操作の許可を確認します。 上のプロンプトには、導入直前に対象を示して承認を求める手順が含まれています。 適用中のユーザー指示と既存の承認範囲を確認し、同じ対象と操作の承認を再利用できる場合は、会話上の確認を繰り返しません。 実行環境が要求するsandboxの承認は、別途適用されます。</p>
+<p>カスタム導入先を指定する場合は <code>--codex-home /absolute/path</code> を付けます（詳細は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md">INSTALL.md</a>）。</p>
 </section>
 </section>
 <section id="project-setup" class="level2">
 <h2 class="anchored" data-anchor-id="project-setup">研究プロジェクト側を整える</h2>
-<p>Rテンプレートを使う場合は、研究側の既存ファイルと<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">テンプレートREADME</a>を照合してから配置します。 既存のAGENTS.md、CI、formatter設定へ機械的に上書きせず、研究に必要な規則を組み込みます。 図の保存先や独自の出力要件も、研究プロジェクトで定めます。</p>
-<p>PDFとSVGを同じ基底名で保存する場合は、テンプレートに付属するhookの導入条件を確認します。 <strong>次のコマンドは、必要なテンプレート資材を配置した研究プロジェクトのルート</strong>で実行します。</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/install-pdf-svg-hook.sh</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>既存hookや <code>core.hooksPath</code> があれば、installerは停止することがあります。 既存の処理を確認して統合方針を決めます。 図の保存コードを検査する <code>check-figure-output.R</code> は、このhookへ自動では組み込まれません。</p>
-<section id="github共同作業は対象repoでセットアップする" class="level3">
-<h3 class="anchored" data-anchor-id="github共同作業は対象repoでセットアップする">GitHub共同作業は対象repoでセットアップする</h3>
-<p>共同作業を始めるには、対象repoとremote、GitHubの認証と権限、rules、trust、一時領域、必要なworktree配置を確認します。 manifestは運用の対象と予算を固定するため、ラボで決めた条件を使います。 設定が必要な範囲をまとめて承認し、現在の実行環境が示す書込み範囲と操作許可を確認して通常サイクルへ進みます。再読込みが必要な設定は、その対象と理由を確認します。</p>
-<p>詳細は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/github-issue-collaboration/references/setup-and-authorization.md">共同作業Skillの初回セットアップ</a>が正本です。 Skillを置いただけでIssueへの投稿や定期実行が始まることはありません。</p>
-</section>
+<p>Rテンプレートを使う場合は、研究側の既存ファイルと<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/templates/research-r/README.md">テンプレートREADME</a>を照合してから必要なファイルを取り込みます。PDFとSVGを同じ基底名で併記するプロジェクトでは、研究プロジェクトのルートで次を実行してhookを導入できます。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/install-pdf-svg-hook.sh</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="acceptance" class="level2">
-<h2 class="anchored" data-anchor-id="acceptance">導入後に何を確かめるか</h2>
-<p>導入後は、ファイルの配置を検査してから、期待どおりに使えるかを確かめます。 配置の検査を通した後、<strong>新しいCodex run</strong>を開始して対象の指示とSkillを確認します。 その上で、選んだSkillに直接対応する小さな仕事を試します。</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>段階</th>
-<th>確認する内容</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>配置</td>
-<td><code>validate</code> が成功し、実体やリンクが意図した場所を指す</td>
-</tr>
-<tr class="even">
-<td>読込み</td>
-<td>新しいrunでグローバル指示、研究側の指示、必要なSkillが利用できる</td>
-</tr>
-<tr class="odd">
-<td>実行</td>
-<td>実在する小さな入力で、必要なコマンドと依存関係が動く</td>
-</tr>
-<tr class="even">
-<td>成果</td>
-<td>出力を開き、内容と検証結果が依頼を満たす</td>
-</tr>
-</tbody>
-</table>
-<p>書式保持Skillなら、許可したセル以外に差分がないかを監査します。 作図なら、保存が成功したかに加え、文字や凡例が欠けていないかを確認します。 統計解析なら、入力の型が正しいことと、モデルの仮定や研究デザインが妥当であることを分けて評価します。</p>
-<p>ラボの導入記録には、使うホスト、指示セットの版、導入したSkill、確認した仕事と結果を残します。 秘密情報を含めず、次の利用者が自分の環境で同じ確認を行えるように記録します。</p>
-</section>
-<section id="daily-work" class="level2">
-<h2 class="anchored" data-anchor-id="daily-work">一日の仕事を引き継げる形にする</h2>
-<p>作業前には、対象のbranchと未commit差分、入力、依頼範囲を確認します。 完了時には、成果物だけでなく、変更したcommitと実施した検証を対応づけます。 途中で止まった場合も、何を残したかと、再開に必要な条件を書きます。</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>状況</th>
-<th>引継ぎに必要な情報</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>修正が完了した</td>
-<td>目的、対象commit、成果物、検証結果</td>
-</tr>
-<tr class="even">
-<td>解析を続行できない</td>
-<td>入力の版、実行条件、停止理由、未共有の成果</td>
-</tr>
-<tr class="odd">
-<td>人間の判断を待っている</td>
-<td>判断する事項、その影響、確認待ちの対象</td>
-</tr>
-<tr class="even">
-<td>別のホストで続ける</td>
-<td>リポジトリの版、必要な入力、依存環境、可搬な作業状態</td>
-</tr>
-</tbody>
-</table>
-<p>GitHub Issue Collaborationでは、この情報をIssueとcycle stateへ記録します。 Collectiveでは、証拠と主張を記録し、引継ぎ前にcheckpointへ書き出します。 詳しい保存先と再開方法は<a href="./collaboration.html">共同作業のアーキテクチャ</a>で確認できます。</p>
-</section>
-<section id="updates" class="level2">
-<h2 class="anchored" data-anchor-id="updates">更新とロールバック</h2>
+<h2 class="anchored" data-anchor-id="acceptance">導入後の確認と更新・ロールバック</h2>
+<p><span id="updates"></span></p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-install-recovery" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -658,41 +496,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div>
 <pre class="mermaid mermaid-js" data-label="fig-install-recovery">flowchart TB
   accTitle: 更新と復元の手順
-  accDescr: 差分と導入先を確認し、既存パスを退避して配置する。配置を検証し、新しいrunで確認する。戻す必要がある場合は対応するbackupから復元し、再検証する。
-  A["NEWS・差分・導入先を確認"] --&gt; B["既存パスを退避して配置"]
-  B --&gt; C["validateで配置を検証"] --&gt; D{"採用を続ける？"}
-  D --&gt;|"はい"| E["新しいrunで読込み・小さな実行を確認"]
-  D --&gt;|"戻す"| F["対応するbackupを選んで復元"]
-  F --&gt; G["復元後にvalidate"] --&gt; E
+  accDescr: NEWSと差分を確認し、既存パスを退避して配置・validateする。新しいrunで確認し、戻す場合はbackupからrollbackする。
+  A["NEWS・差分・導入先を確認"] --&gt; B["installで退避・配置"]
+  B --&gt; C["validateで検証"] --&gt; D{"採用を続ける？"}
+  D --&gt;|"はい"| E["新しいCodex runで読込みを確認"]
+  D --&gt;|"戻す"| F["対応するbackupを指定してrollback"] --&gt; E
 </pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-install-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-図&nbsp;5.1: 更新と復元の分岐。backupは対象の導入記録から選ぶ。
+図&nbsp;5.1: 更新と復元の流れ。backupは導入記録から選ぶ。
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>更新する前に、NEWSと今回採用する差分を確認します。 個人Skillのリンクは正本の編集に追従するため、ラボで利用するcheckoutを更新すると、参照される手順も変わります。 一方、生成済みのグローバル指示は、正本を更新しただけでは置き換わりません。</p>
-<p>導入処理は既存パスを退避し、導入元commitやbackupの情報を記録します。 戻す必要がある場合は、現在の導入に対応するbackupを選びます。 以下はグローバル指示の復元例です。 パスを実際の導入記録にある絶対パスへ置き換えます。</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true">macOS / Linux / WSL</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false">Native Windows</a></li></ul>
-<div class="tab-content">
-<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh rollback <span class="at">--backup</span> /absolute/path/to/backup</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
-<div class="sourceCode" id="cb8"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">.</span>\scripts\manage-global<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Mode Rollback <span class="op">-</span>Backup <span class="st">"C:\absolute\path\to\backup"</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-</div>
-<p>個人Skillと固定版の外部Skillは別の退避記録を使います。 導入全体を一つのコマンドで一括rollbackする仕様ではないため、<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md">INSTALL.mdの復元手順</a>で対象を確認してください。 復元後も、新しいrunで指示の反映を確認します。</p>
-<section id="削除したskillのリンクを整理する" class="level3">
-<h3 class="anchored" data-anchor-id="削除したskillのリンクを整理する">削除したSkillのリンクを整理する</h3>
-<p>配布元を更新しても、削除済みSkillの既存リンクは自動では削除されません。 2026年12月1日の整理後は<a href="./repository.html#skills">現行11件</a>とリンク先を照合し、残す正本が読めることを確認します。 削除する場合は、対象がこのリポジトリの削除済み正本へのリンクであることと、削除の許可を確認します。 同名の実体や独自リンクを一括削除しません。</p>
-<p>過去の統廃合台帳に登録された旧名には、<code>retire-inspect</code>から始める退避と復元の手順もあります。 これは台帳に登録された旧名だけの機能で、今回削除した62件を自動的に処理する機能ではありません。 引数とOS別の例は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/INSTALL.md#統廃合済みの旧名リンクを退避する">INSTALL.mdの旧名リンク整理</a>を参照してください。</p>
-</section>
+<ul>
+<li><strong>個人Skill</strong>：正本へのリンクのため、<code>git pull</code> でcheckoutを更新すればそのまま反映されます（削除された旧Skillのリンクが <code>$CODEX_HOME/skills/</code> に残っている場合は、リンク先を確認して個別に <code>unlink</code> します）。</li>
+<li><strong>グローバル指示</strong>：実体コピーのため、<code>global/</code> 更新後は再度 <code>manage-global.sh install</code> を実行し、新しいCodex runから反映させます。戻す場合は <code>install-metadata.txt</code> に記録された退避先を指定します：</li>
+</ul>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/manage-global.sh rollback <span class="at">--backup</span> /absolute/path/to/backup</span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="troubleshooting" class="level2">
 <h2 class="anchored" data-anchor-id="troubleshooting">症状から調べる</h2>
@@ -700,42 +523,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>
 dry-runやinstallが未commitの変更を理由に止まる
 </summary>
-配布元commitを記録するための停止です。 <code>git status --short</code> で変更を確認し、必要な差分を保持したうえで、配布元をcleanにしてから再実行します。 無関係な差分をまとめてcommitしたり、削除して検査を通したりしません。
+配布元commitを正確に記録するための停止です。<code>git status --short</code> で変更を確認し、作業ツリーをcleanにしてから再実行します。
 </details>
 <details>
 <summary>
 別のプロジェクトでSkillが見つからない
 </summary>
-対象Skillを指定して <code>manage-personal-skills</code> の <code>inspect</code> と <code>validate</code> を行います。 実行ホスト、CODEX_HOME、リンク先のcheckoutを確認してください。 checkoutを移動した場合は、新しい場所から導入し、新しいrunで検出を確認します。
-</details>
-<details>
-<summary>
-ファイルを変更したのに、指示の反映を確認できない
-</summary>
-導入済みの実体と正本が同じかを確認します。 グローバル指示の更新には再導入が必要で、AGENTS.mdのinstruction chainは新しいrunで確認します。
+対象Skillを指定して <code>manage-personal-skills.sh inspect</code> と <code>validate</code> を行い、実行ホスト・<code>CODEX_HOME</code>・checkoutの場所を確認してください。checkoutを移動した場合は再導入し、新しいrunで確認します。
 </details>
 <details>
 <summary>
 PDFがcommit対象から外れる
 </summary>
-対応するSVGにstage済みの差分があるかを確認します。 付属hookは、SVGにstage済みの差分がないPDFをunstageします。 作業ファイルは保持されます。 意図した図が保存されているかは、実物を開いて別に確認します。
-</details>
-<details>
-<summary>
-作図コードの直接保存が検出される
-</summary>
-<code>check-figure-output.R</code> が、統一された保存経路を回避するコードを検出した可能性があります。 プロジェクトの保存helperと対象の呼出箇所を確認します。 構文はこの検査で確認し、図の内容と見た目は出力を開いて確認します。
-</details>
-<details>
-<summary>
-Issueが確認待ちのまま進まない
-</summary>
-<code>manual-check</code> は変更前の確認待ち、<code>need_final_check</code> は成果の最終確認待ちです。 後者ではユーザーが現在の成果へ <code>pass_check</code> を付けると、次回巡回でcloseの対象になります。 agent自身の判断で確認済みに変えない設計です。
+付属hookは、対応するSVGにstage済み差分がないPDFをunstageします（作業ツリー上のファイルは削除されません）。意図した図が出力されているかは実物を開いて確認します。
 </details>
 </section>
 <section id="maintenance" class="level2">
 <h2 class="anchored" data-anchor-id="maintenance">正本を保守するときの検証</h2>
-<p>文書が読めることと、導入処理が正しく動くことは別の検証です。 変更した箇所とその影響範囲に応じて検査を選び、検証した範囲の差分だけをcommitします。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -744,47 +548,29 @@ Issueが確認待ちのまま進まない
 <thead>
 <tr class="header">
 <th>変更対象</th>
-<th>必要な検証の入口</th>
+<th>必要な検証</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>グローバル指示と配線</td>
-<td><code>scripts/check-global-distribution.sh</code></td>
+<td>グローバル指示と詳細文書</td>
+<td><code>bash scripts/check-global-distribution.sh</code></td>
 </tr>
 <tr class="even">
+<td>個人Skill・導入スクリプト・hook</td>
+<td><code>bash scripts/check-skills.sh</code>（共有境界変更時は一時 <code>CODEX_HOME</code> での導入・復元も確認）</td>
+</tr>
+<tr class="odd">
 <td>Rテンプレート</td>
-<td><code>templates/research-r/README.md</code> の確認手順</td>
-</tr>
-<tr class="odd">
-<td>個人Skillの局所的な文面修正</td>
-<td>対象Skillの構造・参照先・指示の整合と差分を確認</td>
+<td><code>templates/research-r/README.md</code> の確認項目</td>
 </tr>
 <tr class="even">
-<td>個人Skill内の判断・処理の変更</td>
-<td>対象の契約と、正常例・異常例や既存テストで振る舞いを確認</td>
-</tr>
-<tr class="odd">
-<td>Skillの追加・統廃合・発動条件・共有helper・導入処理の変更</td>
-<td>全Skillの構造検査、影響先の契約、一時的な導入先でリンク作成・退避・検証・復元を確認</td>
-</tr>
-<tr class="even">
-<td>公式や第三者Skillのlockと導入処理</td>
-<td><code>scripts/check-skills.sh</code> と一時的な導入先でのarchive検証、配置、復元</td>
-</tr>
-<tr class="odd">
-<td>導入スクリプト</td>
-<td>BashとPowerShellの対応、安全境界、一時的な導入先での配置と復元</td>
-</tr>
-<tr class="even">
-<td>このBook</td>
-<td><code>quarto render man</code>、章間リンク、図の描画、狭い画面での表示</td>
+<td>このBook（<code>man/</code>）</td>
+<td><code>quarto render man</code> とリンク・表示の確認</td>
 </tr>
 </tbody>
 </table>
-<p>Skillの検証範囲は、変更行数ではなく利用時の判断・実行と共有境界への影響で選びます。<code>description</code>の変更で発動条件が変わる場合は、全体構造と導入・復元まで確認します。</p>
-<p>Bookの比較図は、本文の表を使う<code>generate-manual-charts.py</code>と、公開評価のJSONを使う<code>generate-public-comparison.py</code>で生成します。どちらも<code>scripts/</code>にあり、<code>--check</code>で図との一致を検査できます。Book同梱のSkill一覧は<code>python3 scripts/sync-book-skill-indexes.py</code>で同期します。</p>
-<p>導入検証に使う一時的なCODEX_HOMEは、管理スクリプトの引数で明示します。 利用中の環境を試験用に置き換えません。 保守時の最終条件は、リポジトリの<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md">AGENTS.md</a>を確認してください。</p>
+<p>保守時の詳細な境界は <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/docs/maintenance-contract.md">docs/maintenance-contract.md</a> とルートの <a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/AGENTS.md">AGENTS.md</a> を参照してください。</p>
 <div class="chapter-next">
 <p><a href="./examples.html">実物から理解する制御の仕組み →</a></p>
 </div>
@@ -1207,8 +993,8 @@ Issueが確認待ちのまま進まない
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./collaboration.html" class="pagination-link" aria-label="共同作業のアーキテクチャ">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業のアーキテクチャ</span></span>
+      <a href="./collaboration.html" class="pagination-link" aria-label="共同作業と引き継ぎ">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">共同作業と引き継ぎ</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
