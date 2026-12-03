@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+- `edit-xlsx-preserving-format` でRによる新規 `.xlsx` 作成に対応しました。新規作成にも、保存後の再読込みとデスクトップ版Excelでの目視確認を適用します。
+
 - `edit-xlsx-preserving-format` の最終確認に、Computer Useで出力をデスクトップ版Excelで直接開き、破損・修復警告と更新範囲の文字表示・書式を目視する手順を追加しました。
 
 - リポジトリ全体を現行モデルの能力に合わせて大幅にスリム化しました：

@@ -11,7 +11,7 @@
 | [persona](.agents/skills/persona/SKILL.md) | 研究解析コードの設計・整理・差分レビューにおける本人の判断基準 | 自動選択可 |
 | [research-project-reorganization](.agents/skills/research-project-reorganization/SKILL.md) | 指定成果を再現・理解・再実行しやすい最小構成への再編 | 明示呼出し（`$research-project-reorganization`） |
 | [create-docx-redline-diff](.agents/skills/create-docx-redline-diff/SKILL.md) | 元原稿と改訂版DOCXからの細粒度変更履歴付きDOCX作成 | 自動選択可 |
-| [edit-xlsx-preserving-format](.agents/skills/edit-xlsx-preserving-format/SKILL.md) | 既存standalone `.xlsx` の書式・数式・構造を保った局所更新 | 明示呼出し（`$edit-xlsx-preserving-format`） |
+| [edit-xlsx-preserving-format](.agents/skills/edit-xlsx-preserving-format/SKILL.md) | standalone `.xlsx` の新規作成と、書式・数式・構造を保った局所更新 | 明示呼出し（`$edit-xlsx-preserving-format`） |
 | [rdna-phylogeny](.agents/skills/rdna-phylogeny/SKILL.md) | SSU・ITS・LSUの領域別整列・トリミング・連結とIQ-TREE3系統推定 | 明示呼出し（`$rdna-phylogeny`） |
 | [japanese-tech-writing](.agents/skills/japanese-tech-writing/SKILL.md) | 日本語の技術・学術文章の構成改訂、緩急調整、自然化 | 自動選択可 |
 | [gemini-japanese-markdown](.agents/skills/gemini-japanese-markdown/SKILL.md) | 内蔵ブラウザのGemini改稿＋原文との完全性照合＋日本語推敲 | 自動選択可 |
