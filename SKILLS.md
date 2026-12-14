@@ -1,10 +1,10 @@
 # Skill 配布設計
 
-このリポジトリでは、個人の設計判断、分野固有の解析規約、文書形式の扱い、日本語の技術・学術文章の執筆と推敲を支える10件の個人作成Skillを正本管理しています。
+このリポジトリでは、個人の設計判断、分野固有の解析規約、文書形式の扱い、日本語の技術・学術文章の執筆と推敲を支える9件の個人作成Skillを正本管理しています。
 
 公式・第三者SkillやPluginはCodex標準の仕組みで個別に扱い、このリポジトリではlock管理や同梱を行いません。
 
-## 現行の個人Skill（10件）
+## 現行の個人Skill（9件）
 
 | Skill | 用途・役割 | 呼び出し既定 |
 | --- | --- | --- |
@@ -12,7 +12,6 @@
 | [research-project-reorganization](.agents/skills/research-project-reorganization/SKILL.md) | 指定成果を再現・理解・再実行しやすい最小構成への再編 | 明示呼出し（`$research-project-reorganization`） |
 | [create-docx-redline-diff](.agents/skills/create-docx-redline-diff/SKILL.md) | 元原稿と改訂版DOCXからの細粒度変更履歴付きDOCX作成 | 自動選択可 |
 | [edit-xlsx-preserving-format](.agents/skills/edit-xlsx-preserving-format/SKILL.md) | standalone `.xlsx` の新規作成と、書式・数式・構造を保った局所更新 | 明示呼出し（`$edit-xlsx-preserving-format`） |
-| [rdna-phylogeny](.agents/skills/rdna-phylogeny/SKILL.md) | SSU・ITS・LSUの領域別整列・トリミング・連結とIQ-TREE3系統推定 | 明示呼出し（`$rdna-phylogeny`） |
 | [r-publication-figures](.agents/skills/r-publication-figures/SKILL.md) | Rでの論文図作成。文字・凡例・パネル配置と掲載寸法の調整 | 自動選択可 |
 | [fungal-its-phylogeny](.agents/skills/fungal-its-phylogeny/SKILL.md) | 菌類ITS系統解析。参照配列の選定、学名校正、支持値の診断と系統樹の作図 | 自動選択可 |
 | [sra-submission](.agents/skills/sra-submission/SKILL.md) | NCBI SRA登録。メタデータの事前確認と承認後の登録・転送 | 明示呼出し（`$sra-submission`） |
@@ -28,10 +27,10 @@ Skill間の連携：
 
 ```sh
 # 必要なSkillを選択して導入
-bash scripts/manage-personal-skills.sh inspect --skill persona --skill rdna-phylogeny
-bash scripts/manage-personal-skills.sh dry-run --skill persona --skill rdna-phylogeny
-bash scripts/manage-personal-skills.sh install --skill persona --skill rdna-phylogeny
-bash scripts/manage-personal-skills.sh validate --skill persona --skill rdna-phylogeny
+bash scripts/manage-personal-skills.sh inspect --skill persona --skill r-publication-figures
+bash scripts/manage-personal-skills.sh dry-run --skill persona --skill r-publication-figures
+bash scripts/manage-personal-skills.sh install --skill persona --skill r-publication-figures
+bash scripts/manage-personal-skills.sh validate --skill persona --skill r-publication-figures
 ```
 
 構造とリンク管理スクリプトの回帰検査は次で実行します。

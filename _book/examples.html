@@ -420,7 +420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-lead">
-<p>「元データを守る」という原則、「領域別に配列を整列する」という専門手順、「不要なPDF差分をcommit対象から外す」という機械判定。 実際の文章とコードを読むと、<strong>エージェントの判断に任せる部分とプログラムで確定的に処理する部分の役割分担</strong>が分かります。</p>
+<p>「元データを守る」という原則、「掲載寸法で図を確認する」という専門手順、「不要なPDF差分をcommit対象から外す」という機械判定。 実際の文章とコードを読むと、<strong>エージェントの判断に任せる部分とプログラムで確定的に処理する部分の役割分担</strong>が分かります。</p>
 </div>
 <section id="agents-example" class="level2">
 <h2 class="anchored" data-anchor-id="agents-example">AGENTS.mdの判断原則</h2>
@@ -431,10 +431,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="skill-example" class="level2">
 <h2 class="anchored" data-anchor-id="skill-example">Skillの作業契約</h2>
-<p><strong>Skillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます</strong>。たとえば<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md">rdna-phylogeny</a>はSSU・ITS・LSUの整列と系統推定を扱います。</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> rdna-phylogeny</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> SSU・ITS・LSUのアライメント、トリミング、連結と系統推定を選択・実行するときに使う。既存樹の作図だけには使わない。</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>本体ではSSU・ITS・LSUを一括整列せず<strong>領域別に整列・トリミングしてからpartition付きで系統推定する</strong>原則と、確認済み領域を再質問しないルールを定めています。現行の個人Skill 10件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>から確認できます。</p>
+<p><strong>Skillは、汎用知識だけでは決まらない分野固有の手順や個人基準をまとめます</strong>。たとえば<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/r-publication-figures/SKILL.md">r-publication-figures</a>は論文図の作成・修正・レビューを扱います。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> r-publication-figures</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> R・ggplot2で論文の本文図、補足図、組図を作成・修正・レビューするときに、本人の出版用スタイル（Arial、marquee、凡例、パネル配置、掲載寸法）を適用する。探索図、モデル診断、発表スライドには出版用の体裁を求められた場合のみ使う。</span></span></code><button title="コピー" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>本体では、<strong>書き出した図を掲載寸法で開き、同じ原稿の図と並べて確認する</strong>手順を定めています。現行の個人Skill 9件は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>から確認できます。</p>
 </section>
 <section id="hook-example" class="level2">
 <h2 class="anchored" data-anchor-id="hook-example">pre-commit hookの条件分岐</h2>

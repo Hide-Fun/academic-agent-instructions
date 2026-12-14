@@ -417,7 +417,7 @@ ul.task-list li input[type="checkbox"] {
 <td><code>global/docs/</code></td>
 </tr>
 <tr class="odd">
-<td>個人作成Skill（10件）</td>
+<td>個人作成Skill（9件）</td>
 <td>モデル単独では推測できない個人判断・分野規約・文書形式処理</td>
 <td><code>.agents/skills/</code></td>
 </tr>
@@ -442,7 +442,7 @@ ul.task-list li input[type="checkbox"] {
   accTitle: 配布物の正本と配置先
   accDescr: グローバル指示は管理スクリプトで利用環境へ生成し、個人Skillは正本へリンクする。Rテンプレートは研究プロジェクトへ個別導入する。
   G["global/&lt;br/&gt;共通規則と詳細文書"] --&gt;|"生成して実体配置"| Home["利用ホストのCODEX_HOME&lt;br/&gt;AGENTS.mdと詳細文書"]
-  S[".agents/skills/&lt;br/&gt;個人Skill 10件の正本"] --&gt;|"シンボリックリンク"| Link["CODEX_HOME/skills/&lt;br/&gt;同じ正本を参照"]
+  S[".agents/skills/&lt;br/&gt;個人Skill 9件の正本"] --&gt;|"シンボリックリンク"| Link["CODEX_HOME/skills/&lt;br/&gt;同じ正本を参照"]
   R["templates/research-r/&lt;br/&gt;R用の規則と補助資材"] --&gt;|"既存規約と照合して導入"| Project["各研究リポジトリ&lt;br/&gt;AGENTS.md、設定、helper"]
 </pre>
 </div>
@@ -472,7 +472,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="skills" class="level2">
 <h2 class="anchored" data-anchor-id="skills">目的からSkillを選ぶ</h2>
-<p>このリポジトリでは、モデルが自力では推測できない知識を担う10件の個人Skillだけを正本管理しています（公式・第三者SkillやPluginはCodex標準の仕組みで扱います）。詳細は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>を参照してください。</p>
+<p>このリポジトリでは、モデルが自力では推測できない知識を担う9件の個人Skillだけを正本管理しています（公式・第三者SkillやPluginはCodex標準の仕組みで扱います）。詳細は<a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md">SKILLS.md</a>を参照してください。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -503,31 +503,26 @@ ul.task-list li input[type="checkbox"] {
 <td>指定セル更新と既存書式・数式・構造の維持</td>
 </tr>
 <tr class="odd">
-<td>rDNA系統解析（SSU・ITS・LSU）</td>
-<td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md">rdna-phylogeny</a></td>
-<td>領域別の整列・トリミング・連結とIQ-TREE3推定</td>
-</tr>
-<tr class="even">
 <td>Rでの論文図作成</td>
 <td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/r-publication-figures/SKILL.md">r-publication-figures</a></td>
 <td>文字・凡例・パネル配置と掲載寸法の調整</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>菌類ITS系統解析</td>
 <td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/fungal-its-phylogeny/SKILL.md">fungal-its-phylogeny</a></td>
 <td>参照配列の選定、学名校正、支持値の診断と系統樹の作図</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>NCBI SRA登録</td>
 <td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/sra-submission/SKILL.md">sra-submission</a></td>
 <td>メタデータの事前確認と承認後の登録・転送</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>植物写真からの3D復元</td>
 <td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/botanical-photo-to-blender/SKILL.md">botanical-photo-to-blender</a></td>
 <td>写真・文献とBlenderモデルの照合、推定部分の明示</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>日本語の技術・学術文章の執筆と推敲</td>
 <td><a href="https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/japanese-tech-writing/SKILL.md">japanese-tech-writing</a></td>
 <td>構成改訂、文章の緩急、著者の声を保つ自然化</td>
