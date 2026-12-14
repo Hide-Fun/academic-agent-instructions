@@ -5,6 +5,8 @@
 
 ## Unreleased
 
+## v0.12.0 - 2026-12-14
+
 - `persona` に設定の配置や成果物の統合を判断する基準を集約しました。明示指定で使う `research-project-reorganization` は、構成を決める前に必ず `persona` を使います。追加の呼び出しは不要です。
 
 - R論文図、菌類ITS系統解析、NCBI SRA登録、植物写真からのBlenderモデル作成の4件を追加し、`rdna-phylogeny` の配布を終了しました。個人Skillは全9件です。SRA登録とBlenderモデル作成は明示指定で呼び出します。
@@ -25,17 +27,17 @@
 
 - DOCX差分Skillでは、入力ファイルを納品先として指定できるようにしました。入力への上書きが指定された場合は、一時出力で差分を検証してから反映します。
 
-- 個人Skill全7件の入口を見直しました。判断に必要な条件、原本や科学的内容を守る境界、成果物の確認方法を残し、汎用手順や参照先との重複を減らしました。Excel作成にも対応した起動文を追加しました。
+- 既存の個人Skillの入口を見直しました。判断に必要な条件、原本や科学的内容を守る境界、成果物の確認方法を残し、汎用手順や参照先との重複を減らしました。Excel作成にも対応した起動文を追加しました。
 
 - `edit-xlsx-preserving-format` で新規 `.xlsx` 作成に対応しました。作成ツールは必要な機能と既存環境に応じて選べます。保存後の再読込みとデスクトップ版Excelでの目視確認を新規作成にも適用します。
 
 - `edit-xlsx-preserving-format` の最終確認に、Computer Useで出力をデスクトップ版Excelで直接開き、破損・修復警告と更新範囲の文字表示・書式を目視する手順を追加しました。
 
 - リポジトリ全体を現行モデルの能力に合わせて大幅にスリム化しました：
-  - **グローバル指示と詳細文書の圧縮**：`global/AGENTS.md.in` の擬似論理式（`IF ... THEN ...`）と基本操作の説明を廃止して平易な原則・境界に整理し、`global/docs/` を11文書から固有性の高い4文書（索引・批判的検討と証拠・図表と配色・`astr`）へ統合しました。
-  - **個人Skill 7件への集約と簡潔化**：自作ランタイム系（`collective-orchestrator`・`github-issue-collaboration`）と薄い間接Skill（`organize-project-artifacts`・`consolidate-csv-outputs`）を廃止・吸収し、`persona`・`research-project-reorganization`・`create-docx-redline-diff`・`edit-xlsx-preserving-format`・`rdna-phylogeny`・`japanese-tech-writing`・`gemini-japanese-markdown` の7件に絞って記述を簡潔化しました。
-  - **配布構成の最小化と旧資産の撤去**：外部Skillの `skills.lock.json` 管理、PowerShell版スクリプト（`*.ps1`）、廃止済み原子的解析Skillの生成・検証系、過去の移行監査スクリプト・文書、削除済みSkill用のテスト群、Rテンプレート内の重複旧ガイド群を撤去し、「グローバル指示＋個人Skill 7件＋研究用Rテンプレート」のBash/Python管理へ一本化しました。
-  - **Quarto Bookのスリム化**：過去のモデル比較・移行付録3章と図生成スクリプトを削除し、全6章をスリム化後の構成に合わせて更新・再生成しました。
+  - **グローバル指示と詳細文書の圧縮**：`global/AGENTS.md.in` に判断原則と作業の境界をまとめ、条件式の括弧の使い方を明記し、`global/docs/` を11文書から固有性の高い4文書（索引・批判的検討と証拠・図表と配色・`astr`）へ統合しました。
+  - **旧Skillの整理**：自作ランタイム系（`collective-orchestrator`・`github-issue-collaboration`）と薄い間接Skill（`organize-project-artifacts`・`consolidate-csv-outputs`）を廃止・統合しました。
+  - **配布構成の最小化と旧資産の撤去**：外部Skillの `skills.lock.json` 管理、PowerShell版スクリプト（`*.ps1`）、廃止済み原子的解析Skillの生成・検証系、過去の移行監査スクリプト・文書、削除済みSkill用のテスト群、Rテンプレート内の重複旧ガイド群を撤去し、「グローバル指示＋個人Skill 9件＋研究用Rテンプレート」のBash/Python管理へ一本化しました。
+  - **Quarto Bookのスリム化**：過去のモデル比較・移行付録3章と図生成スクリプトを削除し、各章をスリム化後の構成に合わせて更新・再生成しました。
 
 - `persona`に最近の対話で明示されたレビュー負荷の判断を反映しました。薄いラッパー・重複確認の回避、意味のある処理だけの共通化、正本と参照・契約の整合、科学的変更と整理のcommit分離、判断材料の直接提示を既存項目へ統合し、再生成だけの分岐追加とデータ処理内の長いHTML直書きを避ける条件を明確にしています。
 
