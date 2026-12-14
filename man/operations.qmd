@@ -40,7 +40,7 @@ prompts/install-or-update-global-instructions.md を読み、書かれている�
 
 ### 個人Skill（選択導入）
 
-**必要なSkill名を `--skill` で指定します**（複数指定可。全6件を一括導入する場合のみ `--skill` を省略します）。
+**必要なSkill名を `--skill` で指定します**（複数指定可。全10件を一括導入する場合のみ `--skill` を省略します）。
 
 ```sh
 bash scripts/manage-personal-skills.sh inspect --skill edit-xlsx-preserving-format

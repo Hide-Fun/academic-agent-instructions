@@ -1,0 +1,7 @@
+interface:
+  display_name: "植物の3D復元と形態校正"
+  short_description: "写真・文献と照合し、花から地下部まで編集できるBlenderモデルを作成"
+  default_prompt: "$botanical-photo-to-blender を使って、指定した植物の写真と文献を照合し、推定した部分を明示してBlenderモデルを作ってください。"
+
+policy:
+  allow_implicit_invocation: false

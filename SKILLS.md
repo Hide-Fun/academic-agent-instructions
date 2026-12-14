@@ -1,10 +1,10 @@
 # Skill 配布設計
 
-このリポジトリでは、個人の設計判断、分野固有の解析規約、文書形式の扱い、日本語の技術・学術文章の執筆と推敲を支える6件の個人作成Skillを正本管理しています。
+このリポジトリでは、個人の設計判断、分野固有の解析規約、文書形式の扱い、日本語の技術・学術文章の執筆と推敲を支える10件の個人作成Skillを正本管理しています。
 
 公式・第三者SkillやPluginはCodex標準の仕組みで個別に扱い、このリポジトリではlock管理や同梱を行いません。
 
-## 現行の個人Skill（6件）
+## 現行の個人Skill（10件）
 
 | Skill | 用途・役割 | 呼び出し既定 |
 | --- | --- | --- |
@@ -13,6 +13,10 @@
 | [create-docx-redline-diff](.agents/skills/create-docx-redline-diff/SKILL.md) | 元原稿と改訂版DOCXからの細粒度変更履歴付きDOCX作成 | 自動選択可 |
 | [edit-xlsx-preserving-format](.agents/skills/edit-xlsx-preserving-format/SKILL.md) | standalone `.xlsx` の新規作成と、書式・数式・構造を保った局所更新 | 明示呼出し（`$edit-xlsx-preserving-format`） |
 | [rdna-phylogeny](.agents/skills/rdna-phylogeny/SKILL.md) | SSU・ITS・LSUの領域別整列・トリミング・連結とIQ-TREE3系統推定 | 明示呼出し（`$rdna-phylogeny`） |
+| [r-publication-figures](.agents/skills/r-publication-figures/SKILL.md) | Rでの論文図作成。文字・凡例・パネル配置と掲載寸法の調整 | 自動選択可 |
+| [fungal-its-phylogeny](.agents/skills/fungal-its-phylogeny/SKILL.md) | 菌類ITS系統解析。参照配列の選定、学名校正、支持値の診断と系統樹の作図 | 自動選択可 |
+| [sra-submission](.agents/skills/sra-submission/SKILL.md) | NCBI SRA登録。メタデータの事前確認と承認後の登録・転送 | 明示呼出し（`$sra-submission`） |
+| [botanical-photo-to-blender](.agents/skills/botanical-photo-to-blender/SKILL.md) | 植物写真からの3D復元。写真・文献とBlenderモデルの照合、推定部分の明示 | 明示呼出し（`$botanical-photo-to-blender`） |
 | [japanese-tech-writing](.agents/skills/japanese-tech-writing/SKILL.md) | 日本語の技術・学術文章の構成改訂、緩急調整、自然化 | 自動選択可 |
 
 Skill間の連携：

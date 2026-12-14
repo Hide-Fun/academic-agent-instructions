@@ -12,13 +12,13 @@
 | --- | --- |
 | [`global/AGENTS.md.in`](global/AGENTS.md.in) | グローバル `AGENTS.md` の正本（8 KiB 以下） |
 | [`global/docs/`](global/docs/) | タスクに応じて参照する条件付き詳細文書（索引・批判的検討と証拠・図表と配色・`astr`） |
-| [`.agents/skills/`](.agents/skills/) | 個人作成 Skill（6件）の正本。グローバル環境からはリンクで参照 |
+| [`.agents/skills/`](.agents/skills/) | 個人作成 Skill（10件）の正本。グローバル環境からはリンクで参照 |
 | [`templates/research-r/`](templates/research-r/) | 研究用 R プロジェクト向けのローカル指示、`air.toml`、作図 helper、Git hook |
 | [`prompts/`](prompts/) | Codex にグローバル指示の導入・更新を依頼する定型プロンプト |
 | [`scripts/`](scripts/) | グローバル指示と個人Skillの検査・導入・退避・検証・ロールバック用スクリプト（Bash / Python） |
 | [`man/`](man/)・[`_book/`](_book/) | ラボ向けマニュアル（Quarto Book）の正本と生成済みHTML |
 | [`INSTALL.md`](INSTALL.md) | 導入条件、手順、ロールバックの詳細 |
-| [`SKILLS.md`](SKILLS.md) | 個人Skill 6件の用途、導入方法、保守方針 |
+| [`SKILLS.md`](SKILLS.md) | 個人Skill 10件の用途、導入方法、保守方針 |
 | [`docs/maintenance-contract.md`](docs/maintenance-contract.md) | 配布物の境界と変更時の検証契約 |
 
 ## クイックスタート（macOS / Linux / WSL）
@@ -38,7 +38,7 @@ Codex に導入・更新を任せる場合は [`prompts/install-or-update-global
 
 ### 2. 個人Skillのリンク導入
 
-必要な Skill 名を `--skill` で指定して `$CODEX_HOME/skills/` へリンクします（全6件を一括導入する場合のみ `--skill` を省略します）。
+必要な Skill 名を `--skill` で指定して `$CODEX_HOME/skills/` へリンクします（全10件を一括導入する場合のみ `--skill` を省略します）。
 
 ```sh
 bash scripts/manage-personal-skills.sh inspect --skill research-project-reorganization

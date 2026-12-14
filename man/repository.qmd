@@ -12,7 +12,7 @@
 |---|---|---|
 | グローバルAGENTS | 学術的な検討、判断原則、実行ルール、安全境界 | `global/AGENTS.md.in` |
 | 詳細文書 | 必要な作業でだけ参照する4文書（索引・批判的検討と証拠・図表と配色・`astr`） | `global/docs/` |
-| 個人作成Skill（6件） | モデル単独では推測できない個人判断・分野規約・文書形式処理 | `.agents/skills/` |
+| 個人作成Skill（10件） | モデル単独では推測できない個人判断・分野規約・文書形式処理 | `.agents/skills/` |
 | 研究用Rテンプレート | R、tidyverse、Quarto、作図保存、Air整形、Git hookのプロジェクト規則 | `templates/research-r/` |
 
 対象サンプル、統計モデル、データの列名やID、成果物の保存先など**研究固有の条件**は各研究リポジトリのREADMEや設定に残し、グローバル指示には混ぜません。
@@ -26,7 +26,7 @@ flowchart TB
   accTitle: 配布物の正本と配置先
   accDescr: グローバル指示は管理スクリプトで利用環境へ生成し、個人Skillは正本へリンクする。Rテンプレートは研究プロジェクトへ個別導入する。
   G["global/<br/>共通規則と詳細文書"] -->|"生成して実体配置"| Home["利用ホストのCODEX_HOME<br/>AGENTS.mdと詳細文書"]
-  S[".agents/skills/<br/>個人Skill 6件の正本"] -->|"シンボリックリンク"| Link["CODEX_HOME/skills/<br/>同じ正本を参照"]
+  S[".agents/skills/<br/>個人Skill 10件の正本"] -->|"シンボリックリンク"| Link["CODEX_HOME/skills/<br/>同じ正本を参照"]
   R["templates/research-r/<br/>R用の規則と補助資材"] -->|"既存規約と照合して導入"| Project["各研究リポジトリ<br/>AGENTS.md、設定、helper"]
 ```
 
@@ -48,7 +48,7 @@ Rの入出力や変更の影響を調べる場合は、[astrの試験運用](htt
 
 ## 目的からSkillを選ぶ {#skills}
 
-このリポジトリでは、モデルが自力では推測できない知識を担う6件の個人Skillだけを正本管理しています（公式・第三者SkillやPluginはCodex標準の仕組みで扱います）。詳細は[SKILLS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)を参照してください。
+このリポジトリでは、モデルが自力では推測できない知識を担う10件の個人Skillだけを正本管理しています（公式・第三者SkillやPluginはCodex標準の仕組みで扱います）。詳細は[SKILLS.md](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/SKILLS.md)を参照してください。
 
 | 仕事 | 個人Skill | 役割・確認点 |
 |---|---|---|
@@ -57,6 +57,10 @@ Rの入出力や変更の影響を調べる場合は、[astrの試験運用](htt
 | Word原稿の2版比較（変更履歴） | [create-docx-redline-diff](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/create-docx-redline-diff/SKILL.md) | 元原稿と改訂版からの細粒度redline作成 |
 | 既存Excelの書式保持編集 | [edit-xlsx-preserving-format](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/edit-xlsx-preserving-format/SKILL.md) | 指定セル更新と既存書式・数式・構造の維持 |
 | rDNA系統解析（SSU・ITS・LSU） | [rdna-phylogeny](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/rdna-phylogeny/SKILL.md) | 領域別の整列・トリミング・連結とIQ-TREE3推定 |
+| Rでの論文図作成 | [r-publication-figures](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/r-publication-figures/SKILL.md) | 文字・凡例・パネル配置と掲載寸法の調整 |
+| 菌類ITS系統解析 | [fungal-its-phylogeny](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/fungal-its-phylogeny/SKILL.md) | 参照配列の選定、学名校正、支持値の診断と系統樹の作図 |
+| NCBI SRA登録 | [sra-submission](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/sra-submission/SKILL.md) | メタデータの事前確認と承認後の登録・転送 |
+| 植物写真からの3D復元 | [botanical-photo-to-blender](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/botanical-photo-to-blender/SKILL.md) | 写真・文献とBlenderモデルの照合、推定部分の明示 |
 | 日本語の技術・学術文章の執筆と推敲 | [japanese-tech-writing](https://github.com/Hide-Fun/academic-agent-instructions/blob/main/.agents/skills/japanese-tech-writing/SKILL.md) | 構成改訂、文章の緩急、著者の声を保つ自然化 |
 
 ## Rの研究プロジェクトへ適合させる {#research-r}
