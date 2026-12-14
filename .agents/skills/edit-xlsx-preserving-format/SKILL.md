@@ -1,6 +1,6 @@
 ---
 name: edit-xlsx-preserving-format
-description: Create standalone .xlsx workbooks or make targeted edits to existing .xlsx files while preserving their formatting and package structure. Excludes live Excel editing and workbook redesigns.
+description: Create standalone .xlsx workbooks or make targeted edits to existing .xlsx files while preserving their formatting and package structure. Excludes live workbook data editing and workbook redesigns.
 ---
 
 # Create or Edit Standalone XLSX Files
@@ -9,8 +9,8 @@ description: Create standalone .xlsx workbooks or make targeted edits to existin
 
 ## 境界と停止条件
 
-- 既存ブックの全面再設計、ライブExcelでの編集、`.xls` の形式維持更新、`.xlsb`/`.xlsm`、暗号化・署名付きブックは対象外（`.xls` は読込みのみ可。変換が必要なら出力形式を確認する）。
-- Excel GUIは保存後の目視確認に限る。Spreadsheets Skillは明示指定がある場合に使う。既存ブックの更新・保存には既存R環境を使う。必要なRパッケージがなく代替もなければ導入前に判断を求める。保持できないブック機能がある場合は原本へ反映せず報告する。
+- 既存ブックの全面再設計、開いているブックのデータ編集、`.xls` の形式維持更新、`.xlsb`/`.xlsm`、暗号化・署名付きブックは対象外（`.xls` は読込みのみ可。変換が必要なら出力形式を確認する）。
+- Excelは出力の目視確認と、Rでは難しい書式・レイアウトの微調整に使う。Spreadsheets Skillは明示指定がある場合に使う。既存ブックのデータ更新・保存には既存R環境を使う。必要なRパッケージがなく代替もなければ導入前に判断を求める。保持できないブック機能がある場合は原本へ反映せず報告する。
 
 ## 新規作成または既存ブックの更新
 
@@ -28,4 +28,4 @@ description: Create standalone .xlsx workbooks or make targeted edits to existin
    python3 scripts/audit_xlsx_structure.py compare BEFORE.json OUTPUT.xlsx
    ```
 
-3. 最後にComputer Useで、出力した `.xlsx` をデスクトップ版Microsoft Excelで直接開く。ファイルが開き、破損や修復を知らせる警告が出ないことを確認する。書き込んだ範囲と関連する見出しを表示し、文字化け、文字の欠けや見切れ、書式の崩れがないか目視する。確認中に編集や修復を行わず、保存せずに閉じる。異常があれば出力工程で原因を調べ、修正後に再確認する。ExcelやComputer Useを利用できない場合は、Excelでの目視確認を未実施と報告する。
+3. 最後にComputer Useで、出力した `.xlsx` をデスクトップ版Microsoft Excelで直接開く。ファイルが開き、破損や修復を知らせる警告が出ないことを確認する。書き込んだ範囲と関連する見出しを表示し、文字化け、文字の欠けや見切れ、書式の崩れがないか目視する。目視確認だけなら保存せずに閉じる。出力の書式・レイアウトを微調整した場合は保存して閉じ、手順1から再確認する。データの編集やブックの修復は行わない。異常があれば出力工程で原因を調べ、修正後に再確認する。ExcelやComputer Useを利用できない場合は、Excelでの目視確認を未実施と報告する。
