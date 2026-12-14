@@ -18,8 +18,12 @@
 | [botanical-photo-to-blender](.agents/skills/botanical-photo-to-blender/SKILL.md) | 植物写真からの3D復元。写真・文献とBlenderモデルの照合、推定部分の明示 | 明示呼出し（`$botanical-photo-to-blender`） |
 | [japanese-tech-writing](.agents/skills/japanese-tech-writing/SKILL.md) | 日本語の技術・学術文章の構成改訂、緩急調整、自然化 | 自動選択可 |
 
-Skill間の連携：
-- `research-project-reorganization` は設計判断で `persona`、文書仕上げで `japanese-tech-writing` を参照します。
+### 設計判断とプロジェクト再編の使い分け
+
+- 「この処理を共通化すべきか」「この差分をレビューして」など、依頼範囲内の設計判断には `persona` を使います。自動選択されても、プロジェクト全体の再編やBookの作成は始めません。
+- 「採用した図表を再現できるようにプロジェクトを整理して」と依頼するときは `$research-project-reorganization` を明示します。指定成果から入力と処理をたどり、再編、検証、段階的なcommit、README・Book・単独HTML・環境記録の作成まで進めます。
+
+再現範囲が決まると、再編手順の中で必ず `persona` を使って構成を決めます。`$persona` を別途指定する必要はありません。たとえば表をまとめてよいかは `persona` で判断し、統合後に条件ごとの値を元表と照合する手順は `research-project-reorganization` に従います。日本語の推敲には `japanese-tech-writing` を参照します。
 
 ## 導入と検証
 

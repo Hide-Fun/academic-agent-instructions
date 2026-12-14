@@ -5,6 +5,8 @@ description: 研究プロジェクトの原稿・採用結果やresults一式を
 
 # 研究プロジェクトの構成整理
 
+明示指定されたときに使う。再現範囲・実行順・検証・納品は本Skillで定める。再現範囲を定めたら、構成を決める前に必ず [persona](../persona/SKILL.md) を読み、設計判断に使う。利用者による追加の呼び出しは不要。
+
 ## 対象と再現範囲
 
 指定成果を再現でき、研究者が理解・修正・再実行できる最小限の構成へ整理する（原稿だけでなくresults一式も対象。共同研究者への引渡し対応は依頼時に追加）。
@@ -23,7 +25,7 @@ description: 研究プロジェクトの原稿・採用結果やresults一式を
 ## 実行時に読む資料
 
 - [実行手順](references/workflow.md) に、採用版の特定、列名と描画の規約、検証と段階commitをまとめている。指定成果から入力と処理を逆にたどり、成果や再現の開始点が変わる未確定事項だけを確認する。
-- 置き場所を決めるときは [配置の判断](references/folder-layout.md)、共有する処理や統合する成果物の判断には [persona](../persona/SKILL.md) を使う。
+- 置き場所を決めるときは [配置の判断](references/folder-layout.md) を使う。
 - 日本語の推敲には [japanese-tech-writing](../japanese-tech-writing/SKILL.md) を使う。
 
 ## 納品と完了条件
